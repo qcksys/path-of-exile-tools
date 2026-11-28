@@ -32,6 +32,7 @@ export async function loader({ request, context }: Route.LoaderArgs) {
 }
 
 const linkStyle = "text-primary underline underline-offset-4 hover:no-underline";
+const priceFormat = new Intl.NumberFormat("en", { maximumSignificantDigits: 6 });
 
 function utcHour(hour: number) {
     return `${new Date(hour * 1000).toISOString().slice(0, 16).replace("T", " ")} UTC`;
@@ -81,7 +82,7 @@ function CollectorArtwork({ name, art }: { name: string; art: Artwork }) {
 }
 
 export default function CollectorGallery({ loaderData }: Route.ComponentProps) {
-    const { filters, items, provenanceNote, latestHour, marketAvailable } = loaderData;
+    const { filters, items, provenanceNote, latestHour, marketAvailable, mirrorRate } = loaderData;
     const artworkCount = items.reduce((sum, item) => sum + item.artworks.length, 0);
     return (
         <main className="container mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 py-8">
@@ -124,14 +125,32 @@ export default function CollectorGallery({ loaderData }: Route.ComponentProps) {
                 <div className="grid gap-1 text-sm font-medium">
                     <label htmlFor="collection">Collection</label>
                     <FormSelect id="collection" name="collection" defaultValue={filters.collection}>
-                        <FormSelectItem value="all">All items</FormSelectItem>
+                        <FormSelectItem value="all">All collections</FormSelectItem>
                         <FormSelectItem value="alternate">Alternate art</FormSelectItem>
                         <FormSelectItem value="demigod">Demigod uniques</FormSelectItem>
-                        <FormSelectItem value="base">Base items</FormSelectItem>
+                    </FormSelect>
+                </div>
+                <div className="grid gap-1 text-sm font-medium">
+                    <label htmlFor="rarity">Rarity</label>
+                    <FormSelect id="rarity" name="rarity" defaultValue={filters.rarity}>
+                        <FormSelectItem value="unique">Unique</FormSelectItem>
+                        <FormSelectItem value="nonunique">Non-unique</FormSelectItem>
+                        <FormSelectItem value="all">All rarities</FormSelectItem>
+                    </FormSelect>
+                </div>
+                <div className="grid gap-1 text-sm font-medium">
+                    <label htmlFor="sort">Sort by</label>
+                    <FormSelect id="sort" name="sort" defaultValue={filters.sort}>
+                        <FormSelectItem value="name">Name (A–Z)</FormSelectItem>
+                        <FormSelectItem value="price-asc">Price (low to high)</FormSelectItem>
+                        <FormSelectItem value="price-desc">Price (high to low)</FormSelectItem>
                     </FormSelect>
                 </div>
                 <Button type="submit">Search</Button>
-                {(filters.q || filters.collection !== "all") && (
+                {(filters.q ||
+                    filters.collection !== "all" ||
+                    filters.rarity !== "unique" ||
+                    filters.sort !== "name") && (
                     <Link to="/1/collectors" className={`self-end py-2 text-sm ${linkStyle}`}>
                         Clear filters
                     </Link>
@@ -146,6 +165,15 @@ export default function CollectorGallery({ loaderData }: Route.ComponentProps) {
                 . Volume counts likely sales inferred from merchant listings in the 30 days ending{" "}
                 {utcHour(latestHour + 3600)}. {provenanceNote}
                 {!marketAvailable && " Merchant market data is temporarily unavailable."}
+                {filters.sort !== "name" && (
+                    <p className="mt-2">
+                        Items are sorted by the lowest comparable ask across their visible artworks.{" "}
+                        {mirrorRate
+                            ? `1 mirror ≈ ${priceFormat.format(mirrorRate.divines)} divine at ${utcHour(mirrorRate.hour)} on the PC Standard exchange.`
+                            : "The PC Standard mirror rate is unavailable. Mirror-only prices follow prices in divines."}{" "}
+                        Items without a comparable price appear last.
+                    </p>
+                )}
             </aside>
             <section aria-label="Gallery results">
                 <p className="mb-3 text-sm font-medium tabular-nums" role="status">
@@ -173,8 +201,15 @@ export default function CollectorGallery({ loaderData }: Route.ComponentProps) {
                                         </a>
                                     </h2>
                                     <p className="text-sm text-muted-foreground">
-                                        {item.group === "base" ? "Base item" : item.baseType}
+                                        {item.rarity === "unique" ? "Unique" : "Non-unique"} ·{" "}
+                                        {item.baseType}
                                     </p>
+                                    {filters.sort !== "name" && item.lowestAsk && (
+                                        <p className="text-sm tabular-nums">
+                                            From {priceFormat.format(item.lowestAsk.amount)}{" "}
+                                            {item.lowestAsk.currency}
+                                        </p>
+                                    )}
                                 </div>
                                 <div className="grid flex-1 grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-2 px-3 pb-3">
                                     {item.artworks.map((art) => (

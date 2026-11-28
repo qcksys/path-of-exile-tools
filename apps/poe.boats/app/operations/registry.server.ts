@@ -146,7 +146,7 @@ export const operations = [
         path: "/items",
         name: "list_collector_items",
         description:
-            "Browse PoE 1 alternate artwork and Demigods. Each artwork includes its latest observed PC Standard merchant asks per currency, likely sales observed over 30 days, and a dated historical asking price in mirrors when available. A null market means no observations are available. Garena copies share the artwork's market.",
+            "Browse PoE 1 alternate artwork and Demigods. Rarity defaults to unique. Sort by name or by the lowest comparable ask across each item's matching artworks, using recent PC Standard exchange rates. Each artwork includes its latest observed merchant asks per currency, likely sales over 30 days, and a dated historical ask in mirrors when available. A null market means no observations are available. Garena copies share the artwork's market.",
         ui: "/1/collectors",
         method: "get",
         access: "public",

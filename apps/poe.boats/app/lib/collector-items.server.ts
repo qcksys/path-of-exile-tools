@@ -1,13 +1,31 @@
-import { marketObservationRange } from "@poe-tools/market";
+import {
+    type ExchangeSnapshot,
+    exchangeCurrencyId,
+    exchangeSnapshotSchema,
+    listingCurrencyId,
+    marketObservationRange,
+    quoteExchangeWindow,
+} from "@poe-tools/market";
 import { collectorItems } from "@poe-tools/market/collector-items";
 import { z } from "zod";
 import type { TDatabase } from "~/db/client";
 import { findCollectorHours } from "~/db/queries/collector-items.queries";
+import { marketRateSnapshots } from "~/db/queries/market-rates.queries";
 
-export const collectorFilters = z.object({
-    q: z.string().trim().max(100).default(""),
-    collection: z.enum(["all", "alternate", "demigod", "base"]).default("all"),
-});
+const collectorRarity = z.enum(["unique", "nonunique"]);
+export const collectorFilters = z
+    .object({
+        q: z.string().trim().max(100).default(""),
+        collection: z.enum(["all", "alternate", "demigod", "base"]).default("all"),
+        rarity: z.enum(["unique", "nonunique", "all"]).default("unique"),
+        sort: z.enum(["name", "price-asc", "price-desc"]).default("name"),
+    })
+    .overwrite((filters) =>
+        // Older links selected non-unique items with collection=base.
+        filters.collection === "base"
+            ? { ...filters, collection: "all", rarity: "nonunique" }
+            : filters,
+    );
 
 const collectorItem = z.object({
     name: z.string(),
@@ -39,8 +57,13 @@ export const collectorResult = z.object({
     provenanceNote: z.string(),
     latestHour: z.number(),
     marketAvailable: z.boolean(),
+    mirrorRate: z.object({ divines: z.number().positive(), hour: z.number() }).nullable(),
     items: z.array(
         collectorItem.extend({
+            rarity: collectorRarity,
+            lowestAsk: z
+                .object({ amount: z.number().positive(), currency: z.enum(["divine", "mirror"]) })
+                .nullable(),
             artworks: z.array(
                 collectorItem.shape.artworks.element.extend({ market: artworkMarket.nullable() }),
             ),
@@ -78,13 +101,19 @@ function standardListings(item: z.infer<typeof collectorItem>, alternate: boolea
     return `https://www.pathofexile.com/trade/search/Standard?q=${encodeURIComponent(JSON.stringify(search))}`;
 }
 
-export function listCollectorItems({ q, collection }: z.output<typeof collectorFilters>) {
+export function listCollectorItems({
+    q,
+    collection,
+    rarity: selectedRarity,
+}: z.output<typeof collectorFilters>) {
     const search = q.toLowerCase();
     return {
         provenanceNote,
         items: items.flatMap((item) => {
-            if ((collection === "demigod" || collection === "base") && item.group !== collection)
-                return [];
+            const rarity: z.infer<typeof collectorRarity> =
+                item.group === "base" ? "nonunique" : "unique";
+            if (selectedRarity !== "all" && selectedRarity !== rarity) return [];
+            if (collection === "demigod" && item.group !== collection) return [];
             const matchesName = [item.name, item.baseType].some((name) =>
                 name.toLowerCase().includes(search),
             );
@@ -97,6 +126,7 @@ export function listCollectorItems({ q, collection }: z.output<typeof collectorF
             return [
                 {
                     ...item,
+                    rarity,
                     artworks,
                     wikiUrl: `https://www.poewiki.net/wiki/${encodeURIComponent(item.name.replaceAll(" ", "_"))}`,
                     alternateListings: artworks.some((art) => !art.labels.includes("Original"))
@@ -118,7 +148,7 @@ type Hour = {
     likelySales: number;
 };
 
-export function collectorMarkets(hours: Hour[]) {
+export function collectorMarkets(hours: readonly Hour[]) {
     const markets = new Map<string, z.infer<typeof artworkMarket>>();
     for (const row of hours) {
         const market = markets.get(row.asset) ?? { ask: null, likelySales30d: 0 };
@@ -138,6 +168,70 @@ export function collectorMarkets(hours: Hour[]) {
     return markets;
 }
 
+const standard = { realm: "pc", league: "Standard" } as const;
+const divineId = exchangeCurrencyId("divine")!;
+type DivineRate = { divines: number; hour: number };
+
+async function collectorDivineRates(db: TDatabase, currencies: string[], latestHour: number) {
+    const rates = new Map<string, DivineRate>();
+    let snapshots: ExchangeSnapshot[];
+    try {
+        const rows = await marketRateSnapshots(db, standard, currencies, [latestHour]);
+        snapshots = rows.map((row) => exchangeSnapshotSchema.parse(row));
+    } catch (error) {
+        console.warn(
+            "Collector exchange rates unavailable",
+            error instanceof Error ? error.name : "query failed",
+        );
+        return rates;
+    }
+    const hours = Map.groupBy(snapshots, (row) => row.hour);
+    for (const hour of [...hours.keys()].sort((a, b) => b - a)) {
+        for (const currency of currencies) {
+            if (rates.has(currency)) continue;
+            const itemId = listingCurrencyId(currency, "poe1");
+            if (!itemId || itemId === divineId) continue;
+            const quote = quoteExchangeWindow(
+                hours.get(hour)!,
+                { ...standard, itemId, quoteId: divineId },
+                hour,
+            );
+            if (quote) rates.set(currency, { divines: quote.amount, hour });
+        }
+    }
+    return rates;
+}
+
+type LowestAsk = z.infer<typeof collectorResult>["items"][number]["lowestAsk"];
+
+function compareAsks(a: LowestAsk, b: LowestAsk, descending = false) {
+    if (!a || !b) return Number(!a) - Number(!b);
+    if (a.currency !== b.currency) return a.currency === "divine" ? -1 : 1;
+    return descending ? b.amount - a.amount : a.amount - b.amount;
+}
+
+function lowestArtworkAsk(
+    artworks: z.infer<typeof collectorResult>["items"][number]["artworks"],
+    rates: Map<string, DivineRate>,
+) {
+    let lowest: LowestAsk = null;
+    for (const art of artworks) {
+        const prices =
+            art.market?.ask?.prices ??
+            (art.historicalAsk ? [{ currency: "mirror", amount: art.historicalAsk.mirrors }] : []);
+        for (const { currency, amount } of prices) {
+            const rate = currency === "divine" ? 1 : rates.get(currency)?.divines;
+            const ask: LowestAsk = rate
+                ? { currency: "divine", amount: amount * rate }
+                : currency === "mirror"
+                  ? { currency, amount }
+                  : null;
+            if (compareAsks(ask, lowest) < 0) lowest = ask;
+        }
+    }
+    return lowest;
+}
+
 export async function loadCollectorGallery(
     db: TDatabase,
     filters: z.output<typeof collectorFilters>,
@@ -145,30 +239,50 @@ export async function loadCollectorGallery(
     const gallery = listCollectorItems(filters);
     const { latestHour } = marketObservationRange();
     const assets = gallery.items.flatMap((item) => item.artworks.map((art) => art.asset));
-    let marketAvailable = true;
-    let hours: Hour[] = [];
-    if (assets.length) {
-        try {
-            hours = await findCollectorHours(db, assets, latestHour);
-        } catch (error) {
-            console.warn(
-                "Collector market observations unavailable",
-                error instanceof Error ? error.name : "query failed",
-            );
-            marketAvailable = false;
-        }
+    const [hours, rates] = assets.length
+        ? await Promise.all([
+              findCollectorHours(db, assets, latestHour).catch((error: unknown) => {
+                  console.warn(
+                      "Collector market observations unavailable",
+                      error instanceof Error ? error.name : "query failed",
+                  );
+                  return null;
+              }),
+              collectorDivineRates(db, ["mirror", "chaos"], latestHour),
+          ])
+        : ([[], new Map<string, DivineRate>()] as const);
+    const markets = collectorMarkets(hours ?? []);
+    const otherCurrencies = new Set<string>();
+    for (const { ask } of markets.values())
+        for (const { currency } of ask?.prices ?? [])
+            if (currency !== "divine" && currency !== "mirror" && currency !== "chaos")
+                otherCurrencies.add(currency);
+    if (otherCurrencies.size)
+        for (const [currency, rate] of await collectorDivineRates(
+            db,
+            [...otherCurrencies],
+            latestHour,
+        ))
+            rates.set(currency, rate);
+    const items = gallery.items.map((item) => {
+        const artworks = item.artworks.map((art) => ({
+            ...art,
+            market: markets.get(art.asset) ?? null,
+        }));
+        return { ...item, artworks, lowestAsk: lowestArtworkAsk(artworks, rates) };
+    });
+    if (filters.sort !== "name") {
+        items.sort(
+            (a, b) =>
+                compareAsks(a.lowestAsk, b.lowestAsk, filters.sort === "price-desc") ||
+                a.name.localeCompare(b.name),
+        );
     }
-    const markets = collectorMarkets(hours);
     return {
         ...gallery,
         latestHour,
-        marketAvailable,
-        items: gallery.items.map((item) => ({
-            ...item,
-            artworks: item.artworks.map((art) => ({
-                ...art,
-                market: markets.get(art.asset) ?? null,
-            })),
-        })),
+        marketAvailable: hours !== null,
+        mirrorRate: rates.get("mirror") ?? null,
+        items,
     };
 }

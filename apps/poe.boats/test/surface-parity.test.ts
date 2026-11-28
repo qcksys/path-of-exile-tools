@@ -19,6 +19,7 @@ import * as exchangeMembership from "~/db/queries/crafting-exchange-membership.q
 import * as craftingMarketQueries from "~/db/queries/crafting-market.queries";
 import * as craftingRecipeQueries from "~/db/queries/crafting-recipes.queries";
 import * as marketQueries from "~/db/queries/market.queries";
+import * as rateQueries from "~/db/queries/market-rates.queries";
 import { calculateRecipeScenario } from "~/lib/arbitrage";
 import { calculateClusterRecipe } from "~/lib/cluster-recipe";
 import { CraftingEngine, seededRandom } from "~/lib/crafting-engine";
@@ -3306,6 +3307,7 @@ it("prices solo boss runs alike over HTTP and MCP and rejects invalid runs", asy
 });
 
 it("serves the collector gallery and validates its filters over HTTP and MCP", async () => {
+    const rates = vi.spyOn(rateQueries, "marketRateSnapshots").mockResolvedValue([]);
     const hours = vi.spyOn(collectorQueries, "findCollectorHours").mockResolvedValue([
         {
             asset: "2DItems/Armours/Shields/DemigodsShield",
@@ -3314,8 +3316,8 @@ it("serves the collector gallery and validates its filters over HTTP and MCP", a
             likelySales: 2,
         },
     ]);
-    const search = async (collection: string) => {
-        const args = { q: "Beacon", collection };
+    const search = async (filters: Record<string, string>) => {
+        const args = { q: "Beacon", ...filters };
         const response = await api.request(
             `https://poe.boats/api/v1/collectors/items?${new URLSearchParams(args)}`,
             {},
@@ -3333,7 +3335,11 @@ it("serves the collector gallery and validates its filters over HTTP and MCP", a
         );
         return { response, tool };
     };
-    const { response, tool } = await search("demigod");
+    const { response, tool } = await search({
+        collection: "demigod",
+        rarity: "unique",
+        sort: "price-asc",
+    });
     expect(response.status).toBe(200);
     const gallery = await response.json();
     expect(gallery).toMatchObject({
@@ -3341,6 +3347,8 @@ it("serves the collector gallery and validates its filters over HTTP and MCP", a
         items: [
             {
                 name: "Demigod's Beacon",
+                rarity: "unique",
+                lowestAsk: { currency: "mirror", amount: 7 },
                 artworks: [
                     {
                         market: {
@@ -3354,9 +3362,18 @@ it("serves the collector gallery and validates its filters over HTTP and MCP", a
         ],
     });
     expect(tool.structuredContent).toEqual(gallery);
-    const invalid = await search("unknown");
-    expect(invalid.response.status).toBe(400);
-    expect(invalid.tool.isError).toBe(true);
+    const season = await search({ q: "Emberwake", collection: "demigod", sort: "price-desc" });
+    const historical = await season.response.json();
+    expect(historical).toMatchObject({
+        items: [{ lowestAsk: { currency: "mirror", amount: 99 } }],
+    });
+    expect(season.tool.structuredContent).toEqual(historical);
+    for (const key of ["collection", "sort", "rarity"]) {
+        const invalid = await search({ [key]: "unknown" });
+        expect(invalid.response.status).toBe(400);
+        expect(invalid.tool.isError).toBe(true);
+    }
+    rates.mockRestore();
     hours.mockRestore();
 });
 
