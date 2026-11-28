@@ -60,7 +60,13 @@ export interface RawManifest {
     lastCapturedAt: number;
     firstCursor: string | null;
     lastCursor: string | null;
-    b2?: { fileName: string; fileId: string; uploadedAt: number; format?: "stash-v1" };
+    b2?: {
+        fileName: string;
+        fileId: string;
+        uploadedAt: number;
+        bucket?: string;
+        format?: "stash-v1";
+    };
     pendingFrame?: { bucket: string; fileName: string; fileId: string };
 }
 
@@ -483,6 +489,18 @@ export async function* sealedRawLines(file: string) {
     for await (const { line } of readRawFile(file, await readManifest(file))) yield line;
 }
 
+async function missingUploadedHour(file: string, manifest: RawManifest) {
+    if (!manifest.b2) return;
+    try {
+        await stat(file);
+    } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+        return new RawArchiveError(
+            `Restore the archived hour ${manifest.hour} from B2 ${manifest.b2.fileName} before replaying it.`,
+        );
+    }
+}
+
 /** Replays sealed hours in order; `from` and `to` are inclusive UTC hours (`YYYY-MM-DDTHH`). */
 export async function* replayRawArchive(
     dir: string,
@@ -492,6 +510,11 @@ export async function* replayRawArchive(
         const manifest = await readManifest(file);
         if ((range.from && manifest.hour < range.from) || (range.to && manifest.hour > range.to))
             continue;
+        const missing = await missingUploadedHour(file, manifest);
+        if (missing) {
+            if (range.from || range.to) throw missing;
+            continue;
+        }
         for await (const { header, pageJson } of readRawFile(file, manifest))
             yield {
                 capturedAt: header.capturedAt,
@@ -560,11 +583,11 @@ export class RawPageReader {
         }
         const sealed = sealedPath(this.dir, hour);
         if (!(await stat(`${sealed}.json`).catch(() => undefined))) return;
+        const manifest = await readManifest(sealed);
+        const missing = await missingUploadedHour(sealed, manifest);
+        if (missing) throw missing;
         let read = 0;
-        for await (const { line, header, pageJson } of readRawFile(
-            sealed,
-            await readManifest(sealed),
-        )) {
+        for await (const { line, header, pageJson } of readRawFile(sealed, manifest)) {
             const bytes = Buffer.byteLength(line) + 1;
             read += bytes;
             if (read > offset) yield { header, pageJson, bytes };
@@ -849,7 +872,13 @@ async function uploadCompactHour(
     const { pendingFrame: _, ...original } = manifest;
     await writeManifest(`${file}.json`, {
         ...original,
-        b2: { fileName: base + name, fileId, uploadedAt: Date.now(), format: "stash-v1" },
+        b2: {
+            fileName: base + name,
+            fileId,
+            bucket: b2.bucketName,
+            uploadedAt: Date.now(),
+            format: "stash-v1",
+        },
     });
 }
 
@@ -893,7 +922,7 @@ export async function uploadRawHours(
         const fileId = await uploader.upload(fileName, body, manifest);
         await writeManifest(`${file}.json`, {
             ...manifest,
-            b2: { fileName, fileId, uploadedAt: Date.now() },
+            b2: { fileName, fileId, bucket: b2.bucketName, uploadedAt: Date.now() },
         });
         uploaded++;
     }

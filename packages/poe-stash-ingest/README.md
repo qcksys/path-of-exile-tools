@@ -419,7 +419,15 @@ When `B2_KEY_ID` is set, sealed hours without a B2 copy upload to the Backblaze 
 The application key needs `listBuckets` (to find the bucket's ID) and `writeFiles`. B2 checks the upload against
 its SHA-1 (`X-Bz-Content-Sha1`); the file's SHA-256 travels as file info `sha256`. Busy or expired
 upload URLs are retried with a new one. The manifest records the B2 file ID, so each hour uploads
-once. The local copy is kept; nothing deletes sealed hours.
+once. By default the local copy is kept.
+
+On a separate replay worker, `PS_RAW_PRUNE_REPLAYED=true` removes sealed stash payloads after
+B2 confirms the upload and the committed database cursor has advanced into a later hour.
+Hours referenced by live `ps_capture_page` rows stay available for equipment reclassification.
+Compact frames and snapshots are removed together after the whole day is eligible and a later
+day has a confirmed snapshot. The small hourly B2 receipts remain beside the original paths.
+For a historical rebuild, restore the needed hours from the objects named in those receipts
+before starting replay. Retention applies only to stash pages.
 
 Set `PS_RAW_B2_FORMAT=stash-v1` to deduplicate new B2 stash uploads across each UTC day. Each sealed
 hour publishes a zstd frame followed by an immutable snapshot at

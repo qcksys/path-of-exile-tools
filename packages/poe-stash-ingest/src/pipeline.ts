@@ -18,10 +18,12 @@ import {
     reconcileListingState,
 } from "#src/ps/listing-state-cache.ts";
 import {
+    type B2Options,
     maintainRawArchive,
     type RawArchiveOptions,
     type RawPageReader,
 } from "#src/ps/raw-archive.ts";
+import { pruneReplayedStash } from "#src/ps/raw-retention.ts";
 import { rollupPs } from "#src/ps/rollup.ts";
 import { type ArchiveOptions, archiveBehindStream, archiveOldData } from "#src/shared/archive.ts";
 import { REALM } from "#src/shared/auth.ts";
@@ -222,6 +224,8 @@ export async function runPipeline(
         leagues?: boolean;
         /** Read pages a capture process archived instead of fetching them. */
         spool?: RawPageReader;
+        /** B2 destination of the separate stash archive eligible for local retention. */
+        rawRetention?: Pick<B2Options, "bucketName" | "prefix">;
     },
 ) {
     await configureSource(conn, REALM ?? "pc", opts.league ?? null);
@@ -446,6 +450,14 @@ export async function runPipeline(
                 invalidateEquipmentState(conn);
                 await failStage("delivery", "Archive", error);
             },
+        );
+    }
+    if (opts.spool && opts.rawRetention) {
+        await pruneReplayedStash(conn, opts.spool.dir, opts.rawRetention).then(
+            ({ files, bytes }) => {
+                if (files) console.log(`raw retention: removed ${files} files, ${bytes} bytes`);
+            },
+            (error: unknown) => failStage("delivery", "Raw stash retention", error),
         );
     }
     const rawArchives = [

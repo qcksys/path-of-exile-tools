@@ -94,6 +94,8 @@ The dev PC capture service uploads daily-deduplicated stash data. Each completed
 a snapshot under `$B2_PREFIX` at `v1/YYYY/MM/DD/HH.stash-v1.json`. Before starting the service,
 create `data/stash-index` on the data volume, writable by UID 1000, for its SQLite index.
 The packed history for the current UTC day stays on the archive volume.
+The PC replay worker enables `PS_RAW_PRUNE_REPLAYED`. It removes confirmed local stash payloads
+behind its committed cursor once its database has released their raw-page references.
 
 Both workers also archive every exchange digest they fetch in `/backups/raw/cxapi`, uploaded below
 `$B2_PREFIX` as `cxapi/<YYYY>/<MM>/<DD>/<HH>.ndjson.zst`. The `poe2` worker reads the same key file;

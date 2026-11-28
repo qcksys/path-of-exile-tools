@@ -430,6 +430,11 @@ program
         const separateCapture = process.env.PS_SEPARATE_CAPTURE === "true";
         if (separateCapture && !rawArchive)
             throw new Error("PS_SEPARATE_CAPTURE needs PS_RAW_ARCHIVE_DIR.");
+        const pruneRaw = process.env.PS_RAW_PRUNE_REPLAYED === "true";
+        if (pruneRaw && (!separateCapture || !rawArchive?.b2))
+            throw new Error(
+                "PS_RAW_PRUNE_REPLAYED needs separate stash capture and a configured B2 archive.",
+            );
         const { createStatusReporter } = await import("#src/shared/status.ts");
         const { createEquipmentDiagnosticsLoader } = await import(
             "#src/ps/equipment-diagnostics-request.ts"
@@ -474,6 +479,7 @@ program
                         archive,
                         // The capture process owns sealing and uploading when it is separate.
                         rawArchive: spool ? undefined : rawArchive,
+                        rawRetention: pruneRaw ? rawArchive?.b2 : undefined,
                         // This worker fetches exchange digests, so it always keeps their archive.
                         exchangeArchive: rawArchive && exchangeArchiveOptions(rawArchive),
                         spool,
