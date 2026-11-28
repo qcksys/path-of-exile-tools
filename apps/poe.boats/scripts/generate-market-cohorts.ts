@@ -25,6 +25,7 @@ import {
     marketBaseCategory,
 } from "../app/lib/market-categories";
 import { craftingCatalogSchema } from "../app/schemas/crafting";
+import { craftingBundleSchema } from "../app/schemas/crafting-workspace";
 import { craftingPresetCohorts } from "./crafting-preset-cohorts";
 import { writeCapturePolicy } from "./generate-capture-policy";
 import { marketBaseIdentities } from "./market-base-identities";
@@ -53,7 +54,20 @@ const current = history.revisions.find(
         ),
 );
 if (!current) throw new Error("The crafting presets require a current ruleset.");
-const presetCohorts = craftingPresetCohorts(engine, current);
+// Retain purchase price coverage for projects created from the archived 3.29 templates.
+const archived = craftingBundleSchema.parse(
+    JSON.parse(
+        await readFile(
+            new URL("../docs/archive/recombinator-3.29/projects.json", import.meta.url),
+            "utf8",
+        ),
+    ),
+);
+const presetCohorts = craftingPresetCohorts(
+    engine,
+    current,
+    archived.projects.map((project) => project.graph),
+);
 // Flasks are never rare.
 const flasks = new Set(["LifeFlask", "ManaFlask", "HybridFlask", "UtilityFlask"]);
 const equipment = new Set([

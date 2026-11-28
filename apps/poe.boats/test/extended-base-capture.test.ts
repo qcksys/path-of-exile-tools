@@ -45,14 +45,6 @@ const sources = [
         nativeTexts: ["Scorch Enemies when you Block their Damage"],
         alternatives: ["buy", ...cleanupAlternatives],
     },
-    {
-        presetId: "energy-shield-chest",
-        nodeId: "donor-0-make-base",
-        baseId: "Metadata/Items/Armours/BodyArmours/BodyInt17",
-        nativeIds: [],
-        nativeTexts: [],
-        alternatives: cleanupAlternatives,
-    },
 ] as const;
 type Source = (typeof sources)[number];
 const cases = sources.flatMap((source) =>

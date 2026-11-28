@@ -18,7 +18,6 @@ const sources: [CraftingPresetId, string, string][] = [
     ["life-block-shield", "block-make-base", "Heat-attuned Tower Shield"],
     ["life-block-shield", "max-res-make-base", "Heat-attuned Tower Shield"],
     ["life-block-shield", "recovery-make-base", "Pinnacle Tower Shield"],
-    ["es-block-shield", "flat-make-base", "Titanium Spirit Shield"],
     ["rarity-helmet", "donor-0-1-make-base", "Hubris Circlet"],
     ["rarity-helmet", "donor-1-0-make-base", "Hubris Circlet"],
     ["rarity-helmet", "donor-1-1-make-base", "Hubris Circlet"],

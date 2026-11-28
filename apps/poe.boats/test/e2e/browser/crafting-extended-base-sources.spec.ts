@@ -31,7 +31,6 @@ function sourcePurchase(graph: CraftingGraph, sourceId: string) {
 
 for (const [presetId, sourceId] of [
     ["life-block-shield", "shield-make-heat-influence-base"],
-    ["energy-shield-chest", "donor-0-make-base"],
 ] as const) {
     test(`r16 ${presetId}: extended source choice, ask and cleanup costs survive reload`, async ({
         page,
@@ -105,10 +104,8 @@ for (const [presetId, sourceId] of [
                 currency: "chaos",
                 source: "manual",
             });
-        if (presetId === "life-block-shield") {
-            for (const name of ["Orb of Transmutation", "Regal Orb", "Shaper's Exalted Orb"])
-                await expect(prices.getByLabel(new RegExp(`^${name} \\(chaos\\)`))).toBeVisible();
-        }
+        for (const name of ["Orb of Transmutation", "Regal Orb", "Shaper's Exalted Orb"])
+            await expect(prices.getByLabel(new RegExp(`^${name} \\(chaos\\)`))).toBeVisible();
         const beforeReload = await stored(page);
         const before = sourcePurchase(beforeReload, sourceId);
         expect(

@@ -6,7 +6,7 @@ import { projectFromPreset } from "../app/lib/crafting-presets";
 import { recombinationOutcomes } from "../app/lib/crafting-recombination";
 import { rulesetReference } from "../app/lib/crafting-rulesets";
 import { craftingCatalogSchema } from "../app/schemas/crafting";
-import { catalog, engine } from "./crafting-fixtures";
+import { engine } from "./crafting-fixtures";
 import { runGraphTrial } from "./crafting-graph-fixtures";
 import { historyIndex, retainedRevision } from "./crafting-history-fixtures";
 import { nnnBase } from "./crafting-nnn-fixtures";
@@ -55,44 +55,6 @@ it("accepts prepared Delve minion boots without putting their modifier in ordina
                 ),
         ),
     ).toBe(true);
-});
-
-it("uses Pantheon fillers as non-native modifiers and keeps all five desired shield affixes", () => {
-    const graph = projectFromPreset(engine, ruleset, "sushi-luminary-shield");
-    const result = runGraphTrial(graph, seededRandom(42));
-    expect(result.success).toBe(true);
-    expect(engine.base(result.item!).name).toBe("Heat-attuned Tower Shield");
-    expect(result.item!.mods.map((mod) => mod.id).sort()).toEqual(
-        [
-            "LocalIncreasedBlockPercentage6",
-            "ShieldSpellBlockPercentage5",
-            "ReducedExtraDamageFromCrits4__",
-            "MaximumFireResist3",
-            "RecoverLifePercentOnBlockUber1_",
-        ].sort(),
-    );
-    const left = result.nodeItems!["receiver-aspect"]!;
-    const right = result.nodeItems!["donor-aspect"]!;
-    expect(
-        [...left.mods, ...right.mods].filter(
-            (mod) => engine.mod(mod.id).domain === "ducat_crafted",
-        ),
-    ).toHaveLength(2);
-    const outcomes = recombinationOutcomes(engine, left, right);
-    expect(outcomes.reduce((sum, entry) => sum + entry.weight, 0)).toBeCloseTo(1);
-    for (const { value } of outcomes) {
-        expect(value.mods.some((mod) => engine.mod(mod.id).domain === "ducat_crafted")).toBe(false);
-        if (engine.base(value).name === "Heat-attuned Tower Shield") {
-            expect(
-                value.mods.some((mod) =>
-                    ["Dexterity6", "IncreasedMana3", "LocalIncreasedEnergyShield3"].includes(
-                        mod.id,
-                    ),
-                ),
-            ).toBe(false);
-        }
-    }
-    expect(result.spending[catalog.crafting.allflame!.sulphur]).toBeGreaterThan(0);
 });
 
 it("keeps a ready RF totem prefix instead of annulling it because of the base implicit", () => {
@@ -170,33 +132,28 @@ it("retains r9 refusals while r10 executes the new mechanics from its immutable 
     const engine329 = new CraftingEngine(
         craftingCatalogSchema.parse((await retainedRevision(r17)).catalog),
     );
-    for (const id of ["sushi-spectre-boots", "sushi-luminary-shield"] as const) {
-        const graph = projectFromPreset(engine329, r17, id);
-        graph.iterations = 1;
-        for (const revision of ["r9", "r10"]) {
-            const selected = historyIndex.revisions.find(
-                (entry) => entry.game === "poe1" && entry.revision === revision,
-            )!;
-            const loaded = await retainedRevision(selected);
-            const create = () =>
-                loaded.runtime.createSimulation(
-                    loaded.catalog,
-                    { ...graph, ruleset: rulesetReference(selected) },
-                    { estimateIterations: 1, workLimit: 10_000 },
-                );
-            if (revision === "r9" && id === "sushi-spectre-boots") {
-                expect(create).toThrow("not available");
-                continue;
-            }
-            const simulation = create();
-            while (!simulation.done) simulation.runBatch();
-            const result = simulation.result();
-            if (revision === "r9") expect(Object.keys(result.errors)).toHaveLength(1);
-            else {
-                expect(result.errors).toEqual({});
-                expect(result.probability).toBe(1);
-                expect(result.trials).toBe(1);
-            }
+    const graph = projectFromPreset(engine329, r17, "sushi-spectre-boots");
+    graph.iterations = 1;
+    for (const revision of ["r9", "r10"]) {
+        const selected = historyIndex.revisions.find(
+            (entry) => entry.game === "poe1" && entry.revision === revision,
+        )!;
+        const loaded = await retainedRevision(selected);
+        const create = () =>
+            loaded.runtime.createSimulation(
+                loaded.catalog,
+                { ...graph, ruleset: rulesetReference(selected) },
+                { estimateIterations: 1, workLimit: 10_000 },
+            );
+        if (revision === "r9") {
+            expect(create).toThrow("not available");
+            continue;
         }
+        const simulation = create();
+        while (!simulation.done) simulation.runBatch();
+        const result = simulation.result();
+        expect(result.errors).toEqual({});
+        expect(result.probability).toBe(1);
+        expect(result.trials).toBe(1);
     }
 });

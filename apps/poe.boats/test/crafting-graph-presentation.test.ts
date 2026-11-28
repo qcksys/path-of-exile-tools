@@ -18,7 +18,6 @@ import { createCraftingItemQuery } from "../app/lib/crafting-item-query";
 import { projectFromPreset } from "../app/lib/crafting-presets";
 import { recombinationOutcomes } from "../app/lib/crafting-recombination";
 import { craftingGraphResultSchema } from "../app/schemas/crafting-graph-result";
-import { engine329, ruleset329 } from "./crafting-329-fixtures";
 import { engine } from "./crafting-fixtures";
 import { graphFixture } from "./crafting-graph-fixtures";
 import { historyIndex } from "./crafting-history-fixtures";
@@ -27,8 +26,8 @@ const ruleset = historyIndex.revisions.find(
     (entry) => entry.game === "poe1" && entry.revision === "r20",
 )!;
 describe("crafting graph presentation", () => {
-    it("shows one-attempt recombination odds even when retries finish every ES chest", () => {
-        const graph = projectFromPreset(engine, ruleset, "energy-shield-chest");
+    it("shows one-attempt recombination odds even when retries finish every bow", () => {
+        const graph = projectFromPreset(engine, ruleset, "physical-bow");
         const request = graphPreviewRequest(graph);
         const simulation = new CraftingGraphSimulation(
             engine.catalog,
@@ -89,23 +88,23 @@ describe("crafting graph presentation", () => {
         expect(samples.hunter!.mods.length).toBe(5);
     }, 30_000);
     it("resolves item thumbnails for acquisitions, crafts and final targets before simulation", () => {
-        const graph = projectFromPreset(engine, ruleset, "suppression-chest");
+        const graph = projectFromPreset(engine, ruleset, "physical-bow");
         for (const node of graph.nodes) {
             const baseId = graphPreviewBaseId(graph, node.id);
             expect(baseId).toBeDefined();
             const item = graphPreviewItem(engine, graph, node.id);
             if (item) expect(baseId).toBe(item.baseId);
         }
-        const roll = graph.nodes.find((node) => node.id === "suppression-alteration")!;
+        const roll = graph.nodes.find((node) => node.id === "donor-0-make-alteration")!;
         expect(graphPreviewItem(engine, graph, roll.id)).toBeNull();
         expect(graphPreviewBaseId(graph, roll.id)).toBe(
-            graphPreviewBaseId(graph, "suppression-base"),
+            graphPreviewBaseId(graph, "donor-0-make-base"),
         );
         expect(graphPreviewBaseId(graph, graph.entry, graph.outcomes[0]!.query)).toBeDefined();
         expect(graphPreviewBaseId(graph, "missing")).toBeUndefined();
     });
     it("places every source before its consumer, spaces measured nodes and ignores recovery cycles", () => {
-        const graph = projectFromPreset(engine, ruleset, "energy-shield-chest");
+        const graph = projectFromPreset(engine, ruleset, "physical-bow");
         const heights = new Map(graph.nodes.map((node, index) => [node.id, 400 + index * 35]));
         const widths = new Map(graph.nodes.map((node) => [node.id, 520]));
         const positions = layoutCraftingGraph(graph, heights, widths);
@@ -227,35 +226,5 @@ describe("crafting graph presentation", () => {
             "pair",
             "second-pair",
         ]);
-    });
-    // NNN improves recombination under 3.29 rules only; 3.30 counts modifiers legal on the base.
-    it("uses NNN prefixes to improve pair preparation without retaining them on the ES base", () => {
-        const engine = engine329;
-        const graph = projectFromPreset(engine, ruleset329, "energy-shield-chest");
-        const donors = graph.nodes.flatMap((node) =>
-            node.kind === "acquire"
-                ? node.alternatives.flatMap((option) =>
-                      option.kind === "purchase" && option.id === "buy" ? [option.item] : [],
-                  )
-                : [],
-        );
-        const first = donors[0]!;
-        const second = donors[1]!;
-        const nnn = second.mods.filter((mod) => mod.essence).map((mod) => mod.id);
-        expect(nnn.length).toBeGreaterThan(0);
-        const target = graph.nodes.find((node) => node.id === "pair")!.output;
-        const matcher = createCraftingItemQuery(engine);
-        const chance = (item: typeof second) =>
-            recombinationOutcomes(engine, first, item)
-                .filter((outcome) => matcher.matches(outcome.value, target) === "match")
-                .reduce((sum, outcome) => sum + outcome.weight, 0);
-        expect(chance(second)).toBeGreaterThan(
-            chance({ ...second, mods: second.mods.filter((mod) => !mod.essence) }),
-        );
-        expect(
-            recombinationOutcomes(engine, first, second).every(({ value }) =>
-                value.mods.every((mod) => !nnn.includes(mod.id)),
-            ),
-        ).toBe(true);
     });
 });

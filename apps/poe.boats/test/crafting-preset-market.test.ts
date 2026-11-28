@@ -260,8 +260,8 @@ it("keeps unsided saved identities separate from regenerated sided definitions",
 });
 
 it("has exact equipment definitions for every preset purchase including canonical base variants", () => {
-    expect(purchases).toHaveLength(134);
-    expect(cohorts).toHaveLength(113);
+    expect(purchases).toHaveLength(98);
+    expect(cohorts).toHaveLength(78);
     const definitions = new Map(manifest.cohorts.map((cohort) => [cohort.id, cohort]));
     for (const cohort of cohorts) expect(definitions.get(cohort.id)).toEqual(cohort);
     for (const { preset, graph: project, node, alternative, item } of purchases) {
@@ -320,7 +320,6 @@ it("has exact equipment definitions for every preset purchase including canonica
         const boundAlternative = priced.alternatives.find((entry) => entry.id === alternative.id)!;
         expect(boundAlternative.kind === "purchase" && boundAlternative.price?.amount).toBe(20);
     }
-    // Binding all 134 preset purchases runs just under the 5 s default on CI runners.
 }, 30_000);
 
 it("does not treat matching Two-Toned Boots display names as proof of canonical base identity", () => {
@@ -389,9 +388,9 @@ it("exports mandatory influence constraints separately from native spawn eligibi
     });
 });
 
-it("can populate 24 original purchase inputs with optional identity metadata and preserves the three elemental ambiguities", () => {
+it("can populate eligible original purchase inputs with optional identity metadata and preserves the three elemental ambiguities", () => {
     const unknown: string[] = [];
-    expect(originalPurchases).toHaveLength(27);
+    expect(originalPurchases).toHaveLength(18);
     for (const { preset, node, item } of originalPurchases) {
         const cohort = cohorts.find(
             (cohort) => cohortPriceCoverage(cohort, queries.record(item), node.output).covered,
@@ -411,7 +410,7 @@ it("can populate 24 original purchase inputs with optional identity metadata and
 });
 
 it("captures every exact Normal preparation base without modifier metadata", () => {
-    expect(startingBases).toHaveLength(15);
+    expect(startingBases).toHaveLength(13);
     const matched = new Set<string>();
     for (const { node, item } of startingBases) {
         expect(item.rarity).toBe("normal");
@@ -424,7 +423,7 @@ it("captures every exact Normal preparation base without modifier metadata", () 
         ).toContain(cohort.id);
         matched.add(cohort.id);
     }
-    expect(matched.size).toBe(7);
+    expect(matched.size).toBe(5);
 });
 
 it("prices the uninfluenced Hunter preparation base under the ordinary purchase requirements", () => {
@@ -488,16 +487,6 @@ it.each([
         extended: { suffixes: 1 },
         missing: "prefixes",
         needsName: true,
-    },
-    {
-        preset: "es-block-shield",
-        nodeId: "shield-make-titanium-base",
-        typeLine: "Unyielding Titanium Spirit Shield",
-        description: "78% increased Chance to Block",
-        implicit: undefined,
-        extended: { prefixes: 1 },
-        missing: "suffixes",
-        needsName: false,
     },
 ] as const)("captures and explicitly prices the actual Magic source for $nodeId", (sample) => {
     const {
@@ -588,7 +577,7 @@ it.each([
     expect(alternative.price).toBeNull();
 });
 
-it("populates 19 original inputs from descriptions, flags and influence while preserving eight ambiguous rolls", () => {
+it("classifies original inputs from descriptions, flags and influence while preserving ambiguous rolls", () => {
     const unknown = originalPurchases.flatMap(({ preset, node, item }) => {
         const cohort = cohorts.find(
             (cohort) => cohortPriceCoverage(cohort, queries.record(item), node.output).covered,
@@ -599,20 +588,15 @@ it("populates 19 original inputs from descriptions, flags and influence while pr
         return [`${preset}/${node.id}`];
     });
     expect(unknown).toEqual([
-        "es-block-shield/flat",
-        "es-block-shield/percent",
-        "es-block-shield/block",
         "elemental-bow/donor-0",
         "elemental-bow/donor-1",
         "elemental-bow/donor-2",
-        "energy-shield-chest/donor-1",
-        "energy-shield-chest/donor-2",
     ]);
 });
 
 it("captures Magic alternatives separately from Rare and retains unresolved modifier identities", () => {
     const magic = purchases.filter(({ alternative }) => alternative.id === "buy-magic");
-    expect(magic).toHaveLength(16);
+    expect(magic).toHaveLength(13);
     const unknownDescriptions: string[] = [];
     const unknownMetadata: string[] = [];
     for (const { preset, node, item } of magic) {
@@ -647,7 +631,6 @@ it("captures Magic alternatives separately from Rare and retains unresolved modi
         }
     }
     expect(unknownDescriptions).toEqual([
-        "es-block-shield/flat",
         "elemental-bow/donor-0",
         "elemental-bow/donor-1",
         "elemental-bow/donor-2",
@@ -661,14 +644,10 @@ it("captures Magic alternatives separately from Rare and retains unresolved modi
 
 it.each([
     ["life-block-shield", "recovery", false],
-    ["es-block-shield", "percent", true],
-    ["es-block-shield", "flat-block", false],
     ["tailwind-boots", "onslaught-base", false],
     ["physical-bow", "donor-1", false],
-    ["suppression-chest", "suppression-base", false],
     ["global-defence-chest", "defences", false],
     ["rarity-helmet", "donor-0-0", false],
-    ["energy-shield-chest", "donor-1", true],
     ["strength-helical-ring", "base", false],
 ] as const)(
     "classifies raw %s/%s listings without supplied canonical facts",
@@ -805,11 +784,7 @@ it("keeps explicit tier requirements and unknown additional defence lines unpric
     expect(result.unknown).toContain(cohort.id);
 });
 
-it.each([
-    ["es-block-shield", "flat-block", "RecoverEnergyShieldPercentOnBlockUber1"],
-    ["tailwind-boots", "onslaught-base", "OnslaughtOnKillInfluence2_"],
-    ["energy-shield-chest", "donor-1", "LocalIncreasedEvasionRating8"],
-])(
+it.each([["tailwind-boots", "onslaught-base", "OnslaughtOnKillInfluence2_"]])(
     "classifies %s/%s when only the ambiguous affix supplies identity metadata",
     (preset, nodeId, knownId) => {
         const { node, item } = purchases.find(

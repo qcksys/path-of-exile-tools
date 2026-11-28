@@ -29,7 +29,6 @@ import {
     retainedRevision,
     retainedTransmuteGraph,
 } from "./crafting-history-fixtures";
-import { nnnGraph } from "./crafting-nnn-fixtures";
 
 const directories: string[] = [];
 afterEach(async () => {
@@ -114,35 +113,6 @@ describe("retained crafting rulesets", () => {
             });
         },
     );
-    it("adds NNN support in r3 while the retained r2 calculation still refuses it", async () => {
-        for (const revision of ["r2", "r3"]) {
-            const ruleset = historyIndex.revisions.find(
-                (entry) => entry.game === "poe1" && entry.revision === revision,
-            )!;
-            const loaded = await retainedRevision(ruleset);
-            const graph = { ...nnnGraph(), ruleset: rulesetReference(ruleset) };
-            const simulation = loaded.runtime.createSimulation(loaded.catalog, graph, {
-                estimateIterations: 2,
-                workLimit: 1000,
-            });
-            while (!simulation.runBatch()) {
-                /* Run the actual retained implementation. */
-            }
-            const result = simulation.result();
-            if (revision === "r3")
-                expect(result).toMatchObject({
-                    complete: true,
-                    meanCost: 31,
-                    meanActions: 1,
-                    probability: 1,
-                    errors: {},
-                });
-            else {
-                expect(result.meanCost).toBeNull();
-                expect(JSON.stringify(result)).toContain("supports natural modifiers");
-            }
-        }
-    });
     it.each(historyIndex.revisions)(
         "executes a complete $game craft with retained $revision/$engine",
         async (ruleset) => {

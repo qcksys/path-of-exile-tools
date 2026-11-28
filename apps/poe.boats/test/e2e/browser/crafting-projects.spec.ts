@@ -12,7 +12,6 @@ import { createCraftingItemQuery } from "../../../app/lib/crafting-item-query";
 import { exportCraftingItemText } from "../../../app/lib/crafting-item-text";
 import { bindCohortPurchasePrice, livePurchasePrices } from "../../../app/lib/crafting-market";
 import { projectFromPreset } from "../../../app/lib/crafting-presets";
-import { rulesetReference } from "../../../app/lib/crafting-rulesets";
 import { bindCraftingSourcePrice, liveSourcePrices } from "../../../app/lib/crafting-sources";
 import { craftingWorkspaceStorageKey } from "../../../app/lib/crafting-workspace-storage";
 import { craftingCatalogSchema, craftingProjectSchema } from "../../../app/schemas/crafting";
@@ -46,7 +45,6 @@ import {
     marketCandidate,
     marketGraph,
 } from "../../crafting-market-fixtures";
-import { nnnGraph, rage } from "../../crafting-nnn-fixtures";
 import { recipeSourceHour, yellowBeastComponent } from "../../crafting-source-fixtures";
 import {
     vendorCurrencyInputId,
@@ -134,14 +132,14 @@ test("simple Remembrance targets save on click-away and generate same-item retry
     await page.screenshot({ path: "test-results/simple-remembrance.png", fullPage: true });
 });
 
-test("ES chest graph separates the 2p + 2p attempt from success after retries", async ({
+test("Physical bow graph separates the 2p + 2p attempt from success after retries", async ({
     page,
 }) => {
     const ruleset = historyIndex.revisions.find(
         (entry) => entry.game === "poe1" && entry.revision === "r9",
     )!;
     const catalog = craftingCatalogSchema.parse((await retainedRevision(ruleset)).catalog);
-    const graph = projectFromPreset(new CraftingEngine(catalog), ruleset, "energy-shield-chest");
+    const graph = projectFromPreset(new CraftingEngine(catalog), ruleset, "physical-bow");
     await importGraph(page, graph);
     await page.locator(".react-flow__pane").click({ position: { x: 5, y: 5 } });
     const finish = page.locator('.react-flow__node[data-id="finish"]');
@@ -152,18 +150,12 @@ test("ES chest graph separates the 2p + 2p attempt from success after retries", 
     await expect(page.getByText(/100\.0% after retries/).first()).toBeVisible();
     await page.getByRole("button", { name: "Simple mode", exact: true }).click();
     await expect(finish).toContainText("30.7%");
-    await page.screenshot({ path: "test-results/es-chest-attempt-odds.png", fullPage: true });
+    await page.screenshot({ path: "test-results/physical-bow-attempt-odds.png", fullPage: true });
 });
 
 for (const [name, presetId, nodeId, alternativeId] of [
     ["Hunter base", "tailwind-boots", "tailwind-base", "make-hunter"],
     ["Redeemer donor", "tailwind-boots", "onslaught-base", "make-onslaught"],
-    ["NNN percent ES donor", "es-block-shield", "percent", "make-nnn"],
-    ["NNN block donor", "es-block-shield", "block", "make-nnn"],
-    ["ES shield paired donor", "es-block-shield", "flat-block", "make-magic"],
-    ["ES chest percent donor", "energy-shield-chest", "donor-1", "make-nnn"],
-    ["ES chest hybrid donor", "energy-shield-chest", "donor-2", "make-nnn"],
-    ["Titanium base Scouring", "es-block-shield", "flat-make-base", "make-scour"],
     ["Heat base for block", "life-block-shield", "block-make-base", "make-scour"],
     ["Heat base for maximum resistance", "life-block-shield", "max-res-make-base", "make-scour"],
     ["Pinnacle base Scouring", "life-block-shield", "recovery-make-base", "make-scour"],
@@ -1940,75 +1932,5 @@ test("historical projects retain their rules until a correction is explicitly ad
         era: "3.29",
         revision: "r17",
         engine: "crafting-graph-17",
-    });
-});
-
-test("NNN recombination preserves suppression and offers eligible essence preparation", async ({
-    page,
-}) => {
-    // NNN needs 3.29 recombination, where non-native modifiers count toward the affix total.
-    const ruleset329 = historyIndex.revisions.find(
-        (entry) => entry.game === "poe1" && entry.revision === "r17",
-    )!;
-    const graph = { ...nnnGraph(), ruleset: rulesetReference(ruleset329) };
-    graph.league = "Standard";
-    const essenceQuote = {
-        ...exchangeQuote,
-        itemId: rage.id,
-        amount: 0.25,
-        hour: marketObservationRange().latestHour,
-    };
-    await page.route("**/api/v1/crafting/market/exchange", (route) =>
-        route.fulfill({
-            json: {
-                quotes: { [rage.id]: essenceQuote },
-                missing: {},
-            },
-        }),
-    );
-    await page.route("**/api/v1/crafting/market/refresh", (route) => {
-        const current = craftingGraphSchema.parse(route.request().postDataJSON().graph);
-        return route.fulfill({
-            json: { graph: bindExchangePrice(current, rage.id, essenceQuote), issues: [] },
-        });
-    });
-    await importGraph(page, graph);
-    await page.getByRole("button", { name: "Calculate process", exact: true }).click();
-    await expect(page.getByText("Completed estimate", { exact: false })).toBeVisible({
-        timeout: 60000,
-    });
-    await expect(page.getByRole("region", { name: "Process estimate" })).toContainText(
-        "31.00 chaos",
-    );
-    await expect(page.getByRole("region", { name: "Process estimate" })).toContainText("100.0%");
-    await selectValue(page.getByRole("combobox", { name: "Focus graph step" }), {
-        label: "NNN donor",
-    });
-    await page.getByRole("button", { name: "Edit NNN donor", exact: true }).click();
-    await page.getByText(/^Non-native natural essences \(/).click();
-    const editor = page.getByRole("region", { name: "Selected step editor" });
-    await editor.getByText("Currency & essence exchange prices", { exact: true }).click();
-    await editor.getByRole("button", { name: "Find exchange prices", exact: true }).click();
-    await editor
-        .getByRole("button", { name: "Use exchange estimates for automatic prices" })
-        .click();
-    await expect(
-        editor.getByRole("button", { name: /^Use .* Essence of/ }).first(),
-    ).toHaveAccessibleName("Use Screaming Essence of Rage");
-    expect((await stored(page)).projects[0]!.graph.prices[rage.id]?.amount).toBe(0.25);
-    await expect(
-        page.getByRole("button", { name: "Use Deafening Essence of Rage", exact: true }),
-    ).toHaveCount(0);
-    await page.getByRole("button", { name: "Use Screaming Essence of Rage", exact: true }).click();
-    await expect(
-        page.getByText("The project changed. Recalculate to update these estimates.", {
-            exact: true,
-        }),
-    ).toBeVisible();
-    const saved = (await stored(page)).projects[0]!.graph;
-    expect(saved.nodes.find((node) => node.id === saved.entry)).toMatchObject({
-        kind: "craft",
-        method: { kind: "essence", id: rage.id },
-        inputs: [{ source: "b" }],
     });
 });

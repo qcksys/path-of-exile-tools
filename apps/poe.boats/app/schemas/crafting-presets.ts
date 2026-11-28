@@ -1,7 +1,8 @@
 import { z } from "zod";
 import { craftingRulesetRefSchema } from "./crafting-rulesets";
 
-export const craftingPresetIdSchema = z.enum([
+// The market manifest hashes purchase cohorts in the original preset order.
+export const craftingPresetIds = [
     "life-block-shield",
     "es-block-shield",
     "tailwind-boots",
@@ -17,7 +18,15 @@ export const craftingPresetIdSchema = z.enum([
     "sushi-mercenary-chest",
     "sushi-spectre-boots",
     "sushi-luminary-shield",
-]);
+] as const;
+export const craftingPresetIdSchema = z
+    .enum(craftingPresetIds)
+    .exclude([
+        "es-block-shield",
+        "suppression-chest",
+        "energy-shield-chest",
+        "sushi-luminary-shield",
+    ]);
 export const craftingPresetSchema = z.object({
     id: craftingPresetIdSchema,
     game: z.literal("poe1"),

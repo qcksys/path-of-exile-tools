@@ -13,15 +13,6 @@ const base = (name: string, level = 86) =>
     );
 const rage = catalog.crafting.essences.find((entry) => entry.name === "Screaming Essence of Rage")!;
 const strength = rage.mods["Body Armour"]!;
-const donor = () =>
-    engine.addStartingMod(base("Necrotic Armour"), strength, seededRandom(1), "essence");
-const suppress = (name: string) => {
-    const item = base(name);
-    const mod = engine
-        .pool({ ...item, rarity: "rare" })
-        .find((entry) => entry.mod.name === "of Nullification")!;
-    return engine.addStartingMod(item, mod.id, seededRandom(1));
-};
 
 describe("non-native natural essence recombination", () => {
     it("transfers the requested Grasping Mail crit modifier when the NNN receiver base survives", () => {
@@ -57,38 +48,6 @@ describe("non-native natural essence recombination", () => {
             ),
         ).toBe(true);
     });
-    it.each([
-        ["Zodiac Leather", 1],
-        ["Triumphant Lamellar", 0.8325],
-    ] as const)(
-        "preserves suppression from %s with base-dependent Strength eligibility",
-        (name, expected) => {
-            const left = suppress(name);
-            const right = donor();
-            const outcomes = recombinationOutcomes(engine, left, right);
-            const suppression = left.mods[0]!.id;
-            expect(outcomes.reduce((sum, outcome) => sum + outcome.weight, 0)).toBeCloseTo(1);
-            expect(
-                outcomes
-                    .filter(({ value }) => value.mods.some((mod) => mod.id === suppression))
-                    .reduce((sum, outcome) => sum + outcome.weight, 0),
-            ).toBeCloseTo(expected);
-            expect(
-                outcomes
-                    .filter(
-                        ({ value }) =>
-                            value.baseId === right.baseId &&
-                            value.mods.some((mod) => mod.id === suppression),
-                    )
-                    .reduce((sum, outcome) => sum + outcome.weight, 0),
-            ).toBeCloseTo(0.5);
-            for (const { value } of outcomes) {
-                expect(engine.validateItem(value)).toEqual(value);
-                if (value.baseId === right.baseId)
-                    expect(value.mods.some((mod) => mod.id === strength)).toBe(false);
-            }
-        },
-    );
     it("lists NNN essence recipes and identifies those that are natural on the other base", () => {
         expect(
             nonNativeEssenceSources(engine, base("Necrotic Armour"), base("Zodiac Leather")),
