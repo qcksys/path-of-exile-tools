@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { selectValue } from "./control-helpers";
 
 test("lists each game's tools under its home page link", async ({ page }) => {
     await page.goto("/");
@@ -56,11 +57,19 @@ test("opens the collector gallery and narrows it to a Demigod's artwork", async 
     await page.goto("/1/");
     await page.getByRole("link", { name: "Collector Gallery" }).click();
     const count = page.getByRole("region", { name: "Gallery results" }).getByRole("status");
+    await expect(count).toHaveText("122 items · 139 artworks");
+    const search = page.getByRole("button", { name: "Search", exact: true });
+    await selectValue(page.getByRole("combobox", { name: "Rarity" }), "all");
+    await selectValue(page.getByRole("combobox", { name: "Sort by" }), "price-desc");
+    await search.click();
     await expect(count).toHaveText("136 items · 156 artworks");
+    await expect(page.getByText("Non-unique · Amethyst Ring", { exact: true })).toBeVisible();
+    await expect(page).toHaveURL(/sort=price-desc/);
     await page.getByRole("searchbox").fill("Golden Flame");
     await page.getByRole("button", { name: "Search", exact: true }).click();
     await expect(count).toHaveText("1 item · 2 artworks");
     await expect(page.getByRole("heading", { name: "Demigod's Beacon" })).toBeVisible();
+    await expect(page.getByText("Unique · Golden Flame", { exact: true })).toBeVisible();
     await expect(page.getByText("Emberwake · Bloodgrip · Soulthirst")).toBeVisible();
     const alternate = page.locator("figure").filter({ hasText: "Emberwake" });
     await expect(alternate.getByText("Historical ask")).toBeVisible();
@@ -68,5 +77,5 @@ test("opens the collector gallery and narrows it to a Demigod's artwork", async 
     await expect(alternate.getByText("Likely sales (30d)")).toBeVisible();
     await expect(alternate.getByText("Unavailable")).toBeVisible();
     await page.getByRole("link", { name: "Clear filters" }).click();
-    await expect(count).toHaveText("136 items · 156 artworks");
+    await expect(count).toHaveText("122 items · 139 artworks");
 });
