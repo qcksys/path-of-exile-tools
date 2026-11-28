@@ -20,6 +20,9 @@
 !packages/poe-market/package.json
 !packages/poe-market/src/**
 !packages/poe-market/data/**
+!packages/poe-stash-archive
+!packages/poe-stash-archive/package.json
+!packages/poe-stash-archive/src/**
 !packages/poe-stash-ingest
 !packages/poe-stash-ingest/package.json
 !packages/poe-stash-ingest/docker.env.schema

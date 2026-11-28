@@ -421,6 +421,21 @@ its SHA-1 (`X-Bz-Content-Sha1`); the file's SHA-256 travels as file info `sha256
 upload URLs are retried with a new one. The manifest records the B2 file ID, so each hour uploads
 once. The local copy is kept; nothing deletes sealed hours.
 
+Set `PS_RAW_B2_FORMAT=stash-v1` to deduplicate new B2 stash uploads across each UTC day. Each sealed
+hour publishes a zstd frame followed by an immutable snapshot at
+`${B2_PREFIX}v1/YYYY/MM/DD/HH.stash-v1.json`. The snapshot
+opens the day through that hour. The uploader records success after B2 confirms both objects and
+reuses a confirmed frame if publishing the snapshot needs a retry. Existing uploaded hours stay
+in their original format. The local hourly archives continue to serve the capture worker and its
+existing byte-offset checkpoints.
+
+The encoder runs in a separate process. Set `PS_RAW_DEDUP_WORK_DIR` to a persistent writable SSD
+path to hold the current day's packed history and SQLite item index. Its default is
+`.stash-v1-writer` under the raw archive directory. To keep just the item index on an SSD,
+set `PS_RAW_DEDUP_INDEX_DIR` to a directory on that disk. Local distributable frames and snapshots
+are under `v1/`. The reader accepts local paths and authorized HTTPS URLs.
+[TypeScript client, CLI and binary format](../poe-stash-archive/README.md)
+
 ### Exchange digest archive
 
 With `PS_RAW_ARCHIVE_DIR` set, the `process` worker also keeps every exchange digest it fetches,

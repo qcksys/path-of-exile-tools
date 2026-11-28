@@ -1,0 +1,48 @@
+{
+    "name": "@qcksys/poe-stash-archive",
+    "version": "0.1.0",
+    "description": "Read and write lossless, deduplicated Path of Exile public stash archives.",
+    "type": "module",
+    "engines": {
+        "node": ">=26.13.0"
+    },
+    "exports": {
+        ".": "./src/index.ts"
+    },
+    "bin": {
+        "poe-stash-archive": "./src/cli.ts"
+    },
+    "files": [
+        "dist",
+        "README.md"
+    ],
+    "publishConfig": {
+        "access": "public",
+        "bin": {
+            "poe-stash-archive": "./dist/cli.mjs"
+        },
+        "exports": {
+            ".": {
+                "types": "./dist/index.d.mts",
+                "default": "./dist/index.mjs"
+            }
+        }
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/qcksys/path-of-exile-tools.git",
+        "directory": "packages/poe-stash-archive"
+    },
+    "scripts": {
+        "build": "vp pack",
+        "prepack": "vp run @poe-tools/api-client#build && vp run build",
+        "test": "vp test run",
+        "typecheck": "tsc --noEmit"
+    },
+    "devDependencies": {
+        "@poe-tools/api-client": "workspace:*",
+        "@types/node": "catalog:",
+        "typescript": "catalog:",
+        "vite-plus": "catalog:"
+    }
+}

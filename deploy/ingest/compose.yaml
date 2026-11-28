@@ -80,12 +80,15 @@ services:
       PS_RAW_ARCHIVE_DIR: /backups/raw
       INGEST_STATUS_FILE: /backups/raw/capture-status.json
       PS_RAW_SEAL_THREADS: "8"
+      PS_RAW_B2_FORMAT: stash-v1
+      PS_RAW_DEDUP_INDEX_DIR: /stash-index
       # With CAPTURE_LEASE_URL in pc.env, this fetches only while it holds the capture lease and a
       # Cloudflare Container captures while it is away (apps/capture-lease). Off without the URL.
       CAPTURE_LEASE_ROLE: home
       CAPTURE_LEASE_TOKEN_FILE: /run/secrets/capture_lease_token
     volumes:
       - ./backups/pc:/backups
+      - ./data/stash-index:/stash-index
     secrets:
       - source: pc_client_secret
         target: poe_client_secret

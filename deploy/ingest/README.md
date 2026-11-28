@@ -90,6 +90,11 @@ B2_PREFIX=psapi/pc/
 The secret file must exist before this Compose file is installed, even while upload is off.
 Without `B2_KEY_ID` the worker still archives raw pages locally.
 
+The dev PC capture service uploads daily-deduplicated stash data. Each completed hour publishes
+a snapshot under `$B2_PREFIX` at `v1/YYYY/MM/DD/HH.stash-v1.json`. Before starting the service,
+create `data/stash-index` on the data volume, writable by UID 1000, for its SQLite index.
+The packed history for the current UTC day stays on the archive volume.
+
 Both workers also archive every exchange digest they fetch in `/backups/raw/cxapi`, uploaded below
 `$B2_PREFIX` as `cxapi/<YYYY>/<MM>/<DD>/<HH>.ndjson.zst`. The `poe2` worker reads the same key file;
 give `config/poe2.env` the same `B2_*` lines with its own prefix, such as `B2_PREFIX=poe2/`.

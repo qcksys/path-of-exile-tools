@@ -1,5 +1,5 @@
 import { execFile } from "node:child_process";
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { createReadStream, createWriteStream } from "node:fs";
 import {
     type FileHandle,
@@ -12,13 +12,15 @@ import {
     stat,
     writeFile,
 } from "node:fs/promises";
-import { dirname, join } from "node:path";
+import { dirname, join, relative } from "node:path";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { setTimeout as sleep } from "node:timers/promises";
+import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { constants, createZstdCompress, createZstdDecompress } from "node:zlib";
 import type { CurrencyExchangeSnapshot, PublicStashPage } from "@poe-tools/api-client";
+import { frameName, parseManifest, serializeRecord, snapshotName } from "@qcksys/poe-stash-archive";
 
 /**
  * Every fetched psapi page, unfiltered, as one NDJSON line per page:
@@ -42,12 +44,15 @@ export interface RawArchiveOptions {
     b2?: B2Options;
     /** Above 1, hours are sealed by the `zstd` command on this many threads; otherwise by Node on one. */
     sealThreads?: number;
+    b2Format?: "stash-v1";
+    dedupWorkDir?: string;
 }
 
 export interface RawManifest {
     hour: string;
     pages: number;
     rawBytes: number;
+    rawSha256?: string;
     bytes: number;
     sha256: string;
     sha1: string;
@@ -55,7 +60,8 @@ export interface RawManifest {
     lastCapturedAt: number;
     firstCursor: string | null;
     lastCursor: string | null;
-    b2?: { fileName: string; fileId: string; uploadedAt: number };
+    b2?: { fileName: string; fileId: string; uploadedAt: number; format?: "stash-v1" };
+    pendingFrame?: { bucket: string; fileName: string; fileId: string };
 }
 
 export interface RawRecord {
@@ -98,7 +104,15 @@ export function rawArchiveSettings(env = process.env): RawArchiveOptions | undef
     const threads = env.PS_RAW_SEAL_THREADS ? Number(env.PS_RAW_SEAL_THREADS) : undefined;
     if (threads !== undefined && !(Number.isSafeInteger(threads) && threads >= 1))
         throw new Error("PS_RAW_SEAL_THREADS must be a positive integer.");
-    const local = { dir: env.PS_RAW_ARCHIVE_DIR, ...(threads ? { sealThreads: threads } : {}) };
+    const format = env.PS_RAW_B2_FORMAT;
+    if (format && format !== "ndjson-zstd" && format !== "stash-v1")
+        throw new Error("Unknown PS_RAW_B2_FORMAT");
+    const local: RawArchiveOptions = {
+        dir: env.PS_RAW_ARCHIVE_DIR,
+        ...(threads ? { sealThreads: threads } : {}),
+        ...(format === "stash-v1" && { b2Format: format }),
+        ...(env.PS_RAW_DEDUP_WORK_DIR && { dedupWorkDir: env.PS_RAW_DEDUP_WORK_DIR }),
+    };
     if (!env.B2_KEY_ID) return local;
     if (!env.B2_APPLICATION_KEY || !env.B2_BUCKET)
         throw new Error("B2_KEY_ID needs B2_APPLICATION_KEY and B2_BUCKET.");
@@ -183,9 +197,7 @@ export function appendExchangeDigest(
 
 /** One archive line, without its newline. */
 export function rawLine(capturedAt: number, cursor: string | null, page: object) {
-    const pageJson = JSON.stringify(page);
-    const header = JSON.stringify({ capturedAt, cursor, sha256: digest("sha256", pageJson) });
-    return `${header.slice(0, -1)}${PAGE_FIELD}${pageJson}}`;
+    return serializeRecord({ capturedAt, cursor, page });
 }
 
 async function appendRecord(dir: string, capturedAt: number, cursor: string | null, page: object) {
@@ -336,8 +348,13 @@ async function syncDirectory(path: string) {
 }
 
 async function writeManifest(path: string, manifest: RawManifest) {
-    await writeFile(`${path}.tmp`, `${JSON.stringify(manifest, null, 2)}\n`);
-    await rename(`${path}.tmp`, path);
+    const temp = `${path}.${randomUUID()}.tmp`;
+    try {
+        await writeFile(temp, `${JSON.stringify(manifest, null, 2)}\n`);
+        await rename(temp, path);
+    } finally {
+        await rm(temp, { force: true });
+    }
 }
 
 /**
@@ -402,7 +419,8 @@ async function sealHour(dir: string, hour: string, threads: number): Promise<Raw
                   lastCursor: header.cursor,
               };
     }
-    if (!manifest || actual.digest("hex") !== expected.digest("hex")) {
+    const rawSha256 = expected.digest("hex");
+    if (!manifest || actual.digest("hex") !== rawSha256) {
         await rm(temp, { force: true });
         throw new RawArchiveError(`${hour} did not decompress to its spool; the spool is kept.`);
     }
@@ -415,6 +433,7 @@ async function sealHour(dir: string, hour: string, threads: number): Promise<Raw
     }
     const sealed: RawManifest = {
         ...manifest,
+        rawSha256,
         bytes: (await stat(temp)).size,
         ...(await fileDigests(temp)),
     };
@@ -459,6 +478,10 @@ async function sealedHours(dir: string) {
 
 const readManifest = async (file: string) =>
     JSON.parse(await readFile(`${file}.json`, "utf8")) as RawManifest;
+
+export async function* sealedRawLines(file: string) {
+    for await (const { line } of readRawFile(file, await readManifest(file))) yield line;
+}
 
 /** Replays sealed hours in order; `from` and `to` are inclusive UTC hours (`YYYY-MM-DDTHH`). */
 export async function* replayRawArchive(
@@ -713,7 +736,12 @@ class B2Uploader {
         throw new RawArchiveError("B2 rejected a fresh authorization token.");
     }
 
-    async upload(fileName: string, body: Uint8Array<ArrayBuffer>, manifest: RawManifest) {
+    async upload(
+        fileName: string,
+        body: Uint8Array<ArrayBuffer>,
+        manifest: Pick<RawManifest, "sha1" | "sha256" | "pages">,
+        contentType = "application/zstd",
+    ) {
         for (let attempt = 1; ; attempt++) {
             try {
                 this.target ??= await this.uploadTarget();
@@ -722,7 +750,7 @@ class B2Uploader {
                     headers: {
                         authorization: this.target.authorizationToken,
                         "x-bz-file-name": fileName.split("/").map(encodeURIComponent).join("/"),
-                        "content-type": "application/zstd",
+                        "content-type": contentType,
                         "x-bz-content-sha1": manifest.sha1,
                         "x-bz-info-sha256": manifest.sha256,
                         "x-bz-info-pages": String(manifest.pages),
@@ -749,24 +777,119 @@ class B2Uploader {
     }
 }
 
+async function uploadCompactHour(
+    dir: string,
+    file: string,
+    manifest: RawManifest,
+    b2: B2Options,
+    uploader: B2Uploader,
+    threads: number,
+    stateDir: string,
+) {
+    const day = manifest.hour.slice(0, 10).replaceAll("-", "/");
+    const publicDir = join(dir, "v1", day);
+    const name = snapshotName(manifest.hour);
+    const snapshot = join(publicDir, name);
+    // Keep SQLite lookups, JSON scanning and verification off the live capture event loop.
+    if (
+        !(await stat(snapshot).catch((error: NodeJS.ErrnoException) => {
+            if (error.code !== "ENOENT") throw error;
+            return undefined;
+        }))
+    ) {
+        await execFileAsync(process.execPath, [
+            "--conditions=source",
+            fileURLToPath(new URL("./raw-compact.ts", import.meta.url)),
+            file,
+            publicDir,
+            stateDir,
+            manifest.hour,
+            String(threads),
+        ]);
+    }
+    const description = new Uint8Array(await readFile(snapshot));
+    const compact = parseManifest(Buffer.from(description).toString("utf8"));
+    const frame = compact.frames.at(-1)!;
+    if (
+        frame.hour !== manifest.hour ||
+        frame.pages !== manifest.pages ||
+        frame.rawBytes !== manifest.rawBytes ||
+        (manifest.rawSha256 && frame.rawSha256 !== manifest.rawSha256)
+    )
+        throw new RawArchiveError("Compact snapshot disagrees with its source hour");
+    const object = frameName(frame);
+    const base = `${b2.prefix}v1/${day}/`;
+    if (
+        manifest.pendingFrame?.bucket !== b2.bucketName ||
+        manifest.pendingFrame.fileName !== base + object
+    ) {
+        const body = new Uint8Array(await readFile(join(publicDir, object)));
+        if (digest("sha256", body) !== frame.sha256 || body.length !== frame.bytes)
+            throw new RawArchiveError("Compact frame checksum mismatch");
+        const fileId = await uploader.upload(base + object, body, {
+            sha1: digest("sha1", body),
+            sha256: frame.sha256,
+            pages: frame.pages,
+        });
+        await writeManifest(`${file}.json`, {
+            ...manifest,
+            pendingFrame: { bucket: b2.bucketName, fileName: base + object, fileId },
+        });
+    }
+    const fileId = await uploader.upload(
+        base + name,
+        description,
+        {
+            sha1: digest("sha1", description),
+            sha256: digest("sha256", description),
+            pages: frame.pages,
+        },
+        "application/json",
+    );
+    const { pendingFrame: _, ...original } = manifest;
+    await writeManifest(`${file}.json`, {
+        ...original,
+        b2: { fileName: base + name, fileId, uploadedAt: Date.now(), format: "stash-v1" },
+    });
+}
+
 /** Uploads sealed hours that have no B2 copy yet, oldest first, and records each in its manifest. */
 export async function uploadRawHours(
     dir: string,
     b2: B2Options,
-    opts: { fetch?: typeof fetch; retryDelayMs?: number } = {},
+    opts: {
+        fetch?: typeof fetch;
+        retryDelayMs?: number;
+        format?: "stash-v1";
+        threads?: number;
+        stateDir?: string;
+    } = {},
 ) {
     const uploader = new B2Uploader(b2, opts.fetch ?? fetch, opts.retryDelayMs ?? 1000);
     let uploaded = 0;
     for (const file of await sealedHours(dir)) {
         const manifest = await readManifest(file);
         if (manifest.b2) continue;
+        if (opts.format === "stash-v1" || manifest.pendingFrame) {
+            await uploadCompactHour(
+                dir,
+                file,
+                manifest,
+                b2,
+                uploader,
+                opts.threads ?? 1,
+                opts.stateDir ?? join(dir, ".stash-v1-writer"),
+            );
+            uploaded++;
+            continue;
+        }
         // A copy backed by a plain ArrayBuffer, which every fetch body type accepts.
         const body = new Uint8Array(await readFile(file));
         if (digest("sha256", body) !== manifest.sha256)
             throw new RawArchiveError(
                 `${file} does not match its manifest checksum; not uploaded.`,
             );
-        const fileName = `${b2.prefix}${file.slice(dir.length + 1).replaceAll("\\", "/")}`;
+        const fileName = `${b2.prefix}${relative(dir, file).replaceAll("\\", "/")}`;
         const fileId = await uploader.upload(fileName, body, manifest);
         await writeManifest(`${file}.json`, {
             ...manifest,
@@ -784,6 +907,12 @@ export async function maintainRawArchive(
     options: { keepLatest?: boolean } = {},
 ) {
     const sealed = await sealRawHours(opts.dir, now, opts.sealThreads, options);
-    const uploaded = opts.b2 ? await uploadRawHours(opts.dir, opts.b2) : 0;
+    const uploaded = opts.b2
+        ? await uploadRawHours(opts.dir, opts.b2, {
+              format: opts.b2Format,
+              threads: opts.sealThreads,
+              stateDir: opts.dedupWorkDir,
+          })
+        : 0;
     return { sealed: sealed.map((m) => m.hour), uploaded };
 }

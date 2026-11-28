@@ -24,6 +24,7 @@
         "@poe-tools/cli": "workspace:*",
         "@poe-tools/item-query": "workspace:*",
         "@poe-tools/market": "workspace:*",
+        "@qcksys/poe-stash-archive": "workspace:*",
         "@varlock/1password-plugin": "catalog:",
         "varlock": "catalog:"
     },

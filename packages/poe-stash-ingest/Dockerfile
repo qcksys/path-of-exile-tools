@@ -9,6 +9,7 @@ COPY packages/poe-api-client/package.json packages/poe-api-client/package.json
 COPY packages/poe-cli/package.json packages/poe-cli/package.json
 COPY packages/poe-item-query/package.json packages/poe-item-query/package.json
 COPY packages/poe-market/package.json packages/poe-market/package.json
+COPY packages/poe-stash-archive/package.json packages/poe-stash-archive/package.json
 COPY packages/poe-stash-ingest/package.json packages/poe-stash-ingest/package.json
 RUN pnpm --filter @poe-tools/stash-ingest... install --prod --frozen-lockfile --ignore-scripts
 
@@ -19,6 +20,7 @@ COPY packages/poe-game-data/src/translation-formats.ts packages/poe-game-data/sr
 COPY packages/poe-item-query/src packages/poe-item-query/src
 COPY packages/poe-market/src packages/poe-market/src
 COPY packages/poe-market/data packages/poe-market/data
+COPY packages/poe-stash-archive/src packages/poe-stash-archive/src
 COPY packages/poe-stash-ingest/src packages/poe-stash-ingest/src
 COPY packages/poe-stash-ingest/docker.env.schema packages/poe-stash-ingest/.env.schema
 RUN mkdir /data /backups && chown node:node /data /backups

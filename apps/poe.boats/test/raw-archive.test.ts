@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { afterEach, beforeEach, expect, it, vi } from "vite-plus/test";
 import { createClient } from "../../../packages/poe-api-client/src/client";
 import type { CurrencyExchangeSnapshot } from "../../../packages/poe-api-client/src/types";
+import { readArchive } from "../../../packages/poe-stash-archive/src/index.ts";
 import { ingestCx } from "../../../packages/poe-stash-ingest/src/cx/ingest";
 import { ingestPs } from "../../../packages/poe-stash-ingest/src/ps/ingest";
 import {
@@ -170,7 +171,10 @@ const b2 = {
 };
 
 /** Answers B2's authorize, bucket lookup and upload URL calls; `upload` answers each upload. */
-function fakeB2(upload: (headers: Headers) => Response, buckets = [b2.bucketName]) {
+function fakeB2(
+    upload: (headers: Headers, body: Uint8Array<ArrayBuffer>) => Response,
+    buckets = [b2.bucketName],
+) {
     return vi.fn(async (url: string | URL | Request, init?: RequestInit) => {
         const target = String(url);
         const headers = new Headers(init?.headers);
@@ -200,7 +204,7 @@ function fakeB2(upload: (headers: Headers) => Response, buckets = [b2.bucketName
                 authorizationToken: "upload-token",
             });
         expect(target).toBe("https://pod.example/upload");
-        return upload(headers);
+        return upload(headers, init?.body as Uint8Array<ArrayBuffer>);
     }) as unknown as typeof fetch;
 }
 
@@ -239,6 +243,41 @@ it("fails an upload B2 stored with a different SHA-1", async () => {
     );
     expect((await manifest("2026/10/28/10")).b2).toBeUndefined();
 });
+
+it("publishes a replayable compact archive hourly and resumes a failed snapshot upload", async () => {
+    await appendRawPage(dir, { capturedAt: hour(10), page: page("a") });
+    await appendRawPage(dir, { capturedAt: hour(11), cursor: "a", page: page("b") });
+    await sealRawHours(dir, hour(12));
+    const names: string[] = [];
+    const objects = new Map<string, Uint8Array<ArrayBuffer>>();
+    let fail = true;
+    const fetchFn = fakeB2((headers, body) => {
+        const name = headers.get("x-bz-file-name")!;
+        names.push(name);
+        if (fail && name.endsWith("10.stash-v1.json")) {
+            fail = false;
+            return new Response(null, { status: 403 });
+        }
+        objects.set(name, body);
+        return Response.json({ fileId: name, contentSha1: headers.get("x-bz-content-sha1") });
+    });
+    const options = { format: "stash-v1" as const, fetch: fetchFn, retryDelayMs: 0 };
+    await expect(uploadRawHours(dir, b2, options)).rejects.toThrow("403");
+    expect((await manifest("2026/10/28/10")).b2).toBeUndefined();
+    expect(await uploadRawHours(dir, b2, options)).toBe(2);
+    expect(names.filter((n) => n.endsWith(".zst"))).toHaveLength(2);
+    expect(names.at(-1)).toBe("psapi/pc/v1/2026/10/28/11.stash-v1.json");
+    const snapshot = new URL(names.at(-1)!, "https://downloads.example/");
+    const download: typeof fetch = async (url) => {
+        const bytes = objects.get(new URL(String(url)).pathname.slice(1));
+        return bytes ? new Response(bytes) : new Response(null, { status: 404 });
+    };
+    expect(await Array.fromAsync(readArchive(snapshot, { fetch: download }))).toEqual(
+        await collect(),
+    );
+    expect((await manifest("2026/10/28/11")).b2?.format).toBe("stash-v1");
+    expect(await uploadRawHours(dir, b2, options)).toBe(0);
+}, 60_000);
 
 it("names the bucket when the key cannot see it", async () => {
     await appendRawPage(dir, { capturedAt: hour(10), page: page("a") });
