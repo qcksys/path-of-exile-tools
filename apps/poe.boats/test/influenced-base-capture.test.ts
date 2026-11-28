@@ -31,10 +31,7 @@ const manifest = marketCohortManifestSchema.parse(
 const generated = craftingPresetCohorts(engine, ruleset);
 const queries = createCraftingItemQuery(engine);
 const scour = currency("convert_to_normal").id;
-const sources = [
-    ["life-block-shield", "recovery-make-base-influence-base"],
-    ["es-block-shield", "flat-make-base-influence-base"],
-] as const;
+const sources = [["life-block-shield", "recovery-make-base-influence-base"]] as const;
 const alternatives = [
     "buy",
     "buy-scour",

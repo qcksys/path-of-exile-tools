@@ -19,7 +19,6 @@ import {
 } from "./crafting-preset-preparation";
 import { rfHelmetPreparation } from "./crafting-preset-rf-preparation";
 import { spicySushiPreset, spicySushiPresets } from "./crafting-preset-spicysushi";
-import { nonNativeEssenceSources } from "./crafting-recombination";
 import { rulesetAllowsPresetPreparation, validateRulesetGraph } from "./crafting-rulesets";
 
 const recombinationAssumption =
@@ -32,14 +31,6 @@ export const craftingPresets: readonly CraftingPreset[] = [
         name: "Life on block shield",
         description:
             "Recombine life recovery on block onto a Shaper Heat-attuned Tower Shield with T1 block chance and +2% all maximum resistances. Rebuild consumed donors and recover usable misses." +
-            recombinationAssumption,
-    },
-    {
-        id: "es-block-shield",
-        game: "poe1",
-        name: "Energy shield on block shield",
-        description:
-            "Build overlapping flat ES / percent ES and flat ES / block prefix pairs with non-native natural evasion essence donors. Recombine 2p + 2p, retaining Shaper ES recovery on block; recover partial donors." +
             recombinationAssumption,
     },
     {
@@ -66,14 +57,6 @@ export const craftingPresets: readonly CraftingPreset[] = [
             recombinationAssumption,
     },
     {
-        id: "suppression-chest",
-        game: "poe1",
-        name: "Suppression chest",
-        description:
-            "Roll and isolate T1 suppression on Zodiac Leather, craft a non-native Strength essence donor, then recombine onto Necrotic Armour. Misses return to donor preparation." +
-            recombinationAssumption,
-    },
-    {
         id: "global-defence-chest",
         game: "poe1",
         name: "Global defence chest",
@@ -87,14 +70,6 @@ export const craftingPresets: readonly CraftingPreset[] = [
         name: "Rarity helmet",
         description:
             "Transfer a purchased Janus unveiled rarity suffix alongside normal T1 rarity, life and chaos resistance. Build two pairs, then recombine; recover surviving pairs and single modifiers into preparation." +
-            recombinationAssumption,
-    },
-    {
-        id: "energy-shield-chest",
-        game: "poe1",
-        name: "Triple energy shield chest",
-        description:
-            "Build flat / percent ES and flat / hybrid ES pairs, then recombine 2p + 2p. NNN evasion/armour essence prefixes improve prefix-count selection without surviving on Vaal Regalia. Recover partial donors." +
             recombinationAssumption,
     },
     {
@@ -113,22 +88,18 @@ export function listCraftingPresets(game: "poe1" | "poe2") {
 
 const magicDonors: Partial<Record<CraftingPresetId, readonly string[]>> = {
     "life-block-shield": ["block", "max-res", "recovery"],
-    "es-block-shield": ["flat", "flat-block"],
     "physical-bow": ["donor-0", "donor-1", "donor-2"],
     "elemental-bow": ["donor-0", "donor-1", "donor-2"],
     "rarity-helmet": ["donor-0-1", "donor-1-0", "donor-1-1"],
-    "energy-shield-chest": ["donor-0"],
 };
 
 const scouringSources: Partial<Record<CraftingPresetId, readonly string[]>> = {
     "life-block-shield": ["block-make-base", "max-res-make-base", "recovery-make-base"],
-    "es-block-shield": ["flat-make-base"],
     "rarity-helmet": ["donor-0-1-make-base", "donor-1-0-make-base", "donor-1-1-make-base"],
 };
 
 const extendedScouringSources: Partial<Record<CraftingPresetId, readonly string[]>> = {
     "tailwind-boots": ["tailwind-base-make-base"],
-    "suppression-chest": ["suppression-base"],
 };
 
 const rfScouringSources: Partial<Record<CraftingPresetId, readonly string[]>> = {
@@ -349,90 +320,40 @@ export function projectFromPreset(
                 },
             }));
         }
-    } else if (presetId === "life-block-shield" || presetId === "es-block-shield") {
-        const life = presetId === "life-block-shield";
-        const item = base(life ? "Heat-attuned Tower Shield" : "Titanium Spirit Shield");
-        const mod = life
-            ? "RecoverLifePercentOnBlockUber1_"
-            : "RecoverEnergyShieldPercentOnBlockUber1";
+    } else if (presetId === "life-block-shield") {
+        const item = base("Heat-attuned Tower Shield");
+        const mod = "RecoverLifePercentOnBlockUber1_";
         const influence = engine.catalog.crafting.modRules[mod]?.influence;
         if (influence == null) throw new Error("Shaper block recovery is unavailable.");
         item.influences = [influence];
         const block = "LocalIncreasedBlockPercentage7";
-        const donor = (id: string, name: string, ids: string[], nnn = false) => {
-            let value = ids.reduce((value, id) => engine.addStartingMod(value, id, random), item);
-            if (nnn) {
-                const essence = nonNativeEssenceSources(engine, value).find(
-                    (entry) => entry.side === "prefix",
-                )!;
-                value = engine.addStartingMod(value, essence.modId, random, "essence");
-            }
+        const donor = (id: string, name: string, ids: string[]) => {
+            const value = ids.reduce((value, id) => engine.addStartingMod(value, id, random), item);
             return buy(id, name, value, query(ids, item.baseId));
         };
-        if (life) {
-            const maxRes = "MaximumAllResist2";
-            const pair = combine(
-                "heist-pair",
-                [
-                    donor("block", "Buy T1 block Heist base", [block]),
-                    donor("max-res", "Buy +2 all maximum resistance Heist donor", [maxRes]),
-                ],
-                query([block, maxRes], item.baseId),
-                [query([block], item.baseId), query([maxRes], item.baseId)],
-            );
-            const recovery = prepared("Pinnacle Tower Shield", [mod]);
-            target = query([block, maxRes, mod], item.baseId);
-            const finish = combine(
-                "transfer",
-                [
-                    pair.id,
-                    buy(
-                        "recovery",
-                        "Buy isolated Shaper life on block donor",
-                        recovery,
-                        query([mod]),
-                    ),
-                ],
-                target,
-                [pair.output, query([mod])],
-            );
-            finish.name = "Transfer life on block onto the Heist base";
-            entry = finish.id;
-        } else {
-            const flat = natural(item, "Incandescent");
-            const percent = natural(item, "Unfaltering");
-            const pair = combine(
-                "pair",
-                [
-                    donor("flat", "Buy isolated T1 flat ES donor", [flat]),
-                    donor("percent", "Buy percent ES + NNN evasion essence donor", [percent], true),
-                ],
-                query([flat, percent], item.baseId),
-                [query([flat], item.baseId), query([percent], item.baseId)],
-            );
-            const other = combine(
-                "block-pair",
-                [
-                    donor("flat-block", "Buy flat ES + ES recovery on block donor", [flat, mod]),
-                    donor("block", "Buy block + NNN evasion essence donor", [block], true),
-                ],
-                query([flat, block, mod], item.baseId),
-                [query([flat, mod], item.baseId), query([block], item.baseId)],
-            );
-            target = query([flat, percent, block, mod], item.baseId);
-            const finish = combine("finish", [pair.id, other.id], target, [
-                pair.output,
-                other.output,
-            ]);
-            finish.name = "2p + 2p: ES, block and recovery shield";
-            finish.branches.push({
-                id: "recover-flat",
-                name: "Flat ES survives: rebuild the ES pair",
-                query: query([flat], item.baseId),
-                destination: { kind: "recover", nodeId: pair.id, inputId: "input-0" },
-            });
-            entry = finish.id;
-        }
+        const maxRes = "MaximumAllResist2";
+        const pair = combine(
+            "heist-pair",
+            [
+                donor("block", "Buy T1 block Heist base", [block]),
+                donor("max-res", "Buy +2 all maximum resistance Heist donor", [maxRes]),
+            ],
+            query([block, maxRes], item.baseId),
+            [query([block], item.baseId), query([maxRes], item.baseId)],
+        );
+        const recovery = prepared("Pinnacle Tower Shield", [mod]);
+        target = query([block, maxRes, mod], item.baseId);
+        const finish = combine(
+            "transfer",
+            [
+                pair.id,
+                buy("recovery", "Buy isolated Shaper life on block donor", recovery, query([mod])),
+            ],
+            target,
+            [pair.output, query([mod])],
+        );
+        finish.name = "Transfer life on block onto the Heist base";
+        entry = finish.id;
     } else if (presetId === "tailwind-boots") {
         ({ entry, target } = elevatedBootsPreset({ engine, base, buy, craft, currency }));
         if (rulesetAllowsPresetPreparation(ruleset)) {
@@ -618,71 +539,6 @@ export function projectFromPreset(
         }
     } else if (presetId === "strength-helical-ring") {
         ({ entry, target } = helicalRingPreset({ engine, base, buy, craft, currency }));
-    } else if (presetId === "suppression-chest") {
-        const donor = base("Zodiac Leather");
-        const suppression = natural(donor, "of Nullification");
-        const essence = engine.catalog.crafting.essences.find(
-            (entry) => entry.name === "Screaming Essence of Rage",
-        );
-        if (!essence?.mods["Body Armour"]) throw new Error("Strength essence is unavailable.");
-        const item = base("Necrotic Armour");
-        const strength = essence.mods["Body Armour"];
-        const essenceRoll = craft(
-            "strength-essence",
-            "Essence of Rage: roll non-native Strength",
-            [buy("strength-base", "Acquire unrolled Necrotic Armour", item)],
-            { kind: "essence", id: essence.id },
-        );
-        const isolate = craft(
-            "strength",
-            "Annul until only non-native Strength remains",
-            [essenceRoll.id],
-            currency("remove_random_mod"),
-        );
-        isolate.applyWhen = itemQuerySchema.parse({
-            game: "poe1",
-            groups: [{ type: "and", filters: [{ kind: "mod", count: { min: 2 } }] }],
-        });
-        isolate.branches = [
-            {
-                id: "ready",
-                name: "Isolated NNN Strength donor",
-                query: itemQuerySchema.parse({
-                    game: "poe1",
-                    groups: [
-                        {
-                            type: "and",
-                            filters: [
-                                { kind: "mod", ids: [strength] },
-                                { kind: "mod", count: { min: 1, max: 1 } },
-                            ],
-                        },
-                    ],
-                }),
-                destination: { kind: "return" },
-            },
-            {
-                id: "annul",
-                name: "Strength survives: annul again",
-                query: query([strength]),
-                destination: { kind: "recover", nodeId: isolate.id, inputId: "input-0" },
-            },
-        ];
-        isolate.fallback = { kind: "recover", nodeId: essenceRoll.id, inputId: "input-0" };
-        target = query([suppression], item.baseId);
-        entry = combine(
-            "transfer",
-            [
-                alterationDonor(
-                    { engine, base, buy, craft, currency },
-                    "suppression",
-                    donor,
-                    suppression,
-                ),
-                isolate.id,
-            ],
-            target,
-        ).id;
     } else if (presetId === "global-defence-chest") {
         const item = base("Necrotic Armour");
         const es = natural(item, "Phantasm's");
@@ -784,13 +640,11 @@ export function projectFromPreset(
             });
         }
     } else {
-        const item = base(presetId === "energy-shield-chest" ? "Vaal Regalia" : "Spine Bow");
+        const item = base("Spine Bow");
         const names =
             presetId === "physical-bow"
                 ? ["Merciless", "Dictator's", "Flaring"]
-                : presetId === "elemental-bow"
-                  ? ["Carbonising", "Crystalising", "Vapourising"]
-                  : ["Resplendent", "Unfaltering", "Seraphim's"];
+                : ["Carbonising", "Crystalising", "Vapourising"];
         const mods = names.map((name) => natural(item, name));
         const inputs = mods.map((mod, index) =>
             buy(
@@ -800,36 +654,6 @@ export function projectFromPreset(
                 query([mod], item.baseId),
             ),
         );
-        if (presetId === "energy-shield-chest") {
-            const essences = nonNativeEssenceSources(engine, item).filter(
-                (entry) => entry.side === "prefix" && entry.rerollsRare,
-            );
-            for (const id of inputs) {
-                const node = nodes.find((node) => node.id === id)!;
-                if (node.kind !== "acquire" || node.alternatives[0]?.kind !== "purchase") continue;
-                const source = essences.find(
-                    (source) =>
-                        !engine
-                            .mod(source.modId)
-                            .groups.some(
-                                (group) =>
-                                    node.alternatives[0]?.kind === "purchase" &&
-                                    node.alternatives[0].item.mods.some((mod) =>
-                                        engine.mod(mod.id).groups.includes(group),
-                                    ),
-                            ),
-                );
-                if (!source) continue;
-                node.alternatives[0].item = engine.addStartingMod(
-                    node.alternatives[0].item,
-                    source.modId,
-                    random,
-                    "essence",
-                );
-                node.name += ` + NNN ${engine.mod(source.modId).name}`;
-                node.alternatives[0].name = node.name;
-            }
-        }
         const first = combine(
             "pair",
             inputs.slice(0, 2),
@@ -886,247 +710,21 @@ export function projectFromPreset(
                 ),
             });
     }
-    if (presetId === "energy-shield-chest" && rulesetAllowsPresetPreparation(ruleset)) {
-        const nnn = "LocalIncreasedEvasionRating8";
-        for (const id of ["donor-1", "donor-2"]) {
-            const donor = nodes.find((node) => node.id === id);
-            const purchase = donor?.kind === "acquire" ? donor.alternatives[0] : undefined;
-            if (donor?.kind !== "acquire" || purchase?.kind !== "purchase")
-                throw new Error("NNN ES chest donor must have a purchase.");
-            const wanted = purchase.item.mods.find((mod) => mod.id !== nnn)!.id;
-            const pair = presetQuery(presetMod(nnn), presetMod(wanted));
-            const ready = presetQuery(
-                presetMod(nnn),
-                presetMod(wanted),
-                presetRange("prefixes", 2, 2),
-                presetRange("suffixes", 0, 0),
-                { kind: "rarity", values: ["Rare"] },
-            );
-            const essence = craft(
-                `${id}-make-essence`,
-                `Screaming Doubt until ${engine.mod(wanted).name}`,
-                ["donor-0-make-base"],
-                { kind: "essence", id: "Metadata/Items/Currency/CurrencyEssenceDoubt3" },
-            );
-            essence.branches = [
-                {
-                    id: "pair",
-                    name: "NNN evasion and required ES prefix rolled",
-                    query: pair,
-                    destination: { kind: "return" },
-                },
-            ];
-            essence.fallback = presetRecover(essence.id);
-            const isolate = craft(
-                `${id}-make-isolate`,
-                "Annul extras while keeping both required prefixes",
-                [essence.id],
-                currency("remove_random_mod"),
-                ready,
-            );
-            isolate.applyWhen = presetNot(ready);
-            isolate.branches = [
-                {
-                    id: "ready",
-                    name: "Required ES prefix and NNN donor ready",
-                    query: ready,
-                    destination: { kind: "return" },
-                },
-                {
-                    id: "continue",
-                    name: "Both required prefixes survive: annul another modifier",
-                    query: pair,
-                    destination: presetRecover(isolate.id),
-                },
-            ];
-            isolate.fallback = presetRecover(essence.id);
-            donor.alternatives.push({
-                kind: "production",
-                id: "make-nnn",
-                name: "Roll the ES prefix with Screaming Doubt, then isolate",
-                nodeId: isolate.id,
-            });
-        }
-    }
-    if (presetId === "es-block-shield" && rulesetAllowsPresetPreparation(ruleset)) {
-        const nnn = "LocalIncreasedEvasionRating4";
-        const hasNNN = presetQuery(presetMod(nnn));
-        const isolated = presetQuery(
-            presetMod(nnn),
-            presetRange("prefixes", 1, 1),
-            presetRange("suffixes", 0, 0),
-            { kind: "rarity", values: ["Rare"] },
-        );
-        for (const id of ["percent", "block"]) {
-            const donor = nodes.find((node) => node.id === id);
-            const purchase = donor?.kind === "acquire" ? donor.alternatives[0] : undefined;
-            if (donor?.kind !== "acquire" || purchase?.kind !== "purchase")
-                throw new Error("NNN shield donor must have a purchase.");
-            const wanted = purchase.item.mods.find((mod) => mod.id !== nnn)!.id;
-            const ready = presetQuery(
-                presetMod(nnn),
-                presetMod(wanted),
-                presetRange("prefixes", 2, 2),
-                presetRange("suffixes", 0, 0),
-                { kind: "rarity", values: ["Rare"] },
-            );
-            const essence = craft(
-                `${id}-make-essence`,
-                "Apply Weeping Essence of Doubt",
-                ["flat-make-base"],
-                { kind: "essence", id: "Metadata/Items/Currency/CurrencyEssenceDoubt1" },
-            );
-            const isolate = craft(
-                `${id}-make-isolate`,
-                "Annul until only the NNN evasion prefix remains",
-                [essence.id],
-                currency("remove_random_mod"),
-            );
-            isolate.applyWhen = {
-                ...hasNNN,
-                groups: [...hasNNN.groups, ...presetNot(isolated).groups],
-            };
-            isolate.branches = [
-                {
-                    id: "isolated",
-                    name: "Only the NNN prefix remains",
-                    query: isolated,
-                    destination: { kind: "return" },
-                },
-                {
-                    id: "continue",
-                    name: "NNN survives: annul another modifier",
-                    query: hasNNN,
-                    destination: presetRecover(isolate.id),
-                },
-            ];
-            const exalt = craft(
-                `${id}-make-exalt`,
-                `Exalt for ${engine.mod(wanted).name} at item level 86`,
-                [isolate.id],
-                currency("add_mod_to_rare"),
-            );
-            exalt.applyWhen = isolated;
-            const annul = craft(
-                `${id}-make-annul`,
-                "Miss: annul the unwanted added modifier",
-                [exalt.id],
-                currency("remove_random_mod"),
-            );
-            annul.applyWhen = {
-                ...hasNNN,
-                groups: [...hasNNN.groups, ...presetNot(ready).groups],
-            };
-            annul.branches = [
-                {
-                    id: "ready",
-                    name: "Required prefix and NNN donor ready",
-                    query: ready,
-                    destination: { kind: "return" },
-                },
-                {
-                    id: "retry-exalt",
-                    name: "Only NNN remains: Exalt again",
-                    query: isolated,
-                    destination: presetRecover(exalt.id),
-                },
-            ];
-            const reset = craft(
-                `${id}-make-reset`,
-                "NNN lost: Scour before another Essence",
-                [annul.id],
-                currency("convert_to_normal"),
-            );
-            reset.applyWhen = presetNot(hasNNN);
-            reset.branches = [
-                {
-                    id: "ready",
-                    name: "Required prefix and NNN donor ready",
-                    query: ready,
-                    destination: { kind: "return" },
-                },
-            ];
-            reset.fallback = presetRecover(essence.id);
-            donor.alternatives.push({
-                kind: "production",
-                id: "make-nnn",
-                name: "Isolate NNN evasion, then Exalt the required prefix",
-                nodeId: reset.id,
-            });
-        }
-    }
-    if (presetId === "es-block-shield" && rulesetAllowsPresetPreparation(ruleset)) {
-        const donor = nodes.find((node) => node.id === "flat-block");
-        const magic =
-            donor?.kind === "acquire"
-                ? donor.alternatives.find((alternative) => alternative.id === "buy-magic")
-                : undefined;
-        if (donor?.kind !== "acquire" || magic?.kind !== "purchase")
-            throw new Error("Flat ES recovery donor must have a Magic purchase.");
-        const ready = presetQuery(
-            ...magic.item.mods.map((mod) => presetMod(mod.id)),
-            presetRange("prefixes", 1, 1),
-            presetRange("suffixes", 1, 1),
-            { kind: "rarity", values: ["Magic"] },
-        );
-        const transmute = craft(
-            "flat-block-make-transmute",
-            "Transmute the unrolled Shaper base",
-            ["flat-make-base"],
-            currency("transmute_to_magic"),
-        );
-        const roll = craft(
-            "flat-block-make-alteration",
-            "Alterations until flat ES and ES recovery on block",
-            [transmute.id],
-            currency("reroll_magic"),
-            ready,
-        );
-        roll.applyWhen = presetNot(ready);
-        roll.branches = [
+    if (presetId === "life-block-shield" && rulesetAllowsPresetPreparation(ruleset)) {
+        const sources = [
             {
-                id: "ready",
-                name: "Exact Magic flat ES and recovery donor ready",
-                query: ready,
-                destination: { kind: "return" },
+                id: "heat",
+                targets: ["block-make-base", "max-res-make-base"],
+                mod: "Strength7",
+                name: "Buy Magic Shaper Heat-attuned Tower Shield with Strength",
+            },
+            {
+                id: "pinnacle",
+                targets: ["recovery-make-base"],
+                mod: "DisplaySocketedGemsGetReducedReservationUber2",
+                name: "Buy Magic Shaper Pinnacle Tower Shield with reservation efficiency",
             },
         ];
-        roll.fallback = presetRecover(roll.id);
-        donor.alternatives.push({
-            kind: "production",
-            id: "make-magic",
-            name: "Roll the Magic flat ES and recovery pair with Alterations",
-            nodeId: roll.id,
-        });
-    }
-    if (
-        (presetId === "life-block-shield" || presetId === "es-block-shield") &&
-        rulesetAllowsPresetPreparation(ruleset)
-    ) {
-        const sources =
-            presetId === "life-block-shield"
-                ? [
-                      {
-                          id: "heat",
-                          targets: ["block-make-base", "max-res-make-base"],
-                          mod: "Strength7",
-                          name: "Buy Magic Shaper Heat-attuned Tower Shield with Strength",
-                      },
-                      {
-                          id: "pinnacle",
-                          targets: ["recovery-make-base"],
-                          mod: "DisplaySocketedGemsGetReducedReservationUber2",
-                          name: "Buy Magic Shaper Pinnacle Tower Shield with reservation efficiency",
-                      },
-                  ]
-                : [
-                      {
-                          id: "titanium",
-                          targets: ["flat-make-base"],
-                          mod: "LocalIncreasedBlockPercentage7",
-                          name: "Buy Magic Shaper Titanium Spirit Shield with T1 block",
-                      },
-                  ];
         for (const source of sources) {
             const targets = source.targets.map((id) => {
                 const node = nodes.find((node) => node.id === id);
@@ -1147,43 +745,9 @@ export function projectFromPreset(
                         : "natural",
                 ),
             );
-            if (source.id === "titanium") {
-                const acquisition = nodes.find((node) => node.id === input);
-                if (
-                    acquisition?.kind !== "acquire" ||
-                    acquisition.alternatives[0]?.kind !== "purchase"
-                )
-                    throw new Error("Titanium preparation must have a Magic base purchase.");
-                acquisition.alternatives.push(
-                    {
-                        kind: "purchase",
-                        id: "buy-rare-block",
-                        name: "Buy Rare Shaper Titanium Spirit Shield with only T1 block",
-                        item: { ...acquisition.alternatives[0].item, rarity: "rare" },
-                        price: null,
-                    },
-                    {
-                        kind: "purchase",
-                        id: "buy-magic-life-recovery",
-                        name: "Buy Magic Shaper Titanium Spirit Shield with ES/Mana and life recovery",
-                        item: engine.addStartingMod(
-                            engine.addStartingMod(
-                                { ...first.item, rarity: "magic" },
-                                "LocalBaseEnergyShieldAndMana3",
-                                random,
-                                "natural",
-                            ),
-                            "RecoverLifePercentOnBlockUber1_",
-                            random,
-                            "influence",
-                        ),
-                        price: null,
-                    },
-                );
-            }
             const scour = craft(
                 `shield-make-${source.id}-scour`,
-                `Scour the ${source.id === "titanium" ? "" : "Magic "}Shaper ${engine.base(first.item).name}`,
+                `Scour the Magic Shaper ${engine.base(first.item).name}`,
                 [input],
                 currency("convert_to_normal"),
                 first.node.output,
@@ -1192,10 +756,7 @@ export function projectFromPreset(
                 node.alternatives.push({
                     kind: "production",
                     id: "make-scour",
-                    name:
-                        source.id === "titanium"
-                            ? "Scour a Shaper Titanium base"
-                            : "Scour a Magic Shaper base",
+                    name: "Scour a Magic Shaper base",
                     nodeId: scour.id,
                 });
         }
@@ -1210,9 +771,9 @@ export function projectFromPreset(
             "crafting-graph-19",
             "crafting-graph-20",
         ].includes(ruleset.engine) &&
-        (presetId === "life-block-shield" || presetId === "es-block-shield")
+        presetId === "life-block-shield"
     ) {
-        const targetId = presetId === "life-block-shield" ? "recovery-make-base" : "flat-make-base";
+        const targetId = "recovery-make-base";
         const sources = [
             { id: targetId, targets: [targetId] },
             ...([
@@ -1221,7 +782,7 @@ export function projectFromPreset(
                 "crafting-graph-18",
                 "crafting-graph-19",
                 "crafting-graph-20",
-            ].includes(ruleset.engine) && presetId === "life-block-shield"
+            ].includes(ruleset.engine)
                 ? [{ id: "shield-make-heat", targets: ["block-make-base", "max-res-make-base"] }]
                 : []),
         ];
@@ -1315,15 +876,6 @@ export function projectFromPreset(
                 ? (rfScouringSources[presetId] ?? [])
                 : []),
             ...influenceSourceIds,
-            ...([
-                "crafting-graph-16",
-                "crafting-graph-17",
-                "crafting-graph-18",
-                "crafting-graph-19",
-                "crafting-graph-20",
-            ].includes(ruleset.engine) && presetId === "energy-shield-chest"
-                ? ["donor-0-make-base"]
-                : []),
         ];
         for (const id of sourceIds) {
             const node = nodes.find((entry) => entry.id === id);

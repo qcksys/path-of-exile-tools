@@ -14,16 +14,11 @@ const ruleset = historyIndex.revisions.find(
 )!;
 const singleModifiers: [CraftingPresetId, string[]][] = [
     ["life-block-shield", ["block", "max-res"]],
-    ["es-block-shield", ["flat"]],
     ["physical-bow", ["donor-0", "donor-1", "donor-2"]],
     ["elemental-bow", ["donor-0", "donor-1", "donor-2"]],
     ["rarity-helmet", ["donor-0-1", "donor-1-0", "donor-1-1"]],
-    ["energy-shield-chest", ["donor-0"]],
 ];
-const recoveryDonors = [
-    ["life-block-shield", "recovery"],
-    ["es-block-shield", "flat-block"],
-] as const;
+const recoveryDonors = [["life-block-shield", "recovery"]] as const;
 const selected = singleModifiers.map(([preset, ids]): [CraftingPresetId, string[]] => [
     preset,
     [...ids, ...recoveryDonors.filter(([id]) => id === preset).map(([, node]) => node)],

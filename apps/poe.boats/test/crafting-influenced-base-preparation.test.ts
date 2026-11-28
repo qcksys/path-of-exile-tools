@@ -13,10 +13,7 @@ const transmute = currency("transmute_to_magic").id;
 const regal = currency("upgrade_magic_to_rare").id;
 const shaper = "Metadata/Items/Currency/CurrencyAddModToRareShaper";
 const scour = currency("convert_to_normal").id;
-const cases = [
-    ["life-block-shield", "recovery-make-base"],
-    ["es-block-shield", "flat-make-base"],
-] as const;
+const cases = [["life-block-shield", "recovery-make-base"]] as const;
 
 it.each(cases)(
     "%s can pay to add Shaper influence and return its exact unrolled base checkpoint",

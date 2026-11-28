@@ -25,12 +25,6 @@ const sources = [
         targets: ["recovery-make-base"],
         mod: "DisplaySocketedGemsGetReducedReservationUber2",
     },
-    {
-        preset: "es-block-shield",
-        id: "titanium",
-        targets: ["flat-make-base"],
-        mod: "LocalIncreasedBlockPercentage7",
-    },
 ] as const;
 const targets = sources.flatMap((source) =>
     source.targets.map((target) => ({ ...source, target })),
@@ -73,10 +67,7 @@ it.each(sources)(
             expect(target.node.alternatives[1]).toEqual({
                 kind: "production",
                 id: "make-scour",
-                name:
-                    source.id === "titanium"
-                        ? "Scour a Shaper Titanium base"
-                        : "Scour a Magic Shaper base",
+                name: "Scour a Magic Shaper base",
                 nodeId: `shield-make-${source.id}-scour`,
             });
         }
@@ -184,44 +175,42 @@ it("retained r9 buys two independent Heat sources when both Normal preparations 
     });
 });
 
-it.each(["life-block-shield", "es-block-shield"] as const)(
-    "%s preserves original purchases, r8 and unselected previews",
-    (preset) => {
-        const graph = projectFromPreset(engine, ruleset, preset);
-        const legacyRuleset = historyIndex.revisions.find(
-            (entry) => entry.game === "poe1" && entry.revision === "r8",
-        )!;
-        const legacy = projectFromPreset(engine, legacyRuleset, preset);
-        const unprepared = graph.nodes
-            .filter((node) => !node.id.includes("-make"))
-            .map((node) =>
-                node.kind === "acquire"
-                    ? {
-                          ...node,
-                          alternatives: node.alternatives.filter(
-                              (alternative) => alternative.kind === "purchase",
-                          ),
-                      }
-                    : node,
+it("life-block-shield preserves original purchases, r8 and unselected previews", () => {
+    const preset = "life-block-shield";
+    const graph = projectFromPreset(engine, ruleset, preset);
+    const legacyRuleset = historyIndex.revisions.find(
+        (entry) => entry.game === "poe1" && entry.revision === "r8",
+    )!;
+    const legacy = projectFromPreset(engine, legacyRuleset, preset);
+    const unprepared = graph.nodes
+        .filter((node) => !node.id.includes("-make"))
+        .map((node) =>
+            node.kind === "acquire"
+                ? {
+                      ...node,
+                      alternatives: node.alternatives.filter(
+                          (alternative) => alternative.kind === "purchase",
+                      ),
+                  }
+                : node,
+        );
+    expect(unprepared).toEqual(legacy.nodes);
+    for (const key of ["entry", "outcomes", "iterations", "maxSteps", "prices"] as const)
+        expect(graph[key]).toEqual(legacy[key]);
+    const previous = structuredClone(graph);
+    previous.nodes = previous.nodes.filter((node) => !node.id.startsWith("shield-make-"));
+    for (const node of previous.nodes)
+        if (node.kind === "acquire")
+            node.alternatives = node.alternatives.filter(
+                (alternative) =>
+                    alternative.kind !== "production" ||
+                    !alternative.nodeId.startsWith("shield-make-"),
             );
-        expect(unprepared).toEqual(legacy.nodes);
-        for (const key of ["entry", "outcomes", "iterations", "maxSteps", "prices"] as const)
-            expect(graph[key]).toEqual(legacy[key]);
-        const previous = structuredClone(graph);
-        previous.nodes = previous.nodes.filter((node) => !node.id.startsWith("shield-make-"));
-        for (const node of previous.nodes)
-            if (node.kind === "acquire")
-                node.alternatives = node.alternatives.filter(
-                    (alternative) =>
-                        alternative.kind !== "production" ||
-                        !alternative.nodeId.startsWith("shield-make-"),
-                );
-        const options = { estimateIterations: 1, workLimit: 1000 };
-        const currentResult = calculateCraftingGraph(catalog, graph, options);
-        const previousResult = calculateCraftingGraph(catalog, previous, options);
-        expect(currentResult.errors).toEqual({});
-        expect(currentResult.work).toBe(previousResult.work);
-        expect(currentResult.samples).toEqual(previousResult.samples);
-        expect(currentResult.missingPrices).toEqual(previousResult.missingPrices);
-    },
-);
+    const options = { estimateIterations: 1, workLimit: 1000 };
+    const currentResult = calculateCraftingGraph(catalog, graph, options);
+    const previousResult = calculateCraftingGraph(catalog, previous, options);
+    expect(currentResult.errors).toEqual({});
+    expect(currentResult.work).toBe(previousResult.work);
+    expect(currentResult.samples).toEqual(previousResult.samples);
+    expect(currentResult.missingPrices).toEqual(previousResult.missingPrices);
+});

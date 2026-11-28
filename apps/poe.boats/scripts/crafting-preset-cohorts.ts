@@ -5,14 +5,26 @@ import type { CraftingEngine } from "../app/lib/crafting-engine";
 import { createCraftingItemQuery } from "../app/lib/crafting-item-query";
 import { craftingPresets, projectFromPreset } from "../app/lib/crafting-presets";
 import { purchaseSourceProfile } from "../app/lib/crafting-source-preparation";
+import type { CraftingGraph } from "../app/schemas/crafting-graph";
+import { craftingPresetIds } from "../app/schemas/crafting-presets";
 import type { CraftingRuleset } from "../app/schemas/crafting-rulesets";
 
-export function craftingPresetCohorts(engine: CraftingEngine, ruleset: CraftingRuleset) {
+export function craftingPresetCohorts(
+    engine: CraftingEngine,
+    ruleset: CraftingRuleset,
+    archived: CraftingGraph[] = [],
+) {
     const cohorts = new Map<string, MarketCohort>();
     const queries = createCraftingItemQuery(engine);
     const influences = ["shaper", "elder", "crusader", "redeemer", "hunter", "warlord"];
-    for (const preset of craftingPresets.filter((entry) => entry.game === engine.catalog.game)) {
-        const graph = projectFromPreset(engine, ruleset, preset.id);
+    for (const id of craftingPresetIds) {
+        const preset = craftingPresets.find(
+            (entry) => entry.game === engine.catalog.game && entry.id === id,
+        );
+        const graph = preset
+            ? projectFromPreset(engine, ruleset, preset.id)
+            : archived.find((graph) => graph.game === engine.catalog.game && graph.id === id);
+        if (!graph) continue;
         for (const node of graph.nodes) {
             if (node.kind !== "acquire") continue;
             for (const alternative of node.alternatives) {

@@ -1,5 +1,7 @@
 # SpicySushiPoE Allflame samples
 
+The Luminary double-block shield is available in the [3.29 project archive](archive/recombinator-3.29/README.md). The other four samples remain in the project picker.
+
 Reviewed on 23 October 2026. The scope is the latest PoE 1 crafting series,
 Allflame 3.29; the subsequent September/October uploads are PoE 2.
 Sources were reviewed through the original YouTube transcripts, descriptions,

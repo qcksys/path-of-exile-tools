@@ -12,8 +12,6 @@ import {
 } from "./crafting-preset-preparation";
 import { benchActionRecipe, removeCraftedMods } from "./crafting-source-preparation";
 
-const recombination =
-    " Recombination assumes self-service at 0 chaos, excluding gold and dust opportunity cost.";
 const purchases = " Prepared purchases have unknown prices; destructive misses buy fresh inputs.";
 
 export const spicySushiPresets: readonly CraftingPreset[] = [
@@ -48,15 +46,6 @@ export const spicySushiPresets: readonly CraftingPreset[] = [
         description:
             "Allflame 3.29: finish prepared Elder Leviathan Greaves with +2 socketed minion gems and unveiled movement speed. Elevate Spectre levels, craft life, then Allflame slam T2+ resistance; misses restart instead of assuming successful lock previews." +
             purchases,
-    },
-    {
-        id: "sushi-luminary-shield",
-        game: "poe1",
-        name: "Sushi's Luminary double-block shield",
-        description:
-            "Allflame 3.29: add Pantheon aspects to prepared Shaper shield donors and recombine attack block, spell block, reduced critical damage, maximum fire resistance and life recovery onto Heat-attuned Tower Shield." +
-            purchases +
-            recombination,
     },
 ];
 
@@ -170,20 +159,8 @@ export function spicySushiPreset(
     id: CraftingPresetId,
     prepareSource = false,
 ) {
-    const {
-        engine,
-        item,
-        bench,
-        boat,
-        step,
-        keep,
-        trim,
-        purchase,
-        lockSuffixes,
-        life,
-        currency,
-        craft,
-    } = helpers(builder);
+    const { engine, item, bench, boat, step, keep, trim, purchase, lockSuffixes, life, currency } =
+        helpers(builder);
     if (id === "sushi-rf-totem-shield") {
         const suffixes = [
             "MaximumFireResist3",
@@ -490,59 +467,6 @@ export function spicySushiPreset(
         );
         keep(finish, target);
         return { entry: finish.id, target };
-    }
-    if (id === "sushi-luminary-shield") {
-        const block = "LocalIncreasedBlockPercentage6";
-        const spellBlock = "ShieldSpellBlockPercentage5";
-        const critical = "ReducedExtraDamageFromCrits4__";
-        const maximum = "MaximumFireResist3";
-        const recovery = "RecoverLifePercentOnBlockUber1_";
-        const receiver = item("Heat-attuned Tower Shield", [block, critical, maximum]);
-        receiver.influences = [engine.catalog.crafting.modRules[recovery]!.influence!];
-        const donor = engine.addStartingMod(
-            item("Harmonic Spirit Shield", [
-                spellBlock,
-                "LocalIncreasedEnergyShield3",
-                "IncreasedMana3",
-                recovery,
-                "Intelligence6",
-            ]),
-            "Dexterity6",
-            seededRandom(42),
-            "attribute",
-        );
-        const left = step(
-            "receiver-aspect",
-            "Add a non-native Pantheon aspect to the receiver",
-            purchase(
-                "receiver",
-                "Buy Shaper Heat-attuned shield with block, crit reduction and max fire",
-                receiver,
-            ),
-            boat("add_pantheon_aspect"),
-        );
-        const right = step(
-            "donor-aspect",
-            "Add a non-native Pantheon aspect to the donor",
-            purchase(
-                "donor",
-                "Buy Shaper spell-block/recovery donor with non-native ES, mana and Dexterity",
-                donor,
-            ),
-            boat("add_pantheon_aspect"),
-        );
-        const target = query(
-            { kind: "base", field: "baseId", values: [receiver.baseId] },
-            ...[block, spellBlock, critical, maximum, recovery].map((id) => mod(id)),
-        );
-        const combine = craft(
-            "combine",
-            "Recombine onto the Heat-attuned base; rebuild consumed donors on misses",
-            [left.id, right.id],
-            { kind: "recombine", id: "recombine" },
-        );
-        keep(combine, target);
-        return { entry: combine.id, target };
     }
     throw new Error("Unknown SpicySushiPoE preset.");
 }

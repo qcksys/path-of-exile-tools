@@ -34,12 +34,6 @@ const targets = [
         transmuteId: "tailwind-base-make-transmute",
         baseId: "Metadata/Items/Armours/Boots/BootsAtlas1",
     },
-    {
-        preset: "suppression-chest",
-        nodeId: "suppression-base",
-        transmuteId: "suppression-transmute",
-        baseId: "Metadata/Items/Armours/BodyArmours/BodyDex16",
-    },
 ] as const;
 const partitions = [
     { id: "buy-scour", crafted: false, enchanted: false },
@@ -62,7 +56,7 @@ function fixture(target: (typeof targets)[number], id: string = partitions[3].id
     return { graph, node, purchase };
 }
 
-it.each(craftingPresets)("keeps $id unchanged apart from the two r13 source lists", ({ id }) => {
+it.each(craftingPresets)("keeps $id unchanged apart from the r13 boots source list", ({ id }) => {
     const old = projectFromPreset(engine, prior, id);
     const graph = projectFromPreset(engine, ruleset, id);
     for (const target of targets.filter((entry) => entry.preset === id)) {

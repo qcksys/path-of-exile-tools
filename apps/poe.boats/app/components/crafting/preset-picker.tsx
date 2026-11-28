@@ -17,20 +17,16 @@ import { type CraftingPresetId, craftingPresetIdSchema } from "~/schemas/craftin
 
 const presetBases: Record<CraftingPresetId, string> = {
     "life-block-shield": "Heat-attuned Tower Shield",
-    "es-block-shield": "Titanium Spirit Shield",
     "tailwind-boots": "Two-Toned Boots",
     "physical-bow": "Spine Bow",
     "elemental-bow": "Spine Bow",
-    "suppression-chest": "Necrotic Armour",
     "global-defence-chest": "Necrotic Armour",
     "rarity-helmet": "Hubris Circlet",
-    "energy-shield-chest": "Vaal Regalia",
     "strength-helical-ring": "Helical Ring",
     "sushi-rf-totem-shield": "Heat-attuned Tower Shield",
     "sushi-rf-helmet": "Royal Burgonet",
     "sushi-mercenary-chest": "Conquest Lamellar",
     "sushi-spectre-boots": "Leviathan Greaves",
-    "sushi-luminary-shield": "Heat-attuned Tower Shield",
 };
 
 export function CraftingPresetPicker({

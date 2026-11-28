@@ -9,6 +9,7 @@ import {
     projectFromPreset,
 } from "../app/lib/crafting-presets";
 import { craftingGraphSchema } from "../app/schemas/crafting-graph";
+import { craftingPresetIdSchema } from "../app/schemas/crafting-presets";
 import { catalog, engine } from "./crafting-fixtures";
 import { graphFixture, quote, runGraphTrial } from "./crafting-graph-fixtures";
 import { historyIndex } from "./crafting-history-fixtures";
@@ -18,6 +19,17 @@ const ruleset = historyIndex.revisions.find(
 )!;
 
 describe("common crafting project presets", () => {
+    it("offers only active presets for new projects", () => {
+        const ids = listCraftingPresets("poe1").map(({ id }) => id);
+        expect(ids.toSorted()).toEqual(craftingPresetIdSchema.options.toSorted());
+        for (const archived of [
+            "es-block-shield",
+            "suppression-chest",
+            "energy-shield-chest",
+            "sushi-luminary-shield",
+        ])
+            expect(craftingPresetIdSchema.safeParse(archived).success).toBe(false);
+    });
     for (const preset of craftingPresets) {
         const iterations =
             preset.id === "tailwind-boots" ? 1 : preset.id === "strength-helical-ring" ? 2 : 8;
@@ -119,39 +131,13 @@ describe("common crafting project presets", () => {
             projectFromPreset(engine, { ...ruleset, game: "poe2" }, "physical-bow"),
         ).toThrow("unavailable");
     });
-    it("labels prepared energy-shield chest purchases with their NNN essence modifier", () => {
-        const graph = projectFromPreset(engine, ruleset, "energy-shield-chest");
-        const purchases = graph.nodes.flatMap((node) =>
-            node.kind === "acquire"
-                ? node.alternatives.flatMap((alternative) =>
-                      alternative.kind === "purchase" && !alternative.sourcePreparation
-                          ? [{ node, alternative }]
-                          : [],
-                  )
-                : [],
-        );
-        expect(purchases).toHaveLength(5);
-        for (const { node, alternative } of purchases)
-            expect(alternative.name).toBe(
-                alternative.id === "buy-magic" ? `${node.name} (Magic)` : node.name,
-            );
-        const prepared = purchases.filter(({ alternative }) => alternative.item.mods.length === 2);
-        expect(prepared).toHaveLength(2);
-        for (const { alternative } of prepared) {
-            expect(alternative.name).toContain(" + NNN ");
-        }
-    });
-    it("defaults only the nine recombination presets to explicit zero-cost self-service", () => {
+    it("defaults only the five recombination presets to explicit zero-cost self-service", () => {
         const affected = [
             "life-block-shield",
-            "es-block-shield",
             "physical-bow",
             "elemental-bow",
-            "suppression-chest",
             "global-defence-chest",
             "rarity-helmet",
-            "energy-shield-chest",
-            "sushi-luminary-shield",
         ];
         for (const preset of craftingPresets) {
             const graph = projectFromPreset(engine, ruleset, preset.id);
