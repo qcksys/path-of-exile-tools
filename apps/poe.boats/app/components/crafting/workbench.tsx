@@ -151,6 +151,7 @@ export function CraftingWorkbench({
     const [selectedSave, setSelectedSave] = useState("");
     const [autoSave, setAutoSave] = useState(true);
     const itemSection = useRef<HTMLDivElement>(null);
+    const revealSections = useRef(false);
     const modifierSection = useRef<HTMLDivElement>(null);
     const requirementSection = useRef<HTMLDivElement>(null);
     const calculationSection = useRef<HTMLElement>(null);
@@ -542,8 +543,8 @@ export function CraftingWorkbench({
                             id="crafting-base"
                             label="Item base"
                             options={baseOptions}
-                            onSelect={(baseId) =>
-                                safely(() =>
+                            onSelect={(baseId) => {
+                                safely(() => {
                                     restore({
                                         ...initialProject(engine),
                                         item: editCraftingStartingItem(engine, {
@@ -551,9 +552,10 @@ export function CraftingWorkbench({
                                             baseId,
                                             level: 86,
                                         }),
-                                    }),
-                                )
-                            }
+                                    });
+                                    revealSections.current = true;
+                                });
+                            }}
                         />
                     </section>
                 )}
@@ -621,6 +623,13 @@ export function CraftingWorkbench({
                         >
                             <nav
                                 aria-label="Workbench sections"
+                                ref={(nav) => {
+                                    if (nav && revealSections.current) {
+                                        revealSections.current = false;
+                                        if (nav.getClientRects().length)
+                                            nav.scrollIntoView({ block: "nearest" });
+                                    }
+                                }}
                                 className="sticky top-14 z-20 -mx-1 flex flex-wrap gap-1 rounded-lg border border-border bg-background p-1 lg:hidden"
                             >
                                 {[

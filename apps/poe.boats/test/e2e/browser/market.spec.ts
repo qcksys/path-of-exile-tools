@@ -221,9 +221,13 @@ test("arbitrage keeps recipe returns visible and switches between calculators", 
     await expect(buffer).toBeHidden();
 
     const row = results.getByRole("row").filter({ has: recipe });
-    await recipe.focus();
+    const output = row.getByRole("link", { name: "1 × Portal Scroll", exact: true });
+    await output.focus();
+    await page.keyboard.press("Shift+Tab");
+    await expect(recipe).toBeFocused();
     await expect(page.getByRole("tooltip")).toContainText("Identifies an item");
-    await row.getByRole("link", { name: "1 × Portal Scroll", exact: true }).focus();
+    await page.keyboard.press("Tab");
+    await expect(output).toBeFocused();
     await expect(page.getByRole("tooltip")).toContainText("portal");
     await page.keyboard.press("Escape");
     const details = row.getByRole("button", { name: /Details for/ });

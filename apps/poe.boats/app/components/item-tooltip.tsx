@@ -58,7 +58,7 @@ export type TooltipItem = {
 };
 
 type ItemCardProps = { item: TooltipItem; game: Game };
-type TooltipPayload = ItemCardProps & { descriptionId: string };
+type TooltipPayload = ItemCardProps & { descriptionId: string; anchor: () => HTMLElement | null };
 const ItemTooltipContext = createContext<Tooltip.Handle<TooltipPayload> | null>(null);
 
 export function SuppressItemTooltips({ children }: { children: ReactNode }) {
@@ -246,6 +246,10 @@ export function ItemTooltip({
     const inline = children.type === "span" || children.type === "div";
     const preview = openOnClick || inline;
     const trigger = useRef<HTMLElement | null>(null);
+    const anchor = useCallback(
+        () => trigger.current?.closest<HTMLElement>('[role="listbox"]') ?? trigger.current,
+        [],
+    );
     useEffect(() => {
         const node = trigger.current;
         if (!highlighted || !handle || !node) return;
@@ -305,7 +309,7 @@ export function ItemTooltip({
                 handle={handle}
                 ref={attach}
                 data-item-trigger=""
-                payload={{ item, game: selectedGame, descriptionId }}
+                payload={{ item, game: selectedGame, descriptionId, anchor }}
                 aria-describedby={descriptionId}
                 render={children}
                 tabIndex={inline ? 0 : undefined}
@@ -351,10 +355,15 @@ export function ItemTooltipProvider({ children }: { children: ReactNode }) {
                 {({ payload }) => (
                     <Tooltip.Portal>
                         <Tooltip.Positioner
-                            side="top"
+                            anchor={payload?.anchor}
+                            side={
+                                payload?.anchor()?.getAttribute("role") === "listbox"
+                                    ? "right"
+                                    : "top"
+                            }
                             align="start"
                             sideOffset={6}
-                            className="z-[70]"
+                            className="market-item-positioner z-[70]"
                         >
                             {payload && (
                                 <ItemTooltipContext.Provider value={null}>

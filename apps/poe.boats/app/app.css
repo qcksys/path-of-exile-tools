@@ -70,6 +70,10 @@ body {
     border-color: var(--item-rarity);
     background: color-mix(in srgb, var(--item-rarity) 10%, #090909);
 }
+/* Keep an open picker's options clickable when its item preview overlaps the list. */
+body:has([role="listbox"]) .market-item-positioner {
+    pointer-events: none;
+}
 .market-item-tooltip {
     width: max-content;
     max-width: min(24rem, var(--available-width), calc(100vw - 1rem));
