@@ -1,6 +1,8 @@
 import { createContext, type ReactNode, useContext, useState } from "react";
+import { Link } from "react-router";
 import { CurrencyLabel } from "~/components/currency-label";
 import { ItemArt } from "~/components/item-art";
+import { ItemTooltip } from "~/components/item-tooltip";
 import { Button } from "~/components/ui/button";
 import { useItemPresentations } from "~/hooks/use-item-presentations";
 import { findItemPresentation } from "~/lib/item-presentation";
@@ -162,6 +164,7 @@ export function ExchangeItemName({
     iconOnly = false,
     className,
     artClassName,
+    to,
 }: {
     itemId: string;
     name: string;
@@ -169,13 +172,33 @@ export function ExchangeItemName({
     iconOnly?: boolean;
     className?: string;
     artClassName?: string;
+    to?: string;
 }) {
     const art = findItemPresentation(useItemPresentations(game), itemId, name)?.art;
-    return (
-        <span className={cn("inline-flex items-center gap-2 align-middle", className)}>
+    const content = (
+        <>
             <ItemArt src={art ?? ""} name={name} className={artClassName} decorative />
             <span className={iconOnly ? "sr-only" : undefined}>{name}</span>
-        </span>
+        </>
+    );
+    const style = cn("inline-flex items-center gap-2 align-middle", className);
+    return (
+        <ItemTooltip openOnClick={!to} item={{ itemId, name }} game={game}>
+            {to ? (
+                <Link to={to} className={style}>
+                    {content}
+                </Link>
+            ) : (
+                <Button
+                    variant="ghost"
+                    className={cn("h-auto p-0 text-[length:inherit] font-[inherit]", style)}
+                    title=""
+                    aria-label={`Inspect ${name}`}
+                >
+                    {content}
+                </Button>
+            )}
+        </ItemTooltip>
     );
 }
 

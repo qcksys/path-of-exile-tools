@@ -119,6 +119,9 @@ test("a three-combine elemental bow plan carries failed intermediate crafts forw
         .getByRole("textbox", { name: "Step 2 name", exact: true })
         .fill("Fire and lightning");
     await select(page, "Step 2 input A", "Item 3");
+    await expect(page.getByRole("combobox", { name: "Step 2 input A", exact: true })).toContainText(
+        "Item 3",
+    );
     await select(page, "Step 2 input B", "Item 4");
     await page.getByRole("button", { name: "Add step", exact: true }).click();
     await page.getByRole("textbox", { name: "Step 3 name", exact: true }).fill("Triple elemental");

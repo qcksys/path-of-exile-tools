@@ -2,6 +2,114 @@ import { expect, test } from "@playwright/test";
 import { GAME_TOOLS } from "../../../app/data/game-tools";
 import { selectValue } from "./control-helpers";
 
+test("market item cards show game text on hover and focus while links still open item history", async ({
+    page,
+}, testInfo) => {
+    await page.goto("/1/market/currency?league=Exchange+One");
+    const scroll = page.getByRole("link", { name: "Scroll of Wisdom", exact: true });
+    await scroll.locator("[data-item-art]").hover();
+    const card = page.getByRole("tooltip");
+    await expect(card).toContainText("Identifies an item");
+    await expect(card).toHaveAttribute("data-rarity", "currency");
+    expect(await scroll.getAttribute("aria-describedby")).toBe(await card.getAttribute("id"));
+    await page.keyboard.press("Escape");
+    await expect(card).toBeHidden();
+    await page.mouse.move(0, 0);
+    await scroll.focus();
+    await expect(card).toContainText("Maximum stack size");
+    await scroll.press("Enter");
+    await expect(
+        page.getByRole("heading", { name: "Scroll of Wisdom", exact: true }),
+    ).toBeVisible();
+
+    await page.goto("/1/market/accessories?league=Allflame&q=Headhunter");
+    const belt = page.getByRole("link", { name: "Headhunter", exact: true }).first();
+    await belt.hover();
+    await expect(card).toHaveAttribute("data-rarity", "unique");
+    await expect(card).toContainText("Leather Belt");
+    for (const line of [
+        "+(25-40) to maximum Life",
+        "+(40-55) to Strength",
+        "+(40-55) to Dexterity",
+        "+(50-60) to maximum Life",
+        "(20-30)% increased Damage with Hits against Rare monsters",
+        "When you Kill a Rare monster, you gain its Modifiers for 60 seconds",
+    ])
+        await expect(card).toContainText(line);
+    await expect(card).toContainText("Lavianga");
+    await card.screenshot({ path: testInfo.outputPath("unique-item-tooltip.png") });
+    await page.mouse.move(0, 0);
+    await expect(card).toBeHidden();
+});
+
+test("PoE 2 market item cards show the PoE 2 effect on a narrow screen", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/2/market/currency?league=Exchange+Two");
+    const chaos = page.getByRole("link", { name: "Chaos Orb", exact: true });
+    await chaos.focus();
+    const card = page.getByRole("tooltip");
+    await expect(card).toContainText("Removes a random modifier and augments a Rare item");
+    await expect(card).toBeInViewport({ ratio: 1 });
+    await chaos.press("Escape");
+    await expect(card).toBeHidden();
+});
+
+test("shows divination card rewards and lets users inspect the asking currency", async ({
+    page,
+}, testInfo) => {
+    await page.goto("/1/market/cards?league=Exchange+One");
+    const doctor = page.getByRole("link", { name: "The Doctor", exact: true });
+    await doctor.hover();
+    const card = page.getByRole("tooltip");
+    await expect(card).toHaveAttribute("data-rarity", "card");
+    await expect(card).toContainText("Set of 8");
+    await expect(card).toContainText("Reward");
+    await expect(card).toContainText("Headhunter");
+    await expect(card).toContainText("Klopek the Cannibal");
+    await card.screenshot({ path: testInfo.outputPath("divination-card.png") });
+    const currency = page
+        .getByRole("row")
+        .filter({ has: doctor })
+        .locator('[data-currency="chaos"]')
+        .first();
+    await currency.focus();
+    await expect(card).toHaveAttribute("data-rarity", "currency");
+    await expect(card).toContainText("Reforges a rare item");
+});
+
+test("finds a PoE 2 unique through market search and shows its own roll ranges", async ({
+    page,
+}, testInfo) => {
+    await page.goto("/2/market/currency?league=Exchange+Two");
+    const search = page.getByRole("searchbox", { name: "Search items" });
+    await search.fill("headhunter");
+    const catalog = page.getByRole("region", { name: "Unique item catalog" });
+    await catalog.getByRole("button", { name: "Headhunter Heavy Belt" }).focus();
+    const card = page.getByRole("tooltip");
+    await expect(card).toHaveAttribute("data-rarity", "unique");
+    for (const line of [
+        "(20-30)% increased Stun Threshold",
+        "Has (1-3) Charm Slot",
+        "+(40-60) to maximum Life",
+        "+(20-40) to Strength",
+        "+(20-40) to Dexterity",
+        "its Modifiers for 60 seconds",
+        "Lavianga",
+    ])
+        await expect(card).toContainText(line);
+    await expect(card).not.toContainText("increased Damage with Hits against Rare monsters");
+    await card.screenshot({ path: testInfo.outputPath("poe2-headhunter.png") });
+    await page.keyboard.press("Escape");
+    await expect(card).toBeHidden();
+    await search.fill("briarpatch");
+    await catalog.getByRole("button", { name: "Briarpatch Laced Boots" }).hover();
+    await expect(card).toContainText("Physical Thorns damage");
+    await expect(card).not.toContainText("Casting a Spell");
+    await search.fill("tabula rasa");
+    await catalog.getByRole("button", { name: "Tabula Rasa Garment" }).focus();
+    await expect(card).toContainText("6 Jewel Sockets");
+});
+
 test("offers the season market alongside the other PoE 1 tools", async ({ page }) => {
     await page.goto("/1");
     const tools = page.getByRole("navigation", { name: "Path of Exile 1 tools" });
@@ -113,6 +221,15 @@ test("arbitrage keeps recipe returns visible and switches between calculators", 
     await expect(buffer).toBeHidden();
 
     const row = results.getByRole("row").filter({ has: recipe });
+    const output = row.getByRole("link", { name: "1 × Portal Scroll", exact: true });
+    await output.focus();
+    await page.keyboard.press("Shift+Tab");
+    await expect(recipe).toBeFocused();
+    await expect(page.getByRole("tooltip")).toContainText("Identifies an item");
+    await page.keyboard.press("Tab");
+    await expect(output).toBeFocused();
+    await expect(page.getByRole("tooltip")).toContainText("portal");
+    await page.keyboard.press("Escape");
     const details = row.getByRole("button", { name: /Details for/ });
     const trade = row.getByRole("link", { name: "Buy Scroll of Wisdom" });
     for (const width of [390, 768]) {

@@ -1,5 +1,4 @@
 import { useMemo } from "react";
-import { Link } from "react-router";
 import { CurrencyLabel } from "~/components/currency-label";
 import { DataTable, dataTableColumns } from "~/components/data-table";
 import { LocalTime } from "~/components/local-time";
@@ -37,17 +36,13 @@ function exchangeColumns(
             sortDescFirst: false,
             meta: { filter: "text" },
             cell: ({ row: { original: row } }) => (
-                <Link
+                <ExchangeItemName
                     to={itemLink(row.itemId)}
-                    className="font-medium text-primary hover:underline"
-                >
-                    <ExchangeItemName
-                        itemId={row.itemId}
-                        name={row.name}
-                        game={game}
-                        className="gap-3"
-                    />
-                </Link>
+                    itemId={row.itemId}
+                    name={row.name}
+                    game={game}
+                    className="gap-3 font-medium text-primary hover:underline"
+                />
             ),
         }),
         column.accessor((row) => row.price ?? undefined, {

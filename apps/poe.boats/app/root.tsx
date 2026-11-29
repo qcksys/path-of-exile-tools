@@ -9,14 +9,17 @@ import {
     ScrollRestoration,
     type ShouldRevalidateFunctionArgs,
     useLoaderData,
+    useLocation,
     useNavigation,
 } from "react-router";
 import { Theme } from "remix-themes";
 import type { Route } from "./+types/root";
 import "./app.css";
+import { ItemTooltipProvider } from "~/components/item-tooltip";
 import { RouteError } from "~/components/route-error";
 import { Toaster } from "~/components/ui/sonner";
 import { localeContext } from "~/context";
+import { ItemGameContext } from "~/context/item-game";
 import { ThemeProvider, useThemePreference } from "~/context/theme-context";
 import { createI18nInstance, DEFAULT_LOCALE, useLocale } from "~/i18n";
 import { recoverBrowseNavigation } from "~/lib/browse-navigation";
@@ -118,6 +121,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
 export default function App() {
     const navigation = useNavigation();
+    const { pathname } = useLocation();
     return (
         <>
             {navigation.state !== "idle" && (
@@ -130,7 +134,11 @@ export default function App() {
                     </span>
                 </div>
             )}
-            <Outlet />
+            <ItemGameContext.Provider value={pathname.startsWith("/2/") ? "poe2" : "poe1"}>
+                <ItemTooltipProvider>
+                    <Outlet />
+                </ItemTooltipProvider>
+            </ItemGameContext.Provider>
         </>
     );
 }

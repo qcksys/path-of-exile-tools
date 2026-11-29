@@ -2,6 +2,7 @@ import { Check, ChevronDown, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import { CurrencyLabel } from "~/components/currency-label";
 import { MapDeviceUnlocks } from "~/components/idol-planner/map-device-unlocks";
+import { ItemTooltip } from "~/components/item-tooltip";
 import { Button } from "~/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card";
 import {
@@ -120,68 +121,65 @@ function ScarabSlot({
             <Popover open={open} onOpenChange={setOpen}>
                 <TooltipProvider>
                     <div className="group relative">
-                        <Tooltip>
-                            <TooltipTrigger
+                        <ItemTooltip
+                            game="poe1"
+                            item={
+                                scarab
+                                    ? {
+                                          name: scarab.name.en,
+                                          displayName: getScarabName(scarab, locale),
+                                          frameType: 5,
+                                          details: (
+                                              <>
+                                                  <p>{getScarabEffect(scarab, locale)}</p>
+                                                  <p>
+                                                      {t("mapDevice.limitLabel")} {scarab.limit}
+                                                      {formattedSlotPrice && (
+                                                          <>
+                                                              {" "}
+                                                              · {formattedSlotPrice}{" "}
+                                                              <CurrencyLabel
+                                                                  currency="chaos"
+                                                                  iconOnly
+                                                              />
+                                                          </>
+                                                      )}
+                                                  </p>
+                                              </>
+                                          ),
+                                      }
+                                    : null
+                            }
+                        >
+                            <PopoverTrigger
                                 render={
-                                    <PopoverTrigger
-                                        render={
-                                            <Button
-                                                variant="ghost"
-                                                type="button"
-                                                className={cn(
-                                                    "relative flex h-16 w-16 items-center justify-center rounded-lg border-2 transition-all hover:border-primary",
-                                                    scarab
-                                                        ? "border-primary/50 bg-card"
-                                                        : "border-muted-foreground/30 border-dashed bg-muted/20",
-                                                )}
-                                            />
-                                        }
+                                    <Button
+                                        variant="ghost"
+                                        type="button"
+                                        className={cn(
+                                            "relative flex h-16 w-16 items-center justify-center rounded-lg border-2 transition-all hover:border-primary",
+                                            scarab
+                                                ? "border-primary/50 bg-card"
+                                                : "border-muted-foreground/30 border-dashed bg-muted/20",
+                                        )}
                                     />
                                 }
                             >
-                                {scarab ? (
-                                    scarab.image ? (
-                                        <img
-                                            src={scarab.image}
-                                            alt={getScarabName(scarab, locale)}
-                                            className="h-12 w-12 object-contain"
-                                        />
-                                    ) : (
-                                        <div className="flex h-12 w-12 items-center justify-center text-muted-foreground text-xs">
-                                            {getScarabName(scarab, locale).slice(0, 2)}
-                                        </div>
-                                    )
+                                {scarab?.image ? (
+                                    <img
+                                        src={scarab.image}
+                                        alt={getScarabName(scarab, locale)}
+                                        className="h-12 w-12 object-contain"
+                                    />
                                 ) : (
                                     <span className="text-muted-foreground text-xs">
-                                        {slotIndex + 1}
+                                        {scarab
+                                            ? getScarabName(scarab, locale).slice(0, 2)
+                                            : slotIndex + 1}
                                     </span>
                                 )}
-                            </TooltipTrigger>
-                            {scarab && (
-                                <TooltipContent
-                                    side="top"
-                                    className="max-w-xs border border-border bg-card text-card-foreground"
-                                >
-                                    <div className="space-y-1">
-                                        <div className="flex items-center gap-2 font-semibold">
-                                            <span>{getScarabName(scarab, locale)}</span>
-                                            {formattedSlotPrice && (
-                                                <span className="text-yellow-600 dark:text-yellow-400">
-                                                    {formattedSlotPrice}
-                                                    <CurrencyLabel currency="chaos" iconOnly />
-                                                </span>
-                                            )}
-                                        </div>
-                                        <div className="text-muted-foreground text-sm">
-                                            {getScarabEffect(scarab, locale)}
-                                        </div>
-                                        <div className="text-muted-foreground text-xs">
-                                            {t("mapDevice.limitLabel")} {scarab.limit}
-                                        </div>
-                                    </div>
-                                </TooltipContent>
-                            )}
-                        </Tooltip>
+                            </PopoverTrigger>
+                        </ItemTooltip>
                         {scarab && (
                             <Tooltip>
                                 <TooltipTrigger
@@ -241,56 +239,68 @@ function ScarabSlot({
                                         const scarabName = getScarabName(s, locale);
                                         const scarabEffect = getScarabEffect(s, locale);
                                         return (
-                                            <CommandItem
+                                            <ItemTooltip
                                                 key={s.id}
-                                                value={`${scarabName} ${scarabEffect} ${s.category}`}
-                                                onSelect={() => {
-                                                    onSelect(isCurrentSlot ? null : s.id);
-                                                    setOpen(false);
+                                                game="poe1"
+                                                item={{
+                                                    name: s.name.en,
+                                                    displayName: scarabName,
+                                                    frameType: 5,
+                                                    details: <p>{scarabEffect}</p>,
                                                 }}
                                             >
-                                                <Check
-                                                    className={cn(
-                                                        "mr-2 h-4 w-4 shrink-0",
-                                                        isCurrentSlot ? "opacity-100" : "opacity-0",
-                                                    )}
-                                                />
-                                                {s.image ? (
-                                                    <img
-                                                        src={s.image}
-                                                        alt=""
-                                                        className="mr-2 h-6 w-6 object-contain"
+                                                <CommandItem
+                                                    value={`${scarabName} ${scarabEffect} ${s.category}`}
+                                                    onSelect={() => {
+                                                        onSelect(isCurrentSlot ? null : s.id);
+                                                        setOpen(false);
+                                                    }}
+                                                >
+                                                    <Check
+                                                        className={cn(
+                                                            "mr-2 h-4 w-4 shrink-0",
+                                                            isCurrentSlot
+                                                                ? "opacity-100"
+                                                                : "opacity-0",
+                                                        )}
                                                     />
-                                                ) : (
-                                                    <div className="mr-2 flex h-6 w-6 items-center justify-center bg-muted text-muted-foreground text-xs">
-                                                        ?
-                                                    </div>
-                                                )}
-                                                <div className="flex min-w-0 flex-1 flex-col">
-                                                    <div className="flex items-center gap-2">
-                                                        <span className="text-sm">
-                                                            {scarabName}
+                                                    {s.image ? (
+                                                        <img
+                                                            src={s.image}
+                                                            alt=""
+                                                            className="mr-2 h-6 w-6 object-contain"
+                                                        />
+                                                    ) : (
+                                                        <div className="mr-2 flex h-6 w-6 items-center justify-center bg-muted text-muted-foreground text-xs">
+                                                            ?
+                                                        </div>
+                                                    )}
+                                                    <div className="flex min-w-0 flex-1 flex-col">
+                                                        <div className="flex items-center gap-2">
+                                                            <span className="text-sm">
+                                                                {scarabName}
+                                                            </span>
+                                                            {formattedPrice && (
+                                                                <span className="text-xs text-yellow-600 dark:text-yellow-400">
+                                                                    {formattedPrice}
+                                                                    <CurrencyLabel
+                                                                        currency="chaos"
+                                                                        iconOnly
+                                                                    />
+                                                                </span>
+                                                            )}
+                                                            {s.limit > 1 && (
+                                                                <span className="text-muted-foreground text-xs">
+                                                                    ({usage}/{s.limit})
+                                                                </span>
+                                                            )}
+                                                        </div>
+                                                        <span className="line-clamp-1 text-muted-foreground text-xs">
+                                                            {scarabEffect}
                                                         </span>
-                                                        {formattedPrice && (
-                                                            <span className="text-xs text-yellow-600 dark:text-yellow-400">
-                                                                {formattedPrice}
-                                                                <CurrencyLabel
-                                                                    currency="chaos"
-                                                                    iconOnly
-                                                                />
-                                                            </span>
-                                                        )}
-                                                        {s.limit > 1 && (
-                                                            <span className="text-muted-foreground text-xs">
-                                                                ({usage}/{s.limit})
-                                                            </span>
-                                                        )}
                                                     </div>
-                                                    <span className="line-clamp-1 text-muted-foreground text-xs">
-                                                        {scarabEffect}
-                                                    </span>
-                                                </div>
-                                            </CommandItem>
+                                                </CommandItem>
+                                            </ItemTooltip>
                                         );
                                     })}
                                 </CommandGroup>

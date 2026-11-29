@@ -1,10 +1,12 @@
 import { useCallback } from "react";
 import { redirect } from "react-router";
+import { ItemTooltip } from "~/components/item-tooltip";
 import { LocalTime } from "~/components/local-time";
 import { ExchangeDisplayPicker } from "~/components/market-exchange";
 import { MarketExchangeTable } from "~/components/market-exchange-table";
 import { MarketListForm } from "~/components/market-form";
 import { RouteError } from "~/components/route-error";
+import { Button } from "~/components/ui/button";
 import { dbContext } from "~/context";
 import { getPoe2MarketExchange } from "~/db/queries/market.queries";
 import { usePendingSearchParams } from "~/hooks/use-pending-search-params";
@@ -39,6 +41,39 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
     return <RouteError error={error} />;
 }
 
+function UniqueSearchResults({ matches }: { matches: { name: string; base: string }[] }) {
+    if (!matches.length) return null;
+    return (
+        <section
+            aria-label="Unique item catalog"
+            className="rounded-xl border border-border bg-card p-4"
+        >
+            <h2 className="text-xl font-semibold">Unique item catalog</h2>
+            <ul className="mt-2 grid max-h-72 gap-1 overflow-y-auto sm:grid-cols-2">
+                {matches.map(({ name, base }) => (
+                    <li key={`${name}/${base}`}>
+                        <ItemTooltip
+                            openOnClick
+                            game="poe2"
+                            item={{ name, baseType: base, frameType: 3 }}
+                        >
+                            <Button
+                                variant="ghost"
+                                className="h-auto max-w-full flex-wrap justify-start gap-x-2 px-2 py-1.5 text-left whitespace-normal"
+                            >
+                                {name}
+                                {base && (
+                                    <span className="text-xs text-muted-foreground">{base}</span>
+                                )}
+                            </Button>
+                        </ItemTooltip>
+                    </li>
+                ))}
+            </ul>
+        </section>
+    );
+}
+
 export default function Poe2MarketIndex({ loaderData }: Pick<Route.ComponentProps, "loaderData">) {
     const { filters, seasons, season, rows, unit, priceRates } = loaderData;
     const pending = usePendingSearchParams();
@@ -56,8 +91,9 @@ export default function Poe2MarketIndex({ loaderData }: Pick<Route.ComponentProp
                 seasons={seasons}
                 game="poe2"
                 q={pending?.get("q") ?? filters.q}
-                placeholder="Item name…"
+                placeholder="Search exchange items or unique equipment…"
             />
+            <UniqueSearchResults matches={loaderData.uniqueItems} />
             <section
                 aria-label={category?.label ?? "All items"}
                 className="overflow-hidden rounded-xl border border-border bg-card"

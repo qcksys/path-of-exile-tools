@@ -1,8 +1,20 @@
 import exchangeCategoriesPoe2 from "~/data/exchange-categories-poe2.json";
 import type { MarketExchangeCategory, Poe2ExchangeCategory } from "~/lib/market-categories";
 import { marketCategory } from "~/lib/market-categories.server";
+import { uniqueNameKey } from "~/lib/market-unique-modifiers";
 import poe1 from "../../public/game-data/market-exchange-items-poe1.json";
 import poe2 from "../../public/game-data/market-exchange-items-poe2.json";
+import { index as poe2Uniques } from "../../public/game-data/market-unique-mods-poe2.json";
+
+export function searchPoe2Uniques(query: string) {
+    const term = uniqueNameKey(query);
+    return term
+        ? poe2Uniques.filter(
+              ({ name, base }) =>
+                  uniqueNameKey(name).includes(term) || uniqueNameKey(base).includes(term),
+          )
+        : [];
+}
 
 const names: Record<"poe1" | "poe2", Record<string, string>> = { poe1, poe2 };
 const poe2Categories: Record<string, Poe2ExchangeCategory> = exchangeCategoriesPoe2.items as Record<

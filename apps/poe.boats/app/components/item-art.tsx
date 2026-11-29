@@ -1,5 +1,6 @@
 import { ImageOffIcon } from "lucide-react";
 import { useCallback, useState } from "react";
+import { ItemTooltip } from "~/components/item-tooltip";
 import { useItemPresentations } from "~/hooks/use-item-presentations";
 import { findItemPresentation } from "~/lib/item-presentation";
 import { cn } from "~/lib/utils";
@@ -33,7 +34,7 @@ export function ItemArt({
     const detectSprite = useCallback((image: HTMLImageElement | null) => {
         if (image && isFlaskSprite(image)) setSprite(image.getAttribute("src")!);
     }, []);
-    return (
+    const art = (
         <span
             aria-hidden={decorative || undefined}
             data-item-art={name}
@@ -76,6 +77,7 @@ export function ItemArt({
             )}
         </span>
     );
+    return decorative ? art : <ItemTooltip item={{ name }}>{art}</ItemTooltip>;
 }
 
 export function CatalogItemArt({
@@ -91,12 +93,20 @@ export function CatalogItemArt({
 }) {
     const item = findItemPresentation(useItemPresentations(game), id, name);
     return (
-        <ItemArt
-            src={item?.art ?? ""}
-            name={name ?? item?.name ?? "Item"}
-            className={cn("size-7", className)}
-            decorative
-        />
+        <ItemTooltip
+            game={game}
+            artLabel={name ?? item?.name ?? "Item"}
+            item={{ itemId: id, name: name ?? item?.name ?? null }}
+        >
+            <span className="inline-flex shrink-0">
+                <ItemArt
+                    src={item?.art ?? ""}
+                    name={name ?? item?.name ?? "Item"}
+                    className={cn("size-7", className)}
+                    decorative
+                />
+            </span>
+        </ItemTooltip>
     );
 }
 
@@ -105,16 +115,26 @@ export function ItemName({
     name,
     game,
     artName,
+    label,
 }: {
     id?: string;
     name: string;
     game?: "poe1" | "poe2";
     artName?: string;
+    label?: string;
 }) {
+    const art = findItemPresentation(useItemPresentations(game), id, artName ?? name);
     return (
-        <span className="inline-flex min-w-0 items-center gap-2 align-middle">
-            <CatalogItemArt id={id} name={artName ?? name} game={game} />
-            <span className="min-w-0 whitespace-normal break-words">{name}</span>
-        </span>
+        <ItemTooltip game={game} item={{ itemId: id, name }}>
+            <span className="inline-flex min-w-0 items-center gap-2 align-middle">
+                <ItemArt
+                    src={art?.art ?? ""}
+                    name={artName ?? name}
+                    className="size-7"
+                    decorative
+                />
+                <span className="min-w-0 whitespace-normal break-words">{label ?? name}</span>
+            </span>
+        </ItemTooltip>
     );
 }

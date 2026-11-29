@@ -113,7 +113,7 @@ function DraggableIdolCard({
             onClick={handleClick}
             onKeyDown={handleKeyDown}
         >
-            <IdolCard idol={item.idol} showTooltip={false} />
+            <IdolCard idol={item.idol} />
             <div className="absolute top-1 right-1 flex gap-1">
                 <Tooltip>
                     <TooltipTrigger

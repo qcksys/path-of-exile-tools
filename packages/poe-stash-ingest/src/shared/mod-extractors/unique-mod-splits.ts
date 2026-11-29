@@ -102,7 +102,7 @@ export const UNIQUE_MOD_SPLITS: Record<string, Split> = {
     "Thread of Hope": capture(/Only affects Passives in (.+ Ring)/),
     Tombfist: abyssalSockets,
     "Volkuur's Guidance": capture(/Your (Fire|Cold|Lightning) Damage can Poison/),
-    Voices: capture(/Adds (\d+) Small Passive Skills? which grant nothing/, count("passive")),
+    Voices: capture(/Adds (\d+) Small Passive Skills? which grants? nothing/, count("passive")),
     "Yriel's Fostering": capture(
         /Projectiles from Attacks (?:inflict )?(Bleeding|Poison|Maim) on Hit/,
     ),

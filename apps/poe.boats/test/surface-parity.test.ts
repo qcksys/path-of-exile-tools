@@ -3099,6 +3099,7 @@ it("reads the PoE 2 exchange market alike over HTTP and MCP", async () => {
         unit: "exalted" as const,
         divine: 400,
         priceRates: { exalted: 1, divine: 1 / 400 },
+        uniqueItems: [{ name: "Eyes of the Runefather", base: "Venerable Defender" }],
         rows: [
             {
                 ...exchange,

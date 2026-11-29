@@ -9,6 +9,7 @@ import { exportCraftingItemText } from "~/lib/crafting-item-text";
 import type { CraftingGraph } from "~/schemas/crafting-graph";
 import type { CraftingGraphResult } from "~/schemas/crafting-graph-result";
 import type { CraftingRuleset } from "~/schemas/crafting-rulesets";
+import { CraftingItemTooltip } from "./crafting-item-tooltip";
 import { graphControl } from "./graph-query-editor";
 import { ItemCard } from "./item-card";
 import { SendItemToProject } from "./send-to-project";
@@ -65,7 +66,11 @@ export function GraphSamples({
                         // biome-ignore lint/suspicious/noArrayIndexKey: A trial's ordinal is its identity; this fixed prefix is never reordered.
                         <FormSelectItem key={index} value={index}>
                             {entry.item && (
-                                <CatalogItemArt id={entry.item.baseId} game={graph.game} />
+                                <CraftingItemTooltip engine={engine} item={entry.item}>
+                                    <span>
+                                        <CatalogItemArt id={entry.item.baseId} game={graph.game} />
+                                    </span>
+                                </CraftingItemTooltip>
                             )}
                             Trial {index + 1} ·{" "}
                             {graph.outcomes.find((outcome) => outcome.id === entry.outcomeId)

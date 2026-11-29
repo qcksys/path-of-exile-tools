@@ -55,6 +55,7 @@ function exchangeFixture(filters: Poe2MarketFilters) {
         divine: 400,
         priceRates: { exalted: 1, chaos: 4, annul: 1 / 20, divine: 1 / 400 },
         rows: filters.category === "runes" ? [runeRow] : [],
+        uniqueItems: [],
     };
 }
 

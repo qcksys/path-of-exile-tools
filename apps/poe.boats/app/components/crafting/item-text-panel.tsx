@@ -1,6 +1,5 @@
 import { useId, useState } from "react";
 import { CopyButton } from "~/components/copy-button";
-import { CatalogItemArt } from "~/components/item-art";
 import { Button } from "~/components/ui/button";
 import { FormSelect, FormSelectItem } from "~/components/ui/form-select";
 import { Label } from "~/components/ui/label";
@@ -12,6 +11,7 @@ import {
     importCraftingItemText,
 } from "~/lib/crafting-item-text";
 import type { CraftingItem } from "~/schemas/crafting";
+import { CraftingItemName } from "./crafting-item-tooltip";
 import { ItemCard } from "./item-card";
 import { controlClass } from "./method-picker";
 
@@ -139,11 +139,8 @@ export function ItemTextPanel({
                                 >
                                     {matches.map(({ item }, index) => (
                                         <FormSelectItem key={JSON.stringify(item)} value={index}>
-                                            <CatalogItemArt
-                                                id={item.baseId}
-                                                game={engine.catalog.game}
-                                            />
-                                            {index + 1}. {engine.base(item).name} ·{" "}
+                                            {index + 1}.{" "}
+                                            <CraftingItemName engine={engine} item={item} /> ·{" "}
                                             {item.baseId.split("/").at(-1)} ·{" "}
                                             {item.mods
                                                 .map(

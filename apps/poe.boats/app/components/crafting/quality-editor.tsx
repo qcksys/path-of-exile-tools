@@ -1,5 +1,6 @@
 import { CatalogPicker } from "~/components/recombinator/catalog-item-editor";
 import { Button } from "~/components/ui/button";
+import { Label } from "~/components/ui/label";
 import { availableEnchantments } from "~/lib/crafting-enchantments";
 import type { CraftingEngine } from "~/lib/crafting-engine";
 import { heistEnchantments, heistSources } from "~/lib/crafting-heist";
@@ -248,4 +249,3 @@ import { ItemName } from "~/components/item-art";
 import { Field, FieldGroup, FieldLabel } from "~/components/ui/field";
 import { FormSelect, FormSelectItem } from "~/components/ui/form-select";
 import { Input } from "~/components/ui/input";
-import { Label } from "~/components/ui/label";

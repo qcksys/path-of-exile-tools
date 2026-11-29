@@ -47,6 +47,35 @@ async function openWorkbench(page: Page, project: CraftingProject, mode: string)
     ).toBeVisible();
 }
 
+for (const game of ["poe1", "poe2"] as const) {
+    test(`${game} crafting inspects the current item and currency picker before applying a craft`, async ({
+        page,
+    }) => {
+        await openWorkbench(page, workbenchProject(game), "calculate");
+        const card = page.getByRole("tooltip");
+        const header = page
+            .getByRole("region", { name: "Current item", exact: true })
+            .getByRole("heading")
+            .first();
+        await header.hover();
+        await expect(card).toHaveAttribute("data-rarity", "normal");
+        await expect(card).toContainText("Item level 86");
+        const input = page.getByRole("combobox", { name: "Crafting method", exact: true }).first();
+        await input.fill("Orb of Transmutation");
+        await input.press("ArrowDown");
+        const option = page.getByRole("option", { name: "Orb of Transmutation", exact: true });
+        await option.hover();
+        await expect(card).toHaveAttribute("data-rarity", "currency");
+        await expect(card).toContainText("Orb of Transmutation");
+        await option.click();
+        await expect(input).toHaveValue("Orb of Transmutation");
+        await page.getByRole("button", { name: "Apply craft", exact: true }).click();
+        await header.hover();
+        await expect(card).toHaveAttribute("data-rarity", "magic");
+        await expect(card).toContainText("Item level 86");
+    });
+}
+
 test("partitioned fossil workers agree with HTTP and hand the chosen recipe to a graph", async ({
     page,
     request,

@@ -112,6 +112,7 @@ export function ManualRecipeCalculator({
                         <RecipeItems
                             recipe={{ ...recipe, game: "1" }}
                             artName={recipeArtwork[recipe.id]}
+                            conditions={recipe.conditions}
                         />
                     </p>
                     <p className="text-sm text-muted-foreground">{recipe.conditions}</p>

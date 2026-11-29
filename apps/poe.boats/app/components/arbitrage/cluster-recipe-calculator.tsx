@@ -2,6 +2,7 @@ import { Form, useNavigation } from "react-router";
 import { VolumeQueryFields } from "~/components/arbitrage/volume-query-fields";
 import { CurrencyLabel } from "~/components/currency-label";
 import { CatalogItemArt } from "~/components/item-art";
+import { ItemText, ItemTooltip } from "~/components/item-tooltip";
 import { LocalTime } from "~/components/local-time";
 import { Alert, AlertDescription, AlertTitle } from "~/components/ui/alert";
 import { Badge } from "~/components/ui/badge";
@@ -194,7 +195,10 @@ export function ClusterRecipeCalculator({
                                                 <CatalogItemArt name={size.baseType} game="poe1" />
                                                 <div className="flex flex-col">
                                                     <span className="font-medium">
-                                                        {size.baseType}
+                                                        <ItemText
+                                                            name={size.baseType}
+                                                            game="poe1"
+                                                        />
                                                     </span>
                                                     <span className="text-xs text-muted-foreground">
                                                         {size.pricedCount} of {size.outcomeCount}{" "}
@@ -254,7 +258,8 @@ export function ClusterRecipeCalculator({
                         {result.sizes.map((size) => (
                             <details key={size.baseType} className="text-sm">
                                 <summary className="cursor-pointer">
-                                    {size.baseType} outcomes ({size.outcomeCount})
+                                    <ItemText name={size.baseType} game="poe1" /> outcomes (
+                                    {size.outcomeCount})
                                 </summary>
                                 <Table aria-label={`${size.baseType} outcomes`}>
                                     <TableHeader>
@@ -270,7 +275,15 @@ export function ClusterRecipeCalculator({
                                         {size.outcomes.map((outcome) => (
                                             <TableRow key={outcome.id}>
                                                 <TableCell className="whitespace-normal">
-                                                    {outcome.label}
+                                                    <ItemTooltip
+                                                        game="poe1"
+                                                        item={{
+                                                            name: size.baseType,
+                                                            signatureValue: outcome.label,
+                                                        }}
+                                                    >
+                                                        <span>{outcome.label}</span>
+                                                    </ItemTooltip>
                                                 </TableCell>
                                                 <TableCell>{outcome.passives}</TableCell>
                                                 <TableCell>

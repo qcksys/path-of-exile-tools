@@ -1,12 +1,15 @@
 import { Copy, ExternalLink, X } from "lucide-react";
+import type { ReactElement } from "react";
+import { ItemTooltip } from "~/components/item-tooltip";
 import { Button } from "~/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "~/components/ui/tooltip";
 import { IDOL_BASES, type IdolBaseKey } from "~/data/idol-bases";
+import { getUniqueIdolById } from "~/data/unique-idols";
 import { useLocale, useTranslations } from "~/i18n";
 import type { SupportedLocale } from "~/i18n/types";
 import { highlightNumbers } from "~/lib/highlight-numbers";
-import { getModWeight, resolveModText } from "~/lib/mod-text-resolver";
+import { getModValueRange, getModWeight, resolveModText } from "~/lib/mod-text-resolver";
 import { generateTradeUrlForMod } from "~/lib/trade-search";
 import { cn } from "~/lib/utils";
 import type { IdolInstance, IdolModifier } from "~/schemas/idol";
@@ -16,7 +19,6 @@ interface IdolCardProps {
     className?: string;
     compact?: boolean;
     onClick?: () => void;
-    showTooltip?: boolean;
 }
 
 function getRarityColor(rarity: IdolInstance["rarity"]): string {
@@ -73,6 +75,7 @@ function ModifierLine({
 }) {
     const displayText = resolveModText(mod, locale);
     const weight = getModWeight(mod.modId, mod.tier);
+    const range = showTradeButton && getModValueRange(mod.modId, mod.tier);
 
     const handleTradeSearch = (e: React.MouseEvent) => {
         e.stopPropagation();
@@ -84,6 +87,12 @@ function ModifierLine({
         <div className="group/mod flex items-start gap-1 text-sm">
             <span className={cn("flex-1", getModTypeColor(mod.type))}>
                 {highlightNumbers(displayText)}
+                {range && range.min !== range.max && (
+                    <span className="text-xs text-muted-foreground">
+                        {" "}
+                        ({range.min}–{range.max})
+                    </span>
+                )}
             </span>
             {weight !== undefined && (
                 <span className="shrink-0 text-muted-foreground text-xs tabular-nums">
@@ -156,19 +165,43 @@ function IdolCardContent({
     );
 }
 
-export function IdolCard({
-    idol,
-    className,
-    compact = false,
-    onClick,
-    showTooltip = true,
-}: IdolCardProps) {
+export function IdolTooltip({ idol, children }: { idol: IdolInstance; children: ReactElement }) {
+    const locale = useLocale();
+    const base = IDOL_BASES[idol.baseType];
+    const uniqueMod = idol.prefixes.find((mod) => mod.type === "unique");
+    const unique =
+        uniqueMod &&
+        getUniqueIdolById(uniqueMod.modId.replace(/^unique_/, "").replace(/_\d+$/, ""));
+    return (
+        <ItemTooltip
+            game="poe1"
+            item={{
+                name: unique?.name.en ?? idol.name ?? base.name,
+                displayName: unique?.name[locale] || idol.name,
+                frameType: { normal: 0, magic: 1, rare: 2, unique: 3 }[idol.rarity],
+                baseType: base.name,
+                flavour: unique?.flavourText?.[locale] || unique?.flavourText?.en,
+                details: (
+                    <>
+                        <p>Item level {idol.itemLevel}</p>
+                        <IdolCardContent idol={idol} showTradeButtons />
+                    </>
+                ),
+            }}
+        >
+            {children}
+        </ItemTooltip>
+    );
+}
+
+export function IdolCard({ idol, className, compact = false, onClick }: IdolCardProps) {
     const rarityColor = getRarityColor(idol.rarity);
     const rarityBg = getRarityBg(idol.rarity);
     const base = IDOL_BASES[idol.baseType as IdolBaseKey];
 
     const cardElement = (
         <Card
+            tabIndex={0}
             className={cn(
                 "cursor-pointer border-2 transition-all hover:scale-102",
                 rarityColor,
@@ -186,23 +219,7 @@ export function IdolCard({
         </Card>
     );
 
-    if (!showTooltip || !compact) {
-        return cardElement;
-    }
-
-    return (
-        <TooltipProvider>
-            <Tooltip>
-                <TooltipTrigger render={cardElement} />
-                <TooltipContent
-                    side="right"
-                    className="max-w-xs border border-border bg-card text-card-foreground"
-                >
-                    <IdolCardContent idol={idol} compact={false} showTradeButtons />
-                </TooltipContent>
-            </Tooltip>
-        </TooltipProvider>
-    );
+    return <IdolTooltip idol={idol}>{cardElement}</IdolTooltip>;
 }
 
 interface IdolCardMiniProps {
@@ -250,40 +267,28 @@ export function IdolCardMini({
     return (
         <TooltipProvider>
             <div className="group/mini relative" style={style}>
-                <Tooltip>
-                    <TooltipTrigger
-                        render={
-                            <Button
-                                variant="ghost"
-                                type="button"
-                                draggable={draggable}
-                                onDragStart={onDragStart}
-                                onDragEnd={onDragEnd}
-                                className={cn(
-                                    "flex h-full w-full items-center justify-center overflow-hidden rounded border-2 transition-all hover:scale-102",
-                                    draggable
-                                        ? "cursor-grab active:cursor-grabbing"
-                                        : "cursor-pointer",
-                                    rarityColor,
-                                    isHovered && "scale-105",
-                                )}
-                                onClick={onClick}
-                            />
-                        }
+                <IdolTooltip idol={idol}>
+                    <Button
+                        variant="ghost"
+                        type="button"
+                        draggable={draggable}
+                        onDragStart={onDragStart}
+                        onDragEnd={onDragEnd}
+                        className={cn(
+                            "flex h-full w-full items-center justify-center overflow-hidden rounded border-2 transition-all hover:scale-102",
+                            draggable ? "cursor-grab active:cursor-grabbing" : "cursor-pointer",
+                            rarityColor,
+                            isHovered && "scale-105",
+                        )}
+                        onClick={onClick}
                     >
                         <img
                             src={imageSrc}
                             alt={base.name}
                             className="absolute inset-0 h-full w-full object-cover"
                         />
-                    </TooltipTrigger>
-                    <TooltipContent
-                        side="right"
-                        className="max-w-xs border border-border bg-card text-card-foreground"
-                    >
-                        <IdolCardContent idol={idol} compact={false} showTradeButtons />
-                    </TooltipContent>
-                </Tooltip>
+                    </Button>
+                </IdolTooltip>
                 {(onCopy || onRemove) && (
                     <div
                         className={cn(

@@ -5,6 +5,7 @@ import { BossKillTime, BossRotaTracker, useBossPace } from "~/components/boss-ro
 import { CurrencyLabel } from "~/components/currency-label";
 import { DataTable, dataTableColumns } from "~/components/data-table";
 import { CatalogItemArt, ItemArt } from "~/components/item-art";
+import { ItemText, ItemTooltip } from "~/components/item-tooltip";
 import { RouteError } from "~/components/route-error";
 import { Button } from "~/components/ui/button";
 import { FormSelect, FormSelectItem } from "~/components/ui/form-select";
@@ -178,30 +179,40 @@ function ItemTable({
                     meta: { filter: "text" },
                     cell: ({ row: { original: item } }) =>
                         item.market ? (
-                            <Link
-                                to={item.market.href}
-                                className="inline-flex items-center gap-2 font-medium text-primary hover:underline"
-                                title={
-                                    item.market.exact ? "Open this market" : "Browse item variants"
-                                }
+                            <ItemTooltip
+                                game="poe1"
+                                item={{
+                                    name: item.market.artName || item.name,
+                                    itemId: item.market.itemId,
+                                    signatureKind: item.quote?.foulbornState
+                                        ? "foulborn"
+                                        : undefined,
+                                    identified: item.quote?.foulbornState !== "unidentified",
+                                    corrupted: item.quote?.invitationState === "corrupted",
+                                }}
                             >
-                                {item.market.iconAsset ? (
-                                    <ItemArt
-                                        src={marketItemArtUrl(item.market.iconAsset)}
-                                        name={item.name}
-                                        className="size-7"
-                                        decorative
-                                    />
-                                ) : (
-                                    <CatalogItemArt
-                                        id={item.market.itemId}
-                                        name={item.market.artName}
-                                    />
-                                )}
-                                <span className="whitespace-normal">{item.name}</span>
-                            </Link>
+                                <Link
+                                    to={item.market.href}
+                                    className="inline-flex items-center gap-2 font-medium text-primary hover:underline"
+                                >
+                                    {item.market.iconAsset ? (
+                                        <ItemArt
+                                            src={marketItemArtUrl(item.market.iconAsset)}
+                                            name={item.name}
+                                            className="size-7"
+                                            decorative
+                                        />
+                                    ) : (
+                                        <CatalogItemArt
+                                            id={item.market.itemId}
+                                            name={item.market.artName}
+                                        />
+                                    )}
+                                    <span className="whitespace-normal">{item.name}</span>
+                                </Link>
+                            </ItemTooltip>
                         ) : (
-                            item.name
+                            <ItemText name={item.name} game="poe1" />
                         ),
                 }),
                 itemColumn.accessor("quantityPerKill", {

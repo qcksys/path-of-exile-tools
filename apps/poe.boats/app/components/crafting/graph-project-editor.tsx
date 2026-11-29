@@ -6,6 +6,7 @@ import { Button } from "~/components/ui/button";
 import { FormSelect, FormSelectItem } from "~/components/ui/form-select";
 import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
+import { ItemGameContext } from "~/context/item-game";
 import { graphCalculationKey, useGraphPreview } from "~/hooks/use-graph-preview";
 import { discoverCraftingCosts, discoverGraphCraftingCosts } from "~/lib/crafting-cost-inputs";
 import { CraftingEngine } from "~/lib/crafting-engine";
@@ -311,7 +312,7 @@ export function GraphProjectEditor({
             if (!controller.signal.aborted) setAdopting(undefined);
         }
     }
-    return (
+    const editor = (
         <div className="space-y-5">
             <div className="flex flex-wrap items-end justify-between gap-3">
                 <Label className="block min-w-64 flex-1 text-xs text-muted-foreground">
@@ -736,4 +737,5 @@ export function GraphProjectEditor({
             )}
         </div>
     );
+    return <ItemGameContext.Provider value={graph.game}>{editor}</ItemGameContext.Provider>;
 }

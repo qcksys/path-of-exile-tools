@@ -7,6 +7,7 @@ import { GRID_HEIGHT, GRID_WIDTH } from "~/lib/grid-utils";
 import { canPlaceInSet } from "~/operations/planner";
 import type { IdolPlacement } from "~/schemas/idol-set";
 import type { InventoryIdol } from "~/schemas/inventory";
+import { IdolTooltip } from "./idol-card";
 
 export function PlacementControls({
     inventory,
@@ -72,7 +73,11 @@ export function PlacementControls({
                     <FormSelectItem value="">Choose an idol…</FormSelectItem>
                     {inventory.map((entry) => (
                         <FormSelectItem key={entry.id} value={entry.id}>
-                            {entry.idol.name || IDOL_BASES[entry.idol.baseType].name}
+                            <IdolTooltip idol={entry.idol}>
+                                <span>
+                                    {entry.idol.name || IDOL_BASES[entry.idol.baseType].name}
+                                </span>
+                            </IdolTooltip>
                             {placements.some((placement) => placement.inventoryIdolId === entry.id)
                                 ? " · placed"
                                 : ""}

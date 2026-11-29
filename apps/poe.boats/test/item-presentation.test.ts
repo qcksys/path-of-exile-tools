@@ -4,8 +4,11 @@ import {
     findItemPresentation,
     type ItemPresentation,
     itemArtUrl,
+    itemDisplayText,
     itemSubtitle,
     marketItemArtUrl,
+    marketItemFrame,
+    marketSkillDescription,
 } from "../app/lib/item-presentation";
 
 const base: ItemPresentation = {
@@ -18,6 +21,44 @@ const base: ItemPresentation = {
 };
 
 describe("item presentation", () => {
+    it("uses the captured frame and recognizes exchange items without a frame", () => {
+        expect(Array.from({ length: 14 }, (_, i) => marketItemFrame(i, "", false, false))).toEqual([
+            "normal",
+            "magic",
+            "rare",
+            "unique",
+            "gem",
+            "currency",
+            "card",
+            "quest",
+            "prophecy",
+            "foil",
+            "foil",
+            "necropolis",
+            "gold",
+            "breach-skill",
+        ]);
+        expect(marketItemFrame(undefined, "DivinationCard", false, false)).toBe("card");
+        expect(marketItemFrame(undefined, "Stackable Currency", false, false)).toBe("currency");
+        expect(marketItemFrame(undefined, "Active Skill Gem", false, true)).toBe("gem");
+        expect(marketItemFrame(undefined, "Boots", true, true)).toBe("unique");
+    });
+    it("shows both skills of a transfigured Vaal gem using its exact market name", () => {
+        const skills = { "Vaal Arc": "Vaal effect", "Arc of Surging": "Transfigured effect" };
+        expect(marketSkillDescription(skills, "Arc of Surging")).toBe("Transfigured effect");
+        expect(marketSkillDescription(skills, "Vaal Arc (Arc of Surging)")).toBe(
+            "Vaal Arc: Vaal effect\n\nArc of Surging: Transfigured effect",
+        );
+        expect(marketSkillDescription(skills, "Vaal Arc (Unknown skill)")).toBeUndefined();
+    });
+    it("renders nested card rewards, keyword links and variable rolls as plain game text", () => {
+        expect(
+            itemDisplayText("<size:31>{<uniqueitem>{Headhunter}\r\n<corrupted>{Corrupted}}"),
+        ).toBe("Headhunter\nCorrupted");
+        expect(itemDisplayText("Adds a [ItemRarity|Rare] item after {0} kills")).toBe(
+            "Adds a Rare item after # kills",
+        );
+    });
     it("resolves canonical and prefixed IDs before exact case-insensitive names", () => {
         const items = {
             plate: base,

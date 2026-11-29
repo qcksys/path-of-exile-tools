@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CurrencyLabel } from "~/components/currency-label";
-import { CatalogItemArt, ItemName } from "~/components/item-art";
+import { ItemName } from "~/components/item-art";
 import { Button } from "~/components/ui/button";
 import { Checkbox } from "~/components/ui/checkbox";
 import { FormSelect, FormSelectItem } from "~/components/ui/form-select";
@@ -256,8 +256,7 @@ export function FossilOptimizerPanel({
                                     )
                                 }
                             />
-                            <CatalogItemArt id={entry.id} game={engine.catalog.game} />
-                            {entry.name}
+                            <ItemName id={entry.id} game={engine.catalog.game} name={entry.name} />
                         </Label>
                     ))}
                 </fieldset>

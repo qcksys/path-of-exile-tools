@@ -80,7 +80,31 @@ await upsertStashCurrencyHourly(
     ),
 );
 const portal = "Metadata/Items/Currency/CurrencyPortal";
+const exalted = "Metadata/Items/Currency/CurrencyAddModToRare";
+const doctor = "Metadata/Items/DivinationCards/DivinationCardTheDoctor";
 await upsertStashCurrencyHourly(db as unknown as TDatabase, [
+    {
+        realm: "pc",
+        league: "Exchange One",
+        marketId: `${doctor}|${chaos}`,
+        hour: latestHour,
+        volumeTraded: { [doctor]: 2, [chaos]: 100 },
+        lowestRatio: null,
+        highestRatio: null,
+        lowestStock: null,
+        highestStock: null,
+    },
+    {
+        realm: "poe2",
+        league: "Exchange Two",
+        marketId: `${chaos}|${exalted}`,
+        hour: latestHour,
+        volumeTraded: { [chaos]: 20, [exalted]: 40 },
+        lowestRatio: null,
+        highestRatio: null,
+        lowestStock: null,
+        highestStock: null,
+    },
     {
         realm: "pc",
         league: "Exchange One",

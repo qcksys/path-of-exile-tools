@@ -7,6 +7,7 @@ import { Label } from "~/components/ui/label";
 import { useItemPresentations } from "~/hooks/use-item-presentations";
 import type { CraftingEngine } from "~/lib/crafting-engine";
 import type { CraftingItem, CraftingProject } from "~/schemas/crafting";
+import { CraftingItemTooltip } from "./crafting-item-tooltip";
 import { controlClass } from "./method-picker";
 
 export function InventoryPanel({
@@ -190,11 +191,17 @@ export function InventoryPanel({
             <ul className="space-y-3">
                 {visible.map((entry) => (
                     <li key={entry.id} className="space-y-2 border-t border-border pt-3">
-                        <ItemArt
-                            src={presentations[entry.item.baseId]?.art ?? ""}
-                            name={engine.base(entry.item).name}
-                        />
-                        <p className="break-words text-sm font-medium">{entry.name}</p>
+                        <CraftingItemTooltip engine={engine} item={entry.item}>
+                            <span className="block">
+                                <ItemArt
+                                    src={presentations[entry.item.baseId]?.art ?? ""}
+                                    name={engine.base(entry.item).name}
+                                />
+                                <span className="block break-words text-sm font-medium">
+                                    {entry.name}
+                                </span>
+                            </span>
+                        </CraftingItemTooltip>
                         <p className="text-xs text-muted-foreground">
                             {engine.base(entry.item).name} · {entry.item.rarity} ·{" "}
                             {entry.item.mods.length} modifiers · ilvl {entry.item.level}

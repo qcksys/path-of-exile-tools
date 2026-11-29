@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { ItemArt } from "~/components/item-art";
+import { ItemTooltip } from "~/components/item-tooltip";
 import { ModifierFlags } from "~/components/recombinator/modifier-icons";
 import {
     Combobox,
@@ -55,6 +56,7 @@ export function CatalogPicker({
 }) {
     const [query, setQuery] = useState<string | null>(null);
     const [open, setOpen] = useState(false);
+    const [highlighted, setHighlighted] = useState<string>();
     const items = useItemPresentations(game);
     const presented = useMemo(
         () =>
@@ -95,30 +97,38 @@ export function CatalogPicker({
     );
     const groups = Map.groupBy(visible, (option) => option.item?.itemClass ?? "");
     const renderOption = (option: Option) => (
-        <ComboboxItem
+        <ItemTooltip
             key={option.id}
-            value={option}
-            data-value={option.id}
-            aria-label={option.label}
-            className="items-center gap-3 py-2"
+            game={game}
+            highlighted={open && highlighted === option.id}
+            item={
+                option.item ? { itemId: option.itemId ?? option.id, name: option.item.name } : null
+            }
         >
-            {option.item && <ItemArt src={option.item.art} name={option.item.name} />}
-            <span className="min-w-0 whitespace-normal break-words">
-                <span className="block">{option.label}</span>
-                {option.item && (
-                    <>
-                        <span className="block text-xs text-muted-foreground">
-                            {itemSubtitle(option.item)}
-                        </span>
-                        {option.item.implicits.length > 0 && (
-                            <span className="mt-1 block whitespace-pre-line text-xs text-muted-foreground">
-                                {option.item.implicits.join("\n")}
+            <ComboboxItem
+                value={option}
+                data-value={option.id}
+                aria-label={option.label}
+                className="items-center gap-3 py-2"
+            >
+                {option.item && <ItemArt src={option.item.art} name={option.item.name} />}
+                <span className="min-w-0 whitespace-normal break-words">
+                    <span className="block">{option.label}</span>
+                    {option.item && (
+                        <>
+                            <span className="block text-xs text-muted-foreground">
+                                {itemSubtitle(option.item)}
                             </span>
-                        )}
-                    </>
-                )}
-            </span>
-        </ComboboxItem>
+                            {option.item.implicits.length > 0 && (
+                                <span className="mt-1 block whitespace-pre-line text-xs text-muted-foreground">
+                                    {option.item.implicits.join("\n")}
+                                </span>
+                            )}
+                        </>
+                    )}
+                </span>
+            </ComboboxItem>
+        </ItemTooltip>
     );
     return (
         <Field>
@@ -133,9 +143,15 @@ export function CatalogPicker({
                 itemToStringLabel={(option: Option) => option.label}
                 isItemEqualToValue={(a, b) => a.id === b.id}
                 open={open}
+                onItemHighlighted={(option, details) =>
+                    setHighlighted(details.reason === "keyboard" ? option?.id : undefined)
+                }
                 onOpenChange={(next) => {
                     setOpen(next);
-                    if (!next) setQuery(null);
+                    if (!next) {
+                        setQuery(null);
+                        setHighlighted(undefined);
+                    }
                 }}
                 onValueChange={(option) => {
                     if (option) onSelect(option.id);
@@ -152,11 +168,21 @@ export function CatalogPicker({
                 >
                     {selected?.item && (
                         <InputGroupAddon align="inline-start">
-                            <ItemArt
-                                src={selected.item.art}
-                                name={selected.item.name}
-                                className="size-7"
-                            />
+                            <ItemTooltip
+                                game={game}
+                                item={{
+                                    name: selected.item.name,
+                                    itemId: selected.itemId ?? selected.id,
+                                }}
+                            >
+                                <span className="inline-flex">
+                                    <ItemArt
+                                        src={selected.item.art}
+                                        name={selected.item.name}
+                                        className="size-7"
+                                    />
+                                </span>
+                            </ItemTooltip>
                         </InputGroupAddon>
                     )}
                 </ComboboxInput>

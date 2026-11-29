@@ -46,11 +46,18 @@ it("exports PoE 2 skill gem identities without adding equipment to the exchange 
         expect(names["Metadata/Items/Currency/CurrencyModValues"]).toBe("Divine Orb");
         expect(names["Metadata/Items/Armours/BodyArmours/FourBodyStr1"]).toBeUndefined();
         expect(names["Metadata/Items/Weapons/TwoHandWeapons/Bows/FourBow1"]).toBeUndefined();
-        const items: Record<string, { art: string }> = JSON.parse(
-            await readFile(join(directory, "items-poe2.json"), "utf8"),
-        );
+        const items: Record<string, { art: string; description?: string; directions?: string }> =
+            JSON.parse(await readFile(join(directory, "items-poe2.json"), "utf8"));
+        expect(items["Metadata/Items/Currency/CurrencyRerollRare"]).toMatchObject({
+            description:
+                "Removes a random modifier and augments a Rare item with a new random modifier",
+            directions: expect.stringContaining("left click a rare item"),
+        });
         expect(items["Metadata/Items/SoulCores/RuneFireLesser"]!.art).toMatch(
             /^https:\/\/web\.poecdn\.com\/gen\/image\/.+\/FireRuneTier1\.png$/,
+        );
+        expect(items["Metadata/Items/SoulCores/RuneFire"]?.description).toContain(
+            "Armour: +14% to Fire Resistance",
         );
         expect(items["Metadata/Items/Armours/BodyArmours/FourBodyStr1"]!.art).toMatch(
             /^https:\/\/cdn\.poe2db\.tw\/image\/Art\//,

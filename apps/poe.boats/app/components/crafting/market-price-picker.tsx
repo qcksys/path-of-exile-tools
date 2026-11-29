@@ -2,6 +2,7 @@ import type { ItemQuery, SourcePreparationProfile } from "@poe-tools/item-query"
 import { decodeCohortPriceReference } from "@poe-tools/market";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CurrencyLabel } from "~/components/currency-label";
+import { ItemTooltip } from "~/components/item-tooltip";
 import { LocalTime } from "~/components/local-time";
 import { Button } from "~/components/ui/button";
 import { Checkbox } from "~/components/ui/checkbox";
@@ -261,8 +262,22 @@ export function MarketPricePicker({
                             className="space-y-2 rounded bg-muted/30 p-3"
                         >
                             <p className="flex items-center gap-2 font-medium">
-                                <CatalogItemArt id={item.baseId} game={engine.catalog.game} />
-                                {candidate.definition.name}
+                                <ItemTooltip
+                                    game={engine.catalog.game}
+                                    item={{
+                                        name: engine.base(item).name,
+                                        itemId: item.baseId,
+                                        signatureValue: candidate.definition.name,
+                                    }}
+                                >
+                                    <span className="inline-flex items-center gap-2">
+                                        <CatalogItemArt
+                                            id={item.baseId}
+                                            game={engine.catalog.game}
+                                        />
+                                        {candidate.definition.name}
+                                    </span>
+                                </ItemTooltip>
                             </p>
                             <p>
                                 {quote ? (
@@ -345,8 +360,20 @@ export function MarketPricePicker({
                         aria-label="Equipment price history"
                     >
                         <p className="mb-2 flex items-center gap-2 font-medium">
-                            <CatalogItemArt id={item.baseId} game={engine.catalog.game} />
-                            {history.name} · latest 168 hourly observations (unaggregated)
+                            <ItemTooltip
+                                game={engine.catalog.game}
+                                item={{
+                                    name: engine.base(item).name,
+                                    itemId: item.baseId,
+                                    signatureValue: history.name,
+                                }}
+                            >
+                                <span className="inline-flex items-center gap-2">
+                                    <CatalogItemArt id={item.baseId} game={engine.catalog.game} />
+                                    {history.name}
+                                </span>
+                            </ItemTooltip>{" "}
+                            · latest 168 hourly observations (unaggregated)
                         </p>
                         <table className="w-full text-left">
                             <thead>

@@ -7,6 +7,7 @@ import {
     MultiMechanicFilter,
 } from "~/components/idol-planner/mod-search";
 import { WeightFilterAccordion } from "~/components/idol-planner/weight-filter-accordion";
+import { ItemTooltip } from "~/components/item-tooltip";
 import { Button } from "~/components/ui/button";
 import {
     Dialog,
@@ -166,11 +167,17 @@ const MODIFIER_ROW = memo(function modifierRow({
                         const base = IDOL_BASES[key];
                         if (!base) return null;
                         return (
-                            <span key={key} className="inline-flex items-center gap-0.5">
-                                {index > 0 && <span className="mr-0.5">,</span>}
-                                <img src={base.image} alt="" className="h-4 w-4 object-contain" />
-                                <span>{idol}</span>
-                            </span>
+                            <ItemTooltip key={key} item={{ name: base.name }} game="poe1">
+                                <span className="inline-flex items-center gap-0.5">
+                                    {index > 0 && <span className="mr-0.5">,</span>}
+                                    <img
+                                        src={base.image}
+                                        alt=""
+                                        className="h-4 w-4 object-contain"
+                                    />
+                                    <span>{idol}</span>
+                                </span>
+                            </ItemTooltip>
                         );
                     })}
                 </div>

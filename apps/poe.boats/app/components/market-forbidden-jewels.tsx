@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { Link } from "react-router";
 import { DataTable, type DataTableServerState, dataTableColumns } from "~/components/data-table";
+import { ItemTooltip, type TooltipItem } from "~/components/item-tooltip";
 import { MarketListingPrice, MarketListingPrices } from "~/components/market-listing-price";
 import { MarketRecentSales } from "~/components/market-recent-sales";
 import type { MarketPriceSummary } from "~/db/schema/stash.unique-hourly";
@@ -12,16 +13,16 @@ import { type MarketFilters, type MarketSortColumn, marketLink } from "~/schemas
 
 type Game = "poe1" | "poe2";
 
-type ForbiddenRow = NonNullable<Parameters<typeof marketLink>[1]> & {
-    name: string | null;
-    prices: Record<string, MarketPriceSummary> | null;
-    periodSales: number;
-    periodPending: number;
-    recentSales: { hourly: number[]; daily: number[] };
-    listingCount: number;
-    uniqueSellers: number;
-    hour: number;
-};
+type ForbiddenRow = NonNullable<Parameters<typeof marketLink>[1]> &
+    TooltipItem & {
+        prices: Record<string, MarketPriceSummary> | null;
+        periodSales: number;
+        periodPending: number;
+        recentSales: { hourly: number[]; daily: number[] };
+        listingCount: number;
+        uniqueSellers: number;
+        hour: number;
+    };
 
 type PairRow = { pair: ForbiddenJewelPair<ForbiddenRow>; value: number | undefined };
 
@@ -85,21 +86,23 @@ function JewelCell({
 }) {
     if (!row) return <span className="text-xs text-muted-foreground">Not listed</span>;
     return (
-        <Link to={marketLink(filters, row)} className="block rounded-md hover:bg-muted/60">
-            <MarketListingPrices
-                prices={row.prices}
-                game={game}
-                chaosRates={prices.chaosRates}
-                rates={prices.rates}
-            />
-            <div className="mt-2">
-                <MarketRecentSales sales={row.recentSales} />
-            </div>
-            <p className="mt-1 text-xs text-muted-foreground">
-                {number(row.periodSales)} in {filters.days} days · {number(row.periodPending)}{" "}
-                pending
-            </p>
-        </Link>
+        <ItemTooltip item={row} game={game}>
+            <Link to={marketLink(filters, row)} className="block rounded-md hover:bg-muted/60">
+                <MarketListingPrices
+                    prices={row.prices}
+                    game={game}
+                    chaosRates={prices.chaosRates}
+                    rates={prices.rates}
+                />
+                <div className="mt-2">
+                    <MarketRecentSales sales={row.recentSales} />
+                </div>
+                <p className="mt-1 text-xs text-muted-foreground">
+                    {number(row.periodSales)} in {filters.days} days · {number(row.periodPending)}{" "}
+                    pending
+                </p>
+            </Link>
+        </ItemTooltip>
     );
 }
 

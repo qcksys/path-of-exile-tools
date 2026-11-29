@@ -1,3 +1,4 @@
+import { ItemName } from "~/components/item-art";
 import { CatalogPicker } from "~/components/recombinator/catalog-item-editor";
 import { Badge } from "~/components/ui/badge";
 import { Checkbox } from "~/components/ui/checkbox";
@@ -157,5 +158,3 @@ export function PreparationEditor({
         </FieldGroup>
     );
 }
-
-import { ItemName } from "~/components/item-art";

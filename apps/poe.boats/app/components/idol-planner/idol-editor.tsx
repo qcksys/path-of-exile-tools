@@ -8,6 +8,7 @@ import {
     MultiMechanicFilter,
 } from "~/components/idol-planner/mod-search";
 import { WeightFilterAccordion } from "~/components/idol-planner/weight-filter-accordion";
+import { ItemTooltip, type TooltipItem } from "~/components/item-tooltip";
 import { Button } from "~/components/ui/button";
 import {
     Command,
@@ -52,6 +53,21 @@ import { useLocale, useTranslations } from "~/i18n";
 import { highlightNumbers } from "~/lib/highlight-numbers";
 import { cn } from "~/lib/utils";
 import type { IdolInstance, IdolModifier } from "~/schemas/idol";
+
+function uniqueIdolTooltip(idol: UniqueIdol, locale: ReturnType<typeof useLocale>): TooltipItem {
+    return {
+        name: idol.name.en,
+        displayName: getUniqueIdolName(idol, locale),
+        frameType: 3,
+        baseType: `${idol.baseType} Idol`,
+        details: (
+            <p className="text-[var(--item-mod)]">
+                {idol.modifiers.map((mod) => getUniqueIdolModText(mod, locale)).join("\n")}
+            </p>
+        ),
+        flavour: idol.flavourText?.[locale] || idol.flavourText?.en,
+    };
+}
 
 interface IdolEditorProps {
     open: boolean;
@@ -465,14 +481,16 @@ export function IdolEditor({ open, onOpenChange, onSave, initialIdol }: IdolEdit
                                     <SelectContent>
                                         {IDOL_BASE_KEYS.map((key) => (
                                             <SelectItem key={key} value={key}>
-                                                <div className="flex items-center gap-2">
-                                                    <img
-                                                        src={IDOL_BASES[key].image}
-                                                        alt=""
-                                                        className="h-5 w-5 object-contain"
-                                                    />
-                                                    <span>{IDOL_BASES[key].name}</span>
-                                                </div>
+                                                <ItemTooltip item={{ name: IDOL_BASES[key].name }}>
+                                                    <span className="flex items-center gap-2">
+                                                        <img
+                                                            src={IDOL_BASES[key].image}
+                                                            alt=""
+                                                            className="h-5 w-5 object-contain"
+                                                        />
+                                                        <span>{IDOL_BASES[key].name}</span>
+                                                    </span>
+                                                </ItemTooltip>
                                             </SelectItem>
                                         ))}
                                         <SelectItem value="unique">
@@ -518,14 +536,29 @@ export function IdolEditor({ open, onOpenChange, onSave, initialIdol }: IdolEdit
                                                 <Button
                                                     variant="outline"
                                                     role="combobox"
+                                                    aria-label={t("editor.selectUniqueIdol")}
                                                     aria-expanded={uniqueIdolOpen}
                                                     className="w-full justify-between"
                                                 />
                                             }
                                         >
-                                            {selectedUniqueIdol
-                                                ? getUniqueIdolName(selectedUniqueIdol, locale)
-                                                : t("editor.selectUniqueIdol")}
+                                            {selectedUniqueIdol ? (
+                                                <ItemTooltip
+                                                    item={uniqueIdolTooltip(
+                                                        selectedUniqueIdol,
+                                                        locale,
+                                                    )}
+                                                >
+                                                    <span>
+                                                        {getUniqueIdolName(
+                                                            selectedUniqueIdol,
+                                                            locale,
+                                                        )}
+                                                    </span>
+                                                </ItemTooltip>
+                                            ) : (
+                                                t("editor.selectUniqueIdol")
+                                            )}
                                             <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
                                         </PopoverTrigger>
                                         <PopoverContent className="w-[500px] p-0">
@@ -561,53 +594,61 @@ export function IdolEditor({ open, onOpenChange, onSave, initialIdol }: IdolEdit
                                                             )
                                                             .join(" ");
                                                         return (
-                                                            <CommandItem
+                                                            <ItemTooltip
                                                                 key={idol.id}
-                                                                value={`${getUniqueIdolName(idol, locale)} ${idol.baseType}`}
-                                                                keywords={[modTexts]}
-                                                                onSelect={() => {
-                                                                    setSelectedUniqueIdol(idol);
-                                                                    setUniqueIdolOpen(false);
-                                                                }}
+                                                                game="poe1"
+                                                                item={uniqueIdolTooltip(
+                                                                    idol,
+                                                                    locale,
+                                                                )}
                                                             >
-                                                                <Check
-                                                                    className={`mr-2 h-4 w-4 ${selectedUniqueIdol?.id === idol.id ? "opacity-100" : "opacity-0"}`}
-                                                                />
-                                                                <div className="flex flex-col gap-1 py-1">
-                                                                    <div className="flex items-center gap-2">
-                                                                        <img
-                                                                            src={imageSrc}
-                                                                            alt=""
-                                                                            className="h-5 w-5 object-contain"
-                                                                        />
-                                                                        <span className="font-medium text-amber-500">
-                                                                            {getUniqueIdolName(
-                                                                                idol,
-                                                                                locale,
+                                                                <CommandItem
+                                                                    value={`${getUniqueIdolName(idol, locale)} ${idol.baseType}`}
+                                                                    keywords={[modTexts]}
+                                                                    onSelect={() => {
+                                                                        setSelectedUniqueIdol(idol);
+                                                                        setUniqueIdolOpen(false);
+                                                                    }}
+                                                                >
+                                                                    <Check
+                                                                        className={`mr-2 h-4 w-4 ${selectedUniqueIdol?.id === idol.id ? "opacity-100" : "opacity-0"}`}
+                                                                    />
+                                                                    <div className="flex flex-col gap-1 py-1">
+                                                                        <div className="flex items-center gap-2">
+                                                                            <img
+                                                                                src={imageSrc}
+                                                                                alt=""
+                                                                                className="h-5 w-5 object-contain"
+                                                                            />
+                                                                            <span className="font-medium text-amber-500">
+                                                                                {getUniqueIdolName(
+                                                                                    idol,
+                                                                                    locale,
+                                                                                )}
+                                                                            </span>
+                                                                            <span className="text-xs opacity-70">
+                                                                                ({idol.baseType})
+                                                                            </span>
+                                                                        </div>
+                                                                        <div className="ml-7 space-y-0.5">
+                                                                            {idol.modifiers.map(
+                                                                                (mod, i) => (
+                                                                                    <div
+                                                                                        // biome-ignore lint/suspicious/noArrayIndexKey: static modifier list order never changes
+                                                                                        key={i}
+                                                                                        className="text-xs opacity-70"
+                                                                                    >
+                                                                                        {getUniqueIdolModText(
+                                                                                            mod,
+                                                                                            locale,
+                                                                                        )}
+                                                                                    </div>
+                                                                                ),
                                                                             )}
-                                                                        </span>
-                                                                        <span className="text-xs opacity-70">
-                                                                            ({idol.baseType})
-                                                                        </span>
+                                                                        </div>
                                                                     </div>
-                                                                    <div className="ml-7 space-y-0.5">
-                                                                        {idol.modifiers.map(
-                                                                            (mod, i) => (
-                                                                                <div
-                                                                                    // biome-ignore lint/suspicious/noArrayIndexKey: static modifier list order never changes
-                                                                                    key={i}
-                                                                                    className="text-xs opacity-70"
-                                                                                >
-                                                                                    {getUniqueIdolModText(
-                                                                                        mod,
-                                                                                        locale,
-                                                                                    )}
-                                                                                </div>
-                                                                            ),
-                                                                        )}
-                                                                    </div>
-                                                                </div>
-                                                            </CommandItem>
+                                                                </CommandItem>
+                                                            </ItemTooltip>
                                                         );
                                                     })}
                                                 </CommandList>
@@ -619,7 +660,13 @@ export function IdolEditor({ open, onOpenChange, onSave, initialIdol }: IdolEdit
                                 {selectedUniqueIdol && (
                                     <div className="space-y-2 rounded-lg border border-amber-500/30 bg-amber-500/5 p-4">
                                         <h4 className="font-medium text-amber-500 text-sm">
-                                            {getUniqueIdolName(selectedUniqueIdol, locale)}
+                                            <ItemTooltip
+                                                item={uniqueIdolTooltip(selectedUniqueIdol, locale)}
+                                            >
+                                                <span>
+                                                    {getUniqueIdolName(selectedUniqueIdol, locale)}
+                                                </span>
+                                            </ItemTooltip>
                                         </h4>
                                         <div className="space-y-1">
                                             {selectedUniqueIdol.modifiers.map((mod, i) => (

@@ -29,10 +29,10 @@ export function GraspingOptions({
                     }
                 >
                     <FormSelectItem value="modern">
-                        <ItemName name="60 Breachlord rings" artName="Breach Ring" game="poe1" />
+                        <ItemName label="60 Breachlord rings" name="Breach Ring" game="poe1" />
                     </FormSelectItem>
                     <FormSelectItem value="legacy">
-                        <ItemName name="60 legacy Breach Rings" artName="Breach Ring" game="poe1" />
+                        <ItemName label="60 legacy Breach Rings" name="Breach Ring" game="poe1" />
                     </FormSelectItem>
                 </FormSelect>
             </Label>
@@ -41,11 +41,7 @@ export function GraspingOptions({
                     <div className="grid grid-cols-2 gap-2">
                         {breachlords.map((lord) => (
                             <Label key={lord} className="block space-y-1 text-xs">
-                                <ItemName
-                                    name={`${lord} rings`}
-                                    artName="Breach Ring"
-                                    game="poe1"
-                                />
+                                <ItemName label={`${lord} rings`} name="Breach Ring" game="poe1" />
                                 <Input
                                     className={controlClass}
                                     type="number"

@@ -16,7 +16,7 @@ import { gildedImplicitId } from "../app/lib/crafting-fossils";
 import { heistEnchantmentKind } from "../app/lib/crafting-heist";
 import { supportedStrongbox } from "../app/lib/crafting-strongboxes";
 import { cleanModText } from "../app/lib/crafting-text";
-import { itemArtUrl, itemPresentationsSchema } from "../app/lib/item-presentation";
+import { itemArtUrl, itemDisplayText, itemPresentationsSchema } from "../app/lib/item-presentation";
 import {
     MARKET_BASE_ATTRIBUTES,
     MARKET_BASE_CLASS_NAMES,
@@ -101,6 +101,13 @@ export async function exportCraftingCatalog(directory: string, output: string) {
                             itemArtUrl(base.visual_identity.dds_file, manifest.game),
                         dropLevel: base.drop_level,
                         requirements: base.requirements,
+                        description: base.properties.description
+                            ? itemDisplayText(base.properties.description)
+                            : undefined,
+                        directions: base.properties.directions
+                            ? itemDisplayText(base.properties.directions)
+                            : undefined,
+                        stackSize: base.properties.stack_size ?? undefined,
                         implicits: base.implicits.flatMap((mod) =>
                             mods[mod]?.text ? [cleanModText(mods[mod].text)] : [],
                         ),
@@ -138,10 +145,6 @@ export async function exportCraftingCatalog(directory: string, output: string) {
                     .map(([id, base]) => [id, base.name]),
             ),
         )}\n`,
-    );
-    await writeFile(
-        resolve(dirname(output), `items-${manifest.game}.json`),
-        `${JSON.stringify(presentations)}\n`,
     );
     // Unique equipment markets filter by their base's type and attributes, as crafting bases do.
     const classes = new Set<string>(MARKET_BASE_CLASS_NAMES);
@@ -190,6 +193,24 @@ export async function exportCraftingCatalog(directory: string, output: string) {
             item_classes: itemClassesSchema.parse(await verified("item_classes.json")),
             tags: tagsSchema.parse(await verified("tags.json")),
         },
+    );
+    for (const augment of crafting.augments) {
+        const item = presentations[augment.id];
+        if (!item) continue;
+        item.description = [
+            item.description || augment.description,
+            ...augment.rules.flatMap((rule) =>
+                rule.text ? [`${rule.display}: ${rule.text}`] : [],
+            ),
+            augment.extraDescription,
+        ]
+            .filter(Boolean)
+            .map((line) => itemDisplayText(line!))
+            .join("\n");
+    }
+    await writeFile(
+        resolve(dirname(output), `items-${manifest.game}.json`),
+        `${JSON.stringify(presentations)}\n`,
     );
     const selected: Record<string, CraftingBase> = {};
     const metadata = new Map<string, ReturnType<typeof itemMetadataSchema.parse>>();

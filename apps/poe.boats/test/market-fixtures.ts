@@ -55,6 +55,8 @@ export function marketFixture(
     const season = { league: filters.league, firstHour: row.hour, latestHour: row.hour };
     const variant = {
         name: row.name,
+        baseType: row.baseType,
+        frameType: row.frameType,
         identified: true,
         corrupted: false,
         signatureKind: "",
