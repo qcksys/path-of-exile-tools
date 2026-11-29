@@ -1,4 +1,5 @@
 import { CurrencyLabel } from "~/components/currency-label";
+import { ItemName } from "~/components/item-art";
 import {
     Table,
     TableBody,
@@ -150,5 +151,3 @@ export function ProcessRouteResults({
         </section>
     );
 }
-
-import { ItemName } from "~/components/item-art";

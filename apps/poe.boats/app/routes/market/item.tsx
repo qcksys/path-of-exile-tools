@@ -19,6 +19,7 @@ import { Link, type ShouldRevalidateFunctionArgs, useSearchParams } from "react-
 import { CurrencyLabel } from "~/components/currency-label";
 import { DataTable, dataTableColumns } from "~/components/data-table";
 import { ItemArt } from "~/components/item-art";
+import { ItemTooltip } from "~/components/item-tooltip";
 import { LocalTime, useTimeZone } from "~/components/local-time";
 import { MarketAxisToggles } from "~/components/market-axis-filters";
 import { MarketPriceTrends } from "~/components/market-exchange";
@@ -27,6 +28,7 @@ import { MarketHistory, MarketHistoryPrice } from "~/components/market-history";
 import { MarketListingPrice } from "~/components/market-listing-price";
 import { MarketModValues } from "~/components/market-mod-values";
 import { RouteError } from "~/components/route-error";
+import { Button } from "~/components/ui/button";
 import { dbContext } from "~/context";
 import { getMarketData } from "~/db/queries/market.queries";
 import { usePendingSearchParams } from "~/hooks/use-pending-search-params";
@@ -135,6 +137,7 @@ function VariantPrice({
 const variantColumn = dataTableColumns<VariantRow>();
 
 type VariantLinks = {
+    game: "poe1" | "poe2";
     label: (variant: VariantRow) => string;
     link: (variant: VariantRow) => string;
     isCurrent: (variant: VariantRow) => boolean;
@@ -144,7 +147,7 @@ type VariantLinks = {
 
 function VariantLink({
     variant,
-    links: { label, link, isCurrent, setExpanded },
+    links: { game, label, link, isCurrent, setExpanded },
     children,
 }: {
     variant: VariantRow;
@@ -152,21 +155,23 @@ function VariantLink({
     children: string;
 }) {
     return (
-        <Link
-            to={link(variant)}
-            onClick={(event) => {
-                if (
-                    !(event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) &&
-                    event.button === 0
-                )
-                    setExpanded(false);
-            }}
-            aria-label={label(variant)}
-            aria-current={isCurrent(variant) ? "page" : undefined}
-            className={`text-primary hover:underline ${isCurrent(variant) ? "font-semibold" : ""}`}
-        >
-            {children}
-        </Link>
+        <ItemTooltip game={game} item={variant}>
+            <Link
+                to={link(variant)}
+                onClick={(event) => {
+                    if (
+                        !(event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) &&
+                        event.button === 0
+                    )
+                        setExpanded(false);
+                }}
+                aria-label={label(variant)}
+                aria-current={isCurrent(variant) ? "page" : undefined}
+                className={`text-primary hover:underline ${isCurrent(variant) ? "font-semibold" : ""}`}
+            >
+                {children}
+            </Link>
+        </ItemTooltip>
     );
 }
 
@@ -660,27 +665,29 @@ export default function MarketItem({ loaderData }: Pick<Route.ComponentProps, "l
     const link = useCallback((variant: VariantRow) => marketLink(filters, variant), [filters]);
     const [expanded, setExpanded] = useState(false);
     const links = useMemo(
-        () => ({ label, link, isCurrent, expanded, setExpanded }),
-        [label, link, isCurrent, expanded],
+        (): VariantLinks => ({ game, label, link, isCurrent, expanded, setExpanded }),
+        [game, label, link, isCurrent, expanded],
     );
     const variantLink = (variant: VariantRow) => (
         <li key={link(variant)}>
-            <Link
-                to={link(variant)}
-                aria-current={isCurrent(variant) ? "page" : undefined}
-                className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 ${isCurrent(variant) ? "border-primary bg-primary/10 text-primary" : "border-border hover:bg-muted"}`}
-            >
-                {label(variant)}
-                <span className="text-xs text-muted-foreground">
-                    {variant.prices ? (
-                        <>
-                            <VariantPrice variant={variant} prices={prices} game={game} />
-                            {" · "}
-                        </>
-                    ) : null}
-                    {number(variant.periodSales)} sales
-                </span>
-            </Link>
+            <ItemTooltip game={game} item={variant}>
+                <Link
+                    to={link(variant)}
+                    aria-current={isCurrent(variant) ? "page" : undefined}
+                    className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 ${isCurrent(variant) ? "border-primary bg-primary/10 text-primary" : "border-border hover:bg-muted"}`}
+                >
+                    {label(variant)}
+                    <span className="text-xs text-muted-foreground">
+                        {variant.prices ? (
+                            <>
+                                <VariantPrice variant={variant} prices={prices} game={game} />
+                                {" · "}
+                            </>
+                        ) : null}
+                        {number(variant.periodSales)} sales
+                    </span>
+                </Link>
+            </ItemTooltip>
         </li>
     );
     const selectedLinks = filters.links === undefined ? null : Number(filters.links);
@@ -769,14 +776,21 @@ export default function MarketItem({ loaderData }: Pick<Route.ComponentProps, "l
                             >
                                 ← Back to markets
                             </Link>
-                            <h2 className="mt-2 flex items-center gap-3 text-2xl font-semibold">
-                                <ItemArt
-                                    src={marketItemArtUrl(selected.iconAsset, game)}
-                                    name={selected.name || selected.baseType}
-                                    className="size-16"
-                                    decorative
-                                />
-                                {selected.name || selected.itemKey}
+                            <h2 className="mt-2 text-2xl font-semibold">
+                                <ItemTooltip openOnClick item={selected} game={game}>
+                                    <Button
+                                        variant="ghost"
+                                        className="h-auto gap-3 p-0 text-2xl font-semibold"
+                                    >
+                                        <ItemArt
+                                            src={marketItemArtUrl(selected.iconAsset, game)}
+                                            name={selected.name || selected.baseType}
+                                            className="size-16"
+                                            decorative
+                                        />
+                                        {selected.name || selected.itemKey}
+                                    </Button>
+                                </ItemTooltip>
                             </h2>
                             <p className="text-sm text-muted-foreground">
                                 {/* A map's signature already says it is unidentified. */}

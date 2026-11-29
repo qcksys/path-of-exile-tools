@@ -59,7 +59,7 @@ import {
     marketExchangeUnitId,
     marketPriceCurrencyIds,
 } from "~/lib/market-exchange";
-import { marketExchangeItem } from "~/lib/market-exchange.server";
+import { marketExchangeItem, searchPoe2Uniques } from "~/lib/market-exchange.server";
 import { marketSettings } from "~/lib/market-kinds";
 import {
     MARKET_PRICE_DAYS,
@@ -984,6 +984,8 @@ async function marketVariants(
             marketId: market.id,
             itemKey: market.itemKey,
             name: market.name,
+            baseType: market.baseType,
+            frameType: market.frameType,
             identified: market.identified,
             corrupted: market.corrupted,
             signatureKind: market.signatureKind,
@@ -1011,6 +1013,8 @@ async function marketVariants(
             .select({
                 itemKey: period.itemKey,
                 name: period.name,
+                baseType: period.baseType,
+                frameType: period.frameType,
                 identified: period.identified,
                 corrupted: period.corrupted,
                 signatureKind: period.signatureKind,
@@ -1688,6 +1692,7 @@ export function getPoe2MarketExchange(db: TDatabase, input: Poe2MarketFilters) {
             divine: rows.find((row) => row.itemId === DIVINE)?.price ?? null,
             priceRates: marketExchangePriceRates(rows, realm),
             rows: matches,
+            uniqueItems: searchPoe2Uniques(filters.q),
         };
     });
 }

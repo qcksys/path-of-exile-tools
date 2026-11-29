@@ -1,5 +1,6 @@
 import { PinIcon, PinOffIcon, XIcon } from "lucide-react";
 import { type ReactNode, useContext, useRef, useState } from "react";
+import { SuppressItemTooltips } from "~/components/item-tooltip";
 import { Button } from "~/components/ui/button";
 import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from "~/components/ui/popover";
 import type { CraftingEngine } from "~/lib/crafting-engine";
@@ -62,7 +63,7 @@ export function ItemCardPopover({
                 }
                 aria-label={`Preview ${label}`}
             >
-                {children}
+                <SuppressItemTooltips>{children}</SuppressItemTooltips>
             </PopoverTrigger>
             <PopoverContent
                 ref={popup}

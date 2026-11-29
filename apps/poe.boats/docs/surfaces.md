@@ -341,6 +341,26 @@ also generates `items-poe1.json` and `items-poe2.json` from the extracted base a
 These browser catalogs share one request per game and provide GGG item artwork URLs, base levels,
 attribute requirements and implicit descriptions. Pickers group equipment by type, then base level
 and requirements; unknown drop restrictions are not inferred from tags or release-state labels.
+Item names, artwork and currency throughout the market, crafting tools, calculators and idol
+planner use the same item card on hover or keyboard focus. A crafting snapshot or placed idol
+shows its own rarity, rolled modifiers and available ranges. The card shows
+catalog effect text, usage directions and the selected market variant where available. Skill
+descriptions and flavour text load on first inspection from the corresponding game's
+`market-text-poe1.json` or `market-text-poe2.json`. The game-data refresh regenerates these
+from the pinned client build with `vp run poe-boats#game-data:market-text <game>`.
+Identified unique equipment in both games also shows its current implicit and explicit modifiers with
+their normal roll ranges. Market rows group listings, so individual rolls and replacement
+corruption implicits are unknown. The card labels modifiers that vary between possible
+versions of an item. The unique equipment definitions load only on inspection.
+On the PoE 2 market, search by name or base type to inspect unique equipment alongside exchange
+results. The same matches are returned as `uniqueItems` by `get_poe2_season_exchange`, independent
+of the season's traded items. Currency labels, item variants and divination cards share the item
+card. Divination cards display their set size, reward and available flavour text.
+To refresh a roll catalog, update its pinned Path of Building revision in
+`scripts/export-market-unique-rolls.ts` and run `vp run poe-boats#game-data:market-unique-rolls <game>`.
+The sources are the [PoE 1 definitions](https://github.com/PathOfBuildingCommunity/PathOfBuilding/tree/a695f7face8d3e7444679eacf251d4a2e29ba58f/src/Data/Uniques)
+and the [PoE 2 definitions](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/tree/48420bae3f19f3230d15f9f7f0d5002009776203/src/Data/Uniques).
+The upstream item data is copyright Grinding Gear Games.
 Crafting calculations, saved item schemas and retained engine packages remain independent of this
 presentation data. Graphs default to full width; width/fullscreen controls and empty initial selectors are browser UI state.
 Item thumbnails also accompany recipe inputs and outputs, market rows and history, currency prices

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router";
 import { CurrencyLabel } from "~/components/currency-label";
+import { ItemName } from "~/components/item-art";
 import { CatalogPicker } from "~/components/recombinator/catalog-item-editor";
 import { Button } from "~/components/ui/button";
 import { Checkbox } from "~/components/ui/checkbox";
@@ -2044,5 +2045,3 @@ export function CraftingWorkbench({
         </CraftingDisplay>
     );
 }
-
-import { ItemName } from "~/components/item-art";

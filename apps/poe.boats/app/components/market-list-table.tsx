@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { dataTableColumns } from "~/components/data-table";
+import { ItemTooltip, type TooltipItem } from "~/components/item-tooltip";
 import { LocalTime } from "~/components/local-time";
 import { MarketPriceChanges } from "~/components/market-exchange";
 import { MarketListingPrices } from "~/components/market-listing-price";
@@ -15,7 +16,7 @@ type Game = "poe1" | "poe2";
 
 export type MarketListPrices = { chaosRates: Record<string, number>; rates: MarketPriceRates };
 
-type MarketListRow = {
+type MarketListRow = TooltipItem & {
     prices: Record<string, Pick<MarketPriceSummary, "count" | "min" | "median" | "max">> | null;
     listingCount: number;
     uniqueSellers: number;
@@ -51,17 +52,23 @@ export function marketListColumns<Row extends MarketListRow>(
             cell: ({ row: { original: row } }) => {
                 const { name, to, art, details } = item(row);
                 return (
-                    <div className="flex items-center gap-3">
-                        {art}
-                        <div className="min-w-0">
-                            <Link to={to} className="font-medium text-primary hover:underline">
-                                {name}
-                            </Link>
-                            <p className="mt-1 max-w-md break-words text-xs text-muted-foreground">
-                                {details}
-                            </p>
-                        </div>
-                    </div>
+                    <ItemTooltip item={row} game={game}>
+                        <Link
+                            to={to}
+                            aria-label={name}
+                            className="group inline-flex items-center gap-3"
+                        >
+                            {art}
+                            <span className="min-w-0">
+                                <span className="font-medium text-primary group-hover:underline">
+                                    {name}
+                                </span>
+                                <span className="mt-1 block max-w-md break-words text-xs text-muted-foreground">
+                                    {details}
+                                </span>
+                            </span>
+                        </Link>
+                    </ItemTooltip>
                 );
             },
         }),

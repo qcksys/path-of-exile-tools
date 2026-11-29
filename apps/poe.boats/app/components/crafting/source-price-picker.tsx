@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { CurrencyLabel } from "~/components/currency-label";
+import { ItemText } from "~/components/item-tooltip";
 import { LocalTime } from "~/components/local-time";
 import { Button } from "~/components/ui/button";
 import { Checkbox } from "~/components/ui/checkbox";
@@ -213,7 +214,9 @@ export function SourcePricePicker({
                                     aria-label={`Source price for ${name}`}
                                     className="space-y-2 rounded bg-muted/30 p-3"
                                 >
-                                    <p className="font-medium">{name}</p>
+                                    <p className="font-medium">
+                                        <ItemText name={name} itemId={id} game={graph.game} />
+                                    </p>
                                     {quote ? (
                                         <>
                                             {quote.source === "stash-commodity" ? (

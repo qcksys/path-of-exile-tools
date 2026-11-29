@@ -6,7 +6,7 @@ import {
     itemQuerySelectionSchema,
 } from "@poe-tools/item-query";
 import { useEffect, useId, useRef, useState } from "react";
-import { CatalogItemArt } from "~/components/item-art";
+import { ItemName } from "~/components/item-art";
 import { Button } from "~/components/ui/button";
 import { Checkbox } from "~/components/ui/checkbox";
 import { FormSelect, FormSelectItem } from "~/components/ui/form-select";
@@ -195,9 +195,13 @@ export function QueryFromItemText({
                             <FormSelectItem value="">Choose an interpretation</FormSelectItem>
                             {result.matches.map((entry, index) => (
                                 <FormSelectItem key={JSON.stringify(entry.item)} value={index}>
-                                    <CatalogItemArt id={entry.item.baseId} game={game} />
-                                    {index + 1}. {entry.record.item.baseType} ·{" "}
-                                    {entry.item.baseId.split("/").at(-1)} ·{" "}
+                                    {index + 1}.{" "}
+                                    <ItemName
+                                        id={entry.item.baseId}
+                                        name={entry.record.item.baseType}
+                                        game={game}
+                                    />{" "}
+                                    · {entry.item.baseId.split("/").at(-1)} ·{" "}
                                     {entry.record.facts.modifiers
                                         .map(
                                             (mod) =>
@@ -212,8 +216,12 @@ export function QueryFromItemText({
                 {match && (
                     <section aria-label="Item requirements preview" className="space-y-2">
                         <p className="text-xs font-medium">
-                            {match.record.item.baseType} · item level {match.item.level} ·{" "}
-                            {match.item.rarity}
+                            <ItemName
+                                id={match.item.baseId}
+                                name={match.record.item.baseType}
+                                game={game}
+                            />{" "}
+                            · item level {match.item.level} · {match.item.rarity}
                         </p>
                         {match.warnings.map((warning) => (
                             <p key={warning} className="text-xs text-amber-600">

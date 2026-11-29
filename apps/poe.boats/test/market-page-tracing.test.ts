@@ -18,7 +18,7 @@ const db = drizzle(async (query) => {
         return { rows: [[market, hour]] };
     }
     if (query.includes("variant_period"))
-        return { rows: [["Ring", "Ring", 1, 0, "", "", 0, null, 1, hour, null, 1]] };
+        return { rows: [["Ring", "Ring", "Ring", 3, 1, 0, "", "", 0, null, 1, hour, null, 1]] };
     if (query.includes("endedAt")) return { rows: [["Previous"]] };
     return { rows: [] };
 }) as unknown as TDatabase;
@@ -31,7 +31,7 @@ it("traces item history and variant merging, rate conversion and response prepar
     const filters = marketFiltersSchema.parse({ league: "Current", item: "Ring" });
     const result = await getMarketData(db, filters, "history");
 
-    expect(result.variants).toMatchObject([{ itemKey: "Ring" }]);
+    expect(result.variants).toMatchObject([{ itemKey: "Ring", baseType: "Ring", frameType: 3 }]);
     const children = spans.filter((span) => span.parent === "market.data");
     expect(children).toContainEqual({
         name: "market.ended_leagues",

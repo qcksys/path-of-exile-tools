@@ -43,15 +43,7 @@ export function OpportunityRow({
             <TableCell className="whitespace-normal max-xl:col-span-2 xl:min-w-64">
                 <div className="flex items-start justify-between gap-2">
                     <div className="flex min-w-0 flex-col gap-1">
-                        <a
-                            href={recipe.source}
-                            aria-label={recipeName}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="font-medium underline underline-offset-4"
-                        >
-                            <RecipeItems recipe={recipe} />
-                        </a>
+                        <RecipeItems recipe={recipe} source={recipe.source} />
                         <span className="text-xs text-muted-foreground">
                             {RECIPE_CATEGORY_LABELS[recipe.category]}
                         </span>

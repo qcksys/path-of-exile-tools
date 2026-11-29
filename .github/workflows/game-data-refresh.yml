@@ -104,6 +104,7 @@ jobs:
           vp run --filter './packages/*' build
           vp run poe-boats#game-data:recombinator
           vp run poe-boats#game-data:crafting
+          vp run poe-boats#game-data:market-text "$GAME"
       - name: Commit, push and open a pull request to dev
         env:
           GH_TOKEN: ${{ github.token }}

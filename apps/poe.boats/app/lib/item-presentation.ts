@@ -16,10 +16,66 @@ export const itemPresentationSchema = z.object({
         })
         .nullable(),
     implicits: z.array(z.string()),
+    description: z.string().optional(),
+    directions: z.string().optional(),
+    stackSize: z.number().optional(),
 });
 export const itemPresentationsSchema = z.record(z.string(), itemPresentationSchema);
 export type ItemPresentation = z.infer<typeof itemPresentationSchema>;
 export type ItemPresentations = z.infer<typeof itemPresentationsSchema>;
+
+// GGG's ItemFrameType values, shared by both games.
+const marketFrames = [
+    "normal",
+    "magic",
+    "rare",
+    "unique",
+    "gem",
+    "currency",
+    "card",
+    "quest",
+    "prophecy",
+    "foil",
+    "foil",
+    "necropolis",
+    "gold",
+    "breach-skill",
+] as const;
+
+export function marketItemFrame(
+    frameType: number | undefined,
+    itemClass: string,
+    unique: boolean,
+    hasSkill: boolean,
+) {
+    const frame = marketFrames[frameType ?? -1];
+    if (frame) return frame;
+    if (unique) return "unique";
+    if (itemClass.replaceAll(" ", "") === "DivinationCard") return "card";
+    if (hasSkill || itemClass.includes("Gem")) return "gem";
+    if (itemClass.includes("Quest")) return "quest";
+    if (itemClass.includes("Currency")) return "currency";
+    return "normal";
+}
+
+/** Strip the game's link and formatting tags, including nested card reward formatting. */
+export function itemDisplayText(text: string) {
+    return cleanModText(text)
+        .replace(/<<\w+>>/g, "")
+        .replace(/\{\d+(?::[^}]*)?\}/g, "#")
+        .replace(/<[\w:]+>\{|[{}]/g, "")
+        .replaceAll("\r\n", "\n")
+        .trim();
+}
+
+export function marketSkillDescription(skills: Record<string, string>, name: string) {
+    if (Object.hasOwn(skills, name)) return skills[name];
+    // The market names both skills of a transfigured Vaal gem, e.g. Vaal Arc (Arc of Surging).
+    const pair = /^(Vaal [^(]+) \(([^()]+)\)$/.exec(name);
+    if (pair && Object.hasOwn(skills, pair[1]!) && Object.hasOwn(skills, pair[2]!))
+        return `${pair[1]}: ${skills[pair[1]!]}\n\n${pair[2]}: ${skills[pair[2]!]}`;
+    return undefined;
+}
 
 const names = new WeakMap<ItemPresentations, Map<string, ItemPresentation>>();
 

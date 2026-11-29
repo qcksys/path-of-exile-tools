@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { CatalogItemArt, ItemName } from "~/components/item-art";
+import { ItemName } from "~/components/item-art";
 import { CatalogPicker } from "~/components/recombinator/catalog-item-editor";
 import { Button } from "~/components/ui/button";
 import { Checkbox } from "~/components/ui/checkbox";
@@ -59,6 +59,7 @@ import { cleanModText } from "~/lib/crafting-text";
 import { RECOMBINATOR_EXCLUSIVE_URL, RECOMBINATOR_TABLE_URL } from "~/lib/recombinator";
 import type { CraftingItem, CraftingMethod, CraftingProject } from "~/schemas/crafting";
 import { AllflameOptions } from "./allflame-panel";
+import { CraftingItemName } from "./crafting-item-tooltip";
 import { GenesisOptions } from "./genesis-options";
 import { GraspingOptions } from "./grasping-options";
 import { modText } from "./item-card";
@@ -1560,11 +1561,11 @@ export function MethodPicker({
                             {value.donor &&
                             !inventory.some((entry) => entry.id === value.donor!.id) ? (
                                 <FormSelectItem value={value.donor.id}>
-                                    <CatalogItemArt
-                                        id={value.donor.item.baseId}
-                                        game={engine.catalog.game}
+                                    <CraftingItemName
+                                        engine={engine}
+                                        item={value.donor.item}
+                                        name={value.donor.name}
                                     />
-                                    {value.donor.name}
                                 </FormSelectItem>
                             ) : null}
                             {inventory
@@ -1574,11 +1575,11 @@ export function MethodPicker({
                                 )
                                 .map((entry) => (
                                     <FormSelectItem key={entry.id} value={entry.id}>
-                                        <CatalogItemArt
-                                            id={entry.item.baseId}
-                                            game={engine.catalog.game}
+                                        <CraftingItemName
+                                            engine={engine}
+                                            item={entry.item}
+                                            name={entry.name}
                                         />
-                                        {entry.name}
                                     </FormSelectItem>
                                 ))}
                         </FormSelect>
@@ -1590,8 +1591,8 @@ export function MethodPicker({
                     </p>
                     {value.donor ? (
                         <p className="text-xs">
-                            {engine.base(value.donor.item).name} · ilvl {value.donor.item.level} ·{" "}
-                            {value.donor.item.mods.length} modifiers
+                            <CraftingItemName engine={engine} item={value.donor.item} /> · ilvl{" "}
+                            {value.donor.item.level} · {value.donor.item.mods.length} modifiers
                         </p>
                     ) : null}
                 </div>
@@ -1705,8 +1706,13 @@ export function MethodPicker({
                                 }
                             />
                             <span>
-                                <CatalogItemArt id={omen.id} game={engine.catalog.game} />
-                                <span id={`${id}-omen-name-${omen.id}`}>{omen.name}</span>
+                                <span id={`${id}-omen-name-${omen.id}`}>
+                                    <ItemName
+                                        id={omen.id}
+                                        name={omen.name}
+                                        game={engine.catalog.game}
+                                    />
+                                </span>
                                 <span
                                     id={`${id}-omen-description-${omen.id}`}
                                     className="block text-xs text-muted-foreground"
@@ -1829,8 +1835,13 @@ export function MethodPicker({
                                     }}
                                 />
                                 <span>
-                                    <CatalogItemArt id={fossil.id} game={engine.catalog.game} />
-                                    <span id={`${id}-fossil-name-${fossil.id}`}>{fossil.name}</span>
+                                    <span id={`${id}-fossil-name-${fossil.id}`}>
+                                        <ItemName
+                                            id={fossil.id}
+                                            name={fossil.name}
+                                            game={engine.catalog.game}
+                                        />
+                                    </span>
                                     <span
                                         id={`${id}-fossil-description-${fossil.id}`}
                                         className="block text-xs text-muted-foreground"
@@ -1924,8 +1935,11 @@ export function MethodPicker({
                                 )
                                 .map((entry) => (
                                     <FormSelectItem key={entry.id} value={entry.id}>
-                                        <CatalogItemArt id={entry.id} game={engine.catalog.game} />
-                                        {entry.name}
+                                        <ItemName
+                                            id={entry.id}
+                                            game={engine.catalog.game}
+                                            name={entry.name}
+                                        />
                                         {resonatorAvailability(entry.id) === "legacy"
                                             ? " · Legacy, non-stackable"
                                             : resonatorAvailability(entry.id) === "ruthless"

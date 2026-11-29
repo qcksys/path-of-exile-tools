@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { CurrencyLabel } from "~/components/currency-label";
+import { ItemName } from "~/components/item-art";
 import { Button } from "~/components/ui/button";
 import type { CraftingEngine } from "~/lib/crafting-engine";
 import type { CraftingResult } from "~/lib/crafting-simulation";
@@ -457,5 +458,3 @@ export function CraftingResults({
         </section>
     );
 }
-
-import { ItemName } from "~/components/item-art";

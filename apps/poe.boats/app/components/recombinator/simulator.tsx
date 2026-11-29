@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowRight, FlaskConical, Plus, RotateCcw, Trash2 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CatalogItemArt } from "~/components/item-art";
+import { ItemName } from "~/components/item-art";
 import { CatalogItemEditor } from "~/components/recombinator/catalog-item-editor";
 import { CraftingTree } from "~/components/recombinator/crafting-tree";
 import {
@@ -226,11 +226,17 @@ export function RecombinatorSimulator({ catalog }: { catalog?: RecombinatorCatal
         ).values(),
     ];
     const targetChance = matching.reduce((sum, outcome) => sum + outcome.probability, 0);
+    const selectedBase = outputBases.find((base) => base.id === requiredBase);
     const visible = matchingOnly ? matching : outcomes;
     const pages = Math.max(1, Math.ceil(visible.length / pageSize));
     const displayedPage = Math.min(page, pages - 1);
     const sourceName = (id: string) =>
         [...draft.items, ...draft.steps].find((source) => source.id === id)?.name ?? id;
+    const sourceLabel = (id: string, fallback = "Unnamed source") => {
+        const base = draft.items.find((item) => item.id === id)?.catalog?.base;
+        const label = sourceName(id) || fallback;
+        return base ? <ItemName id={base.id} name={base.name} label={label} game="poe1" /> : label;
+    };
     const inUse = (id: string) => draft.steps.some((step) => step.left === id || step.right === id);
 
     return (
@@ -471,14 +477,15 @@ export function RecombinatorSimulator({ catalog }: { catalog?: RecombinatorCatal
                                     <CardHeader>
                                         <CardTitle>Item {index + 1}</CardTitle>
                                         <CardDescription className="flex items-center gap-2">
-                                            {entry.catalog && (
-                                                <CatalogItemArt
+                                            {entry.catalog ? (
+                                                <ItemName
                                                     id={entry.catalog.base.id}
+                                                    name={entry.catalog.base.name}
                                                     game="poe1"
                                                 />
+                                            ) : (
+                                                "Choose a base to get started"
                                             )}
-                                            {entry.catalog?.base.name ??
-                                                "Choose a base to get started"}
                                         </CardDescription>
                                         <div className="flex items-center gap-2">
                                             <Input
@@ -753,23 +760,7 @@ export function RecombinatorSimulator({ catalog }: { catalog?: RecombinatorCatal
                                                                 aria-label={`Step ${index + 1} input ${side === "left" ? "A" : "B"}`}
                                                             >
                                                                 <SelectValue>
-                                                                    {draft.items.find(
-                                                                        (item) =>
-                                                                            item.id === step[side],
-                                                                    )?.catalog && (
-                                                                        <CatalogItemArt
-                                                                            id={
-                                                                                draft.items.find(
-                                                                                    (item) =>
-                                                                                        item.id ===
-                                                                                        step[side],
-                                                                                )!.catalog!.base.id
-                                                                            }
-                                                                            game="poe1"
-                                                                        />
-                                                                    )}
-                                                                    {sourceName(step[side]) ||
-                                                                        "Unnamed source"}
+                                                                    {sourceLabel(step[side])}
                                                                 </SelectValue>
                                                             </SelectTrigger>
                                                             <SelectContent>
@@ -782,17 +773,10 @@ export function RecombinatorSimulator({ catalog }: { catalog?: RecombinatorCatal
                                                                             key={item.id}
                                                                             value={item.id}
                                                                         >
-                                                                            {item.catalog && (
-                                                                                <CatalogItemArt
-                                                                                    id={
-                                                                                        item.catalog
-                                                                                            .base.id
-                                                                                    }
-                                                                                    game="poe1"
-                                                                                />
+                                                                            {sourceLabel(
+                                                                                item.id,
+                                                                                "Unnamed item",
                                                                             )}
-                                                                            {item.name ||
-                                                                                "Unnamed item"}
                                                                         </SelectItem>
                                                                     ))}
                                                                 </SelectGroup>
@@ -1094,13 +1078,15 @@ export function RecombinatorSimulator({ catalog }: { catalog?: RecombinatorCatal
                                                 >
                                                     <SelectTrigger id="target-base">
                                                         <SelectValue>
-                                                            <CatalogItemArt
-                                                                id={requiredBase}
-                                                                game="poe1"
-                                                            />
-                                                            {outputBases.find(
-                                                                (base) => base.id === requiredBase,
-                                                            )?.name ?? "Any output base"}
+                                                            {selectedBase ? (
+                                                                <ItemName
+                                                                    id={selectedBase.id}
+                                                                    name={selectedBase.name}
+                                                                    game="poe1"
+                                                                />
+                                                            ) : (
+                                                                "Any output base"
+                                                            )}
                                                         </SelectValue>
                                                     </SelectTrigger>
                                                     <SelectContent>
@@ -1113,11 +1099,11 @@ export function RecombinatorSimulator({ catalog }: { catalog?: RecombinatorCatal
                                                                     key={base.id}
                                                                     value={base.id}
                                                                 >
-                                                                    <CatalogItemArt
+                                                                    <ItemName
                                                                         id={base.id}
+                                                                        name={base.name}
                                                                         game="poe1"
                                                                     />
-                                                                    {base.name}
                                                                 </SelectItem>
                                                             ))}
                                                         </SelectGroup>
@@ -1231,11 +1217,13 @@ export function RecombinatorSimulator({ catalog }: { catalog?: RecombinatorCatal
                                                         <TableCell className="whitespace-normal break-words align-top">
                                                             {outcome.item.base ? (
                                                                 <p className="mb-2 flex items-center gap-2 text-xs text-muted-foreground">
-                                                                    <CatalogItemArt
+                                                                    <ItemName
                                                                         id={outcome.item.base.id}
+                                                                        name={
+                                                                            outcome.item.base.name
+                                                                        }
                                                                         game="poe1"
                                                                     />
-                                                                    {outcome.item.base.name}
                                                                 </p>
                                                             ) : null}
                                                             <AffixList

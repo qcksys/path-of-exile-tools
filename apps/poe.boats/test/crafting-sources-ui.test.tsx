@@ -726,7 +726,10 @@ it.each([false, true])(
         expect(screen.getByText(/Purchase Items at Nessa/)).toBeTruthy();
         expect(fetcher).not.toHaveBeenCalled();
         fireEvent.click(screen.getByRole("button", { name: "Find vendor-upgrade estimate" }));
-        await screen.findByText(/4 × Orb of Transmutation at/);
+        const estimate = screen.getByRole("region", {
+            name: "Vendor-upgrade price for Orb of Augmentation",
+        });
+        await waitFor(() => expect(estimate.textContent).toContain("4 × Orb of Transmutation at"));
         expect(JSON.parse(fetcher.mock.calls[0]![1].body)).toMatchObject({
             ids: [vendorCurrencyOutputId],
             vendorUpgrade: { inputId: vendorCurrencyInputId, conversion: "two-leg-exchange-v1" },

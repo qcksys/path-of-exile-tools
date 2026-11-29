@@ -1,5 +1,6 @@
 import { exchangeCurrencyId } from "@poe-tools/market";
 import { ItemArt } from "~/components/item-art";
+import { ItemTooltip } from "~/components/item-tooltip";
 import { useItemPresentations } from "~/hooks/use-item-presentations";
 import { findItemPresentation } from "~/lib/item-presentation";
 import { cn } from "~/lib/utils";
@@ -17,13 +18,10 @@ export function CurrencyLabel({
     iconOnly?: boolean;
     className?: string;
 }) {
-    const item = findItemPresentation(
-        useItemPresentations(game),
-        exchangeCurrencyId(currency) ?? undefined,
-        currency,
-    );
+    const itemId = exchangeCurrencyId(currency) ?? undefined;
+    const item = findItemPresentation(useItemPresentations(game), itemId, currency);
     const text = label ?? currency;
-    return (
+    const content = (
         <span
             data-currency={currency}
             className={cn(
@@ -41,5 +39,10 @@ export function CurrencyLabel({
             ) : null}
             <span className={iconOnly && item?.art ? "sr-only" : undefined}>{text}</span>
         </span>
+    );
+    return (
+        <ItemTooltip game={game} item={{ itemId, name: item?.name ?? currency }}>
+            {content}
+        </ItemTooltip>
     );
 }

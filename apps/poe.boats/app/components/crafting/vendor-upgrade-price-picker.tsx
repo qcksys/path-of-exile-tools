@@ -1,6 +1,7 @@
 import { marketObservationRange } from "@poe-tools/market";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CurrencyLabel } from "~/components/currency-label";
+import { ItemText } from "~/components/item-tooltip";
 import { LocalTime } from "~/components/local-time";
 import { Button } from "~/components/ui/button";
 import { Checkbox } from "~/components/ui/checkbox";
@@ -22,14 +23,17 @@ export function VendorUpgradeQuoteDetails({ quote }: { quote: VendorUpgradeQuote
                 vendor-upgrade ingredient estimate
             </p>
             <p>
-                {quote.path.quantity} × {quote.path.inputName} at {number(quote.ingredient.amount)}{" "}
-                <CurrencyLabel currency={quote.currency} /> each.
+                {quote.path.quantity} ×{" "}
+                <ItemText name={quote.path.inputName} itemId={quote.path.inputId} /> at{" "}
+                {number(quote.ingredient.amount)} <CurrencyLabel currency={quote.currency} /> each.
             </p>
             <ul>
                 {quote.path.steps.map((step) => (
                     <li key={step.recipeId}>
-                        {step.inputQuantity} {step.inputName} → {step.outputQuantity}{" "}
-                        {step.outputName}{" "}
+                        {step.inputQuantity}{" "}
+                        <ItemText name={step.inputName} itemId={step.inputId} /> →{" "}
+                        {step.outputQuantity}{" "}
+                        <ItemText name={step.outputName} itemId={step.outputId} />{" "}
                         <a
                             className="underline"
                             href={
@@ -192,7 +196,9 @@ export function VendorUpgradePricePicker({
             aria-label={`Vendor-upgrade price for ${name}`}
             className="space-y-2 rounded border border-border p-3"
         >
-            <p className="font-medium">Make {name} with a vendor recipe</p>
+            <p className="font-medium">
+                Make <ItemText name={name} itemId={id} game={graph.game} /> with a vendor recipe
+            </p>
             {path.steps
                 .filter((step) => step.method === "purchase")
                 .map((step) => (
@@ -205,7 +211,8 @@ export function VendorUpgradePricePicker({
             >
                 {paths.map((entry) => (
                     <FormSelectItem key={entry.inputId} value={entry.inputId}>
-                        {entry.quantity} × {entry.inputName}
+                        {entry.quantity} ×{" "}
+                        <ItemText name={entry.inputName} itemId={entry.inputId} game={graph.game} />
                     </FormSelectItem>
                 ))}
             </FormSelect>

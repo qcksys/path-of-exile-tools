@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { CurrencyLabel } from "~/components/currency-label";
 import { ItemArt } from "~/components/item-art";
+import { ItemTooltip } from "~/components/item-tooltip";
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card";
 import { ScrollArea } from "~/components/ui/scroll-area";
 import { useScarabPrices } from "~/context/scarab-prices-context";
@@ -163,11 +164,23 @@ function ScarabsSection({ scarabs, locale }: { scarabs: Scarab[]; locale: Suppor
                                 key={scarab.id}
                                 className="flex items-start gap-2 text-secondary-foreground text-sm"
                             >
-                                <ItemArt
-                                    src={scarab.image ?? ""}
-                                    name={getScarabName(scarab, locale)}
-                                    className="size-7"
-                                />
+                                <ItemTooltip
+                                    game="poe1"
+                                    item={{
+                                        name: scarab.name.en,
+                                        displayName: getScarabName(scarab, locale),
+                                        frameType: 5,
+                                        details: <p>{getScarabEffect(scarab, locale)}</p>,
+                                    }}
+                                >
+                                    <span className="inline-flex shrink-0">
+                                        <ItemArt
+                                            src={scarab.image ?? ""}
+                                            name={getScarabName(scarab, locale)}
+                                            className="size-7"
+                                        />
+                                    </span>
+                                </ItemTooltip>
                                 <span>{highlightNumbers(getScarabEffect(scarab, locale))}</span>
                             </div>
                         ))}

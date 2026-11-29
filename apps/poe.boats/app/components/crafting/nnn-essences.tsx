@@ -1,6 +1,7 @@
 import { type ReactNode, useMemo } from "react";
 import { CurrencyLabel } from "~/components/currency-label";
 import { CatalogItemArt } from "~/components/item-art";
+import { ItemText } from "~/components/item-tooltip";
 import { Button } from "~/components/ui/button";
 import type { CraftingEngine } from "~/lib/crafting-engine";
 import { nonNativeEssenceSources } from "~/lib/crafting-recombination";
@@ -66,7 +67,13 @@ export function NnnEssences({
                             className="size-10"
                         />
                         <div className="min-w-0 flex-1">
-                            <p className="font-medium">{source.name}</p>
+                            <p className="font-medium">
+                                <ItemText
+                                    name={source.name}
+                                    itemId={source.id}
+                                    game={engine.catalog.game}
+                                />
+                            </p>
                             <p className="text-muted-foreground">
                                 {source.side}: {engine.mod(source.modId).text}
                             </p>

@@ -27,6 +27,7 @@ import {
     type RolledMod,
 } from "~/schemas/crafting";
 import { ClusterPassiveDetails } from "./cluster-passive-details";
+import { CraftingItemTooltip } from "./crafting-item-tooltip";
 import { CraftingDisplay } from "./display-settings";
 
 export function modText(mod: CraftingMod) {
@@ -254,15 +255,19 @@ export function ItemCard({
                 <div className="mb-1 text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
                     {item.rarity} · {base.item_class}
                 </div>
-                <h2 className="font-serif text-xl font-medium">
-                    {item.blight ? `${blightedMapName(engine.catalog, item)} ` : ""}
-                    {base.name}
-                </h2>
-                <ItemArt
-                    src={presentation?.art ?? ""}
-                    name={base.name}
-                    className="mx-auto mt-3 h-20 w-20 border-0 bg-transparent"
-                />
+                <CraftingItemTooltip engine={engine} item={item}>
+                    <div>
+                        <h2 className="font-serif text-xl font-medium">
+                            {item.blight ? `${blightedMapName(engine.catalog, item)} ` : ""}
+                            {base.name}
+                        </h2>
+                        <ItemArt
+                            src={presentation?.art ?? ""}
+                            name={base.name}
+                            className="mx-auto mt-3 h-20 w-20 border-0 bg-transparent"
+                        />
+                    </div>
+                </CraftingItemTooltip>
                 {chest ? (
                     <details className="mt-2 text-xs text-muted-foreground">
                         <summary>Encounter properties</summary>

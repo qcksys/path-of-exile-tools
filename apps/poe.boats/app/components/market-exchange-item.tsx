@@ -84,7 +84,7 @@ export function MarketExchangeItem({
                     <Link to={backTo} className="text-sm text-muted-foreground underline">
                         ← Back to markets
                     </Link>
-                    <h2 className="mt-2 text-2xl font-semibold">
+                    <h2 className="mt-2 text-2xl font-semibold" aria-label={item.name}>
                         <ExchangeItemName
                             itemId={item.itemId}
                             name={item.name}
@@ -124,9 +124,18 @@ export function MarketExchangeItem({
                                     {item.hour === null ? "—" : <LocalTime at={item.hour * 1000} />}
                                 </>
                             )}
-                            {item.via && item.via.itemId !== marketExchangeUnitId(unit)
-                                ? ` · via ${item.via.name}`
-                                : ""}
+                            {item.via && item.via.itemId !== marketExchangeUnitId(unit) && (
+                                <>
+                                    {" "}
+                                    · via{" "}
+                                    <ExchangeItemName
+                                        itemId={item.via.itemId}
+                                        name={item.via.name}
+                                        game={game}
+                                        artClassName="size-4 border-0 bg-transparent"
+                                    />
+                                </>
+                            )}
                         </>,
                     )}
                     {summary("Price change", <MarketPriceTrends trend={exchangeTrend(item)} />)}

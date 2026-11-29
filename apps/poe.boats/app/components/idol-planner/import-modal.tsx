@@ -164,11 +164,7 @@ export function ImportModal({ open, onOpenChange, onImport }: ImportModalProps) 
                                 <div className="max-h-[200px] space-y-2 overflow-y-auto rounded border border-border p-2">
                                     {parseResults.map((result, index) =>
                                         result.success && result.idol ? (
-                                            <IdolCard
-                                                key={result.idol.id}
-                                                idol={result.idol}
-                                                showTooltip={false}
-                                            />
+                                            <IdolCard key={result.idol.id} idol={result.idol} />
                                         ) : (
                                             <div
                                                 // biome-ignore lint/suspicious/noArrayIndexKey: error results don't have stable ids and the list is display-only

@@ -37,12 +37,79 @@ body {
 .poe-item-card[data-rarity="rare"] {
     --item-rarity: #ffff77;
 }
+.poe-item-card[data-rarity="unique"] {
+    --item-rarity: #af6025;
+}
+.poe-item-card[data-rarity="currency"] {
+    --item-rarity: #aa9e82;
+}
+.poe-item-card[data-rarity="gem"] {
+    --item-rarity: #1ba29b;
+}
+.poe-item-card[data-rarity="card"] {
+    --item-rarity: #b5e4ff;
+}
+.poe-item-card[data-rarity="quest"] {
+    --item-rarity: #74ab70;
+}
+.poe-item-card[data-rarity="prophecy"],
+.poe-item-card[data-rarity="breach-skill"] {
+    --item-rarity: #bd8ad9;
+}
+.poe-item-card[data-rarity="foil"] {
+    --item-rarity: #a5d7ac;
+}
+.poe-item-card[data-rarity="necropolis"] {
+    --item-rarity: #91acb8;
+}
+.poe-item-card[data-rarity="gold"] {
+    --item-rarity: #e2bf67;
+}
 .poe-item-header {
     color: var(--item-rarity);
     border-color: var(--item-rarity);
     background: color-mix(in srgb, var(--item-rarity) 10%, #090909);
 }
-
+.market-item-tooltip {
+    width: max-content;
+    max-width: min(24rem, var(--available-width), calc(100vw - 1rem));
+    max-height: min(var(--available-height), 85dvh);
+    overflow: auto;
+    overflow-wrap: anywhere;
+}
+.market-item-tooltip .poe-item-header {
+    position: relative;
+    background: linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--item-rarity) 32%, #090909),
+        color-mix(in srgb, var(--item-rarity) 10%, #090909) 18% 82%,
+        color-mix(in srgb, var(--item-rarity) 32%, #090909)
+    );
+}
+.market-item-tooltip .poe-item-header::before,
+.market-item-tooltip .poe-item-header::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 0.4rem;
+    height: 0.4rem;
+    border: 1px solid currentColor;
+    transform: translateY(-50%) rotate(45deg);
+}
+.market-item-tooltip .poe-item-header::before {
+    left: 0.45rem;
+}
+.market-item-tooltip .poe-item-header::after {
+    right: 0.45rem;
+}
+.market-item-sections p {
+    margin: 0 0.75rem;
+    padding: 0.4rem 0;
+    white-space: pre-line;
+}
+.market-item-sections p + p {
+    border-top: 1px solid var(--border);
+}
 :root {
     --background: oklch(1 0 0);
     --foreground: oklch(0.145 0 0);

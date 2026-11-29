@@ -1,3 +1,4 @@
+import { ItemTooltip } from "~/components/item-tooltip";
 import { Button } from "~/components/ui/button";
 import type { CraftingEngine } from "~/lib/crafting-engine";
 import { availableOmens } from "~/lib/crafting-omens";
@@ -145,14 +146,15 @@ export function RevealPanel({
                     <div className="flex flex-wrap gap-2">
                         <Button onClick={() => onReveal([])}>Reveal choices</Button>
                         {omens.map((omen) => (
-                            <Button
-                                key={omen.id}
-                                variant="outline"
-                                className="h-auto whitespace-normal text-left"
-                                onClick={() => onReveal([omen.id])}
-                            >
-                                Reveal with {omen.name}
-                            </Button>
+                            <ItemTooltip key={omen.id} item={{ name: omen.name, itemId: omen.id }}>
+                                <Button
+                                    variant="outline"
+                                    className="h-auto whitespace-normal text-left"
+                                    onClick={() => onReveal([omen.id])}
+                                >
+                                    Reveal with {omen.name}
+                                </Button>
+                            </ItemTooltip>
                         ))}
                     </div>
                     {omens.length ? (

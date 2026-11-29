@@ -7,6 +7,7 @@ import {
 } from "@poe-tools/market";
 import { useEffect, useRef, useState } from "react";
 import { CurrencyLabel } from "~/components/currency-label";
+import { ItemName } from "~/components/item-art";
 import { LocalTime } from "~/components/local-time";
 import { Button } from "~/components/ui/button";
 import { Checkbox } from "~/components/ui/checkbox";
@@ -468,5 +469,3 @@ export function ExchangePricePicker({
         </details>
     );
 }
-
-import { ItemName } from "~/components/item-art";

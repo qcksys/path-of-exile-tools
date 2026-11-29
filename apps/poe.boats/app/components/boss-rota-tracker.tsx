@@ -1,6 +1,7 @@
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
+import { ItemText } from "~/components/item-tooltip";
 import { Button } from "~/components/ui/button";
 import { FormSelect, FormSelectItem } from "~/components/ui/form-select";
 import { Input } from "~/components/ui/input";
@@ -322,7 +323,9 @@ export function BossRotaTracker({
                                               .reduce((sum, item) => sum + item.count, 0);
                                 return (
                                     <TableRow key={row.name}>
-                                        <TableCell>{row.name}</TableCell>
+                                        <TableCell>
+                                            <ItemText name={row.name} game="poe1" />
+                                        </TableCell>
                                         <TableCell>
                                             <div className="flex items-center gap-2">
                                                 <Button

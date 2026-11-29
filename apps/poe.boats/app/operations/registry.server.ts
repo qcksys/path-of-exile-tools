@@ -425,6 +425,8 @@ export const operations = [
                         .pick({
                             itemKey: true,
                             name: true,
+                            baseType: true,
+                            frameType: true,
                             identified: true,
                             corrupted: true,
                             signatureKind: true,
@@ -570,6 +572,11 @@ export const operations = [
             divine: z.number().nullable().describe("Exalted per Divine Orb, for display"),
             priceRates: priceRates("as the rows price them"),
             rows: z.array(marketExchangeListRowSchema),
+            uniqueItems: z
+                .array(z.object({ name: z.string(), base: z.string() }))
+                .describe(
+                    "Unpriced PoE 2 catalog entries matching the search by unique name or base type",
+                ),
         }),
         execute: (input, context) => getPoe2MarketExchange(context.db, input),
     }),

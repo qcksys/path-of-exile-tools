@@ -33,3 +33,5 @@ Add simple currency targets with generated same-item retry paths and input eligi
 Add five SpicySushiPoE Allflame crafting samples: RF totem and Luminary block shields, a magic find RF helmet, a fractured mercenary chest and Spectre boots. Include source notes, explicit prepared purchases and recovery costs. Publish retained crafting revision 10 with prepared Delve minion modifiers and Pantheon Aspect Ducat recombination support while preserving earlier saved rules.
 
 Show currency icons beside currency names in prices, costs, labels and table headers across crafting, market, arbitrage and the idol planner. Keep the currency text for reading and copying, and replace the idol planner's compact "c" suffix with the Chaos Orb icon while retaining screen-reader text.
+
+Inspect items on hover or keyboard focus throughout the market, crafting tools, calculators and idol planner. Tooltips show game-specific effects and flavour text, unique modifiers and their roll ranges in both games, and divination card rewards and set sizes.

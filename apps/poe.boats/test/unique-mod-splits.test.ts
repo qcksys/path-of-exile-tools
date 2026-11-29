@@ -205,6 +205,7 @@ const VARIANTS: [name: string, variant: string, mods: string[]][] = [
                 [`Your ${element} Damage can Poison`, "50% less Poison Duration"],
             ] as [string, string, string[]],
     ),
+    ["Voices", "1 passive", ["Adds 1 Small Passive Skill which grants nothing"]],
     ...[3, 5, 7].map(
         (passives) =>
             [
