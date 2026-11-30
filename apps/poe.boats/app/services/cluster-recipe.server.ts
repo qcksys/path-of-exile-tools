@@ -10,9 +10,9 @@ import type { ClusterRecipeSnapshot } from "~/schemas/arbitrage";
 import { traceSpan } from "~/services/tracing.server";
 
 /**
- * Every 5-for-1 Cluster Jewel outcome at `itemLevel` priced from the league's captured
- * merchant-tab asks in chaos, as Bestiary and temple crafting inputs are. Leagues are the PoE 1
- * PC exchange's, as on the arbitrage page; without one, the league that traded most recently.
+ * Every 5-for-1 Cluster Jewel outcome at `itemLevel` priced from the league's lowest captured
+ * merchant-tab ask in chaos, the price the cheapest input is bought at. Leagues are the PoE 1 PC
+ * exchange's, as on the arbitrage page; without one, the league that traded most recently.
  */
 export function loadClusterRecipeMarket(
     db: TDatabase,
@@ -54,6 +54,8 @@ async function readClusterRecipeMarket(
         league,
         "chaos",
         markets.map(({ market }) => market),
+        undefined,
+        "lowest",
     );
     const quotes: ClusterRecipeSnapshot["quotes"] = {};
     let latestHour = 0;

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vite-plus/test";
 import {
     CLUSTER_RECIPE_SIZES,
     clusterRecipeBand,
+    clusterRecipeMarketLink,
     clusterRecipeMarketValue,
 } from "~/data/cluster-jewel-recipe";
 import { calculateClusterRecipe } from "~/lib/cluster-recipe";
@@ -54,6 +55,27 @@ describe("cluster jewel recipe catalog", () => {
             "Minions deal 10% increased Damage · 12 passives · ilvl 84+",
         );
     });
+
+    it("links an outcome to its base market page, listed with the band's other bases", () => {
+        const minion = outcomes("Large Cluster Jewel").find(
+            (outcome) => outcome.id === "affliction_minion_damage:12",
+        )!;
+        const link = new URL(
+            clusterRecipeMarketLink("Covens", "Large Cluster Jewel", minion, clusterRecipeBand(84)),
+            "https://poe.boats",
+        );
+        expect(link.pathname).toBe("/1/market/items/Large%20Cluster%20Jewel");
+        expect(Object.fromEntries(link.searchParams)).toMatchObject({
+            league: "Covens",
+            category: "cluster-jewel-bases",
+            ilvl: "84",
+            currency: "chaos",
+            identified: "true",
+            corrupted: "false",
+            kind: "base",
+            value: "Minions deal 10% increased Damage · 12 passives · ilvl 84+",
+        });
+    });
 });
 
 describe("cluster jewel recipe expected value", () => {
@@ -65,6 +87,7 @@ describe("cluster jewel recipe expected value", () => {
             pricedCount: 4,
             medianValue: 0,
             cheapestInput: 2,
+            cheapestInputId: "affliction_maximum_life:2",
             cost: 10,
             chanceAboveCost: 3 / 28,
         });
@@ -86,6 +109,7 @@ describe("cluster jewel recipe expected value", () => {
                 pricedCount: 0,
                 expectedValue: 0,
                 cheapestInput: null,
+                cheapestInputId: null,
                 cost: null,
                 profit: null,
                 roi: null,

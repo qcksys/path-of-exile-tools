@@ -41,13 +41,18 @@ beforeEach(() => {
 });
 
 describe("cluster jewel recipe market", () => {
-    it("prices every outcome from chaos asks in the band of the requested item level", async () => {
+    it("prices every outcome from lowest chaos asks in the band of the requested item level", async () => {
         const result = await loadClusterRecipeMarket(db, null, 84);
         expect(result).toMatchObject({ league: "Current League", itemLevel: 84, error: null });
         expect(getMarketExchangeLeagues).toHaveBeenCalledWith(db, "pc");
-        const [, league, currency, markets, at] = vi.mocked(findCraftingRecipeListings).mock
+        const [, league, currency, markets, at, ask] = vi.mocked(findCraftingRecipeListings).mock
             .calls[0]!;
-        expect([league, currency, at]).toEqual(["Current League", "chaos", undefined]);
+        expect([league, currency, at, ask]).toEqual([
+            "Current League",
+            "chaos",
+            undefined,
+            "lowest",
+        ]);
         expect(markets).toHaveLength(28 + 57 + 85);
         expect(markets).toContainEqual(minion12);
         expect(markets.every((market) => market.base?.endsWith(" · ilvl 84+"))).toBe(true);

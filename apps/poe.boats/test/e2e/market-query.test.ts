@@ -2928,6 +2928,74 @@ it("reads Cluster Jewel base markets' latest merchant asks by their signature va
     });
 });
 
+it("prices a market at its lowest merchant ask across listing currencies on request", async () => {
+    const chaosId = "Metadata/Items/Currency/CurrencyRerollRare";
+    const divineId = "Metadata/Items/Currency/CurrencyModValues";
+    const league = "LowestAsks";
+    const minion = "Minions deal 10% increased Damage · 12 passives · ilvl 84+";
+    const spell = "10% increased Spell Damage · 12 passives · ilvl 84+";
+    await upsertStashCurrencyHourly(db as unknown as TDatabase, [
+        {
+            realm: "pc",
+            league,
+            marketId: `${divineId}|${chaosId}`,
+            hour,
+            volumeTraded: { [divineId]: 1, [chaosId]: 200 },
+            lowestRatio: null,
+            highestRatio: null,
+            lowestStock: null,
+            highestStock: null,
+        },
+    ]);
+    const cluster = (signatureValue: string, prices: TStashUniqueHourlyI["prices"]) =>
+        observation({
+            league,
+            name: null,
+            itemKey: "Large Cluster Jewel",
+            baseType: "Large Cluster Jewel",
+            frameType: 2,
+            signatureKind: "base",
+            signatureValue,
+            listingCount: 6,
+            prices,
+        });
+    await insertMarket([
+        // One divine (200 chaos) undercuts the cheapest chaos ask.
+        cluster(minion, {
+            chaos: { count: 2, min: 300, median: 400, max: 500 },
+            divine: { count: 4, min: 1, median: 3, max: 9 },
+        }),
+        cluster(spell, {
+            chaos: { count: 3, min: 50, median: 80, max: 90 },
+            divine: { count: 3, min: 2, median: 2, max: 2 },
+        }),
+    ]);
+    const markets = [minion, spell].map((base) => ({ itemKey: "Large Cluster Jewel", base }));
+    const find = (ask?: "lowest") =>
+        findCraftingRecipeListings(
+            db as unknown as TDatabase,
+            league,
+            "chaos",
+            markets,
+            undefined,
+            ask,
+        ).then(Object.fromEntries);
+    expect(await find("lowest")).toEqual({
+        [`Large Cluster Jewel|${minion}`]: {
+            unitPrice: 200,
+            listingCount: 6,
+            hour,
+            exchange: { currency: "divine", unitPrice: 1, rate: 200 },
+        },
+        [`Large Cluster Jewel|${spell}`]: { unitPrice: 50, listingCount: 6, hour },
+    });
+    // The median ask still prefers the requested currency's median.
+    expect(await find()).toEqual({
+        [`Large Cluster Jewel|${minion}`]: { unitPrice: 400, listingCount: 6, hour },
+        [`Large Cluster Jewel|${spell}`]: { unitPrice: 80, listingCount: 6, hour },
+    });
+});
+
 it("lists yellow beast species as one Yellow Beast market, beside red beasts", async () => {
     const league = "Yellow";
     const ask = (median: number, count: number) => ({

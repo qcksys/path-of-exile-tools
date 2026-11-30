@@ -1,16 +1,44 @@
 import { getVendorRecipes } from "~/data/vendor-recipes";
 import type { TDatabase } from "~/db/client";
 import { getMarketExchangeLeagues, getMarketExchangePrices } from "~/db/queries/market.queries";
-import { marketExchangeItemId } from "~/lib/market-exchange.server";
+import { marketExchangeItem, marketExchangeItemId } from "~/lib/market-exchange.server";
 import type { ArbitrageGame, MarketSnapshot, RecipeCategory } from "~/schemas/arbitrage";
+import {
+    marketExchangeLink,
+    marketFiltersSchema,
+    poe2MarketExchangeLink,
+    poe2MarketFiltersSchema,
+} from "~/schemas/market";
 import { traceSpan } from "~/services/tracing.server";
 
 const REALMS = { "1": "pc", "2": "poe2" } as const;
 const GAMES = { "1": "poe1", "2": "poe2" } as const;
 
+/** An exchange item's page in the season market, whose list goes back to the item's category. */
+function exchangeMarketLink(game: ArbitrageGame, league: string, itemId: string) {
+    const category = marketExchangeItem(REALMS[game], itemId)?.category;
+    if (game === "2")
+        return poe2MarketExchangeLink(
+            poe2MarketFiltersSchema.parse({
+                league,
+                category: poe2MarketFiltersSchema.shape.category.catch("all").parse(category),
+            }),
+            itemId,
+        );
+    return marketExchangeLink(
+        marketFiltersSchema.parse({
+            league,
+            currency: "chaos",
+            category: marketFiltersSchema.shape.category.catch("all").parse(category),
+        }),
+        itemId,
+    );
+}
+
 /**
  * The game's vendor recipes priced from its PC currency exchange, as the market list prices them,
- * in chaos for PoE 1 and exalted for PoE 2. Without a league, the one that traded most recently.
+ * in chaos for PoE 1 and exalted for PoE 2, with each recipe item's exchange page in the season
+ * market. Without a league, the one that traded most recently.
  */
 export function loadArbitrageMarket(
     db: TDatabase,
@@ -57,7 +85,9 @@ async function readArbitrageMarket(
         includeVolume: true,
     });
     const quotes: MarketSnapshot["quotes"] = {};
+    const markets: NonNullable<MarketSnapshot["markets"]> = {};
     for (const [id, itemId] of items) {
+        markets[id] = exchangeMarketLink(game, league, itemId);
         const quote = prices.get(itemId);
         if (quote && Number.isFinite(quote.price) && quote.price > 0)
             quotes[id] = { value: quote.price, units24h: quote.units24h };
@@ -70,6 +100,7 @@ async function readArbitrageMarket(
         game,
         league,
         quotes,
+        markets,
         fetchedAt: new Date(latestHour * 1000).toISOString(),
         unavailableCategories: unavailableCategories.sort(),
     };

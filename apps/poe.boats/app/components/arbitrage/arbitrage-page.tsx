@@ -550,6 +550,7 @@ export function ArbitragePage({
                                                     key={opportunity.recipe.id}
                                                     opportunity={opportunity}
                                                     league={league}
+                                                    markets={snapshot?.markets}
                                                 />
                                             ))}
                                         </TableBody>
@@ -579,7 +580,10 @@ export function ArbitragePage({
                                         <ul className="mt-2 grid gap-1 sm:grid-cols-2">
                                             {results.missingPrices.map((recipe) => (
                                                 <li key={recipe.id}>
-                                                    <RecipeItems recipe={recipe} />
+                                                    <RecipeItems
+                                                        recipe={recipe}
+                                                        markets={snapshot?.markets}
+                                                    />
                                                 </li>
                                             ))}
                                         </ul>

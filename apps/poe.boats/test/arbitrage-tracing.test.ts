@@ -19,7 +19,7 @@ it("attributes concurrent arbitrage reads to the vendor and Cluster Jewel branch
                     `Minions deal 10% increased Damage · ${passives} · ilvl 84+`,
                     hour,
                     1,
-                    { divine: { median: 2 } },
+                    { divine: { min: 2, median: 2 } },
                 ]),
             };
         }

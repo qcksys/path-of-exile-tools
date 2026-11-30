@@ -75,6 +75,8 @@ export const MarketSnapshotSchema = z.object({
     league: z.string().min(1),
     fetchedAt: z.iso.datetime(),
     quotes: z.record(z.string(), MarketQuoteSchema),
+    /** Each recipe item's exchange page in the season market, by recipe item ID. */
+    markets: z.record(z.string(), z.string()).optional(),
     unavailableCategories: z.array(RecipeCategorySchema),
 });
 export type MarketSnapshot = z.infer<typeof MarketSnapshotSchema>;
@@ -90,7 +92,7 @@ export type ClusterJewelSize = z.infer<typeof ClusterJewelSizeSchema>;
 export const ClusterRecipeItemLevelSchema = z.coerce.number().int().min(1).max(100);
 
 const ClusterRecipeQuoteSchema = z.object({
-    /** Median merchant-tab ask in chaos. */
+    /** Lowest merchant-tab ask in chaos. */
     value: z.number().positive(),
     listingCount: z.number().int().positive(),
 });
@@ -113,7 +115,7 @@ export const ClusterRecipeOutcomeResultSchema = z.object({
     id: z.string(),
     label: z.string(),
     passives: z.number().int(),
-    /** Median chaos ask, or null when unpriced (counted as 0). */
+    /** Lowest chaos ask, or null when unpriced (counted as 0). */
     value: z.number().nullable(),
     listingCount: z.number().int(),
     /** Share of the size's expected value. */
@@ -132,6 +134,8 @@ export const ClusterRecipeSizeResultSchema = z.object({
     breakEvenInput: z.number(),
     /** The lowest priced outcome market's ask, as the cheapest input on offer. */
     cheapestInput: z.number().nullable(),
+    /** The outcome whose market offers the cheapest input, or null when none is priced. */
+    cheapestInputId: z.string().nullable(),
     cost: z.number().nullable(),
     profit: z.number().nullable(),
     roi: z.number().nullable(),

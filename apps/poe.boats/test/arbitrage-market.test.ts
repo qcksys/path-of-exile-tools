@@ -58,6 +58,28 @@ describe("arbitrage market", () => {
         expect(poe2.snapshot?.quotes["diluted-liquid-ire"]).toEqual({ value: 2, units24h: 40 });
     });
 
+    it("links each recipe item to its exchange page in the season market, priced or not", async () => {
+        mockPrices(() => false);
+        const poe1 = await loadArbitrageMarket(db, "1", null);
+        const clear = new URL(poe1.snapshot!.markets!["clear-oil"]!, "https://poe.boats");
+        expect(clear.pathname).toBe(
+            `/1/market/exchange/${clearOil.slice("Metadata/Items/".length)}`,
+        );
+        expect(Object.fromEntries(clear.searchParams)).toMatchObject({
+            league: "Current League",
+            category: "oils",
+            currency: "chaos",
+        });
+        expect(Object.keys(poe1.snapshot!.markets!)).toHaveLength(
+            new Set(poe1.recipes.flatMap(({ input, output }) => [input.id, output.id])).size,
+        );
+
+        const poe2 = await loadArbitrageMarket(db, "2", "Standard");
+        const ire = new URL(poe2.snapshot!.markets!["diluted-liquid-ire"]!, "https://poe.boats");
+        expect(ire.pathname).toMatch(/^\/2\/market\/exchange\//);
+        expect(ire.searchParams.get("league")).toBe("Standard");
+    });
+
     it("does not query prices for an unsupported league", async () => {
         const result = await loadArbitrageMarket(db, "1", "not-a-league");
         expect(result.error).toContain("not available");

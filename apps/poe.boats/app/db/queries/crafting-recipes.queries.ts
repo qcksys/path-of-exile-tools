@@ -26,10 +26,14 @@ export function recipeMarketKey({ itemKey, rooms, base }: RecipeMarket) {
     return signature === undefined ? itemKey : `${itemKey}|${signature}`;
 }
 
+/** Which merchant-tab ask prices a market: the median, or the lowest in any currency. */
+export type RecipeAsk = "median" | "lowest";
+
 /**
  * Each market's asking price in `currency` from its latest priced merchant-tab hour within 24
- * completed hours of `at`: the median ask in `currency`, or else the median ask in chaos, divine
- * or exalted converted at that hour's exchange rate. Markets without one are left out.
+ * completed hours of `at`. The median ask is the one in `currency`, or else the one in chaos,
+ * divine or exalted converted at that hour's exchange rate; the lowest ask is the cheapest of
+ * those currencies' lowest asks after conversion. Markets without one are left out.
  */
 export async function findCraftingRecipeListings(
     db: TDatabase,
@@ -37,6 +41,7 @@ export async function findCraftingRecipeListings(
     currency: Currency,
     markets: RecipeMarket[],
     at?: number,
+    ask: RecipeAsk = "median",
 ) {
     const result = new Map<string, RecipeListing>();
     const beasts = markets.filter(
@@ -128,6 +133,27 @@ export async function findCraftingRecipeListings(
         }
         return exchange.quotes[exchangeCurrencyId(from)!]?.amount;
     }
+    const order = [currency, ...CURRENCIES.filter((entry) => entry !== currency)];
+    async function quote(prices: (typeof rows)[number]["prices"], hour: number) {
+        let best: Pick<RecipeListing, "unitPrice" | "exchange"> | undefined;
+        for (const from of order) {
+            const original = prices?.[from]?.[ask === "lowest" ? "min" : "median"];
+            if (!original || original <= 0) continue;
+            const amount = from === currency ? 1 : await rate(from, hour);
+            if (!amount) continue;
+            const unitPrice = original * amount;
+            if (best && best.unitPrice <= unitPrice) continue;
+            best =
+                from === currency
+                    ? { unitPrice }
+                    : {
+                          unitPrice,
+                          exchange: { currency: from, unitPrice: original, rate: amount },
+                      };
+            if (ask === "median") break;
+        }
+        return best;
+    }
     return traceSpan("crafting.recipe_select_quotes", async (span) => {
         for (const row of rows) {
             const key = recipeMarketKey({
@@ -136,28 +162,9 @@ export async function findCraftingRecipeListings(
                 base: row.signatureKind === "base" ? row.signatureValue : undefined,
             });
             if (result.has(key) || !(row.listingCount > 0)) continue;
-            const direct = row.prices?.[currency]?.median;
-            if (direct && direct > 0) {
-                result.set(key, {
-                    unitPrice: direct,
-                    listingCount: row.listingCount,
-                    hour: row.hour,
-                });
-                continue;
-            }
-            for (const from of CURRENCIES) {
-                const original = row.prices?.[from]?.median;
-                if (from === currency || !original || original <= 0) continue;
-                const amount = await rate(from, row.hour);
-                if (!amount) continue;
-                result.set(key, {
-                    unitPrice: original * amount,
-                    listingCount: row.listingCount,
-                    hour: row.hour,
-                    exchange: { currency: from, unitPrice: original, rate: amount },
-                });
-                break;
-            }
+            const price = await quote(row.prices, row.hour);
+            if (price)
+                result.set(key, { ...price, listingCount: row.listingCount, hour: row.hour });
         }
         span.setAttributes({ "recipe.quotes": result.size, "recipe.rate_hours": rates.size });
         return result;

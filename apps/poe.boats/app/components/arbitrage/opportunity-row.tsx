@@ -7,16 +7,18 @@ import { TableCell, TableRow } from "~/components/ui/table";
 import { RECIPE_CATEGORY_LABELS } from "~/data/vendor-recipes";
 import { type ArbitrageOpportunity, buildRecipeTradeUrl } from "~/lib/arbitrage";
 import { cn } from "~/lib/utils";
-import { MARKET_CURRENCIES } from "~/schemas/arbitrage";
+import { MARKET_CURRENCIES, type MarketSnapshot } from "~/schemas/arbitrage";
 
 const formatNumber = new Intl.NumberFormat("en", { maximumSignificantDigits: 4 });
 
 export function OpportunityRow({
     opportunity,
     league,
+    markets,
 }: {
     opportunity: ArbitrageOpportunity;
     league: string;
+    markets?: MarketSnapshot["markets"];
 }) {
     const [expanded, setExpanded] = useState(false);
     const { recipe, profit, roi } = opportunity;
@@ -43,9 +45,17 @@ export function OpportunityRow({
             <TableCell className="whitespace-normal max-xl:col-span-2 xl:min-w-64">
                 <div className="flex items-start justify-between gap-2">
                     <div className="flex min-w-0 flex-col gap-1">
-                        <RecipeItems recipe={recipe} source={recipe.source} />
+                        <RecipeItems recipe={recipe} source={recipe.source} markets={markets} />
                         <span className="text-xs text-muted-foreground">
-                            {RECIPE_CATEGORY_LABELS[recipe.category]}
+                            {RECIPE_CATEGORY_LABELS[recipe.category]} ·{" "}
+                            <a
+                                href={recipe.source}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="underline underline-offset-4"
+                            >
+                                Recipe source
+                            </a>
                         </span>
                         <span className="text-xs text-muted-foreground">
                             {opportunity.batches24h === null

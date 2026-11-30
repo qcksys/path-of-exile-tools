@@ -68,6 +68,23 @@ describe("arbitrage page", () => {
         );
     });
 
+    it("links recipe items to their market pages and keeps the recipe source", () => {
+        const markets = {
+            "clear-oil": "/1/market/exchange/Currency/Mushrune1?league=Standard",
+            "sepia-oil": "/1/market/exchange/Currency/Mushrune2?league=Standard",
+        };
+        showPage({ ...data, snapshot: { ...data.snapshot!, markets } });
+        expect(
+            screen.getByRole("link", { name: "3 × Clear Oil market" }).getAttribute("href"),
+        ).toBe(markets["clear-oil"]);
+        expect(
+            screen.getByRole("link", { name: "1 × Sepia Oil market" }).getAttribute("href"),
+        ).toBe(markets["sepia-oil"]);
+        expect(screen.getByRole("link", { name: "Recipe source" }).getAttribute("href")).toBe(
+            data.recipes[0]!.source,
+        );
+    });
+
     it("recalculates when the buffer changes and can show losses", () => {
         showPage();
         fireEvent.change(screen.getByLabelText("Price buffer (%)"), { target: { value: "30" } });
@@ -203,7 +220,24 @@ describe("cluster jewel recipe calculator", () => {
                 "0 of 28 outcomes priced",
             ),
         ).toBeTruthy();
-        expect(screen.getByRole("table", { name: "Large Cluster Jewel outcomes" })).toBeTruthy();
+        const cheapest = large.getByRole("link", { name: /^Wand Attacks .* · 8 passives$/ });
+        expect(new URL(cheapest.getAttribute("href")!, "https://poe.boats").pathname).toBe(
+            "/1/market/items/Large%20Cluster%20Jewel",
+        );
+        const outcomes = within(
+            screen.getByRole("table", { name: "Large Cluster Jewel outcomes" }),
+        );
+        // Outcomes sort by ask, so the priced 12-passive market comes before the other counts.
+        const minion = new URL(
+            outcomes
+                .getAllByRole("link", { name: "Minions deal 10% increased Damage" })[0]!
+                .getAttribute("href")!,
+            "https://poe.boats",
+        );
+        expect(minion.searchParams.get("value")).toBe(
+            "Minions deal 10% increased Damage · 12 passives · ilvl 84+",
+        );
+        expect(minion.searchParams.get("league")).toBe("Standard");
         // Both forms carry the other's parameter, so changing one keeps the other.
         expect(document.querySelector<HTMLInputElement>('input[name="clusterIlvl"]')?.value).toBe(
             "84",
