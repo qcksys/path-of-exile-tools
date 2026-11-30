@@ -98,6 +98,11 @@ const ClusterRecipeQuoteSchema = z.object({
     /** Lowest merchant-tab ask in chaos. */
     value: z.number().positive(),
     listingCount: z.number().int().positive(),
+    /**
+     * Lower quartile (bottom of the interquartile range) of the merchant-tab asks in chaos, the
+     * price inputs can be bought in volume at; only with more than 8 listings.
+     */
+    input: z.number().positive().optional(),
 });
 
 export const ClusterRecipeSnapshotSchema = z.object({
@@ -137,9 +142,9 @@ export const ClusterRecipeSizeResultSchema = z.object({
     medianValue: z.number(),
     /** Highest price per input that breaks even, inputs costing the buffer more. */
     breakEvenInput: z.number(),
-    /** The lowest priced outcome market's ask, as the cheapest input on offer. */
+    /** The lowest input price among outcome markets that have one, as the cheapest input on offer. */
     cheapestInput: z.number().nullable(),
-    /** The outcome whose market offers the cheapest input, or null when none is priced. */
+    /** The outcome whose market offers the cheapest input, or null when none has an input price. */
     cheapestInputId: z.string().nullable(),
     cost: z.number().nullable(),
     profit: z.number().nullable(),

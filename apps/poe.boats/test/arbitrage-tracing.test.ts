@@ -47,7 +47,9 @@ it("attributes concurrent arbitrage reads to the vendor and Cluster Jewel branch
             attributes: { "db.rows": 2, "recipe.markets": expect.any(Number) },
         }),
     );
+    // The lowest and lower-quartile reads each convert divine asks at the hour's rate.
     expect(spans.filter(({ name }) => name === "crafting.recipe_exchange_rates")).toEqual([
+        expect.objectContaining({ parent: "crafting.recipe_select_quotes" }),
         expect.objectContaining({ parent: "crafting.recipe_select_quotes" }),
     ]);
     expect(spans).toContainEqual(

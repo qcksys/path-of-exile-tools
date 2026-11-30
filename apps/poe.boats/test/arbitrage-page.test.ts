@@ -201,7 +201,7 @@ describe("cluster jewel recipe calculator", () => {
             divine: 200,
             quotes: {
                 "affliction_minion_damage:12": { value: 850, listingCount: 41 },
-                "affliction_wand_damage:8": { value: 2, listingCount: 30 },
+                "affliction_wand_damage:8": { value: 2, listingCount: 30, input: 2 },
             },
         },
     };

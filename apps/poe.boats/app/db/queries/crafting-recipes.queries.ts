@@ -2,6 +2,7 @@ import { exchangeCurrencyId, marketObservationRange } from "@poe-tools/market";
 import { and, desc, eq, gte, inArray, lte, or } from "drizzle-orm";
 import type { TDatabase } from "~/db/client";
 import { tStashPoe1UniqueHourly as hourly } from "~/db/schema/stash.unique-hourly";
+import { mergeMarketPrices } from "~/lib/market-price-merge";
 import { traceQuery, traceSpan } from "~/services/tracing.server";
 import { findCraftingExchangePrices } from "./crafting-exchange.queries";
 
@@ -26,14 +27,18 @@ export function recipeMarketKey({ itemKey, rooms, base }: RecipeMarket) {
     return signature === undefined ? itemKey : `${itemKey}|${signature}`;
 }
 
-/** Which merchant-tab ask prices a market: the median, or the lowest in any currency. */
-export type RecipeAsk = "median" | "lowest";
+/**
+ * Which merchant-tab ask prices a market: the median, the lowest in any currency, or the lower
+ * quartile (the bottom of the interquartile range) of every currency's asks together.
+ */
+export type RecipeAsk = "median" | "lowest" | "lower-quartile";
 
 /**
  * Each market's asking price in `currency` from its latest priced merchant-tab hour within 24
  * completed hours of `at`. The median ask is the one in `currency`, or else the one in chaos,
  * divine or exalted converted at that hour's exchange rate; the lowest ask is the cheapest of
- * those currencies' lowest asks after conversion. Markets without one are left out.
+ * those currencies' lowest asks after conversion; the lower quartile is that of their asks merged
+ * after conversion (`mergeMarketPrices`). Markets without one are left out.
  */
 export async function findCraftingRecipeListings(
     db: TDatabase,
@@ -135,6 +140,16 @@ export async function findCraftingRecipeListings(
     }
     const order = [currency, ...CURRENCIES.filter((entry) => entry !== currency)];
     async function quote(prices: (typeof rows)[number]["prices"], hour: number) {
+        if (ask === "lower-quartile") {
+            const amounts = new Map<string, number>();
+            for (const from of order) {
+                if (!prices?.[from]) continue;
+                const amount = from === currency ? 1 : await rate(from, hour);
+                if (amount) amounts.set(from, amount);
+            }
+            const merged = mergeMarketPrices(prices, (from) => amounts.get(from));
+            return merged && merged.p25 > 0 ? { unitPrice: merged.p25 } : undefined;
+        }
         let best: Pick<RecipeListing, "unitPrice" | "exchange"> | undefined;
         for (const from of order) {
             const original = prices?.[from]?.[ask === "lowest" ? "min" : "median"];
