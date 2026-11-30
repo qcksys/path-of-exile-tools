@@ -760,6 +760,60 @@ it("lists many variants as their best sellers, with prices, until all are shown"
     expect(rows()).toHaveLength(11);
 });
 
+it("prices tier 3 temple rooms alone and with the Apex at each area level", async () => {
+    vi.mocked(getMarketData).mockImplementation(async (_db, filters) => {
+        const fixture = marketFixture(filters);
+        const market = (signatureValue: string, median: number, signatureKind = "temple-room") => ({
+            ...fixture.variants[0]!,
+            itemKey: "Chronicle of Atzoatl",
+            name: null,
+            baseType: "Chronicle of Atzoatl",
+            signatureKind,
+            signatureValue,
+            listingCount: 2,
+            prices: { chaos: { count: 2, min: median, median, max: median } },
+        });
+        return {
+            ...fixture,
+            variants: [
+                market("Locus of Corruption (Tier 3)", 10),
+                market("Apex of Atzoatl · Area level 84 + Locus of Corruption (Tier 3)", 40),
+                market("Apex of Atzoatl · Area level 83 + Doryani's Institute (Tier 3)", 30),
+                market("Hall of Lords (Tier 2)", 3),
+                market("Apex of Atzoatl · Area level 83", 20),
+                market("Locus of Corruption", 12, "temple"),
+            ],
+        };
+    });
+    showMarket(
+        "/1/market/items/Chronicle%20of%20Atzoatl?league=Allflame&kind=temple-room&value=Locus%20of%20Corruption%20(Tier%203)",
+    );
+    const variants = await screen.findByRole(
+        "navigation",
+        { name: "Item variants" },
+        { timeout: 5000 },
+    );
+    const matrix = within(variants).getByRole("table", {
+        name: "Tier 3 room prices with the Apex",
+    });
+    expect(
+        within(matrix)
+            .getAllByRole("row")
+            .map((row) => [...row.children].map((cell) => cell.textContent)),
+    ).toEqual([
+        ["Tier 3 room", "Room open", "With Apex, area level 83", "With Apex, area level 84"],
+        ["Locus of Corruption", "10 chaos2 listings", "—", "40 chaos2 listings"],
+        ["Doryani's Institute", "—", "30 chaos2 listings", "—"],
+    ]);
+    expect(
+        within(matrix)
+            .getByRole("link", {
+                name: "Apex of Atzoatl · Area level 84 + Locus of Corruption (Tier 3)",
+            })
+            .getAttribute("href"),
+    ).toContain("kind=temple-room");
+});
+
 describe("a map's variant table", () => {
     const identified = ["1–6 mods", "8 mods"].flatMap((mods) =>
         ["Atlas Drops 100–119%", "Atlas Drops 60–79%"].flatMap((atlasDrops) =>

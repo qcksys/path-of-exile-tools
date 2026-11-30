@@ -13,8 +13,13 @@ import {
     mapVariantConditions,
     parseMapVariantValue,
     parseMarketClusterValue,
+    parseTempleRoom,
+    parseTempleRoomMarket,
+    TEMPLE_APEX_LEVELS,
+    TEMPLE_CHRONICLE,
+    type TempleApexLevel,
 } from "@poe-tools/market";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, type ShouldRevalidateFunctionArgs, useSearchParams } from "react-router";
 import { CurrencyLabel } from "~/components/currency-label";
 import { DataTable, dataTableColumns } from "~/components/data-table";
@@ -28,7 +33,16 @@ import { MarketHistory, MarketHistoryPrice } from "~/components/market-history";
 import { MarketListingPrice } from "~/components/market-listing-price";
 import { MarketModValues } from "~/components/market-mod-values";
 import { RouteError } from "~/components/route-error";
+import { withTempleRoomDetails } from "~/components/temple-room-details";
 import { Button } from "~/components/ui/button";
+import {
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+} from "~/components/ui/table";
 import { dbContext } from "~/context";
 import { getMarketData } from "~/db/queries/market.queries";
 import { usePendingSearchParams } from "~/hooks/use-pending-search-params";
@@ -107,7 +121,10 @@ function variantLabel(variant: VariantRow, linkSplit: boolean) {
 
 /** The variant table's group: a Forbidden jewel's class and ascendancy, else its state. */
 function variantGroup(variant: VariantRow) {
-    if (variant.signatureKind === "temple-room") return "Open room";
+    if (variant.signatureKind === "temple-room")
+        return parseTempleRoomMarket(variant.signatureValue).rooms.length > 1
+            ? "Apex and tier 3 room"
+            : "Open room";
     if (variant.signatureKind === "temple") return "Crafting room combination";
     // A crafting base's first band: its item level, or a Cluster Jewel's skill.
     if (variant.signatureKind === "base") return variant.signatureValue.split(" · ")[0]!;
@@ -152,10 +169,10 @@ function VariantLink({
 }: {
     variant: VariantRow;
     links: VariantLinks;
-    children: string;
+    children: ReactNode;
 }) {
     return (
-        <ItemTooltip game={game} item={variant}>
+        <ItemTooltip game={game} item={withTempleRoomDetails(variant)}>
             <Link
                 to={link(variant)}
                 onClick={(event) => {
@@ -342,6 +359,96 @@ function GroupedVariantTable({
             game={game}
             search
         />
+    );
+}
+
+/** The matrix's price columns: the room's own market, then with an open Apex at each area level. */
+const TEMPLE_MATRIX_COLUMNS = [undefined, ...TEMPLE_APEX_LEVELS] as const;
+
+/** Tier 3 rooms' open-room markets, alone and with an open Apex at each area level. */
+function TempleRoomMatrix({
+    variants,
+    links,
+    prices,
+    game,
+}: {
+    variants: VariantRow[];
+    links: VariantLinks;
+    prices: Prices;
+    game: "poe1" | "poe2";
+}) {
+    const rows = useMemo(() => {
+        const byRoom = new Map<string, Map<TempleApexLevel | undefined, VariantRow>>();
+        for (const variant of variants) {
+            if (variant.signatureKind !== "temple-room") continue;
+            const { apexLevel, rooms } = parseTempleRoomMarket(variant.signatureValue);
+            const room = rooms.at(-1)!;
+            if (parseTempleRoom(room).tier !== 3) continue;
+            const cells = byRoom.get(room) ?? new Map();
+            if (!cells.has(apexLevel)) cells.set(apexLevel, variant);
+            byRoom.set(room, cells);
+        }
+        return [...byRoom];
+    }, [variants]);
+    if (!rows.length) return null;
+    return (
+        <Table aria-label="Tier 3 room prices with the Apex" className="text-sm">
+            <TableHeader>
+                <TableRow>
+                    <TableHead>Tier 3 room</TableHead>
+                    <TableHead>Room open</TableHead>
+                    {TEMPLE_APEX_LEVELS.map((level) => (
+                        <TableHead key={level}>With Apex, area level {level}</TableHead>
+                    ))}
+                </TableRow>
+            </TableHeader>
+            <TableBody>
+                {rows.map(([room, cells]) => (
+                    <TableRow key={room}>
+                        <TableHead scope="row">
+                            <ItemTooltip
+                                game={game}
+                                item={withTempleRoomDetails({
+                                    name: null,
+                                    itemKey: TEMPLE_CHRONICLE,
+                                    signatureKind: "temple-room",
+                                    signatureValue: room,
+                                })}
+                            >
+                                <span>{parseTempleRoom(room).name}</span>
+                            </ItemTooltip>
+                        </TableHead>
+                        {TEMPLE_MATRIX_COLUMNS.map((level) => {
+                            const variant = cells.get(level);
+                            return (
+                                <TableCell key={level ?? "room"}>
+                                    {variant ? (
+                                        <>
+                                            <VariantLink variant={variant} links={links}>
+                                                {variant.prices ? (
+                                                    <VariantPrice
+                                                        variant={variant}
+                                                        prices={prices}
+                                                        game={game}
+                                                    />
+                                                ) : (
+                                                    "Unpriced"
+                                                )}
+                                            </VariantLink>
+                                            <span className="block text-xs text-muted-foreground">
+                                                {number(variant.listingCount)} listings
+                                            </span>
+                                        </>
+                                    ) : (
+                                        "—"
+                                    )}
+                                </TableCell>
+                            );
+                        })}
+                    </TableRow>
+                ))}
+            </TableBody>
+        </Table>
     );
 }
 
@@ -670,7 +777,7 @@ export default function MarketItem({ loaderData }: Pick<Route.ComponentProps, "l
     );
     const variantLink = (variant: VariantRow) => (
         <li key={link(variant)}>
-            <ItemTooltip game={game} item={variant}>
+            <ItemTooltip game={game} item={withTempleRoomDetails(variant)}>
                 <Link
                     to={link(variant)}
                     aria-current={isCurrent(variant) ? "page" : undefined}
@@ -722,10 +829,18 @@ export default function MarketItem({ loaderData }: Pick<Route.ComponentProps, "l
                         </span>
                     </h2>
                     {variants.some((variant) => variant.signatureKind === "temple-room") && (
-                        <p className="text-sm text-muted-foreground">
-                            Each open room price is for the whole temple. A temple with several open
-                            rooms contributes to each matching row.
-                        </p>
+                        <>
+                            <p className="text-sm text-muted-foreground">
+                                Each open room price is for the whole temple. A temple with several
+                                open rooms contributes to each matching row.
+                            </p>
+                            <TempleRoomMatrix
+                                variants={variants}
+                                links={links}
+                                prices={prices}
+                                game={game}
+                            />
+                        </>
                     )}
                     {variants.every(
                         (variant) =>
@@ -777,7 +892,11 @@ export default function MarketItem({ loaderData }: Pick<Route.ComponentProps, "l
                                 ← Back to markets
                             </Link>
                             <h2 className="mt-2 text-2xl font-semibold">
-                                <ItemTooltip openOnClick item={selected} game={game}>
+                                <ItemTooltip
+                                    openOnClick
+                                    item={withTempleRoomDetails(selected)}
+                                    game={game}
+                                >
                                     <Button
                                         variant="ghost"
                                         className="h-auto gap-3 p-0 text-2xl font-semibold"

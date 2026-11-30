@@ -21,6 +21,7 @@
         "game-data:ascendancies": "tsx scripts/fetch-ascendancy-notables.ts",
         "game-data:gems": "tsx scripts/generate-gem-lists.ts",
         "game-data:maps": "tsx scripts/generate-map-mods.ts",
+        "game-data:temple-rooms": "tsx scripts/generate-temple-rooms.ts",
         "test": "vp test run",
         "test:prepare": "vp run game-data:recombinator && vp run game-data:crafting && vp run game-data:history",
         "test:e2e": "vp test run --config vitest.e2e.config.ts",
