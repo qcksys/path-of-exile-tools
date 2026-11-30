@@ -78,12 +78,13 @@ describe("arbitrage page", () => {
             "sepia-oil": "/1/market/exchange/Currency/Mushrune2?league=Standard",
         };
         showPage({ ...data, snapshot: { ...data.snapshot!, markets } });
-        expect(
-            screen.getByRole("link", { name: "3 × Clear Oil market" }).getAttribute("href"),
-        ).toBe(markets["clear-oil"]);
-        expect(
-            screen.getByRole("link", { name: "1 × Sepia Oil market" }).getAttribute("href"),
-        ).toBe(markets["sepia-oil"]);
+        // Each item link is named by its own text, as the browser test finds a recipe's input.
+        expect(screen.getByRole("link", { name: "3 × Clear Oil" }).getAttribute("href")).toBe(
+            markets["clear-oil"],
+        );
+        expect(screen.getByRole("link", { name: "1 × Sepia Oil" }).getAttribute("href")).toBe(
+            markets["sepia-oil"],
+        );
         expect(screen.getByRole("link", { name: "Recipe source" }).getAttribute("href")).toBe(
             data.recipes[0]!.source,
         );

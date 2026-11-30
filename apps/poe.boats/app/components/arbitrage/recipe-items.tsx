@@ -37,11 +37,7 @@ export function RecipeItems({
                 }}
             >
                 {market ? (
-                    <Link
-                        className={linkClass}
-                        to={market}
-                        aria-label={`${item.quantity} × ${item.name} market`}
-                    >
+                    <Link className={linkClass} to={market}>
                         {content}
                     </Link>
                 ) : source ? (
