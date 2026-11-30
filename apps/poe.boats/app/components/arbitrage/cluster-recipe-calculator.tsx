@@ -36,6 +36,7 @@ import {
 } from "~/data/cluster-jewel-recipe";
 import { usePendingSearchParams } from "~/hooks/use-pending-search-params";
 import type { calculateClusterRecipe } from "~/lib/cluster-recipe";
+import { MARKET_IQR_MIN_COUNT } from "~/lib/market-exchange";
 import type { ClusterJewelSize, ClusterRecipeSizeResult } from "~/schemas/arbitrage";
 import type { ClusterRecipeMarketData } from "~/services/cluster-recipe.server";
 
@@ -74,8 +75,9 @@ export function ClusterRecipeCalculator({
     ) => clusterRecipeMarketLink(snapshot!.league, baseType, outcome, snapshot!.band);
     const cheapestInput = (size: ClusterRecipeSizeResult) => {
         const outcome = size.outcomes.find(({ id }) => id === size.cheapestInputId);
+        // Wraps, unlike the rest of the cell, so a long enchantment does not widen the table.
         return outcome ? (
-            <div className="text-xs text-muted-foreground">
+            <div className="max-w-56 whitespace-normal text-xs text-muted-foreground">
                 Cheapest:{" "}
                 <Link
                     to={marketHref(size.baseType, outcome)}
@@ -108,8 +110,8 @@ export function ClusterRecipeCalculator({
                 <CardTitle>5-for-1 Cluster Jewel rerolls</CardTitle>
                 <CardDescription>
                     Expected value of selling five Cluster Jewels for a random one of the same size,
-                    priced from each market's lowest captured merchant-tab ask · All values in{" "}
-                    {chaos}
+                    from captured merchant-tab asks: outcomes at each market's lowest ask, inputs at
+                    the bottom of its interquartile range · All values in {chaos}
                 </CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col gap-4">
@@ -187,8 +189,10 @@ export function ClusterRecipeCalculator({
                     <p>
                         Every rollable enchantment and passive count is assumed equally likely,
                         because spawn weights are not published. Removed enchantments are left out.
-                        An outcome with no ask in the last 24 hours counts as worth nothing. Markets
-                        merge normal, magic and rare jewels.
+                        An outcome with no ask in the last 24 hours counts as worth nothing. Inputs
+                        cost the lower quartile of a market's asks (a quarter of its listings ask
+                        that or less), from markets with more than {MARKET_IQR_MIN_COUNT} listings.
+                        Markets merge normal, magic and rare jewels.
                     </p>
                 </div>
                 {error ? (
@@ -202,9 +206,9 @@ export function ClusterRecipeCalculator({
                         <Table aria-label="Cluster Jewel recipe estimates">
                             <TableCaption>
                                 Expected value = average outcome ask after the buffer. Profit
-                                compares it with {CLUSTER_RECIPE_INPUTS} of the cheapest priced
-                                outcome market, linked below each profit. Recycling keeps outputs at
-                                or above the ask shown and crafts again with the rest.
+                                compares it with {CLUSTER_RECIPE_INPUTS} inputs from the market with
+                                the lowest input price, linked below each profit. Recycling keeps
+                                outputs at or above the ask shown and crafts again with the rest.
                             </TableCaption>
                             <TableHeader>
                                 <TableRow>

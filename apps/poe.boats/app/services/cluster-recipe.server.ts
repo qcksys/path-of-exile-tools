@@ -7,6 +7,7 @@ import {
 import type { TDatabase } from "~/db/client";
 import { findCraftingRecipeListings, recipeMarketKey } from "~/db/queries/crafting-recipes.queries";
 import { getMarketExchangeLeagues, getMarketExchangePrices } from "~/db/queries/market.queries";
+import { MARKET_IQR_MIN_COUNT } from "~/lib/market-exchange";
 import type { ClusterRecipeSnapshot } from "~/schemas/arbitrage";
 import { traceSpan } from "~/services/tracing.server";
 
@@ -14,8 +15,10 @@ const DIVINE = exchangeCurrencyId("divine")!;
 
 /**
  * Every 5-for-1 Cluster Jewel outcome at `itemLevel` priced from the league's lowest captured
- * merchant-tab ask in chaos, the price the cheapest input is bought at. Leagues are the PoE 1 PC
- * exchange's, as on the arbitrage page; without one, the league that traded most recently.
+ * merchant-tab ask in chaos, and, where more than MARKET_IQR_MIN_COUNT listings give an
+ * interquartile range, the lower quartile of its asks as the price inputs can be bought in volume
+ * at. Leagues are the PoE 1 PC exchange's, as on the arbitrage page; without one, the league that
+ * traded most recently.
  */
 export function loadClusterRecipeMarket(
     db: TDatabase,
@@ -52,15 +55,10 @@ async function readClusterRecipeMarket(
             market: { itemKey: outcome.baseType, base: clusterRecipeMarketValue(outcome, band) },
         })),
     );
-    const [listings, exchange] = await Promise.all([
-        findCraftingRecipeListings(
-            db,
-            league,
-            "chaos",
-            markets.map(({ market }) => market),
-            undefined,
-            "lowest",
-        ),
+    const recipeMarkets = markets.map(({ market }) => market);
+    const [listings, quartiles, exchange] = await Promise.all([
+        findCraftingRecipeListings(db, league, "chaos", recipeMarkets, undefined, "lowest"),
+        findCraftingRecipeListings(db, league, "chaos", recipeMarkets, undefined, "lower-quartile"),
         getMarketExchangePrices(db, { realm: "pc", league, itemIds: [DIVINE] }),
     ]);
     const divine = exchange.prices.get(DIVINE)?.price;
@@ -69,7 +67,13 @@ async function readClusterRecipeMarket(
     for (const { id, market } of markets) {
         const listing = listings.get(recipeMarketKey(market));
         if (!listing) continue;
-        quotes[id] = { value: listing.unitPrice, listingCount: listing.listingCount };
+        const quartile = quartiles.get(recipeMarketKey(market));
+        quotes[id] = {
+            value: listing.unitPrice,
+            listingCount: listing.listingCount,
+            ...(quartile &&
+                quartile.listingCount > MARKET_IQR_MIN_COUNT && { input: quartile.unitPrice }),
+        };
         latestHour = Math.max(latestHour, listing.hour);
     }
     const snapshot: ClusterRecipeSnapshot = {

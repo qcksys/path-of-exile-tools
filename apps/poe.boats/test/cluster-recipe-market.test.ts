@@ -40,9 +40,14 @@ const reservation3 = {
     base: "6% increased Mana Reservation Efficiency of Skills · 3 passives · ilvl 84+",
 };
 
-function mockListings(entries: [{ itemKey: string; base: string }, RecipeListing][]) {
-    vi.mocked(findCraftingRecipeListings).mockResolvedValue(
-        new Map(entries.map(([market, listing]) => [recipeMarketKey(market), listing])),
+type Entry = [{ itemKey: string; base: string }, RecipeListing];
+
+/** Lowest asks, and lower-quartile asks for the read that asks for them. */
+function mockListings(lowest: Entry[], quartile: Entry[] = []) {
+    const listings = (entries: Entry[]) =>
+        new Map(entries.map(([market, listing]) => [recipeMarketKey(market), listing]));
+    vi.mocked(findCraftingRecipeListings).mockImplementation(async (...[, , , , , ask]) =>
+        listings(ask === "lower-quartile" ? quartile : lowest),
     );
 }
 
@@ -50,10 +55,13 @@ beforeEach(() => {
     vi.clearAllMocks();
     vi.mocked(getMarketExchangeLeagues).mockResolvedValue(["Current League", "Standard"]);
     mockDivine(155);
-    mockListings([
-        [minion12, { unitPrice: 2945, listingCount: 41, hour }],
-        [reservation3, { unitPrice: 1395, listingCount: 71, hour: hour - 3600 }],
-    ]);
+    mockListings(
+        [
+            [minion12, { unitPrice: 2945, listingCount: 41, hour }],
+            [reservation3, { unitPrice: 1395, listingCount: 71, hour: hour - 3600 }],
+        ],
+        [[minion12, { unitPrice: 3100, listingCount: 41, hour }]],
+    );
 });
 
 describe("cluster jewel recipe market", () => {
@@ -61,14 +69,11 @@ describe("cluster jewel recipe market", () => {
         const result = await loadClusterRecipeMarket(db, null, 84);
         expect(result).toMatchObject({ league: "Current League", itemLevel: 84, error: null });
         expect(getMarketExchangeLeagues).toHaveBeenCalledWith(db, "pc");
-        const [, league, currency, markets, at, ask] = vi.mocked(findCraftingRecipeListings).mock
-            .calls[0]!;
-        expect([league, currency, at, ask]).toEqual([
-            "Current League",
-            "chaos",
-            undefined,
-            "lowest",
-        ]);
+        const calls = vi.mocked(findCraftingRecipeListings).mock.calls;
+        expect(calls.map((call) => call[5])).toEqual(["lowest", "lower-quartile"]);
+        const [, league, currency, markets, at] = calls[0]!;
+        expect([league, currency, at]).toEqual(["Current League", "chaos", undefined]);
+        expect(calls[1]![3]).toEqual(markets);
         expect(markets).toHaveLength(28 + 57 + 85);
         expect(markets).toContainEqual(minion12);
         expect(markets.every((market) => market.base?.endsWith(" · ilvl 84+"))).toBe(true);
@@ -83,9 +88,32 @@ describe("cluster jewel recipe market", () => {
             fetchedAt: "2026-11-17T03:00:00.000Z",
             divine: 155,
             quotes: {
-                "affliction_minion_damage:12": { value: 2945, listingCount: 41 },
+                "affliction_minion_damage:12": { value: 2945, listingCount: 41, input: 3100 },
                 "affliction_reservation_efficiency_small:3": { value: 1395, listingCount: 71 },
             },
+        });
+    });
+
+    it("gives an input price only to markets with more than 8 listings", async () => {
+        const listing = (listingCount: number, unitPrice: number) => ({
+            unitPrice,
+            listingCount,
+            hour,
+        });
+        mockListings(
+            [
+                [minion12, listing(9, 2900)],
+                [reservation3, listing(8, 1300)],
+            ],
+            [
+                [minion12, listing(9, 3000)],
+                [reservation3, listing(8, 1350)],
+            ],
+        );
+        const { snapshot } = await loadClusterRecipeMarket(db, null, 84);
+        expect(snapshot?.quotes).toEqual({
+            "affliction_minion_damage:12": { value: 2900, listingCount: 9, input: 3000 },
+            "affliction_reservation_efficiency_small:3": { value: 1300, listingCount: 8 },
         });
     });
 

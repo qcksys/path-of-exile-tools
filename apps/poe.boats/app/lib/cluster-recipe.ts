@@ -16,7 +16,8 @@ function median(values: number[]) {
 /**
  * The expected value of selling five Cluster Jewels of one size for a random one, for each size.
  * Every rollable enchantment and passive count is assumed equally likely, since spawn weights are
- * not published; unpriced outcomes count as worth nothing. Sale values lose the buffer and input
+ * not published; unpriced outcomes count as worth nothing. Outcomes sell at their lowest ask, and
+ * inputs cost the cheapest outcome market's input price. Sale values lose the buffer and input
  * costs gain it, as in the other recipes.
  */
 export function calculateClusterRecipe(
@@ -42,9 +43,16 @@ export function calculateClusterRecipe(
         const breakEvenInput = expectedValue / (CLUSTER_RECIPE_INPUTS * purchase);
 
         const offered = asks.filter((ask) => ask > 0);
-        const cheapestInput = offered.length ? Math.min(...offered) : null;
-        const cheapestInputId =
-            cheapestInput === null ? null : priced.find(({ value }) => value === cheapestInput)!.id;
+        // Inputs are bought at a market's input price, not its lowest ask, so a single cheap
+        // listing does not set the cost.
+        let cheapest: { id: string; input: number } | null = null;
+        for (const { id } of outcomes) {
+            const input = quotes[id]?.input;
+            if (input !== undefined && (!cheapest || input < cheapest.input))
+                cheapest = { id, input };
+        }
+        const cheapestInput = cheapest?.input ?? null;
+        const cheapestInputId = cheapest?.id ?? null;
         const cost =
             cheapestInput === null ? null : cheapestInput * CLUSTER_RECIPE_INPUTS * purchase;
         const profit = cost === null ? null : expectedValue - cost;

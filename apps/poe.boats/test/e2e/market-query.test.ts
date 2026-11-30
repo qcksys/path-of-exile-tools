@@ -8,7 +8,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vite-plus/test";
 import type { TDatabase } from "~/db/client";
 import { stashGame, stashTableName } from "~/db/helpers/stash-game";
 import { findBossStashQuotes } from "~/db/queries/boss-rota.queries";
-import { findCraftingRecipeListings } from "~/db/queries/crafting-recipes.queries";
+import { findCraftingRecipeListings, type RecipeAsk } from "~/db/queries/crafting-recipes.queries";
 import {
     getMarketData,
     getMarketExchangeItem,
@@ -35,6 +35,7 @@ import {
 } from "~/db/schema/stash.unique-hourly";
 import { yellowBeastMarket } from "~/lib/crafting-yellow-beasts";
 import { marketExchangeItemId } from "~/lib/market-exchange.server";
+import { mergeMarketPrices } from "~/lib/market-price-merge";
 import { getServerStatus } from "~/operations/server-status.server";
 import { bossRotaInputSchema } from "~/schemas/boss-rota";
 import { marketFiltersSchema } from "~/schemas/market";
@@ -2939,7 +2940,7 @@ it("reads Cluster Jewel base markets' latest merchant asks by their signature va
     });
 });
 
-it("prices a market at its lowest merchant ask across listing currencies on request", async () => {
+it("prices a market at its lowest or lower-quartile merchant ask across listing currencies on request", async () => {
     const chaosId = "Metadata/Items/Currency/CurrencyRerollRare";
     const divineId = "Metadata/Items/Currency/CurrencyModValues";
     const league = "LowestAsks";
@@ -2970,19 +2971,20 @@ it("prices a market at its lowest merchant ask across listing currencies on requ
             listingCount: 6,
             prices,
         });
-    await insertMarket([
+    const prices = {
         // One divine (200 chaos) undercuts the cheapest chaos ask.
-        cluster(minion, {
-            chaos: { count: 2, min: 300, median: 400, max: 500 },
-            divine: { count: 4, min: 1, median: 3, max: 9 },
-        }),
-        cluster(spell, {
-            chaos: { count: 3, min: 50, median: 80, max: 90 },
-            divine: { count: 3, min: 2, median: 2, max: 2 },
-        }),
-    ]);
+        [minion]: {
+            chaos: { count: 2, min: 300, p25: 350, median: 400, max: 500 },
+            divine: { count: 4, min: 1, p25: 2, median: 3, max: 9 },
+        },
+        [spell]: {
+            chaos: { count: 3, min: 50, p25: 60, median: 80, max: 90 },
+            divine: { count: 3, min: 2, p25: 2, median: 2, max: 2 },
+        },
+    };
+    await insertMarket([cluster(minion, prices[minion]), cluster(spell, prices[spell])]);
     const markets = [minion, spell].map((base) => ({ itemKey: "Large Cluster Jewel", base }));
-    const find = (ask?: "lowest") =>
+    const find = (ask?: RecipeAsk) =>
         findCraftingRecipeListings(
             db as unknown as TDatabase,
             league,
@@ -2999,6 +3001,16 @@ it("prices a market at its lowest merchant ask across listing currencies on requ
             exchange: { currency: "divine", unitPrice: 1, rate: 200 },
         },
         [`Large Cluster Jewel|${spell}`]: { unitPrice: 50, listingCount: 6, hour },
+    });
+    // The lower quartile merges both currencies' asks, divine at the hour's 200 chaos.
+    const rates: Record<string, number> = { chaos: 1, divine: 200 };
+    const quartile = (base: keyof typeof prices) =>
+        mergeMarketPrices(prices[base], (currency) => rates[currency])!.p25;
+    expect(quartile(minion)).toBeGreaterThan(200);
+    expect(quartile(minion)).toBeLessThan(400);
+    expect(await find("lower-quartile")).toEqual({
+        [`Large Cluster Jewel|${minion}`]: { unitPrice: quartile(minion), listingCount: 6, hour },
+        [`Large Cluster Jewel|${spell}`]: { unitPrice: quartile(spell), listingCount: 6, hour },
     });
     // The median ask still prefers the requested currency's median.
     expect(await find()).toEqual({

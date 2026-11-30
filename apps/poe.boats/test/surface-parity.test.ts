@@ -3463,7 +3463,8 @@ it("reads and calculates the Cluster Jewel recipe alike over HTTP and MCP", asyn
             ).json(),
         );
         expect(CallToolResultSchema.parse(invalidRpc.result).isError).toBe(true);
-        expect(listings).toHaveBeenCalledTimes(2);
+        // Each valid request reads lowest and lower-quartile asks; invalid ones read nothing.
+        expect(listings).toHaveBeenCalledTimes(4);
 
         const { snapshot } = z.object({ snapshot: ClusterRecipeSnapshotSchema }).parse(market);
         const input = { snapshot, options: { buffer: 5 } };

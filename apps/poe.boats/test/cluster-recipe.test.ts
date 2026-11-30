@@ -19,8 +19,8 @@ const snapshot: ClusterRecipeSnapshot = {
     quotes: {
         "affliction_reservation_efficiency_small:3": { value: 280, listingCount: 7 },
         "affliction_maximum_energy_shield:3": { value: 20, listingCount: 3 },
-        "affliction_armour:2": { value: 10, listingCount: 9 },
-        "affliction_maximum_life:2": { value: 2, listingCount: 30 },
+        "affliction_armour:2": { value: 10, listingCount: 9, input: 12 },
+        "affliction_maximum_life:2": { value: 2, listingCount: 30, input: 2 },
         // Removed enchantments are not outcomes, whatever they sell for.
         "affliction_strength:2": { value: 999, listingCount: 1 },
     },
@@ -116,6 +116,28 @@ describe("cluster jewel recipe expected value", () => {
                 chanceAboveCost: null,
                 recycled: { below: 0, breakEvenInput: 0 },
             });
+    });
+
+    it("buys inputs at the lowest input price, not at a market's lowest ask", () => {
+        const [small] = calculateClusterRecipe(
+            {
+                ...snapshot,
+                quotes: {
+                    // A single 1 chaos listing: too few listings for an input price.
+                    "affliction_fire_resistance:2": { value: 1, listingCount: 1 },
+                    "affliction_maximum_life:2": { value: 2, listingCount: 30, input: 4 },
+                    "affliction_armour:2": { value: 10, listingCount: 12, input: 3 },
+                },
+            },
+            { buffer: 0 },
+        ).sizes;
+        expect(small).toMatchObject({
+            pricedCount: 3,
+            cheapestInput: 3,
+            cheapestInputId: "affliction_armour:2",
+            cost: 15,
+        });
+        expect(small!.expectedValue).toBeCloseTo(13 / 28);
     });
 
     it("finds the ask below which outputs are worth more as recipe inputs", () => {
