@@ -67,6 +67,9 @@ test("shows divination card rewards and lets users inspect the asking currency",
     await expect(card).toContainText("Headhunter");
     await expect(card).toContainText("Klopek the Cannibal");
     await card.screenshot({ path: testInfo.outputPath("divination-card.png") });
+    // Leave The Doctor first: its hover can keep the card open over the focused currency.
+    await page.mouse.move(0, 0);
+    await expect(card).toBeHidden();
     const currency = page
         .getByRole("row")
         .filter({ has: doctor })
