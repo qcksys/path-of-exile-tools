@@ -532,7 +532,10 @@ export function ArbitragePage({
                                     <Table className="max-xl:flex max-xl:flex-col">
                                         <TableCaption className="max-xl:order-last">
                                             Per recipe: adjusted sale value − adjusted input cost =
-                                            estimated profit. ROI = profit ÷ cost.
+                                            estimated profit. ROI = profit ÷ cost. Item prices are
+                                            the exchange rate over the last 24 completed hours,
+                                            weighted by units traded and more heavily towards recent
+                                            hours; the last hour's rate is shown for comparison.
                                         </TableCaption>
                                         <TableHeader className="max-xl:sr-only">
                                             <TableRow>

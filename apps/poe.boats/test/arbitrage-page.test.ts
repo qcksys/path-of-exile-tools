@@ -24,7 +24,7 @@ const data: ArbitrageMarketData = {
         league: "Standard",
         fetchedAt: "2026-10-02T00:00:00.000Z",
         quotes: {
-            "clear-oil": { value: 1, units24h: 33 },
+            "clear-oil": { value: 1, latestValue: 0.8, units24h: 33 },
             "sepia-oil": { value: 5, units24h: 7 },
             "amber-oil": { value: 10, units24h: 1 },
         },
@@ -61,6 +61,10 @@ describe("arbitrage page", () => {
         expect(screen.getByRole("tab", { name: "Upgrades Best ROI 66.7%" })).toBeTruthy();
         expect(screen.getByText("33 inputs traded in 24h")).toBeTruthy();
         expect(screen.getByText("7 outputs traded in 24h")).toBeTruthy();
+        // The 24-hour price sets the estimates; the latest hour's is shown beside it.
+        expect(screen.getByText(byText("1 chaos / item over 24h, before buffer"))).toBeTruthy();
+        expect(screen.getByText(byText("0.8 chaos / item last hour"))).toBeTruthy();
+        expect(screen.getByText("Not traded in the last hour")).toBeTruthy();
         expect(screen.getByRole("link", { name: "3 × Clear Oil → 1 × Sepia Oil" })).toBeTruthy();
         expect(screen.getByText(byText("2 chaos"))).toBeTruthy();
         expect(screen.getByRole("link", { name: "Buy Clear Oil" }).getAttribute("href")).toContain(

@@ -2532,8 +2532,19 @@ it("prices requested exchange items as the list does, bridging through divine an
         includeVolume: true,
     });
     expect(result.latestHour).toBe(hour);
-    expect(result.prices.get(scarabId)).toEqual({ price: 20, hour, units24h: 10 });
-    expect(result.prices.get(wisdomId)).toEqual({ price: 0.002, hour: hour - 7200, units24h: 500 });
+    expect(result.prices.get(scarabId)).toEqual({
+        price: 20,
+        latestPrice: 20,
+        hour,
+        units24h: 10,
+    });
+    // Priced over the last 24 hours, without the day-old trade; it did not trade in the latest hour.
+    expect(result.prices.get(wisdomId)).toEqual({
+        price: 0.002,
+        latestPrice: null,
+        hour: hour - 7200,
+        units24h: 500,
+    });
     expect(result.prices.has(portalId)).toBe(false);
     expect(await getMarketExchangeLeagues(db as unknown as TDatabase, "pc")).toContain(
         "ExchangePrices",

@@ -3172,7 +3172,7 @@ it("prices solo boss runs alike over HTTP and MCP and rejects invalid runs", asy
         .mockImplementation(async (_, { itemIds }) => ({
             latestHour: 3600,
             unit: "chaos",
-            prices: new Map(itemIds.map((id) => [id, { hour: 3600, price: 5 }])),
+            prices: new Map(itemIds.map((id) => [id, { hour: 3600, price: 5, latestPrice: 5 }])),
         }));
     const stash = vi
         .spyOn(bossQueries, "findBossStashQuotes")

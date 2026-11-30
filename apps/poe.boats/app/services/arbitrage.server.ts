@@ -9,8 +9,9 @@ const REALMS = { "1": "pc", "2": "poe2" } as const;
 const GAMES = { "1": "poe1", "2": "poe2" } as const;
 
 /**
- * The game's vendor recipes priced from its PC currency exchange, as the market list prices them,
- * in chaos for PoE 1 and exalted for PoE 2. Without a league, the one that traded most recently.
+ * The game's vendor recipes priced from its PC currency exchange over the last 24 completed hours,
+ * recent hours weighted more, with each item's latest-hour price beside it, in chaos for PoE 1 and
+ * exalted for PoE 2. Without a league, the one that traded most recently.
  */
 export function loadArbitrageMarket(
     db: TDatabase,
@@ -60,7 +61,11 @@ async function readArbitrageMarket(
     for (const [id, itemId] of items) {
         const quote = prices.get(itemId);
         if (quote && Number.isFinite(quote.price) && quote.price > 0)
-            quotes[id] = { value: quote.price, units24h: quote.units24h };
+            quotes[id] = {
+                value: quote.price,
+                ...(quote.latestPrice && { latestValue: quote.latestPrice }),
+                units24h: quote.units24h,
+            };
     }
     const unavailableCategories = [...new Set(recipes.map((recipe) => recipe.category))].filter(
         (category: RecipeCategory) =>

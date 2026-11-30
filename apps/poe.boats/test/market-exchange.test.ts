@@ -4,6 +4,7 @@ import {
     type MarketExchangeDaily,
     marketExchangeHistory,
     marketExchangeIqr,
+    marketExchangeRecentPrices,
     marketExchangeRecentVolume,
     marketExchangeRows,
 } from "~/lib/market-exchange";
@@ -335,6 +336,65 @@ it("prices each of the latest 24 hours, for 24-hour and 3-day changes beside the
     // The exchange unit is worth 1 in every hour it traded.
     expect(rowsById[chaos]?.hourly).toEqual([1, ...nulls(21), 1, 1]);
     expect(rowsById[chaos]?.change24h).toBe(0);
+});
+
+it("prices over 24 hours, weighted by units and recency, so a one-hour spike cannot set a price", () => {
+    // Crimson Oil in Covens on 2026-11-30: about 1.5 chaos for 23 hours, then 407 units at 10.6.
+    const spike = snapshot(teardrop, 407, chaos, 4318);
+    const snapshots = [
+        ...Array.from({ length: 23 }, (_, index) =>
+            snapshot(teardrop, 900, chaos, 1350, hour - (index + 1) * 3600),
+        ),
+        spike,
+    ];
+    expect(marketExchangeRows([spike], [], hour, describe, [teardrop])[0]).toMatchObject({
+        price: 4318 / 407,
+        current: true,
+    });
+    // Hours 23 to 1 back count 1 to 23 times (276 in all); the latest hour counts 24 times.
+    const price = marketExchangeRecentPrices(snapshots, [], hour, [teardrop]).get(teardrop)!;
+    expect(price).toBeCloseTo((276 * 1350 + 24 * 4318) / (276 * 900 + 24 * 407), 9);
+    expect(price).toBeLessThan(2);
+});
+
+it("counts the window's oldest hour once and the latest 24 times, leaving out earlier hours", () => {
+    const prices = marketExchangeRecentPrices(
+        [
+            snapshot(wisdom, 100, chaos, 100, hour - 23 * 3600),
+            snapshot(wisdom, 100, chaos, 200),
+            // Before the 24 hours.
+            snapshot(wisdom, 100, chaos, 10_000, hour - 24 * 3600),
+        ],
+        [],
+        hour,
+        [wisdom],
+    );
+    expect(prices.get(wisdom)).toBeCloseTo((100 + 24 * 200) / (100 + 24 * 100), 9);
+});
+
+it("prices a 24-hour rate through a bridge, counting a pair stored under both orders once", () => {
+    const prices = marketExchangeRecentPrices(
+        [
+            snapshot(teardrop, 1, divine, 1000),
+            snapshot(divine, 1, chaos, 300, hour - 3600),
+            snapshot(divine, 1, chaos, 400),
+            snapshot(chaos, 400, divine, 1),
+            // Low volume for Tainted Divine Teardrop over the daily totals.
+            snapshot(teardrop, 2, chaos, 130_000),
+        ],
+        [
+            daily(teardrop, 24, divine, 24_000, today, today + 3600, 24),
+            daily(divine, 24, chaos, 9_600, today, today + 3600, 24),
+            daily(teardrop, 2, chaos, 130_000, today, today + 3600, 1),
+        ],
+        hour,
+        [teardrop, divine, wisdom],
+    );
+    const divinePrice = (23 * 300 + 24 * 400) / (23 + 24);
+    expect(prices.get(divine)).toBeCloseTo(divinePrice, 9);
+    expect(prices.get(teardrop)).toBeCloseTo(1000 * divinePrice, 6);
+    // Without trades in the 24 hours, an item has no rate.
+    expect(prices.has(wisdom)).toBe(false);
 });
 
 it("returns an item's hourly chaos price and range through a bridge and each pair's hourly rates", () => {

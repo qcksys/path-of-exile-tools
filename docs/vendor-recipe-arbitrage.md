@@ -40,7 +40,7 @@ Each result links to the output item's recipe table on [PoE Wiki](https://www.po
 
 ## Prices and calculations
 
-Prices use the season market's latest completed hour or its most recent priced day in the seven-day window. Values are in chaos orbs for PoE 1 and exalted orbs for PoE 2. Each quote also reports the units of that item traded across exchange pairs in the last 24 completed hours.
+Prices use the exchange rate over the last 24 completed hours: each pair's traded units are summed with the latest hour counting 24 times and each earlier hour once less, so the rate is weighted by volume and towards recent hours, and one hour's outlying trades cannot set it alone. An item that did not trade in those hours uses its most recent priced day in the seven-day window. Each row also shows the latest completed hour's rate for comparison. Values are in chaos orbs for PoE 1 and exalted orbs for PoE 2. Each quote also reports the units of that item traded across exchange pairs in the last 24 completed hours.
 
 For a price buffer `b` percent:
 

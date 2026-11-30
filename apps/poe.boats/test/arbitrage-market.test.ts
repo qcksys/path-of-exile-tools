@@ -13,15 +13,24 @@ const db = {} as TDatabase;
 const latestHour = Date.parse("2026-10-29T04:00:00Z") / 1000;
 const clearOil = marketExchangeItemId("poe1", "Clear Oil")!;
 
-/** Prices every requested item at 2, or only the items `priced` accepts. */
+/**
+ * Prices every requested item at 2 over 24 hours and 3 in the latest hour, which Clear Oil did not
+ * trade in, or only the items `priced` accepts.
+ */
 function mockPrices(priced: (itemId: string) => boolean = () => true) {
     vi.mocked(getMarketExchangePrices).mockImplementation(async (_, { itemIds }) => ({
         latestHour,
         unit: "chaos",
         prices: new Map(
-            itemIds
-                .filter(priced)
-                .map((itemId) => [itemId, { price: 2, hour: latestHour, units24h: 40 }]),
+            itemIds.filter(priced).map((itemId) => [
+                itemId,
+                {
+                    price: 2,
+                    latestPrice: itemId === clearOil ? null : 3,
+                    hour: latestHour,
+                    units24h: 40,
+                },
+            ]),
         ),
     }));
 }
@@ -42,7 +51,7 @@ describe("arbitrage market", () => {
             unavailableCategories: [],
         });
         expect(poe1.snapshot?.quotes["clear-oil"]).toEqual({ value: 2, units24h: 40 });
-        expect(poe1.snapshot?.quotes.wisdom).toEqual({ value: 2, units24h: 40 });
+        expect(poe1.snapshot?.quotes.wisdom).toEqual({ value: 2, latestValue: 3, units24h: 40 });
         const [, request] = vi.mocked(getMarketExchangePrices).mock.calls[0]!;
         expect(request).toMatchObject({
             realm: "pc",
@@ -55,7 +64,11 @@ describe("arbitrage market", () => {
         expect(poe2.league).toBe("Standard");
         expect(getMarketExchangeLeagues).toHaveBeenLastCalledWith(db, "poe2");
         expect(vi.mocked(getMarketExchangePrices).mock.calls[1]![1].realm).toBe("poe2");
-        expect(poe2.snapshot?.quotes["diluted-liquid-ire"]).toEqual({ value: 2, units24h: 40 });
+        expect(poe2.snapshot?.quotes["diluted-liquid-ire"]).toEqual({
+            value: 2,
+            latestValue: 3,
+            units24h: 40,
+        });
     });
 
     it("does not query prices for an unsupported league", async () => {

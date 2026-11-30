@@ -78,6 +78,8 @@ export const calculatorOperations = [
                     recipe: VendorRecipeSchema,
                     inputUnitValue: z.number(),
                     outputUnitValue: z.number(),
+                    inputLatestValue: z.number().nullable(),
+                    outputLatestValue: z.number().nullable(),
                     inputUnits24h: z.number().nullable(),
                     outputUnits24h: z.number().nullable(),
                     batches24h: z.number().nullable(),
