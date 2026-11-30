@@ -35,6 +35,15 @@ export function OpportunityRow({
             {formatNumber.format(amount)} {currency}
         </>
     );
+    const lastHour = (amount: number | null) => (
+        <div className="text-xs text-muted-foreground">
+            {amount === null ? (
+                "Not traded in the last hour"
+            ) : (
+                <>{value(amount)} / item last hour</>
+            )}
+        </div>
+    );
     const detailCell = cn("max-xl:order-2 max-xl:whitespace-normal", !expanded && "max-xl:hidden");
     const costId = `cost-${recipe.id}`;
     const saleId = `sale-${recipe.id}`;
@@ -97,8 +106,9 @@ export function OpportunityRow({
                 <span className="block text-xs text-muted-foreground xl:hidden">Buy inputs</span>
                 <div>{value(opportunity.cost)}</div>
                 <div className="text-xs text-muted-foreground">
-                    {value(opportunity.inputUnitValue)} / item before buffer
+                    {value(opportunity.inputUnitValue)} / item over 24h, before buffer
                 </div>
+                {lastHour(opportunity.inputLatestValue)}
                 <div className="text-xs text-muted-foreground">
                     {opportunity.inputUnits24h?.toLocaleString("en") ?? "—"} inputs traded in 24h
                 </div>
@@ -107,8 +117,9 @@ export function OpportunityRow({
                 <span className="block text-xs text-muted-foreground xl:hidden">Sell output</span>
                 <div>{value(opportunity.revenue)}</div>
                 <div className="text-xs text-muted-foreground">
-                    {value(opportunity.outputUnitValue)} / item before buffer
+                    {value(opportunity.outputUnitValue)} / item over 24h, before buffer
                 </div>
+                {lastHour(opportunity.outputLatestValue)}
                 <div className="text-xs text-muted-foreground">
                     {opportunity.outputUnits24h?.toLocaleString("en") ?? "—"} outputs traded in 24h
                 </div>

@@ -69,7 +69,9 @@ function setupRoutes() {
     vi.mocked(getMarketExchangePrices).mockImplementation(async (_, { itemIds }) => ({
         latestHour: 3600,
         unit: "chaos",
-        prices: new Map(itemIds.map((id) => [id, { price: 2, hour: 3600, units24h: 48 }])),
+        prices: new Map(
+            itemIds.map((id) => [id, { price: 2, latestPrice: 2, hour: 3600, units24h: 48 }]),
+        ),
     }));
     vi.mocked(findBossStashQuotes).mockResolvedValue(new Map());
     const context = new RouterContextProvider();

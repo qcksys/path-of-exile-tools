@@ -453,6 +453,51 @@ export function marketExchangeRows(
     });
 }
 
+/**
+ * Units of `unit` per unit of each of `itemIds` over the MARKET_EXCHANGE_RECENT_HOURS hours to
+ * `latestHour`, so one hour's outlying trades cannot set the price alone. Each pair's units are
+ * summed with the latest hour counting MARKET_EXCHANGE_RECENT_HOURS times and each earlier hour
+ * once less, which makes the rate a volume-weighted harmonic mean of the hourly rates that favours
+ * recent hours. Items are then priced as on a day: directly, or through divine, chaos or exalted,
+ * or another item. Pairs low volume for an item over `daily` do not price it. Items without trades
+ * on a usable path in those hours have no entry.
+ */
+export function marketExchangeRecentPrices(
+    snapshots: Pick<ExchangeSnapshot, "marketId" | "hour" | "volumeTraded">[],
+    daily: MarketExchangeDaily[],
+    latestHour: number,
+    itemIds: string[],
+    unit: MarketExchangeUnit = "chaos",
+) {
+    const firstHour = latestHour - (MARKET_EXCHANGE_RECENT_HOURS - 1) * 3600;
+    const units = new Map<string, Map<string, number>>();
+    const counted = new Set<string>();
+    for (const snapshot of snapshots.toSorted((a, b) => (a.marketId < b.marketId ? -1 : 1))) {
+        const ids = snapshot.marketId.split("|");
+        const volumes = ids.map((id) => snapshot.volumeTraded?.[id] ?? 0);
+        if (ids.length !== 2 || !volumes.every((volume) => volume > 0)) continue;
+        if (snapshot.hour < firstHour || snapshot.hour > latestHour) continue;
+        const key = ids.toSorted().join("|");
+        // A pair stored under both orders reports the same trades; the first ID's copy counts.
+        if (counted.has(`${snapshot.hour}:${key}`)) continue;
+        counted.add(`${snapshot.hour}:${key}`);
+        const weight = (snapshot.hour - firstHour) / 3600 + 1;
+        const pair = units.get(key) ?? new Map<string, number>();
+        for (const [index, id] of ids.entries())
+            pair.set(id, (pair.get(id) ?? 0) + weight * volumes[index]!);
+        units.set(key, pair);
+    }
+    const quote: Quote = (itemId, quoteId) => {
+        const pair = units.get([itemId, quoteId].sort().join("|"));
+        const item = pair?.get(itemId);
+        const other = pair?.get(quoteId);
+        return item && other ? other / item : undefined;
+    };
+    const isLowVolume = lowVolumeCheck(dailyPairHours(tradedDays(daily)));
+    const rates = anchorRates(units, quote, marketExchangeUnitId(unit), isLowVolume, itemIds);
+    return new Map([...rates].map(([itemId, rate]) => [itemId, rate.price]));
+}
+
 /** Units of `quoteId` per `itemId`: the latest hour's rate, else the newest traded day's. */
 function pairRate(
     itemId: string,

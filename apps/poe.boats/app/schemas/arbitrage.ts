@@ -65,7 +65,10 @@ export const DEFAULT_ARBITRAGE_OPTIONS: ArbitrageOptions = {
 };
 
 export const MarketQuoteSchema = z.object({
+    /** Price over the last 24 completed hours, recent hours weighted more. */
     value: z.number().positive(),
+    /** Price in the latest completed hour; absent when the item did not trade then. */
+    latestValue: z.number().positive().optional(),
     units24h: z.number().int().nonnegative().optional(),
 });
 export type MarketQuote = z.infer<typeof MarketQuoteSchema>;

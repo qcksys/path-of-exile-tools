@@ -19,7 +19,9 @@ describe("scarab prices", () => {
         vi.mocked(getMarketExchangePrices).mockResolvedValue({
             latestHour,
             unit: "chaos",
-            prices: new Map([[breachId, { price: 12.5, hour: latestHour - 3600 }]]),
+            prices: new Map([
+                [breachId, { price: 12.5, latestPrice: null, hour: latestHour - 3600 }],
+            ]),
         });
         const result = await getScarabPrices({ db }, { league: "Allflame" });
         expect(result).toEqual({
