@@ -11,6 +11,8 @@ export type ArbitrageOpportunity = {
     recipe: VendorRecipe;
     inputUnitValue: number;
     outputUnitValue: number;
+    inputLatestValue: number | null;
+    outputLatestValue: number | null;
     inputUnits24h: number | null;
     outputUnits24h: number | null;
     batches24h: number | null;
@@ -82,6 +84,8 @@ export function findArbitrage(
             recipe,
             inputUnitValue: input.data.value,
             outputUnitValue: output.data.value,
+            inputLatestValue: input.data.latestValue ?? null,
+            outputLatestValue: output.data.latestValue ?? null,
             inputUnits24h,
             outputUnits24h,
             batches24h,

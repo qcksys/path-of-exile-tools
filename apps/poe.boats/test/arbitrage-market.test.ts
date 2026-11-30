@@ -13,15 +13,24 @@ const db = {} as TDatabase;
 const latestHour = Date.parse("2026-10-29T04:00:00Z") / 1000;
 const clearOil = marketExchangeItemId("poe1", "Clear Oil")!;
 
-/** Prices every requested item at 2, or only the items `priced` accepts. */
+/**
+ * Prices every requested item at 2 over 24 hours and 3 in the latest hour, which Clear Oil did not
+ * trade in, or only the items `priced` accepts.
+ */
 function mockPrices(priced: (itemId: string) => boolean = () => true) {
     vi.mocked(getMarketExchangePrices).mockImplementation(async (_, { itemIds }) => ({
         latestHour,
         unit: "chaos",
         prices: new Map(
-            itemIds
-                .filter(priced)
-                .map((itemId) => [itemId, { price: 2, hour: latestHour, units24h: 40 }]),
+            itemIds.filter(priced).map((itemId) => [
+                itemId,
+                {
+                    price: 2,
+                    latestPrice: itemId === clearOil ? null : 3,
+                    hour: latestHour,
+                    units24h: 40,
+                },
+            ]),
         ),
     }));
 }
@@ -42,7 +51,7 @@ describe("arbitrage market", () => {
             unavailableCategories: [],
         });
         expect(poe1.snapshot?.quotes["clear-oil"]).toEqual({ value: 2, units24h: 40 });
-        expect(poe1.snapshot?.quotes.wisdom).toEqual({ value: 2, units24h: 40 });
+        expect(poe1.snapshot?.quotes.wisdom).toEqual({ value: 2, latestValue: 3, units24h: 40 });
         const [, request] = vi.mocked(getMarketExchangePrices).mock.calls[0]!;
         expect(request).toMatchObject({
             realm: "pc",
@@ -55,7 +64,33 @@ describe("arbitrage market", () => {
         expect(poe2.league).toBe("Standard");
         expect(getMarketExchangeLeagues).toHaveBeenLastCalledWith(db, "poe2");
         expect(vi.mocked(getMarketExchangePrices).mock.calls[1]![1].realm).toBe("poe2");
-        expect(poe2.snapshot?.quotes["diluted-liquid-ire"]).toEqual({ value: 2, units24h: 40 });
+        expect(poe2.snapshot?.quotes["diluted-liquid-ire"]).toEqual({
+            value: 2,
+            latestValue: 3,
+            units24h: 40,
+        });
+    });
+
+    it("links each recipe item to its exchange page in the season market, priced or not", async () => {
+        mockPrices(() => false);
+        const poe1 = await loadArbitrageMarket(db, "1", null);
+        const clear = new URL(poe1.snapshot!.markets!["clear-oil"]!, "https://poe.boats");
+        expect(clear.pathname).toBe(
+            `/1/market/exchange/${clearOil.slice("Metadata/Items/".length)}`,
+        );
+        expect(Object.fromEntries(clear.searchParams)).toMatchObject({
+            league: "Current League",
+            category: "oils",
+            currency: "chaos",
+        });
+        expect(Object.keys(poe1.snapshot!.markets!)).toHaveLength(
+            new Set(poe1.recipes.flatMap(({ input, output }) => [input.id, output.id])).size,
+        );
+
+        const poe2 = await loadArbitrageMarket(db, "2", "Standard");
+        const ire = new URL(poe2.snapshot!.markets!["diluted-liquid-ire"]!, "https://poe.boats");
+        expect(ire.pathname).toMatch(/^\/2\/market\/exchange\//);
+        expect(ire.searchParams.get("league")).toBe("Standard");
     });
 
     it("does not query prices for an unsupported league", async () => {

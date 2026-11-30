@@ -205,7 +205,8 @@ test("arbitrage keeps recipe returns visible and switches between calculators", 
     const outputVolume = page.getByRole("spinbutton", { name: "Minimum outputs traded" });
     await inputVolume.pressSequentially("500");
     await outputVolume.fill("101");
-    const recipe = page.getByRole("link", { name: "3 × Scroll of Wisdom → 1 × Portal Scroll" });
+    // The recipe's input links to its exchange page in the season market.
+    const recipe = page.getByRole("link", { name: "3 × Scroll of Wisdom", exact: true });
     await expect(recipe).toHaveCount(0);
     await outputVolume.fill("100");
     await expect(recipe).toBeVisible();

@@ -1,4 +1,4 @@
-import { Form, useNavigation } from "react-router";
+import { Form, Link, useNavigation } from "react-router";
 import { VolumeQueryFields } from "~/components/arbitrage/volume-query-fields";
 import { CurrencyLabel } from "~/components/currency-label";
 import { CatalogItemArt } from "~/components/item-art";
@@ -32,12 +32,15 @@ import {
     CLUSTER_RECIPE_SIZES,
     CLUSTER_RECIPE_SOURCE,
     clusterRecipeBand,
+    clusterRecipeMarketLink,
 } from "~/data/cluster-jewel-recipe";
 import { usePendingSearchParams } from "~/hooks/use-pending-search-params";
 import type { calculateClusterRecipe } from "~/lib/cluster-recipe";
+import type { ClusterJewelSize, ClusterRecipeSizeResult } from "~/schemas/arbitrage";
 import type { ClusterRecipeMarketData } from "~/services/cluster-recipe.server";
 
 const formatNumber = new Intl.NumberFormat("en", { maximumSignificantDigits: 4 });
+const formatDivine = new Intl.NumberFormat("en", { maximumSignificantDigits: 3 });
 const formatPercent = new Intl.NumberFormat("en", {
     style: "percent",
     maximumSignificantDigits: 2,
@@ -65,6 +68,24 @@ export function ClusterRecipeCalculator({
     const band = clusterRecipeBand(itemLevel);
     const selectedLevel = pending?.get("clusterIlvl") ?? String(band.min);
     const chaos = <CurrencyLabel currency="chaos" game="poe1" />;
+    const marketHref = (
+        baseType: ClusterJewelSize,
+        outcome: Parameters<typeof clusterRecipeMarketLink>[2],
+    ) => clusterRecipeMarketLink(snapshot!.league, baseType, outcome, snapshot!.band);
+    const cheapestInput = (size: ClusterRecipeSizeResult) => {
+        const outcome = size.outcomes.find(({ id }) => id === size.cheapestInputId);
+        return outcome ? (
+            <div className="text-xs text-muted-foreground">
+                Cheapest:{" "}
+                <Link
+                    to={marketHref(size.baseType, outcome)}
+                    className="underline underline-offset-4"
+                >
+                    {outcome.label} · {outcome.passives} passives
+                </Link>
+            </div>
+        ) : null;
+    };
     const value = (amount: number | null) =>
         amount === null ? (
             "—"
@@ -73,6 +94,13 @@ export function ClusterRecipeCalculator({
                 {formatNumber.format(amount)} {chaos}
             </>
         );
+    const inDivines = (amount: number) =>
+        snapshot?.divine ? (
+            <div className="text-xs text-muted-foreground">
+                {formatDivine.format(amount / snapshot.divine)}{" "}
+                <CurrencyLabel currency="divine" game="poe1" />
+            </div>
+        ) : null;
 
     return (
         <Card id="cluster-jewel-rerolls" className="scroll-mt-20">
@@ -80,7 +108,8 @@ export function ClusterRecipeCalculator({
                 <CardTitle>5-for-1 Cluster Jewel rerolls</CardTitle>
                 <CardDescription>
                     Expected value of selling five Cluster Jewels for a random one of the same size,
-                    priced from captured merchant-tab asks · All values in {chaos}
+                    priced from each market's lowest captured merchant-tab ask · All values in{" "}
+                    {chaos}
                 </CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col gap-4">
@@ -174,8 +203,8 @@ export function ClusterRecipeCalculator({
                             <TableCaption>
                                 Expected value = average outcome ask after the buffer. Profit
                                 compares it with {CLUSTER_RECIPE_INPUTS} of the cheapest priced
-                                outcome market. Recycling keeps outputs at or above the ask shown
-                                and crafts again with the rest.
+                                outcome market, linked below each profit. Recycling keeps outputs at
+                                or above the ask shown and crafts again with the rest.
                             </TableCaption>
                             <TableHeader>
                                 <TableRow>
@@ -234,6 +263,7 @@ export function ClusterRecipeCalculator({
                                                         {CLUSTER_RECIPE_INPUTS} ×{" "}
                                                         {value(size.cheapestInput)}
                                                     </div>
+                                                    {cheapestInput(size)}
                                                 </>
                                             )}
                                         </TableCell>
@@ -266,7 +296,7 @@ export function ClusterRecipeCalculator({
                                         <TableRow>
                                             <TableHead>Enchantment</TableHead>
                                             <TableHead>Passives</TableHead>
-                                            <TableHead>Ask</TableHead>
+                                            <TableHead>Lowest ask</TableHead>
                                             <TableHead>Listings</TableHead>
                                             <TableHead>Share of value</TableHead>
                                         </TableRow>
@@ -282,14 +312,24 @@ export function ClusterRecipeCalculator({
                                                             signatureValue: outcome.label,
                                                         }}
                                                     >
-                                                        <span>{outcome.label}</span>
+                                                        <Link
+                                                            to={marketHref(size.baseType, outcome)}
+                                                            className="underline underline-offset-4"
+                                                        >
+                                                            {outcome.label}
+                                                        </Link>
                                                     </ItemTooltip>
                                                 </TableCell>
                                                 <TableCell>{outcome.passives}</TableCell>
                                                 <TableCell>
-                                                    {outcome.value === null
-                                                        ? "Unpriced"
-                                                        : value(outcome.value)}
+                                                    {outcome.value === null ? (
+                                                        "Unpriced"
+                                                    ) : (
+                                                        <>
+                                                            <div>{value(outcome.value)}</div>
+                                                            {inDivines(outcome.value)}
+                                                        </>
+                                                    )}
                                                 </TableCell>
                                                 <TableCell>{outcome.listingCount}</TableCell>
                                                 <TableCell>

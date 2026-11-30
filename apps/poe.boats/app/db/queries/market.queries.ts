@@ -53,6 +53,7 @@ import {
     marketExchangeHistory,
     marketExchangeNoRecentVolume,
     marketExchangePriceRates,
+    marketExchangeRecentPrices,
     marketExchangeRecentVolume,
     marketExchangeRows,
     marketExchangeUnit,
@@ -93,11 +94,7 @@ import {
     expandPricingInputs,
     type PriceBook,
 } from "./exchange-pricing-inputs.server";
-import {
-    exchangeSnapshotGroups,
-    exchangeSnapshots,
-    exchangeTradedUnits,
-} from "./exchange-snapshots.queries";
+import { exchangeSnapshotGroups, exchangeSnapshots } from "./exchange-snapshots.queries";
 import { marketRateSnapshots } from "./market-rates.queries";
 import { endedStashLeagues } from "./stash-league.queries";
 import { utcDay } from "./stash-rollups.queries";
@@ -1354,9 +1351,11 @@ function exchangeItemMarkets(
 }
 
 /**
- * Prices of some exchange items in the realm's exchange unit, as the market list gives them: the
- * latest hour's trades, or else the newest of the last MARKET_EXCHANGE_DAYS days that traded.
- * Items without a usable path have a null price.
+ * Prices of some exchange items in the realm's exchange unit: the last 24 completed hours' rate
+ * with recent hours weighted more (`marketExchangeRecentPrices`), or else, as the market list
+ * gives it, the newest of the last MARKET_EXCHANGE_DAYS days that traded. `latestPrice` is the
+ * market list's latest-hour price, null when the item did not trade in that hour. Items without a
+ * usable path are left out.
  */
 export function getMarketExchangePrices(
     db: TDatabase,
@@ -1375,38 +1374,51 @@ export function getMarketExchangePrices(
             marketExchangeUnitId(unit),
             [],
         );
-        const [snapshots, days, units] = marketIds.length
+        const [snapshots, days] = marketIds.length
             ? await Promise.all([
-                  exchangeSnapshots(db, scope, [latestHour, latestHour], marketIds),
+                  exchangeSnapshots(
+                      db,
+                      scope,
+                      [latestHour - (MARKET_EXCHANGE_RECENT_HOURS - 1) * 3600, latestHour],
+                      marketIds,
+                      "market.exchange_recent",
+                  ),
                   exchangeDaily(db, scope, exchangeWindowStart(latestHour), marketIds),
-                  input.includeVolume
-                      ? exchangeTradedUnits(
-                            db,
-                            scope,
-                            [latestHour - (MARKET_EXCHANGE_RECENT_HOURS - 1) * 3600, latestHour],
-                            marketIds,
-                        )
-                      : null,
               ])
-            : [[], [], null];
-        const rows = traceSpan("market.exchange_price_rows", () =>
-            marketExchangeRows(
-                snapshots,
-                days.filter((row) => row.day <= latestHour),
+            : [[], []];
+        const past = days.filter((row) => row.day <= latestHour);
+        const { rows, recent, units } = traceSpan("market.exchange_price_rows", () => {
+            const rows = marketExchangeRows(
+                snapshots.filter((snapshot) => snapshot.hour === latestHour),
+                past,
                 latestHour,
                 (itemId) => marketExchangeItem(input.realm, itemId),
                 input.itemIds,
                 0,
                 unit,
-            ),
-        );
-        const prices = new Map<string, { price: number; hour: number; units24h?: number }>();
+            );
+            const itemIds = rows.map((row) => row.itemId);
+            return {
+                rows,
+                recent: marketExchangeRecentPrices(snapshots, past, latestHour, itemIds, unit),
+                units: input.includeVolume
+                    ? marketExchangeRecentVolume(snapshots, [], latestHour, itemIds)
+                    : null,
+            };
+        });
+        const prices = new Map<
+            string,
+            { price: number; latestPrice: number | null; hour: number; units24h?: number }
+        >();
         for (const row of rows) {
-            if (row.price === null || row.hour === null) continue;
+            const price = recent.get(row.itemId) ?? row.price;
+            if (price === null || row.hour === null) continue;
+            const traded = units?.get(row.itemId)?.hourly;
             prices.set(row.itemId, {
-                price: row.price,
+                price,
+                latestPrice: row.current ? row.price : null,
                 hour: row.hour,
-                ...(units && { units24h: units.get(row.itemId) ?? 0 }),
+                ...(traded && { units24h: traded.reduce((total, value) => total + value, 0) }),
             });
         }
         return { latestHour, unit, prices };

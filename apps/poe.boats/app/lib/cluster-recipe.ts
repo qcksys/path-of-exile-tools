@@ -43,6 +43,8 @@ export function calculateClusterRecipe(
 
         const offered = asks.filter((ask) => ask > 0);
         const cheapestInput = offered.length ? Math.min(...offered) : null;
+        const cheapestInputId =
+            cheapestInput === null ? null : priced.find(({ value }) => value === cheapestInput)!.id;
         const cost =
             cheapestInput === null ? null : cheapestInput * CLUSTER_RECIPE_INPUTS * purchase;
         const profit = cost === null ? null : expectedValue - cost;
@@ -67,6 +69,7 @@ export function calculateClusterRecipe(
             medianValue: median(asks) * sale,
             breakEvenInput,
             cheapestInput,
+            cheapestInputId,
             cost,
             profit,
             roi: cost === null || profit === null ? null : (profit / cost) * 100,

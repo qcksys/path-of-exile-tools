@@ -1,6 +1,9 @@
+import { exchangeCurrencyId } from "@poe-tools/market";
 import { describe, expect, it } from "vite-plus/test";
 import { getVendorRecipes, VENDOR_RECIPES } from "~/data/vendor-recipes";
 import { buildRecipeTradeUrl, findArbitrage } from "~/lib/arbitrage";
+import { marketExchangeRecentPrices } from "~/lib/market-exchange";
+import { marketExchangeItemId } from "~/lib/market-exchange.server";
 import {
     DEFAULT_ARBITRAGE_OPTIONS,
     type MarketSnapshot,
@@ -65,6 +68,65 @@ describe("arbitrage calculations", () => {
             ).toEqual([]);
         },
     );
+    it("does not rank a recipe first from a one-hour spike in its output's exchange price", () => {
+        // Covens, 2026-11-30: Crimson Oil traded about 1.5 chaos for 23 hours, then 407 units at
+        // 10.6 in the latest hour, which ranked Violet → Crimson Oil first at 886% ROI.
+        const upgrade = getVendorRecipes("1").find(
+            (recipe) => recipe.output.name === "Crimson Oil",
+        )!;
+        const chaos = exchangeCurrencyId("chaos")!;
+        const violet = marketExchangeItemId("poe1", "Violet Oil")!;
+        const crimson = marketExchangeItemId("poe1", "Crimson Oil")!;
+        const latestHour = Date.parse("2026-11-30T07:00:00Z") / 1000;
+        const trade = (itemId: string, units: number, chaosUnits: number, age: number) => ({
+            marketId: `${itemId}|${chaos}`,
+            hour: latestHour - age * 3600,
+            volumeTraded: { [itemId]: units, [chaos]: chaosUnits },
+        });
+        const hours = Array.from({ length: 24 }, (_, age) => age);
+        const recent = marketExchangeRecentPrices(
+            hours.flatMap((age) => [
+                trade(violet, 300, 150, age),
+                age ? trade(crimson, 900, 1350, age) : trade(crimson, 407, 4318, age),
+            ]),
+            [],
+            latestHour,
+            [violet, crimson],
+        );
+        const quotes = {
+            ...snapshot.quotes,
+            [upgrade.input.id]: { value: recent.get(violet)!, latestValue: 0.5, units24h: 7200 },
+            [upgrade.output.id]: {
+                value: recent.get(crimson)!,
+                latestValue: 4318 / 407,
+                units24h: 21_107,
+            },
+        };
+        const options = { ...DEFAULT_ARBITRAGE_OPTIONS, sort: "roi" as const };
+        const atLatestHour = findArbitrage(
+            [upgrade, oil],
+            {
+                ...snapshot,
+                quotes: { ...quotes, [upgrade.output.id]: { value: 4318 / 407, units24h: 21_107 } },
+            },
+            options,
+        );
+        expect(atLatestHour.opportunities[0]).toMatchObject({ recipe: { id: upgrade.id } });
+        expect(atLatestHour.opportunities[0]!.roi).toBeGreaterThan(600);
+
+        const result = findArbitrage([upgrade, oil], { ...snapshot, quotes }, options);
+        expect(result.opportunities.map((opportunity) => opportunity.recipe.id)).toEqual([
+            oil.id,
+            upgrade.id,
+        ]);
+        expect(result.opportunities[1]).toMatchObject({
+            inputUnitValue: 0.5,
+            inputLatestValue: 0.5,
+            outputLatestValue: 4318 / 407,
+        });
+        expect(result.opportunities[1]!.outputUnitValue).toBeLessThan(2);
+        expect(result.opportunities[1]!.roi).toBeLessThan(30);
+    });
     it("accounts for all three inputs and sorts by net profit", () => {
         const result = findArbitrage([oil, secondOil], snapshot, DEFAULT_ARBITRAGE_OPTIONS);
         expect(result.pricedCount).toBe(2);

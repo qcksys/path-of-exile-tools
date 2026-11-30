@@ -7,16 +7,18 @@ import { TableCell, TableRow } from "~/components/ui/table";
 import { RECIPE_CATEGORY_LABELS } from "~/data/vendor-recipes";
 import { type ArbitrageOpportunity, buildRecipeTradeUrl } from "~/lib/arbitrage";
 import { cn } from "~/lib/utils";
-import { MARKET_CURRENCIES } from "~/schemas/arbitrage";
+import { MARKET_CURRENCIES, type MarketSnapshot } from "~/schemas/arbitrage";
 
 const formatNumber = new Intl.NumberFormat("en", { maximumSignificantDigits: 4 });
 
 export function OpportunityRow({
     opportunity,
     league,
+    markets,
 }: {
     opportunity: ArbitrageOpportunity;
     league: string;
+    markets?: MarketSnapshot["markets"];
 }) {
     const [expanded, setExpanded] = useState(false);
     const { recipe, profit, roi } = opportunity;
@@ -33,6 +35,15 @@ export function OpportunityRow({
             {formatNumber.format(amount)} {currency}
         </>
     );
+    const lastHour = (amount: number | null) => (
+        <div className="text-xs text-muted-foreground">
+            {amount === null ? (
+                "Not traded in the last hour"
+            ) : (
+                <>{value(amount)} / item last hour</>
+            )}
+        </div>
+    );
     const detailCell = cn("max-xl:order-2 max-xl:whitespace-normal", !expanded && "max-xl:hidden");
     const costId = `cost-${recipe.id}`;
     const saleId = `sale-${recipe.id}`;
@@ -43,9 +54,17 @@ export function OpportunityRow({
             <TableCell className="whitespace-normal max-xl:col-span-2 xl:min-w-64">
                 <div className="flex items-start justify-between gap-2">
                     <div className="flex min-w-0 flex-col gap-1">
-                        <RecipeItems recipe={recipe} source={recipe.source} />
+                        <RecipeItems recipe={recipe} source={recipe.source} markets={markets} />
                         <span className="text-xs text-muted-foreground">
-                            {RECIPE_CATEGORY_LABELS[recipe.category]}
+                            {RECIPE_CATEGORY_LABELS[recipe.category]} ·{" "}
+                            <a
+                                href={recipe.source}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="underline underline-offset-4"
+                            >
+                                Recipe source
+                            </a>
                         </span>
                         <span className="text-xs text-muted-foreground">
                             {opportunity.batches24h === null
@@ -87,8 +106,9 @@ export function OpportunityRow({
                 <span className="block text-xs text-muted-foreground xl:hidden">Buy inputs</span>
                 <div>{value(opportunity.cost)}</div>
                 <div className="text-xs text-muted-foreground">
-                    {value(opportunity.inputUnitValue)} / item before buffer
+                    {value(opportunity.inputUnitValue)} / item over 24h, before buffer
                 </div>
+                {lastHour(opportunity.inputLatestValue)}
                 <div className="text-xs text-muted-foreground">
                     {opportunity.inputUnits24h?.toLocaleString("en") ?? "—"} inputs traded in 24h
                 </div>
@@ -97,8 +117,9 @@ export function OpportunityRow({
                 <span className="block text-xs text-muted-foreground xl:hidden">Sell output</span>
                 <div>{value(opportunity.revenue)}</div>
                 <div className="text-xs text-muted-foreground">
-                    {value(opportunity.outputUnitValue)} / item before buffer
+                    {value(opportunity.outputUnitValue)} / item over 24h, before buffer
                 </div>
+                {lastHour(opportunity.outputLatestValue)}
                 <div className="text-xs text-muted-foreground">
                     {opportunity.outputUnits24h?.toLocaleString("en") ?? "—"} outputs traded in 24h
                 </div>

@@ -1,3 +1,4 @@
+import { exchangeCurrencyId } from "@poe-tools/market";
 import {
     CLUSTER_RECIPE_SIZES,
     clusterRecipeBand,
@@ -5,14 +6,16 @@ import {
 } from "~/data/cluster-jewel-recipe";
 import type { TDatabase } from "~/db/client";
 import { findCraftingRecipeListings, recipeMarketKey } from "~/db/queries/crafting-recipes.queries";
-import { getMarketExchangeLeagues } from "~/db/queries/market.queries";
+import { getMarketExchangeLeagues, getMarketExchangePrices } from "~/db/queries/market.queries";
 import type { ClusterRecipeSnapshot } from "~/schemas/arbitrage";
 import { traceSpan } from "~/services/tracing.server";
 
+const DIVINE = exchangeCurrencyId("divine")!;
+
 /**
- * Every 5-for-1 Cluster Jewel outcome at `itemLevel` priced from the league's captured
- * merchant-tab asks in chaos, as Bestiary and temple crafting inputs are. Leagues are the PoE 1
- * PC exchange's, as on the arbitrage page; without one, the league that traded most recently.
+ * Every 5-for-1 Cluster Jewel outcome at `itemLevel` priced from the league's lowest captured
+ * merchant-tab ask in chaos, the price the cheapest input is bought at. Leagues are the PoE 1 PC
+ * exchange's, as on the arbitrage page; without one, the league that traded most recently.
  */
 export function loadClusterRecipeMarket(
     db: TDatabase,
@@ -49,12 +52,18 @@ async function readClusterRecipeMarket(
             market: { itemKey: outcome.baseType, base: clusterRecipeMarketValue(outcome, band) },
         })),
     );
-    const listings = await findCraftingRecipeListings(
-        db,
-        league,
-        "chaos",
-        markets.map(({ market }) => market),
-    );
+    const [listings, exchange] = await Promise.all([
+        findCraftingRecipeListings(
+            db,
+            league,
+            "chaos",
+            markets.map(({ market }) => market),
+            undefined,
+            "lowest",
+        ),
+        getMarketExchangePrices(db, { realm: "pc", league, itemIds: [DIVINE] }),
+    ]);
+    const divine = exchange.prices.get(DIVINE)?.price;
     const quotes: ClusterRecipeSnapshot["quotes"] = {};
     let latestHour = 0;
     for (const { id, market } of markets) {
@@ -67,6 +76,7 @@ async function readClusterRecipeMarket(
         league,
         band,
         fetchedAt: latestHour ? new Date(latestHour * 1000).toISOString() : null,
+        ...(divine && divine > 0 && { divine }),
         quotes,
     };
     const error = latestHour

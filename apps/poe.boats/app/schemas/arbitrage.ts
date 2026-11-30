@@ -65,7 +65,10 @@ export const DEFAULT_ARBITRAGE_OPTIONS: ArbitrageOptions = {
 };
 
 export const MarketQuoteSchema = z.object({
+    /** Price over the last 24 completed hours, recent hours weighted more. */
     value: z.number().positive(),
+    /** Price in the latest completed hour; absent when the item did not trade then. */
+    latestValue: z.number().positive().optional(),
     units24h: z.number().int().nonnegative().optional(),
 });
 export type MarketQuote = z.infer<typeof MarketQuoteSchema>;
@@ -75,6 +78,8 @@ export const MarketSnapshotSchema = z.object({
     league: z.string().min(1),
     fetchedAt: z.iso.datetime(),
     quotes: z.record(z.string(), MarketQuoteSchema),
+    /** Each recipe item's exchange page in the season market, by recipe item ID. */
+    markets: z.record(z.string(), z.string()).optional(),
     unavailableCategories: z.array(RecipeCategorySchema),
 });
 export type MarketSnapshot = z.infer<typeof MarketSnapshotSchema>;
@@ -90,7 +95,7 @@ export type ClusterJewelSize = z.infer<typeof ClusterJewelSizeSchema>;
 export const ClusterRecipeItemLevelSchema = z.coerce.number().int().min(1).max(100);
 
 const ClusterRecipeQuoteSchema = z.object({
-    /** Median merchant-tab ask in chaos. */
+    /** Lowest merchant-tab ask in chaos. */
     value: z.number().positive(),
     listingCount: z.number().int().positive(),
 });
@@ -101,6 +106,8 @@ export const ClusterRecipeSnapshotSchema = z.object({
     band: z.object({ min: z.number().int(), max: z.number().int() }),
     /** The newest hour any quote comes from, or null when none is priced. */
     fetchedAt: z.iso.datetime().nullable(),
+    /** Chaos per Divine Orb on the PC exchange, to show asks in divines; absent without a rate. */
+    divine: z.number().positive().optional(),
     /** Priced outcomes by `<skill id>:<passive count>`; missing outcomes are unpriced. */
     quotes: z.record(z.string(), ClusterRecipeQuoteSchema),
 });
@@ -113,7 +120,7 @@ export const ClusterRecipeOutcomeResultSchema = z.object({
     id: z.string(),
     label: z.string(),
     passives: z.number().int(),
-    /** Median chaos ask, or null when unpriced (counted as 0). */
+    /** Lowest chaos ask, or null when unpriced (counted as 0). */
     value: z.number().nullable(),
     listingCount: z.number().int(),
     /** Share of the size's expected value. */
@@ -132,6 +139,8 @@ export const ClusterRecipeSizeResultSchema = z.object({
     breakEvenInput: z.number(),
     /** The lowest priced outcome market's ask, as the cheapest input on offer. */
     cheapestInput: z.number().nullable(),
+    /** The outcome whose market offers the cheapest input, or null when none is priced. */
+    cheapestInputId: z.string().nullable(),
     cost: z.number().nullable(),
     profit: z.number().nullable(),
     roi: z.number().nullable(),

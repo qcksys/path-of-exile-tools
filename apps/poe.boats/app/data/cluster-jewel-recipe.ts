@@ -1,5 +1,7 @@
 import { marketClusterBases, marketClusterValue } from "@poe-tools/market";
+import { MARKET_CLUSTER_BASE_CATEGORY } from "~/lib/market-categories";
 import { type ClusterJewelSize, ClusterJewelSizeSchema } from "~/schemas/arbitrage";
+import { marketFiltersSchema, marketLink } from "~/schemas/market";
 
 export const CLUSTER_RECIPE_INPUTS = 5;
 export const CLUSTER_RECIPE_SOURCE = "https://www.poewiki.net/wiki/Cluster_jewel#Mechanics";
@@ -53,8 +55,31 @@ export function clusterRecipeBand(itemLevel: number) {
 
 /** An outcome's stash market `signatureValue` within a band. */
 export function clusterRecipeMarketValue(
-    outcome: ClusterRecipeOutcome,
+    outcome: Pick<ClusterRecipeOutcome, "label" | "passives">,
     band: { min: number; max: number },
 ) {
     return marketClusterValue(outcome.label, outcome.passives, band);
+}
+
+/** An outcome's season market page, whose list goes back to the band's Cluster Jewel bases. */
+export function clusterRecipeMarketLink(
+    league: string,
+    baseType: ClusterJewelSize,
+    outcome: Pick<ClusterRecipeOutcome, "label" | "passives">,
+    band: { min: number; max: number },
+) {
+    const filters = marketFiltersSchema.parse({
+        league,
+        currency: "chaos",
+        category: MARKET_CLUSTER_BASE_CATEGORY,
+        ilvl: String(band.min),
+    });
+    // Base markets merge normal, magic and rare jewels and are stored identified.
+    return marketLink(filters, {
+        itemKey: baseType,
+        identified: true,
+        corrupted: false,
+        signatureKind: "base",
+        signatureValue: clusterRecipeMarketValue(outcome, band),
+    });
 }

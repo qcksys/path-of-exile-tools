@@ -3172,7 +3172,7 @@ it("prices solo boss runs alike over HTTP and MCP and rejects invalid runs", asy
         .mockImplementation(async (_, { itemIds }) => ({
             latestHour: 3600,
             unit: "chaos",
-            prices: new Map(itemIds.map((id) => [id, { hour: 3600, price: 5 }])),
+            prices: new Map(itemIds.map((id) => [id, { hour: 3600, price: 5, latestPrice: 5 }])),
         }));
     const stash = vi
         .spyOn(bossQueries, "findBossStashQuotes")
@@ -3411,6 +3411,15 @@ it("reads and calculates the Cluster Jewel recipe alike over HTTP and MCP", asyn
                 ],
             ]),
         );
+    const divine = vi
+        .spyOn(marketQueries, "getMarketExchangePrices")
+        .mockImplementation(async (_, { itemIds }) => ({
+            latestHour: 1_792_836_000,
+            unit: "chaos",
+            prices: new Map(
+                itemIds.map((id) => [id, { hour: 1_792_836_000, price: 155, latestPrice: 155 }]),
+            ),
+        }));
     try {
         const response = await api.request(
             "https://poe.boats/api/v1/arbitrage/cluster-jewels/market?league=Covens&itemLevel=80",
@@ -3425,6 +3434,7 @@ it("reads and calculates the Cluster Jewel recipe alike over HTTP and MCP", asyn
             error: null,
             snapshot: {
                 band: { min: 75, max: 83 },
+                divine: 155,
                 quotes: { "affliction_minion_damage:12": { value: 50, listingCount: 3 } },
             },
         });
@@ -3503,5 +3513,6 @@ it("reads and calculates the Cluster Jewel recipe alike over HTTP and MCP", asyn
     } finally {
         leagues.mockRestore();
         listings.mockRestore();
+        divine.mockRestore();
     }
 });

@@ -532,7 +532,10 @@ export function ArbitragePage({
                                     <Table className="max-xl:flex max-xl:flex-col">
                                         <TableCaption className="max-xl:order-last">
                                             Per recipe: adjusted sale value − adjusted input cost =
-                                            estimated profit. ROI = profit ÷ cost.
+                                            estimated profit. ROI = profit ÷ cost. Item prices are
+                                            the exchange rate over the last 24 completed hours,
+                                            weighted by units traded and more heavily towards recent
+                                            hours; the last hour's rate is shown for comparison.
                                         </TableCaption>
                                         <TableHeader className="max-xl:sr-only">
                                             <TableRow>
@@ -550,6 +553,7 @@ export function ArbitragePage({
                                                     key={opportunity.recipe.id}
                                                     opportunity={opportunity}
                                                     league={league}
+                                                    markets={snapshot?.markets}
                                                 />
                                             ))}
                                         </TableBody>
@@ -579,7 +583,10 @@ export function ArbitragePage({
                                         <ul className="mt-2 grid gap-1 sm:grid-cols-2">
                                             {results.missingPrices.map((recipe) => (
                                                 <li key={recipe.id}>
-                                                    <RecipeItems recipe={recipe} />
+                                                    <RecipeItems
+                                                        recipe={recipe}
+                                                        markets={snapshot?.markets}
+                                                    />
                                                 </li>
                                             ))}
                                         </ul>

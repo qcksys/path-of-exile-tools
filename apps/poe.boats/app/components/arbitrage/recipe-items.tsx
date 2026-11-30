@@ -1,17 +1,21 @@
+import { Link } from "react-router";
 import { ItemName } from "~/components/item-art";
 import { ItemTooltip } from "~/components/item-tooltip";
-import type { VendorRecipe } from "~/schemas/arbitrage";
+import type { MarketSnapshot, VendorRecipe } from "~/schemas/arbitrage";
 
 export function RecipeItems({
     recipe,
     artName,
     source,
     conditions,
+    markets,
 }: {
     recipe: Pick<VendorRecipe, "input" | "output" | "game">;
     artName?: string;
     source?: string;
     conditions?: string;
+    /** Market pages by recipe item ID; an item with one links there instead of to `source`. */
+    markets?: MarketSnapshot["markets"];
 }) {
     const game = recipe.game === "2" ? "poe2" : "poe1";
     function ingredient(item: VendorRecipe["input"]) {
@@ -21,6 +25,8 @@ export function RecipeItems({
                 <ItemName id={item.id} name={item.name} artName={artName} game={game} />
             </>
         );
+        const market = markets?.[item.id];
+        const linkClass = "inline-flex items-center gap-1 font-medium underline underline-offset-4";
         return (
             <ItemTooltip
                 game={game}
@@ -30,9 +36,13 @@ export function RecipeItems({
                     details: conditions && <p>{conditions}</p>,
                 }}
             >
-                {source ? (
+                {market ? (
+                    <Link className={linkClass} to={market}>
+                        {content}
+                    </Link>
+                ) : source ? (
                     <a
-                        className="inline-flex items-center gap-1 font-medium underline underline-offset-4"
+                        className={linkClass}
                         href={source}
                         target="_blank"
                         rel="noreferrer"

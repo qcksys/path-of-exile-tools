@@ -24,7 +24,7 @@ const data: ArbitrageMarketData = {
         league: "Standard",
         fetchedAt: "2026-10-02T00:00:00.000Z",
         quotes: {
-            "clear-oil": { value: 1, units24h: 33 },
+            "clear-oil": { value: 1, latestValue: 0.8, units24h: 33 },
             "sepia-oil": { value: 5, units24h: 7 },
             "amber-oil": { value: 10, units24h: 1 },
         },
@@ -61,10 +61,32 @@ describe("arbitrage page", () => {
         expect(screen.getByRole("tab", { name: "Upgrades Best ROI 66.7%" })).toBeTruthy();
         expect(screen.getByText("33 inputs traded in 24h")).toBeTruthy();
         expect(screen.getByText("7 outputs traded in 24h")).toBeTruthy();
+        // The 24-hour price sets the estimates; the latest hour's is shown beside it.
+        expect(screen.getByText(byText("1 chaos / item over 24h, before buffer"))).toBeTruthy();
+        expect(screen.getByText(byText("0.8 chaos / item last hour"))).toBeTruthy();
+        expect(screen.getByText("Not traded in the last hour")).toBeTruthy();
         expect(screen.getByRole("link", { name: "3 × Clear Oil → 1 × Sepia Oil" })).toBeTruthy();
         expect(screen.getByText(byText("2 chaos"))).toBeTruthy();
         expect(screen.getByRole("link", { name: "Buy Clear Oil" }).getAttribute("href")).toContain(
             "/trade/exchange/Standard",
+        );
+    });
+
+    it("links recipe items to their market pages and keeps the recipe source", () => {
+        const markets = {
+            "clear-oil": "/1/market/exchange/Currency/Mushrune1?league=Standard",
+            "sepia-oil": "/1/market/exchange/Currency/Mushrune2?league=Standard",
+        };
+        showPage({ ...data, snapshot: { ...data.snapshot!, markets } });
+        // Each item link is named by its own text, as the browser test finds a recipe's input.
+        expect(screen.getByRole("link", { name: "3 × Clear Oil" }).getAttribute("href")).toBe(
+            markets["clear-oil"],
+        );
+        expect(screen.getByRole("link", { name: "1 × Sepia Oil" }).getAttribute("href")).toBe(
+            markets["sepia-oil"],
+        );
+        expect(screen.getByRole("link", { name: "Recipe source" }).getAttribute("href")).toBe(
+            data.recipes[0]!.source,
         );
     });
 
@@ -176,6 +198,7 @@ describe("cluster jewel recipe calculator", () => {
             league: "Standard",
             band: { min: 84, max: 100 },
             fetchedAt: "2026-11-17T03:00:00.000Z",
+            divine: 200,
             quotes: {
                 "affliction_minion_damage:12": { value: 850, listingCount: 41 },
                 "affliction_wand_damage:8": { value: 2, listingCount: 30 },
@@ -203,7 +226,26 @@ describe("cluster jewel recipe calculator", () => {
                 "0 of 28 outcomes priced",
             ),
         ).toBeTruthy();
-        expect(screen.getByRole("table", { name: "Large Cluster Jewel outcomes" })).toBeTruthy();
+        const cheapest = large.getByRole("link", { name: /^Wand Attacks .* · 8 passives$/ });
+        expect(new URL(cheapest.getAttribute("href")!, "https://poe.boats").pathname).toBe(
+            "/1/market/items/Large%20Cluster%20Jewel",
+        );
+        const outcomes = within(
+            screen.getByRole("table", { name: "Large Cluster Jewel outcomes" }),
+        );
+        // Outcomes sort by ask, so the priced 12-passive market comes before the other counts.
+        const minion = new URL(
+            outcomes
+                .getAllByRole("link", { name: "Minions deal 10% increased Damage" })[0]!
+                .getAttribute("href")!,
+            "https://poe.boats",
+        );
+        expect(minion.searchParams.get("value")).toBe(
+            "Minions deal 10% increased Damage · 12 passives · ilvl 84+",
+        );
+        expect(minion.searchParams.get("league")).toBe("Standard");
+        // 850 chaos at 200 chaos per divine.
+        expect(outcomes.getByText(byText("4.25 divine"))).toBeTruthy();
         // Both forms carry the other's parameter, so changing one keeps the other.
         expect(document.querySelector<HTMLInputElement>('input[name="clusterIlvl"]')?.value).toBe(
             "84",
