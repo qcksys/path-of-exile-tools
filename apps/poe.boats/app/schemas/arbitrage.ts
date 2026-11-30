@@ -106,6 +106,8 @@ export const ClusterRecipeSnapshotSchema = z.object({
     band: z.object({ min: z.number().int(), max: z.number().int() }),
     /** The newest hour any quote comes from, or null when none is priced. */
     fetchedAt: z.iso.datetime().nullable(),
+    /** Chaos per Divine Orb on the PC exchange, to show asks in divines; absent without a rate. */
+    divine: z.number().positive().optional(),
     /** Priced outcomes by `<skill id>:<passive count>`; missing outcomes are unpriced. */
     quotes: z.record(z.string(), ClusterRecipeQuoteSchema),
 });

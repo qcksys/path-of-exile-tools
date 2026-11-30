@@ -40,6 +40,7 @@ import type { ClusterJewelSize, ClusterRecipeSizeResult } from "~/schemas/arbitr
 import type { ClusterRecipeMarketData } from "~/services/cluster-recipe.server";
 
 const formatNumber = new Intl.NumberFormat("en", { maximumSignificantDigits: 4 });
+const formatDivine = new Intl.NumberFormat("en", { maximumSignificantDigits: 3 });
 const formatPercent = new Intl.NumberFormat("en", {
     style: "percent",
     maximumSignificantDigits: 2,
@@ -93,6 +94,13 @@ export function ClusterRecipeCalculator({
                 {formatNumber.format(amount)} {chaos}
             </>
         );
+    const inDivines = (amount: number) =>
+        snapshot?.divine ? (
+            <div className="text-xs text-muted-foreground">
+                {formatDivine.format(amount / snapshot.divine)}{" "}
+                <CurrencyLabel currency="divine" game="poe1" />
+            </div>
+        ) : null;
 
     return (
         <Card id="cluster-jewel-rerolls" className="scroll-mt-20">
@@ -314,9 +322,14 @@ export function ClusterRecipeCalculator({
                                                 </TableCell>
                                                 <TableCell>{outcome.passives}</TableCell>
                                                 <TableCell>
-                                                    {outcome.value === null
-                                                        ? "Unpriced"
-                                                        : value(outcome.value)}
+                                                    {outcome.value === null ? (
+                                                        "Unpriced"
+                                                    ) : (
+                                                        <>
+                                                            <div>{value(outcome.value)}</div>
+                                                            {inDivines(outcome.value)}
+                                                        </>
+                                                    )}
                                                 </TableCell>
                                                 <TableCell>{outcome.listingCount}</TableCell>
                                                 <TableCell>

@@ -197,6 +197,7 @@ describe("cluster jewel recipe calculator", () => {
             league: "Standard",
             band: { min: 84, max: 100 },
             fetchedAt: "2026-11-17T03:00:00.000Z",
+            divine: 200,
             quotes: {
                 "affliction_minion_damage:12": { value: 850, listingCount: 41 },
                 "affliction_wand_damage:8": { value: 2, listingCount: 30 },
@@ -242,6 +243,8 @@ describe("cluster jewel recipe calculator", () => {
             "Minions deal 10% increased Damage · 12 passives · ilvl 84+",
         );
         expect(minion.searchParams.get("league")).toBe("Standard");
+        // 850 chaos at 200 chaos per divine.
+        expect(outcomes.getByText(byText("4.25 divine"))).toBeTruthy();
         // Both forms carry the other's parameter, so changing one keeps the other.
         expect(document.querySelector<HTMLInputElement>('input[name="clusterIlvl"]')?.value).toBe(
             "84",

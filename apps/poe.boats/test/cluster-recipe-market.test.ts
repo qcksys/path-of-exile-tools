@@ -1,3 +1,4 @@
+import { exchangeCurrencyId } from "@poe-tools/market";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import type { TDatabase } from "~/db/client";
 import {
@@ -5,10 +6,13 @@ import {
     type RecipeListing,
     recipeMarketKey,
 } from "~/db/queries/crafting-recipes.queries";
-import { getMarketExchangeLeagues } from "~/db/queries/market.queries";
+import { getMarketExchangeLeagues, getMarketExchangePrices } from "~/db/queries/market.queries";
 import { loadClusterRecipeMarket } from "~/services/cluster-recipe.server";
 
-vi.mock("~/db/queries/market.queries", () => ({ getMarketExchangeLeagues: vi.fn() }));
+vi.mock("~/db/queries/market.queries", () => ({
+    getMarketExchangeLeagues: vi.fn(),
+    getMarketExchangePrices: vi.fn(),
+}));
 vi.mock("~/db/queries/crafting-recipes.queries", async (importOriginal) => ({
     ...(await importOriginal<typeof import("~/db/queries/crafting-recipes.queries")>()),
     findCraftingRecipeListings: vi.fn(),
@@ -16,6 +20,17 @@ vi.mock("~/db/queries/crafting-recipes.queries", async (importOriginal) => ({
 
 const db = {} as TDatabase;
 const hour = Date.parse("2026-11-17T03:00:00Z") / 1000;
+const divineId = exchangeCurrencyId("divine")!;
+
+function mockDivine(price: number | null) {
+    vi.mocked(getMarketExchangePrices).mockResolvedValue({
+        latestHour: hour,
+        unit: "chaos",
+        prices: new Map(
+            price === null ? [] : [[divineId, { price, latestPrice: price, hour, units24h: 9 }]],
+        ),
+    });
+}
 const minion12 = {
     itemKey: "Large Cluster Jewel",
     base: "Minions deal 10% increased Damage · 12 passives · ilvl 84+",
@@ -34,6 +49,7 @@ function mockListings(entries: [{ itemKey: string; base: string }, RecipeListing
 beforeEach(() => {
     vi.clearAllMocks();
     vi.mocked(getMarketExchangeLeagues).mockResolvedValue(["Current League", "Standard"]);
+    mockDivine(155);
     mockListings([
         [minion12, { unitPrice: 2945, listingCount: 41, hour }],
         [reservation3, { unitPrice: 1395, listingCount: 71, hour: hour - 3600 }],
@@ -56,15 +72,28 @@ describe("cluster jewel recipe market", () => {
         expect(markets).toHaveLength(28 + 57 + 85);
         expect(markets).toContainEqual(minion12);
         expect(markets.every((market) => market.base?.endsWith(" · ilvl 84+"))).toBe(true);
+        expect(getMarketExchangePrices).toHaveBeenCalledWith(db, {
+            realm: "pc",
+            league: "Current League",
+            itemIds: [divineId],
+        });
         expect(result.snapshot).toEqual({
             league: "Current League",
             band: { min: 84, max: 100 },
             fetchedAt: "2026-11-17T03:00:00.000Z",
+            divine: 155,
             quotes: {
                 "affliction_minion_damage:12": { value: 2945, listingCount: 41 },
                 "affliction_reservation_efficiency_small:3": { value: 1395, listingCount: 71 },
             },
         });
+    });
+
+    it("leaves the divine rate out when the exchange has none", async () => {
+        mockDivine(null);
+        const result = await loadClusterRecipeMarket(db, null, 84);
+        expect(result.snapshot).not.toHaveProperty("divine");
+        expect(result.error).toBeNull();
     });
 
     it("reads the band that holds a lower item level", async () => {

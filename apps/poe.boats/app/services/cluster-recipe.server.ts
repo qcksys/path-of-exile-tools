@@ -1,3 +1,4 @@
+import { exchangeCurrencyId } from "@poe-tools/market";
 import {
     CLUSTER_RECIPE_SIZES,
     clusterRecipeBand,
@@ -5,9 +6,11 @@ import {
 } from "~/data/cluster-jewel-recipe";
 import type { TDatabase } from "~/db/client";
 import { findCraftingRecipeListings, recipeMarketKey } from "~/db/queries/crafting-recipes.queries";
-import { getMarketExchangeLeagues } from "~/db/queries/market.queries";
+import { getMarketExchangeLeagues, getMarketExchangePrices } from "~/db/queries/market.queries";
 import type { ClusterRecipeSnapshot } from "~/schemas/arbitrage";
 import { traceSpan } from "~/services/tracing.server";
+
+const DIVINE = exchangeCurrencyId("divine")!;
 
 /**
  * Every 5-for-1 Cluster Jewel outcome at `itemLevel` priced from the league's lowest captured
@@ -49,14 +52,18 @@ async function readClusterRecipeMarket(
             market: { itemKey: outcome.baseType, base: clusterRecipeMarketValue(outcome, band) },
         })),
     );
-    const listings = await findCraftingRecipeListings(
-        db,
-        league,
-        "chaos",
-        markets.map(({ market }) => market),
-        undefined,
-        "lowest",
-    );
+    const [listings, exchange] = await Promise.all([
+        findCraftingRecipeListings(
+            db,
+            league,
+            "chaos",
+            markets.map(({ market }) => market),
+            undefined,
+            "lowest",
+        ),
+        getMarketExchangePrices(db, { realm: "pc", league, itemIds: [DIVINE] }),
+    ]);
+    const divine = exchange.prices.get(DIVINE)?.price;
     const quotes: ClusterRecipeSnapshot["quotes"] = {};
     let latestHour = 0;
     for (const { id, market } of markets) {
@@ -69,6 +76,7 @@ async function readClusterRecipeMarket(
         league,
         band,
         fetchedAt: latestHour ? new Date(latestHour * 1000).toISOString() : null,
+        ...(divine && divine > 0 && { divine }),
         quotes,
     };
     const error = latestHour
