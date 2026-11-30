@@ -1,5 +1,5 @@
 import type { Item } from "@poe-tools/api-client";
-import { apexRoomMarket, TEMPLE_APEX, TEMPLE_CHRONICLE } from "@poe-tools/market";
+import { apexRoomMarket, parseTempleRoom, TEMPLE_APEX, TEMPLE_CHRONICLE } from "@poe-tools/market";
 import { propertyNumber } from "#src/shared/mod-extractors/gem.ts";
 import { withoutMarkup } from "#src/shared/mod-extractors/lines.ts";
 import type { ModExtractor } from "#src/shared/mod-extractors/types.ts";
@@ -25,7 +25,8 @@ function openRooms(item: Item) {
 
 /**
  * Temples trade by which of TEMPLE_ROOMS they have open at tier 3, comma-separated in that order
- * (`Locus of Corruption`), and empty without either.
+ * (`Locus of Corruption`), and empty without either. Each open room is also its own market; an
+ * open Apex at area level 83 or 84 is one more, and so is that Apex with each open tier 3 room.
  */
 export const templeExtractor: ModExtractor = {
     kind: "temple",
@@ -35,8 +36,11 @@ export const templeExtractor: ModExtractor = {
         const open = new Set(openRooms(item));
         const roomMarkets = [...open].filter(Boolean);
         const level = propertyNumber(item, "Area Level");
-        if (open.has(TEMPLE_APEX) && (level === 83 || level === 84))
+        if (open.has(TEMPLE_APEX) && (level === 83 || level === 84)) {
             roomMarkets.push(apexRoomMarket(level));
+            for (const room of open)
+                if (parseTempleRoom(room).tier === 3) roomMarkets.push(apexRoomMarket(level, room));
+        }
         return {
             kind: "temple",
             rooms: TEMPLE_ROOMS.filter((room) => open.has(`${room} (Tier 3)`)),

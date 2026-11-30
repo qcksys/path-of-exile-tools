@@ -201,6 +201,53 @@ describe("beast and temple rollup", () => {
         });
     });
 
+    it("prices an open Apex with each open tier 3 room at its area level", async () => {
+        const apex = "Apex of Atzoatl";
+        const locus = "Locus of Corruption (Tier 3)";
+        const doryani = "Doryani's Institute (Tier 3)";
+        const items = [
+            chronicle([apex, locus, "Hall of Lords (Tier 2)"], [], { note: "~price 5 chaos" }),
+            chronicle([apex, locus, doryani], [], {
+                id: "uber",
+                note: "~price 20 chaos",
+                properties: [{ name: "Area Level", values: [["84", 0]], displayMode: 0 }],
+            }),
+            chronicle([locus], [apex], { id: "blocked", note: "~price 2 chaos" }),
+        ];
+        upstream.mockResolvedValueOnce({
+            next_change_id: "temples",
+            stashes: [
+                {
+                    id: "temples",
+                    public: true,
+                    accountName: "seller",
+                    league: "Standard",
+                    stash: "",
+                    stashType: "TradeStash",
+                    items,
+                },
+            ],
+        });
+        await ingestPs(db.conn, client, { pages: 1, league: "Standard" });
+        const [{ hour }] = await queryAll<{ hour: number }>(
+            db.conn,
+            "SELECT MAX(observed_hour)::DOUBLE AS hour FROM ps_listing_hour",
+        );
+        await rollupPs(db.conn, { hour, league: "Standard" });
+        const combined = Object.fromEntries(
+            deliveries
+                .flatMap((delivery) => delivery.rows)
+                .filter((row) => row.signatureKind === "temple-room")
+                .filter((row) => row.signatureValue.includes(" + "))
+                .map((row) => [row.signatureValue, [row.listingCount, row.prices.chaos?.median]]),
+        );
+        expect(combined).toEqual({
+            [`${apex} · Area level 83 + ${locus}`]: [1, 5],
+            [`${apex} · Area level 84 + ${locus}`]: [1, 20],
+            [`${apex} · Area level 84 + ${doryani}`]: [1, 20],
+        });
+    });
+
     it("retains tradable eldritch invitations and splits unidentified Foulborn from shared art", async () => {
         const base = beast({
             properties: [],
