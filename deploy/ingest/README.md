@@ -92,8 +92,14 @@ Without `B2_KEY_ID` the worker still archives raw pages locally.
 
 The dev PC capture service uploads daily-deduplicated stash data. Each completed hour publishes
 a snapshot under `$B2_PREFIX` at `v1/YYYY/MM/DD/HH.stash-v1.json`. Before starting the service,
-create `data/stash-index` on the data volume, writable by UID 1000, for its SQLite index.
-The packed history for the current UTC day stays on the archive volume.
+create `data/stash-index` on the data volume, writable by UID 1000, for its SQLite index, and
+mount an SSD volume at `stash-work`, also writable by UID 1000, for the current UTC day's packed
+history. The writer deletes the previous day's history when it starts a new day, so the volume
+needs room for one day plus one hour. Verifying each new hour reads that history at random: on a
+hard disk, packing an hour took longer than the hour itself once the day's history had grown to
+tens of gigabytes. To move the history to a new volume, stop `pc-capture`, copy
+`<work dir>/<YYYY-MM-DD>.packed` to the new directory, and start it with the new
+`PS_RAW_DEDUP_WORK_DIR`. A missing history is rebuilt from the day's published frames.
 The PC replay worker enables `PS_RAW_PRUNE_REPLAYED`. It removes confirmed local stash payloads
 behind its committed cursor once its database has released their raw-page references.
 

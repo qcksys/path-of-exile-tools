@@ -83,6 +83,9 @@ services:
       PS_RAW_SEAL_THREADS: "8"
       PS_RAW_B2_FORMAT: stash-v1
       PS_RAW_DEDUP_INDEX_DIR: /stash-index
+      # Verifying each new hour reads the day's packed history at random. On a hard disk that
+      # took longer than the hour itself by mid-afternoon, so it lives on an SSD volume.
+      PS_RAW_DEDUP_WORK_DIR: /stash-work
       # With CAPTURE_LEASE_URL in pc.env, this fetches only while it holds the capture lease and a
       # Cloudflare Container captures while it is away (apps/capture-lease). Off without the URL.
       CAPTURE_LEASE_ROLE: home
@@ -90,6 +93,7 @@ services:
     volumes:
       - ./backups/pc:/backups
       - ./data/stash-index:/stash-index
+      - ./stash-work:/stash-work
     secrets:
       - source: pc_client_secret
         target: poe_client_secret
