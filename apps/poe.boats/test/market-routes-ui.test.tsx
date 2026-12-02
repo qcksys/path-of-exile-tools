@@ -135,6 +135,9 @@ it("renders list and detail through the layout outlet and restores browsing stat
     expect(screen.getAllByRole("navigation", { name: "Market categories" })).toHaveLength(1);
     const atlas = within(screen.getByRole("heading", { name: "Atlas" }).parentElement!);
     expect(atlas.getByRole("link", { name: "Maps" })).toBeTruthy();
+    expect(atlas.getByRole("link", { name: "Threads" }).getAttribute("href")).toMatch(
+        /^\/1\/market\/threads\?/,
+    );
     expect(atlas.queryByRole("link", { name: "Scarabs" })).toBeNull();
     expect(atlas.queryByRole("link", { name: "Memories" })).toBeNull();
     expect(screen.getByLabelText("Current URL").textContent).toContain(
