@@ -22,6 +22,7 @@ const fixtures = {
     POE_USER_AGENT_CONTACT: "test@example.invalid",
     POE_BOATS_INGEST_TOKEN: "ci-only-ingest-token",
     STASH_INGEST_TOKEN: "ci-only-ingest-token",
+    VAPID_PRIVATE_JWK: "ci-only-push-disabled",
 };
 
 function loadEnv(
@@ -116,6 +117,7 @@ describe("environment configuration", () => {
         expect(graph.config).not.toHaveProperty("APP_ENV");
         expect(graph.config.DATABASE_URL.isSensitive).toBe(true);
         expect(graph.config.STASH_INGEST_TOKEN.isSensitive).toBe(true);
+        expect(graph.config.VAPID_PRIVATE_JWK.isSensitive).toBe(true);
     });
 
     it.each([

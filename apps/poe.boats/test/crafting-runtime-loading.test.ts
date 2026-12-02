@@ -69,6 +69,7 @@ async function runtimeContext(timing = new ServerTiming()) {
         POE_CLIENT_ID: "unused",
         POE_CLIENT_SECRET: "unused",
         STASH_INGEST_TOKEN: "unused",
+        VAPID_PRIVATE_JWK: "",
     });
     return operationContext(
         new Request("https://poe.boats/api/v1/crafting/market/cohorts"),

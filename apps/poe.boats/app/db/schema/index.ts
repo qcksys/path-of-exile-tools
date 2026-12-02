@@ -3,6 +3,7 @@ import { tAuthSession } from "~/db/schema/auth.session";
 import { tAuthTwoFactor } from "~/db/schema/auth.two-factor";
 import { tAuthUser } from "~/db/schema/auth.user";
 import { tAuthVerification } from "~/db/schema/auth.verification";
+import { tBossRotaAlert } from "~/db/schema/boss-rota.alert";
 import { tCraftingShare } from "~/db/schema/crafting.share";
 import { tCraftingWorkspace } from "~/db/schema/crafting.workspace";
 import { tIdolPlannerIdol } from "~/db/schema/idol-planner.idol";
@@ -11,6 +12,7 @@ import { tIdolPlannerSet } from "~/db/schema/idol-planner.set";
 import { tIdolPlannerSharedSet } from "~/db/schema/idol-planner.shared-set";
 import { tIdolPlannerUserPrefs } from "~/db/schema/idol-planner.user-prefs";
 import { tIngestWorker } from "~/db/schema/ingest.worker";
+import { tPushSubscription } from "~/db/schema/notifications.push-subscription";
 import {
     tStashPoe1BasemapSnapshot,
     tStashPoe2BasemapSnapshot,
@@ -59,6 +61,8 @@ export const schema = {
     tIdolPlannerPlacement,
     tIdolPlannerUserPrefs,
     tIdolPlannerSharedSet,
+    tBossRotaAlert,
+    tPushSubscription,
     tStashPoe1Market,
     tStashPoe2Market,
     tStashPoe1MarketHour,
