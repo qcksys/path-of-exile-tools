@@ -29,9 +29,7 @@ describe("temple market fields", () => {
         [
             "temple",
             "Doryani's Institute, Locus of Corruption",
-            {
-                room: "Crafting: Doryani's Institute, Locus of Corruption",
-            },
+            { room: "Crafting: Doryani's Institute, Locus of Corruption" },
         ],
         ["temple", "", { room: "Crafting: none" }],
         ["unique", "Locus of Corruption (Tier 3)", {}],

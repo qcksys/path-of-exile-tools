@@ -8,6 +8,7 @@ import {
     marketBaseVariantValues,
     marketLeagueTracked,
     marketObservationRange,
+    TEMPLE_CHRONICLE,
     TRANSFIGURED_GEMS,
     VAAL_GEMS,
 } from "@poe-tools/market";
@@ -564,10 +565,14 @@ async function readMarketData(db: TDatabase, input: MarketFilters, view: MarketV
                       .limit(2160 * 3),
               ).then((rows) => traceSpan("market.merge_history", () => mergeByHour(rows)))
             : Promise.resolve([]);
+    // The Temples category lists every Chronicle of Atzoatl market at once, as variants of the item.
+    const templeList = !filters.item && settings.layout === "temples";
     const variantsPromise =
         filters.item && view !== "list"
             ? marketVariants(db, filters, filters.item, windowStart)
-            : Promise.resolve([]);
+            : templeList
+              ? marketVariants(db, filters, TEMPLE_CHRONICLE, windowStart)
+              : Promise.resolve([]);
     const modRowsPromise =
         filters.item && view !== "list" && isModPool(filters.kind)
             ? modPoolRows(db, filters, filters.item, scope, windowStart)
@@ -769,7 +774,7 @@ async function readMarketData(db: TDatabase, input: MarketFilters, view: MarketV
         .$dynamic();
     if (pageLatestRows) marketsQuery.limit(pageSize + 1).offset((filters.page - 1) * pageSize);
     const rowsPromise =
-        view === "history"
+        view === "history" || templeList
             ? Promise.resolve([])
             : traceQuery("market.rows", marketsQuery, {
                   "market.page_latest_rows": pageLatestRows,

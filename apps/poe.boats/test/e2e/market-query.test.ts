@@ -1088,6 +1088,46 @@ it("lists Forbidden jewels in their own category, apart from other jewels", asyn
     ]);
 });
 
+it("lists every Chronicle of Atzoatl market as Temples variants, apart from encounter items", async () => {
+    const league = "Temples";
+    const chronicle = (signatureKind: string, signatureValue: string, likelySales = 0) =>
+        observation({
+            league,
+            itemKey: "Chronicle of Atzoatl",
+            baseType: "Chronicle of Atzoatl",
+            signatureKind,
+            signatureValue,
+            likelySales,
+        });
+    // More markets than a list page holds, so a paged list could not show them all.
+    const rooms = Array.from({ length: 60 }, (_, index) => `Room ${index} (Tier 1)`);
+    await insertMarket([
+        chronicle("temple", "Locus of Corruption", 2),
+        chronicle("temple-room", "Apex of Atzoatl · Area level 83", 3),
+        ...rooms.map((room) => chronicle("temple-room", room)),
+        observation({ league, itemKey: "Inscribed Ultimatum", baseType: "Inscribed Ultimatum" }),
+    ]);
+    const data = (category: string) =>
+        marketData(
+            db as unknown as TDatabase,
+            marketFiltersSchema.parse({ league, category }),
+            "list",
+        );
+    const temples = await data("temples");
+    expect(temples.rows).toEqual([]);
+    expect(temples.hasMore).toBe(false);
+    expect(temples.variants).toHaveLength(62);
+    expect(
+        temples.variants.slice(0, 2).map((row) => [row.signatureValue, row.periodSales]),
+    ).toEqual([
+        ["Apex of Atzoatl · Area level 83", 3],
+        ["Locus of Corruption", 2],
+    ]);
+    const encounters = await data("encounters");
+    expect(encounters.rows.map((row) => row.itemKey)).toEqual(["Inscribed Ultimatum"]);
+    expect(encounters.variants).toEqual([]);
+});
+
 it("lists a mod pool unique once and values its mods on the item page", async () => {
     const haste = "Haste: #% increased Movement Speed";
     const precision = "Precision: #% increased Critical Strike Chance";

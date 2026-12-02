@@ -13,14 +13,8 @@ import {
     mapVariantConditions,
     parseMapVariantValue,
     parseMarketClusterValue,
-    parseTempleRoom,
-    parseTempleRoomMarket,
-    TEMPLE_APEX_LEVELS,
-    TEMPLE_CHRONICLE,
-    TEMPLE_SOUL_CORE_BAND_LABELS,
-    type TempleApexLevel,
 } from "@poe-tools/market";
-import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, type ShouldRevalidateFunctionArgs, useSearchParams } from "react-router";
 import { CurrencyLabel } from "~/components/currency-label";
 import { DataTable, dataTableColumns } from "~/components/data-table";
@@ -31,30 +25,33 @@ import { MarketAxisToggles } from "~/components/market-axis-filters";
 import { MarketPriceTrends } from "~/components/market-exchange";
 import { FlagToggle, MarketDetailFilters } from "~/components/market-form";
 import { MarketHistory, MarketHistoryPrice } from "~/components/market-history";
-import { MarketListingPrice } from "~/components/market-listing-price";
 import { MarketModValues } from "~/components/market-mod-values";
+import {
+    GroupedVariantTable,
+    isTempleVariant,
+    linksLabel,
+    type Prices,
+    TempleMatrices,
+    TempleVariantTable,
+    VariantLink,
+    type VariantLinks,
+    VariantPrice,
+    type VariantRow,
+    VariantTable,
+    variantColumn,
+    variantLabel,
+} from "~/components/market-variants";
 import { RouteError } from "~/components/route-error";
 import { withTempleRoomDetails } from "~/components/temple-room-details";
 import { Button } from "~/components/ui/button";
-import {
-    Table,
-    TableBody,
-    TableCell,
-    TableHead,
-    TableHeader,
-    TableRow,
-} from "~/components/ui/table";
 import { dbContext } from "~/context";
 import { getMarketData } from "~/db/queries/market.queries";
 import { usePendingSearchParams } from "~/hooks/use-pending-search-params";
-import { forbiddenJewelGroup } from "~/lib/forbidden-jewels";
 import { marketItemArtUrl } from "~/lib/item-presentation";
 import { formatTime } from "~/lib/local-time";
 import { MARKET_BASE_NOTE } from "~/lib/market-bases";
 import { MARKET_MAP_AXES } from "~/lib/market-kinds";
-import { marketShownAsk } from "~/lib/market-listing-prices";
 import { marketNumber as number } from "~/lib/market-number";
-import type { MarketPriceRates } from "~/lib/market-price-currencies";
 import {
     MARKET_ITEM_VIEW_PARAMS,
     type MarketFilters,
@@ -96,171 +93,9 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
 }
 
 type HistoryRow = Awaited<ReturnType<typeof getMarketData>>["history"][number];
-type VariantRow = Awaited<ReturnType<typeof getMarketData>>["variants"][number];
 
 /** Up to this many variants show as links; more list as a searchable, grouped table. */
 const SHOWN_VARIANTS = 20;
-/** The variant table's best sellers, shown until "Show all" is pressed. */
-const SHOWN_TABLE_VARIANTS = 10;
-
-/** Uniques split by linked sockets as poe.ninja does: 5L, 6L and everything under 5 links. */
-function linksLabel(links: number) {
-    return links ? `${links}L` : "0–4L";
-}
-
-/** `linkSplit`: the variant's market also lists its link counts, so a merged variant says so. */
-function variantLabel(variant: VariantRow, linkSplit: boolean) {
-    const parts = [
-        variant.signatureValue,
-        // A map's signature already says it is unidentified.
-        variant.identified || variant.signatureKind === "map" ? "" : "Unidentified",
-        variant.corrupted ? "Corrupted" : "",
-        variant.links !== null ? linksLabel(variant.links) : linkSplit ? "Any links" : "",
-    ].filter(Boolean);
-    return parts.length ? parts.join(" · ") : "Standard";
-}
-
-/** The variant table's group: a Forbidden jewel's class and ascendancy, else its state. */
-function variantGroup(variant: VariantRow) {
-    if (variant.signatureKind === "temple-room") {
-        const market = parseTempleRoomMarket(variant.signatureValue);
-        if (market.soulCoreBand) return "Apex by Soul Core chance";
-        return market.rooms.length > 1 ? "Apex and tier 3 room" : "Open room";
-    }
-    if (variant.signatureKind === "temple") return "Crafting room combination";
-    // A crafting base's first band: its item level, or a Cluster Jewel's skill.
-    if (variant.signatureKind === "base") return variant.signatureValue.split(" · ")[0]!;
-    return (
-        forbiddenJewelGroup(variant) ??
-        [variant.identified ? "Identified" : "Unidentified", variant.corrupted ? "Corrupted" : ""]
-            .filter(Boolean)
-            .join(" · ")
-    );
-}
-
-type Prices = { chaosRates: Record<string, number>; rates: MarketPriceRates };
-
-function VariantPrice({
-    variant,
-    prices,
-    game,
-}: {
-    variant: VariantRow;
-    prices: Prices;
-    game: "poe1" | "poe2";
-}) {
-    const shown = marketShownAsk(variant.prices, prices.chaosRates);
-    return shown ? (
-        <MarketListingPrice price={shown.price} rates={prices.rates} game={game} />
-    ) : null;
-}
-
-const variantColumn = dataTableColumns<VariantRow>();
-
-type VariantLinks = {
-    game: "poe1" | "poe2";
-    label: (variant: VariantRow) => string;
-    link: (variant: VariantRow) => string;
-    isCurrent: (variant: VariantRow) => boolean;
-    expanded: boolean;
-    setExpanded: (expanded: boolean) => void;
-};
-
-function VariantLink({
-    variant,
-    links: { game, label, link, isCurrent, setExpanded },
-    children,
-}: {
-    variant: VariantRow;
-    links: VariantLinks;
-    children: ReactNode;
-}) {
-    return (
-        <ItemTooltip game={game} item={withTempleRoomDetails(variant)}>
-            <Link
-                to={link(variant)}
-                onClick={(event) => {
-                    if (
-                        !(event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) &&
-                        event.button === 0
-                    )
-                        setExpanded(false);
-                }}
-                aria-label={label(variant)}
-                aria-current={isCurrent(variant) ? "page" : undefined}
-                className={`text-primary hover:underline ${isCurrent(variant) ? "font-semibold" : ""}`}
-            >
-                {children}
-            </Link>
-        </ItemTooltip>
-    );
-}
-
-/** Variants arrive best selling first, which is what "top" means until a column is sorted. */
-function VariantTable({
-    variants,
-    identity,
-    links,
-    prices,
-    game,
-    search = false,
-    className = "text-sm",
-}: {
-    variants: VariantRow[];
-    identity: ReturnType<typeof variantColumn.columns>;
-    links: VariantLinks;
-    prices: Prices;
-    game: "poe1" | "poe2";
-    search?: boolean;
-    className?: string;
-}) {
-    const columns = useMemo(() => {
-        const count = { sortDescFirst: true, meta: { filter: "range" } } as const;
-        return [
-            ...identity,
-            ...variantColumn.columns([
-                variantColumn.accessor(
-                    (variant) => marketShownAsk(variant.prices, prices.chaosRates)?.price.chaos,
-                    {
-                        id: "price",
-                        header: "Lowest ask",
-                        ...count,
-                        sortUndefined: "last",
-                        cell: ({ row: { original: variant } }) => (
-                            <VariantPrice variant={variant} prices={prices} game={game} />
-                        ),
-                    },
-                ),
-                variantColumn.accessor("listingCount", {
-                    header: "Listings",
-                    ...count,
-                    cell: ({ getValue }) => number(getValue()),
-                }),
-                variantColumn.accessor("periodSales", {
-                    header: "Likely sales",
-                    ...count,
-                    cell: ({ getValue }) => number(getValue()),
-                }),
-            ]),
-        ];
-    }, [identity, prices, game]);
-    return (
-        <DataTable
-            label="Item variants"
-            data={variants}
-            columns={columns}
-            getRowId={links.link}
-            search={search}
-            limit={{
-                maxRows: SHOWN_TABLE_VARIANTS,
-                expanded: links.expanded,
-                setExpanded: links.setExpanded,
-            }}
-            keepRow={links.isCurrent}
-            className={className}
-        />
-    );
-}
 
 function ClusterVariantTable({
     variants,
@@ -315,193 +150,6 @@ function ClusterVariantTable({
             search
             className="text-sm [&_td]:px-2 [&_th]:px-2 [&_th:not(:first-child)_input]:w-16"
         />
-    );
-}
-
-/** Many variants list as a searchable table, with their class and ascendancy or state. */
-function GroupedVariantTable({
-    variants,
-    links,
-    prices,
-    game,
-}: {
-    variants: VariantRow[];
-    links: VariantLinks;
-    prices: Prices;
-    game: "poe1" | "poe2";
-}) {
-    const identity = useMemo(
-        () =>
-            variantColumn.columns([
-                variantColumn.accessor(variantGroup, {
-                    id: "group",
-                    header: "Group",
-                    meta: { filter: "text", className: "whitespace-nowrap text-muted-foreground" },
-                }),
-                variantColumn.accessor(links.label, {
-                    id: "variant",
-                    header: "Variant",
-                    meta: { filter: "text" },
-                    cell: ({ getValue, row: { original: variant } }) => (
-                        <VariantLink variant={variant} links={links}>
-                            {getValue()}
-                        </VariantLink>
-                    ),
-                }),
-            ]),
-        [links],
-    );
-    return (
-        <VariantTable
-            variants={variants}
-            identity={identity}
-            links={links}
-            prices={prices}
-            game={game}
-            search
-        />
-    );
-}
-
-/** The matrix's price columns: the room's own market, then with an open Apex at each area level. */
-const TEMPLE_MATRIX_COLUMNS = [undefined, ...TEMPLE_APEX_LEVELS] as const;
-
-type TempleTableProps = {
-    variants: VariantRow[];
-    links: VariantLinks;
-    prices: Prices;
-    game: "poe1" | "poe2";
-};
-
-/** One temple market's price and listing count, or a dash when it has none. */
-function TempleMarketCell({
-    variant,
-    links,
-    prices,
-    game,
-}: Omit<TempleTableProps, "variants"> & { variant: VariantRow | undefined }) {
-    return (
-        <TableCell>
-            {variant ? (
-                <>
-                    <VariantLink variant={variant} links={links}>
-                        {variant.prices ? (
-                            <VariantPrice variant={variant} prices={prices} game={game} />
-                        ) : (
-                            "Unpriced"
-                        )}
-                    </VariantLink>
-                    <span className="block text-xs text-muted-foreground">
-                        {number(variant.listingCount)} listings
-                    </span>
-                </>
-            ) : (
-                "—"
-            )}
-        </TableCell>
-    );
-}
-
-/** Open-Apex markets by the band of Soul Core chance the temple's open rooms add. */
-function TempleSoulCoreMatrix({ variants, links, prices, game }: TempleTableProps) {
-    const cells = useMemo(() => {
-        const byBand = new Map<string, VariantRow>();
-        for (const variant of variants) {
-            if (variant.signatureKind !== "temple-room") continue;
-            const { apexLevel, soulCoreBand } = parseTempleRoomMarket(variant.signatureValue);
-            if (!apexLevel || !soulCoreBand) continue;
-            const key = `${apexLevel} ${soulCoreBand}`;
-            if (!byBand.has(key)) byBand.set(key, variant);
-        }
-        return byBand;
-    }, [variants]);
-    if (!cells.size) return null;
-    return (
-        <Table aria-label="Apex prices by Soul Core chance" className="text-sm">
-            <TableHeader>
-                <TableRow>
-                    <TableHead>Increased Soul Core chance</TableHead>
-                    {TEMPLE_APEX_LEVELS.map((level) => (
-                        <TableHead key={level}>Apex, area level {level}</TableHead>
-                    ))}
-                </TableRow>
-            </TableHeader>
-            <TableBody>
-                {TEMPLE_SOUL_CORE_BAND_LABELS.map((band) => (
-                    <TableRow key={band}>
-                        <TableHead scope="row">{band}</TableHead>
-                        {TEMPLE_APEX_LEVELS.map((level) => (
-                            <TempleMarketCell
-                                key={level}
-                                variant={cells.get(`${level} ${band}`)}
-                                links={links}
-                                prices={prices}
-                                game={game}
-                            />
-                        ))}
-                    </TableRow>
-                ))}
-            </TableBody>
-        </Table>
-    );
-}
-
-/** Tier 3 rooms' open-room markets, alone and with an open Apex at each area level. */
-function TempleRoomMatrix({ variants, links, prices, game }: TempleTableProps) {
-    const rows = useMemo(() => {
-        const byRoom = new Map<string, Map<TempleApexLevel | undefined, VariantRow>>();
-        for (const variant of variants) {
-            if (variant.signatureKind !== "temple-room") continue;
-            const { apexLevel, rooms } = parseTempleRoomMarket(variant.signatureValue);
-            const room = rooms.at(-1)!;
-            if (parseTempleRoom(room).tier !== 3) continue;
-            const cells = byRoom.get(room) ?? new Map();
-            if (!cells.has(apexLevel)) cells.set(apexLevel, variant);
-            byRoom.set(room, cells);
-        }
-        return [...byRoom];
-    }, [variants]);
-    if (!rows.length) return null;
-    return (
-        <Table aria-label="Tier 3 room prices with the Apex" className="text-sm">
-            <TableHeader>
-                <TableRow>
-                    <TableHead>Tier 3 room</TableHead>
-                    <TableHead>Room open</TableHead>
-                    {TEMPLE_APEX_LEVELS.map((level) => (
-                        <TableHead key={level}>With Apex, area level {level}</TableHead>
-                    ))}
-                </TableRow>
-            </TableHeader>
-            <TableBody>
-                {rows.map(([room, cells]) => (
-                    <TableRow key={room}>
-                        <TableHead scope="row">
-                            <ItemTooltip
-                                game={game}
-                                item={withTempleRoomDetails({
-                                    name: null,
-                                    itemKey: TEMPLE_CHRONICLE,
-                                    signatureKind: "temple-room",
-                                    signatureValue: room,
-                                })}
-                            >
-                                <span>{parseTempleRoom(room).name}</span>
-                            </ItemTooltip>
-                        </TableHead>
-                        {TEMPLE_MATRIX_COLUMNS.map((level) => (
-                            <TempleMarketCell
-                                key={level ?? "room"}
-                                variant={cells.get(level)}
-                                links={links}
-                                prices={prices}
-                                game={game}
-                            />
-                        ))}
-                    </TableRow>
-                ))}
-            </TableBody>
-        </Table>
     );
 }
 
@@ -881,26 +529,7 @@ export default function MarketItem({ loaderData }: Pick<Route.ComponentProps, "l
                             ({variants.length})
                         </span>
                     </h2>
-                    {variants.some((variant) => variant.signatureKind === "temple-room") && (
-                        <>
-                            <p className="text-sm text-muted-foreground">
-                                Each open room price is for the whole temple. A temple with several
-                                open rooms contributes to each matching row.
-                            </p>
-                            <TempleRoomMatrix
-                                variants={variants}
-                                links={links}
-                                prices={prices}
-                                game={game}
-                            />
-                            <TempleSoulCoreMatrix
-                                variants={variants}
-                                links={links}
-                                prices={prices}
-                                game={game}
-                            />
-                        </>
-                    )}
+                    <TempleMatrices variants={variants} links={links} prices={prices} game={game} />
                     {variants.every(
                         (variant) =>
                             variant.signatureKind === "base" &&
@@ -918,6 +547,13 @@ export default function MarketItem({ loaderData }: Pick<Route.ComponentProps, "l
                                 variants={variants}
                                 filters={filters}
                                 onFilter={setViewFilter}
+                                links={links}
+                                prices={prices}
+                                game={game}
+                            />
+                        ) : variants.some(isTempleVariant) ? (
+                            <TempleVariantTable
+                                variants={variants}
                                 links={links}
                                 prices={prices}
                                 game={game}

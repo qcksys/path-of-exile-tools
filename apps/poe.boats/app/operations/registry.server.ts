@@ -456,7 +456,7 @@ export const operations = [
                         }),
                 )
                 .describe(
-                    "The item's markets, plus the same unique's markets in the other identification state (unidentified uniques are keyed unid:<icon>). A market with 5- or 6-link copies also lists each link count",
+                    "The item's markets, plus the same unique's markets in the other identification state (unidentified uniques are keyed unid:<icon>). A market with 5- or 6-link copies also lists each link count. Without an item, the `temples` category lists every Chronicle of Atzoatl market here at once and leaves `rows` empty",
                 ),
             modValues: watchersEyeModValues,
             priceRates: priceRates("at the season's latest hour"),
