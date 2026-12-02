@@ -28,7 +28,7 @@ function chunks<T>(values: T[], size: number) {
 }
 
 /** Chaos per unit of each currency at the hour. */
-async function chaosRatesAt(db: TDatabase, scope: PriceScope, currencies: string[]) {
+export async function chaosRatesAt(db: TDatabase, scope: PriceScope, currencies: string[]) {
     const all = [...new Set(["divine", ...currencies])];
     const snapshots = await marketRateSnapshots(db, scope, all, [scope.hour]);
     const toChaos = marketDisplayRate(

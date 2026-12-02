@@ -1,16 +1,35 @@
 import { isForbiddenJewelLevel } from "@poe-tools/market";
 import { type BossEncounter, type BossId, type BossItem, bossIcon } from "~/data/boss-encounters";
+import { MARKET_BAIT_SHARE } from "~/lib/market-price-merge";
 import {
     type BossItemMarket,
     DROP_POOLS,
     type DropPool,
     type LocatedBossQuote,
 } from "~/schemas/boss-rota";
+import type { MergedMarketPrice } from "~/schemas/market";
 import { bossProfitChances } from "./boss-profit-chances";
 
 export function bossItemLabel([name, , market]: BossItem) {
     if (isForbiddenJewelLevel(market)) return `Unidentified ${name} (${market})`;
     return market === "unidentified" ? `Unidentified ${name}` : name;
+}
+
+/** The fewest listings under half the median that make a cheap tier rather than bait. */
+export const BOSS_CHEAP_TIER_LISTINGS = 10;
+
+/**
+ * A drop's ask when its market has a cheap tier: at least BOSS_CHEAP_TIER_LISTINGS listings, and
+ * over a quarter of them, ask under MARKET_BAIT_SHARE of the median. `marketProtectedAsk` then takes
+ * the median, which the dearer rolls of a high-variance unique set, so the drop takes the 10th
+ * percentile ask instead. Undefined when there is no cheap tier and the market's locked ask stands.
+ */
+export function bossCheapTierAsk(
+    price: Pick<MergedMarketPrice, "count" | "p10" | "p25" | "median">,
+) {
+    const cheapTier =
+        price.p25 < price.median * MARKET_BAIT_SHARE && price.count / 4 >= BOSS_CHEAP_TIER_LISTINGS;
+    return cheapTier ? price.p10 : undefined;
 }
 
 export function calculateBossRota(

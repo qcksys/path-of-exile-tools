@@ -2770,6 +2770,58 @@ it("prices boss drops from the latest eligible merchant hour and exact item stat
     );
 });
 
+it("prices a boss drop whose asks have a cheap tier from its 10th percentile ask", async () => {
+    const league = "BossCheapTier";
+    const database = db as unknown as TDatabase;
+    const chaosId = "Metadata/Items/Currency/CurrencyRerollRare";
+    const divineId = "Metadata/Items/Currency/CurrencyModValues";
+    await upsertStashCurrencyHourly(database, [
+        {
+            realm: "pc",
+            league,
+            marketId: `${divineId}|${chaosId}`,
+            hour,
+            volumeTraded: { [divineId]: 1, [chaosId]: 200 },
+            lowestRatio: null,
+            highestRatio: null,
+            lowestStock: null,
+            highestStock: null,
+        },
+    ]);
+    const ask = (name: string, overrides: Partial<TStashUniqueHourlyI>) =>
+        observation({ league, name, itemKey: name, ...overrides });
+    // Cheap rolls listed in chaos on the unlinked market, dear rolls in divine on the 6-link one.
+    const cheap = { count: 300, min: 1, p10: 4, p25: 10, median: 30, p75: 60, p90: 80, max: 100 };
+    const dear = { count: 600, min: 1, p10: 1, p25: 1, median: 2, p75: 5, p90: 9, max: 50 };
+    await upsertStashUniqueHourly(database, [
+        ask("Nebulis", { listingCount: 300, prices: { chaos: cheap } }),
+        ask("Nebulis", { links: 6, listingCount: 600, prices: { divine: dear } }),
+        ask("Dying Sun", {
+            listingCount: 50,
+            prices: { chaos: { count: 50, min: 80, p10: 85, p25: 90, median: 100, max: 200 } },
+        }),
+        ask("Voidwalker", {
+            listingCount: 8,
+            prices: { chaos: { count: 8, min: 1, p10: 1, p25: 1, median: 100, max: 120 } },
+        }),
+    ]);
+    const merged = mergeMarketPrices({ chaos: cheap, divine: dear }, (currency) =>
+        currency === "divine" ? 200 : 1,
+    )!;
+    expect(marketProtectedAsk(merged)).toBe(merged.median);
+    const quotes = await findBossStashQuotes(database, league, [
+        ["Nebulis", 40],
+        ["Dying Sun", 2],
+        ["Voidwalker", 32],
+    ]);
+    expect(quotes.get("Nebulis")).toMatchObject({ listings: 900, hour });
+    expect(quotes.get("Nebulis")!.unitChaos).toBeCloseTo(merged.p10);
+    expect(merged.p10).toBeLessThan(merged.median / 10);
+    // Asks that agree, and a cheap tier of fewer than ten listings, keep the locked ask.
+    expect(quotes.get("Dying Sun")!.unitChaos).toBe(80);
+    expect(quotes.get("Voidwalker")!.unitChaos).toBe(100);
+});
+
 it("prices boss entries by open Apex level or invitation and uses verified Foulborn asks", async () => {
     const league = "BossMarkets";
     const database = db as unknown as TDatabase;
