@@ -3,6 +3,7 @@ import {
     getMarketData,
     getMarketExchangeItem,
     getPoe2MarketExchange,
+    getWatchListMarkets,
 } from "~/db/queries/market.queries";
 import { sStashUniqueHourlyS } from "~/db/schema/stash.unique-hourly";
 import { analyzeRotaLog, analyzeRotaSchema, rotaAnalysisSchema } from "~/lib/boss-rota-log";
@@ -33,6 +34,7 @@ import {
 import { recombinatorCatalogSchema } from "~/schemas/recombinator-catalog";
 import { ScarabPricesDataSchema } from "~/schemas/scarab";
 import { SharedSetSchema } from "~/schemas/share";
+import { watchListPricesInputSchema, watchPairRateSchema } from "~/schemas/watch-lists";
 import { loadArbitrageMarket } from "~/services/arbitrage.server";
 import { loadBossRota } from "~/services/boss-rota.server";
 import { loadClusterRecipeMarket } from "~/services/cluster-recipe.server";
@@ -72,6 +74,7 @@ import {
 } from "./saved-planner.server";
 import { serverStatusOperation } from "./server-status";
 import { createPlannerShare, getPlannerShare, getScarabPrices } from "./shares.server";
+import { watchListOperations } from "./watch-lists";
 
 const saved = {
     family: "sets",
@@ -107,6 +110,30 @@ const marketRow = sStashUniqueHourlyS
                 "Mean age in seconds at likely sale, weighted across the selected link groups",
             ),
     });
+const marketListRow = marketRow.extend({
+    category: marketCategorySchema,
+    rank: z.coerce.number(),
+    periodSales: z.number(),
+    periodRemovals: z.number(),
+    periodPending: z.number(),
+    baseDescription: z
+        .string()
+        .nullable()
+        .describe("A crafting base's item class, attributes and level requirement; null otherwise"),
+    recentSales: z.object({
+        hourly: z
+            .array(z.number())
+            .describe("Likely sales in each of the 24 hours to the season's latest, oldest first"),
+        daily: z
+            .array(z.number())
+            .describe(
+                "Likely sales on each of the 7 UTC days to the season's latest hour, oldest first",
+            ),
+    }),
+    priceTrend: marketPriceTrendSchema.describe(
+        "Prices in `currency`, each the market's spike-protected lowest ask locked on the market hour when it was written (in chaos or divine, or chaos converted at that hour's rate for another currency), as the price cell and the price order read it: of every listing currency's asks merged at the hour's rates, the first of the lowest ask, 10th percentile and lower quartile that is at least half the median, else the median. Every price and change is null in the `forbidden` category",
+    ),
+});
 const priceRates = (when: string) =>
     z
         .record(z.string(), z.number())
@@ -378,36 +405,7 @@ export const operations = [
             filters: marketFiltersSchema,
             seasons: z.array(season),
             season: season.optional(),
-            rows: z.array(
-                marketRow.extend({
-                    category: marketCategorySchema,
-                    rank: z.coerce.number(),
-                    periodSales: z.number(),
-                    periodRemovals: z.number(),
-                    periodPending: z.number(),
-                    baseDescription: z
-                        .string()
-                        .nullable()
-                        .describe(
-                            "A crafting base's item class, attributes and level requirement; null otherwise",
-                        ),
-                    recentSales: z.object({
-                        hourly: z
-                            .array(z.number())
-                            .describe(
-                                "Likely sales in each of the 24 hours to the season's latest, oldest first",
-                            ),
-                        daily: z
-                            .array(z.number())
-                            .describe(
-                                "Likely sales on each of the 7 UTC days to the season's latest hour, oldest first",
-                            ),
-                    }),
-                    priceTrend: marketPriceTrendSchema.describe(
-                        "Prices in `currency`, each the market's spike-protected lowest ask locked on the market hour when it was written (in chaos or divine, or chaos converted at that hour's rate for another currency), as the price cell and the price order read it: of every listing currency's asks merged at the hour's rates, the first of the lowest ask, 10th percentile and lower quartile that is at least half the median, else the median. Every price and change is null in the `forbidden` category",
-                    ),
-                }),
-            ),
+            rows: z.array(marketListRow),
             hasMore: z.boolean(),
             baseDescription: z
                 .string()
@@ -585,6 +583,34 @@ export const operations = [
         }),
         execute: (input, context) => getPoe2MarketExchange(context.db, input),
     }),
+    defineOperation({
+        ...shared,
+        family: "market",
+        path: "/watch-list-prices",
+        name: "get_watch_list_prices",
+        method: "post",
+        ui: "/1/market/lists",
+        description:
+            "Price watched markets in one season: exchange items as get_season_market's `exchange` rows price them (realm `poe2` prices in exalted), exchange pairs at their newest hourly rate with 24-hour and 7-day changes, and PoE 1 stash markets as its `rows` do. Pass the entries of get_watch_lists, or any entries; PoE 2 has no stash markets, so they are left out. Markets with no data in the season are absent. An empty league reads the latest season.",
+        input: watchListPricesInputSchema,
+        output: z.object({
+            league: z.string(),
+            seasons: z.array(season),
+            latestHour: z.number(),
+            exchangeUnit: marketExchangeUnitSchema,
+            exchange: z.array(marketExchangeListRowSchema),
+            stash: z.array(marketListRow),
+            pairs: z.array(watchPairRateSchema),
+            chaosRates: z
+                .record(z.string(), z.number())
+                .describe(
+                    "Chaos per unit of each listing currency of the stash markets, at the season's latest hour",
+                ),
+            priceRates: priceRates("at the season's latest hour"),
+        }),
+        execute: (input, context) => getWatchListMarkets(context.db, input),
+    }),
+    ...watchListOperations,
 ];
 
 export function getOperation(name: string) {

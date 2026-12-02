@@ -6,12 +6,14 @@ import { LocalTime } from "~/components/local-time";
 import { MarketPriceChanges } from "~/components/market-exchange";
 import { MarketListingPrices } from "~/components/market-listing-price";
 import { MarketRecentSales } from "~/components/market-recent-sales";
+import { WatchButton } from "~/components/watch-lists";
 import type { MarketPriceSummary } from "~/db/schema/stash.unique-hourly";
 import { marketShownAsk } from "~/lib/market-listing-prices";
 import { marketNumber as number } from "~/lib/market-number";
 import type { MarketPriceTrend } from "~/lib/market-price-change";
 import type { MarketPriceRates } from "~/lib/market-price-currencies";
 import type { MarketFilters } from "~/schemas/market";
+import type { WatchEntry } from "~/schemas/watch-lists";
 
 type Game = "poe1" | "poe2";
 
@@ -37,6 +39,8 @@ export type MarketListColumnSettings<Row> = {
     };
     /** Text columns after the item, such as a Chronicle's Apex, room and Soul Core chance. */
     fields?: readonly MarketListField<Row>[];
+    /** The watch-list entry of a row, which buttons beside its item add to lists. */
+    watch?: (row: Row) => WatchEntry;
 };
 
 /**
@@ -54,7 +58,7 @@ export function marketListColumns<Row extends MarketListRow>(
     filters: MarketFilters,
     game: Game,
     { chaosRates, rates }: MarketListPrices,
-    { itemText, item, sales, fields = [] }: MarketListColumnSettings<Row>,
+    { itemText, item, sales, fields = [], watch }: MarketListColumnSettings<Row>,
 ) {
     const column = dataTableColumns<Row>();
     const fieldColumns = fields.map(({ id, header, value, options }) =>
@@ -75,7 +79,7 @@ export function marketListColumns<Row extends MarketListRow>(
             meta: { filter: "text" },
             cell: ({ row: { original: row } }) => {
                 const { name, to, art, details } = item(row);
-                return (
+                const link = (
                     <ItemTooltip item={row} game={game}>
                         <Link
                             to={to}
@@ -93,6 +97,14 @@ export function marketListColumns<Row extends MarketListRow>(
                             </span>
                         </Link>
                     </ItemTooltip>
+                );
+                return watch ? (
+                    <span className="inline-flex items-center gap-1">
+                        <WatchButton game={game} entry={watch(row)} />
+                        {link}
+                    </span>
+                ) : (
+                    link
                 );
             },
         }),

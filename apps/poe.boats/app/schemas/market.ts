@@ -334,6 +334,24 @@ export function poe2MarketRedirect(filters: MarketFilters) {
     });
 }
 
+/** The PoE 1 watch lists page, keeping the market's realm, season, period and value currency. */
+export function watchListsLink(
+    filters: Pick<MarketFilters, "realm" | "league" | "days" | "currency">,
+) {
+    const params = new URLSearchParams({
+        realm: filters.realm,
+        league: filters.league,
+        days: filters.days,
+        currency: filters.currency,
+    });
+    return `/1/market/lists?${params}`;
+}
+
+/** The PoE 2 watch lists page, keeping the market's season and period. */
+export function poe2WatchListsLink(filters: Pick<Poe2MarketFilters, "league" | "days">) {
+    return `/2/market/lists?${new URLSearchParams({ league: filters.league, days: filters.days })}`;
+}
+
 /** A PoE 2 exchange item's page, keeping the list's filters for the way back. */
 export function poe2MarketExchangeLink(filters: Poe2MarketFilters, itemId: string) {
     const params = poe2MarketParams(filters);
