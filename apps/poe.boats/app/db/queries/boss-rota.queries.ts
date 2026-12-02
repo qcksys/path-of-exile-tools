@@ -36,7 +36,7 @@ export function findBossLeagues(db: TDatabase) {
     );
 }
 
-/** Lowest matching variant's locked chaos median in the newest listed merchant hour. */
+/** Lowest matching variant's locked chaos ask (`marketLockedPrice`) in the newest listed merchant hour. */
 export async function findBossStashQuotes(db: TDatabase, league: string, items: BossItem[]) {
     const names = (kind: BossItem[2]) =>
         items.filter((item) => item[2] === kind).map(([name]) => name);

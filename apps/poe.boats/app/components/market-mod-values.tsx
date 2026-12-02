@@ -54,7 +54,7 @@ export function MarketModValues({
             }),
             modColumn.accessor((row) => row.cheapest ?? undefined, {
                 id: "cheapest",
-                header: "Cheapest ask",
+                header: "Lowest ask",
                 ...count,
                 sortUndefined: "last",
                 cell: ({ row }) => price(row.original.cheapest),

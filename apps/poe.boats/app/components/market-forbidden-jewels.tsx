@@ -6,7 +6,7 @@ import { MarketListingPrice, MarketListingPrices } from "~/components/market-lis
 import { MarketRecentSales } from "~/components/market-recent-sales";
 import type { MarketPriceSummary } from "~/db/schema/stash.unique-hourly";
 import { type ForbiddenJewelPair, forbiddenJewelClasses } from "~/lib/forbidden-jewels";
-import { marketListingPrices, marketMostListedPrice } from "~/lib/market-listing-prices";
+import { marketShownAsk } from "~/lib/market-listing-prices";
 import { marketNumber as number } from "~/lib/market-number";
 import type { MarketPriceRates } from "~/lib/market-price-currencies";
 import { type MarketFilters, type MarketSortColumn, marketLink } from "~/schemas/market";
@@ -30,9 +30,9 @@ const column = dataTableColumns<PairRow>();
 
 type Prices = { chaosRates: Record<string, number>; rates: MarketPriceRates };
 
-/** A market's most listed currency's median in chaos; undefined when unlisted or unrated. */
+/** A market's shown ask (`marketShownAsk`) in chaos; undefined when unlisted or unrated. */
 function chaosValue(row: ForbiddenRow | undefined, chaosRates: Record<string, number>) {
-    return row && marketMostListedPrice(marketListingPrices(row.prices, chaosRates))?.chaos;
+    return row && marketShownAsk(row.prices, chaosRates)?.price.chaos;
 }
 
 function pairValue(pair: ForbiddenJewelPair<ForbiddenRow>, chaosRates: Record<string, number>) {
@@ -152,7 +152,7 @@ function pairColumns(filters: MarketFilters, game: Game, prices: Prices) {
                     <MarketListingPrice
                         price={{
                             currency: "chaos",
-                            median: value,
+                            ask: value,
                             count: 0,
                             chaos: value,
                             outlier: false,

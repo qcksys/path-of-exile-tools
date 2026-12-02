@@ -3,29 +3,28 @@ import { exchangePrice, useMarketDisplay } from "~/components/market-exchange";
 import type { MarketPriceSummary } from "~/db/schema/stash.unique-hourly";
 import {
     type MarketListingPrice as ListingPrice,
-    marketListingPrices,
-    marketMostListedPrice,
+    marketShownAsk,
 } from "~/lib/market-listing-prices";
 import { marketNumber as number, marketPriceNumber as price } from "~/lib/market-number";
 import { MARKET_PRICE_CURRENCIES, type MarketPriceRates } from "~/lib/market-price-currencies";
 
 type Game = "poe1" | "poe2";
 
-/** A listing currency's median in the game's exchange unit, when it has a chaos rate. */
+/** A listing currency's ask in the game's exchange unit, when it has a chaos rate. */
 export function marketListingValue(price: ListingPrice, rates: MarketPriceRates, game: Game) {
     const perUnit = rates.chaos ?? (MARKET_PRICE_CURRENCIES[game][0] === "chaos" ? 1 : undefined);
     return price.chaos === undefined || !perUnit ? undefined : price.chaos / perUnit;
 }
 
 /**
- * A listing currency's median in the shared value display. Divine equivalents under 0.01 are
- * left out; without an exchange rate, the listed amount alone.
+ * A listing currency's ask in the shared value display. Divine equivalents under 0.01 are left
+ * out; without an exchange rate, the listed amount alone.
  */
 function useShownPrice(listing: ListingPrice, rates: MarketPriceRates, game: Game) {
     const [display] = useMarketDisplay();
     const value = marketListingValue(listing, rates, game);
     if (value === undefined)
-        return { amount: listing.median, currency: listing.currency, equivalent: undefined };
+        return { amount: listing.ask, currency: listing.currency, equivalent: undefined };
     const shown = exchangePrice(value, rates, display, game);
     const equivalent =
         shown.equivalent?.currency === "divine" && shown.equivalent.amount < 0.01
@@ -52,13 +51,26 @@ function Amount({
     );
 }
 
-/** The listed amount when the display shows another currency, and the listing count. */
-function Listed({ listing, shown, game }: { listing: ListingPrice; shown: string; game: Game }) {
+/**
+ * The listed amount when the display shows another currency, and the listing count. A price
+ * merged across currencies was not listed in one, so it shows the count alone.
+ */
+function Listed({
+    listing,
+    shown,
+    game,
+    merged = false,
+}: {
+    listing: ListingPrice;
+    shown: string;
+    game: Game;
+    merged?: boolean;
+}) {
     return (
         <>
-            {shown === listing.currency ? null : (
+            {merged || shown === listing.currency ? null : (
                 <>
-                    as {number(listing.median)}{" "}
+                    as {number(listing.ask)}{" "}
                     <CurrencyLabel currency={listing.currency} game={game} iconOnly />
                     {" · "}
                 </>
@@ -68,7 +80,7 @@ function Listed({ listing, shown, game }: { listing: ListingPrice; shown: string
     );
 }
 
-/** One listing currency's median in the shared value display, as an icon-only amount. */
+/** One listing currency's ask in the shared value display, as an icon-only amount. */
 export function MarketListingPrice({
     price: listing,
     rates,
@@ -86,10 +98,12 @@ function PrimaryPrice({
     listing,
     rates,
     game,
+    merged,
 }: {
     listing: ListingPrice;
     rates: MarketPriceRates;
     game: Game;
+    merged: boolean;
 }) {
     const shown = useShownPrice(listing, rates, game);
     return (
@@ -109,7 +123,7 @@ function PrimaryPrice({
                 ) : null}
             </p>
             <p className="text-xs text-muted-foreground">
-                <Listed listing={listing} shown={shown.currency} game={game} />
+                <Listed listing={listing} shown={shown.currency} game={game} merged={merged} />
             </p>
         </>
     );
@@ -136,8 +150,9 @@ function OtherPrice({
 }
 
 /**
- * A market's most listed currency in the shared value display, with every other listing
- * currency, cheapest first, folded behind "+N more".
+ * A market's spike-protected lowest ask in the shared value display (`marketShownAsk`), with
+ * each listing currency's own ask, cheapest first, folded behind "+N more" or, for an ask merged
+ * across currencies, "N currencies".
  */
 export function MarketListingPrices({
     prices,
@@ -150,17 +165,17 @@ export function MarketListingPrices({
     chaosRates: Record<string, number>;
     rates: MarketPriceRates;
 }) {
-    const listed = marketListingPrices(prices, chaosRates);
-    const primary = marketMostListedPrice(listed);
-    if (!primary) return "Unpriced";
-    const others = listed.filter((listing) => listing !== primary);
+    const shown = marketShownAsk(prices, chaosRates);
+    if (!shown) return "Unpriced";
+    const { price: primary, listed, merged } = shown;
+    const others = merged ? listed : listed.filter((listing) => listing !== primary);
     return (
         <>
-            <PrimaryPrice listing={primary} rates={rates} game={game} />
+            <PrimaryPrice listing={primary} rates={rates} game={game} merged={merged} />
             {others.length ? (
                 <details className="mt-1">
                     <summary className="cursor-pointer text-xs text-muted-foreground">
-                        +{others.length} more
+                        {merged ? `${others.length} currencies` : `+${others.length} more`}
                     </summary>
                     <div className="mt-1 space-y-0.5">
                         {others.map((listing) => (

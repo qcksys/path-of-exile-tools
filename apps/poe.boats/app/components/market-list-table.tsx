@@ -7,6 +7,7 @@ import { MarketPriceChanges } from "~/components/market-exchange";
 import { MarketListingPrices } from "~/components/market-listing-price";
 import { MarketRecentSales } from "~/components/market-recent-sales";
 import type { MarketPriceSummary } from "~/db/schema/stash.unique-hourly";
+import { marketShownAsk } from "~/lib/market-listing-prices";
 import { marketNumber as number } from "~/lib/market-number";
 import type { MarketPriceTrend } from "~/lib/market-price-change";
 import type { MarketPriceRates } from "~/lib/market-price-currencies";
@@ -72,9 +73,10 @@ export function marketListColumns<Row extends MarketListRow>(
                 );
             },
         }),
-        column.accessor((row) => row.prices?.[filters.currency]?.median, {
+        // The server orders and filters this column by the ask locked at ingest.
+        column.accessor((row) => marketShownAsk(row.prices, chaosRates)?.price.chaos, {
             id: "price",
-            header: "Median asking price",
+            header: "Lowest asking price",
             sortDescFirst: true,
             meta: { filter: "range", className: "tabular-nums" },
             cell: ({ row: { original: row } }) => (

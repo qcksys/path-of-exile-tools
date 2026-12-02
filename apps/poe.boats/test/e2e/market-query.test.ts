@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { MySqlContainer, type StartedMySqlContainer } from "@testcontainers/mysql";
-import { and, eq, getTableName, sql } from "drizzle-orm";
+import { and, eq, getTableName, inArray, sql } from "drizzle-orm";
 import { drizzle, type MySql2Database } from "drizzle-orm/mysql2";
 import { migrate } from "drizzle-orm/mysql2/migrator";
 import { type Connection, createConnection, type RowDataPacket } from "mysql2/promise";
@@ -21,6 +21,7 @@ import {
     upsertStashUniqueHourly,
 } from "~/db/queries/stash-ingest.queries";
 import { writeStashUniqueHourly } from "~/db/queries/stash-market.queries";
+import { relockStashMarketPrices } from "~/db/queries/stash-market-price.queries";
 import { refreshStashRollups, utcDay } from "~/db/queries/stash-rollups.queries";
 import { tStashCurrencyDaily } from "~/db/schema/stash.currency-daily";
 import { tStashCurrencyHourly } from "~/db/schema/stash.currency-hourly";
@@ -35,7 +36,7 @@ import {
 } from "~/db/schema/stash.unique-hourly";
 import { yellowBeastMarket } from "~/lib/crafting-yellow-beasts";
 import { marketExchangeItemId } from "~/lib/market-exchange.server";
-import { mergeMarketPrices } from "~/lib/market-price-merge";
+import { marketProtectedAsk, mergeMarketPrices } from "~/lib/market-price-merge";
 import { getServerStatus } from "~/operations/server-status.server";
 import { bossRotaInputSchema } from "~/schemas/boss-rota";
 import { marketFiltersSchema } from "~/schemas/market";
@@ -1683,6 +1684,50 @@ describe("prices locked when a stash hour is written", () => {
             ),
         ).toEqual([]);
     });
+
+    it("prices stored hours in the trend's window again when relocked", async () => {
+        const league = "Relocked";
+        const tenDaysAgo = hour - 10 * 86400;
+        await upsertStashCurrencyHourly(db as unknown as TDatabase, [
+            rate(league, tenDaysAgo, 200),
+            rate(league, hour, 200),
+        ]);
+        // Three divine asks beside one 1 chaos bait.
+        const bait = { divine: summary(2, 3), chaos: summary(1, 1) };
+        await ingest([
+            observation({ league, itemKey: "Bait", hour: tenDaysAgo, prices: bait }),
+            observation({ league, itemKey: "Bait", prices: bait }),
+        ]);
+        const hourly = tStashUniqueHourly.poe1;
+        const locked = async () =>
+            (
+                await db.select().from(hourly).where(eq(hourly.league, league)).orderBy(hourly.hour)
+            ).map((row) => [row.hour, row.priceChaos, row.priceDivine]);
+        expect(await locked()).toEqual([
+            [tenDaysAgo, 400, 2],
+            [hour, 400, 2],
+        ]);
+        // Prices locked under an earlier definition, such as the bait's own ask.
+        const markets = await db
+            .select({ id: tStashMarket.poe1.id })
+            .from(tStashMarket.poe1)
+            .where(eq(tStashMarket.poe1.league, league));
+        await db
+            .update(tStashMarketHour.poe1)
+            .set({ priceChaos: 1, priceDivine: 0.005 })
+            .where(
+                inArray(
+                    tStashMarketHour.poe1.marketId,
+                    markets.map((market) => market.id),
+                ),
+            );
+        await relockStashMarketPrices(db as unknown as TDatabase, { game: "poe1", league });
+        // The newest hour is priced again; an hour before the trend's window keeps its price.
+        expect(await locked()).toEqual([
+            [tenDaysAgo, 1, 0.005],
+            [hour, 400, 2],
+        ]);
+    });
 });
 
 it("filters and orders by table column ranges before pagination", async () => {
@@ -2940,7 +2985,7 @@ it("reads Cluster Jewel base markets' latest merchant asks by their signature va
     });
 });
 
-it("prices a market at its lowest or lower-quartile merchant ask across listing currencies on request", async () => {
+it("prices a market at its spike-protected, lowest or lower-quartile merchant ask across listing currencies", async () => {
     const chaosId = "Metadata/Items/Currency/CurrencyRerollRare";
     const divineId = "Metadata/Items/Currency/CurrencyModValues";
     const league = "LowestAsks";
@@ -3004,18 +3049,26 @@ it("prices a market at its lowest or lower-quartile merchant ask across listing 
     });
     // The lower quartile merges both currencies' asks, divine at the hour's 200 chaos.
     const rates: Record<string, number> = { chaos: 1, divine: 200 };
-    const quartile = (base: keyof typeof prices) =>
-        mergeMarketPrices(prices[base], (currency) => rates[currency])!.p25;
+    const merged = (base: keyof typeof prices) =>
+        mergeMarketPrices(prices[base], (currency) => rates[currency])!;
+    const quartile = (base: keyof typeof prices) => merged(base).p25;
     expect(quartile(minion)).toBeGreaterThan(200);
     expect(quartile(minion)).toBeLessThan(400);
     expect(await find("lower-quartile")).toEqual({
         [`Large Cluster Jewel|${minion}`]: { unitPrice: quartile(minion), listingCount: 6, hour },
         [`Large Cluster Jewel|${spell}`]: { unitPrice: quartile(spell), listingCount: 6, hour },
     });
-    // The median ask still prefers the requested currency's median.
+    // The spike-protected ask, the default, merges them too. The one divine (200 chaos) is under
+    // half the merged median, so the minion market falls to its 10th percentile.
+    expect(marketProtectedAsk(merged(minion))).toBe(merged(minion).p10);
+    expect(merged(minion).p10).toBeGreaterThan(200);
     expect(await find()).toEqual({
-        [`Large Cluster Jewel|${minion}`]: { unitPrice: 400, listingCount: 6, hour },
-        [`Large Cluster Jewel|${spell}`]: { unitPrice: 80, listingCount: 6, hour },
+        [`Large Cluster Jewel|${minion}`]: {
+            unitPrice: merged(minion).p10,
+            listingCount: 6,
+            hour,
+        },
+        [`Large Cluster Jewel|${spell}`]: { unitPrice: 50, listingCount: 6, hour },
     });
 });
 

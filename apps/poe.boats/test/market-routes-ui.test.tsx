@@ -157,26 +157,29 @@ it("renders list and detail through the layout outlet and restores browsing stat
     expect(screen.queryByRole("region", { name: "Item price history" })).toBeNull();
 });
 
-it("shows the most listed currency and folds the others behind +N more", async () => {
+it("shows the spike-protected ask across currencies and folds each currency's own ask", async () => {
     showMarket();
-    const cell = (await screen.findByText("5 listed")).closest("td")!;
+    const cell = (await screen.findByText("9 listed")).closest("td")!;
     const lines = () => [...cell.querySelectorAll("p")].map((price) => price.textContent);
+    // The 10–20 chaos asks sit under half the median beside 1–3 divine, so they are bait.
     expect(lines()).toEqual([
-        "2 divine≈ 300 chaos",
-        "5 listed",
-        "15 chaos 4 listed",
+        "1.2 divine≈ 180 chaos",
+        "9 listed",
+        "10 chaos 4 listed",
+        "1 divine 5 listed",
         // The price change in the selected currency, under the prices.
         "— 24h · +25% 3d · +25% 7d",
     ]);
     const details = cell.querySelector("details")!;
     expect(details.open).toBe(false);
-    expect(details.querySelector("summary")!.textContent).toBe("+1 more");
-    // Stash listings follow the same value display as exchange items, noting the listed amount.
+    expect(details.querySelector("summary")!.textContent).toBe("2 currencies");
+    // Stash listings follow the same value display as exchange items, noting a listed amount.
     fireEvent.click(screen.getByRole("button", { name: "Chaos Orb" }));
     expect(lines()).toEqual([
-        "300 chaos",
-        "as 2 divine · 5 listed",
-        "15 chaos 4 listed",
+        "180 chaos",
+        "9 listed",
+        "10 chaos 4 listed",
+        "150 chaos as 1 divine · 5 listed",
         "— 24h · +25% 3d · +25% 7d",
     ]);
 });
@@ -415,16 +418,17 @@ it("rounds prices to two places, leaving out divine equivalents under 0.01", asy
         };
     });
     showMarket();
-    const cell = (await screen.findByText("32 listed")).closest("td")!;
+    const cell = (await screen.findByText("34 listed")).closest("td")!;
     expect([...cell.querySelectorAll("p")].map((price) => price.textContent)).toEqual([
         "1 chaos",
-        "32 listed",
+        "34 listed",
         // Currencies cheaper than chaos show in chaos; fractions of a divine below 0.01 say so.
         "0.05 chaos as 1 alch · 1 listed",
+        "1 chaos 32 listed",
         "6 divine 1 listed",
         "— 24h · +25% 3d · +25% 7d",
     ]);
-    expect(cell.querySelector("summary")!.textContent).toBe("+2 more");
+    expect(cell.querySelector("summary")!.textContent).toBe("3 currencies");
     fireEvent.click(screen.getByRole("button", { name: "Divine Orb" }));
     expect(cell.querySelector("p")!.textContent).toBe("< 0.01 divine");
 });
@@ -744,7 +748,8 @@ it("lists many variants as their best sellers, with prices, until all are shown"
             .map((cell) => cell.textContent);
     // The top 10 by sales, then the selected variant, which is below them.
     expect(rows()).toHaveLength(11);
-    expect(cells(rows()[0]!)).toEqual(["Templar · Inquisitor", "Pious Path", "8 chaos", "3", "30"]);
+    // Each variant's spike-protected lowest ask: 6–12 chaos asks have no bait under half the median.
+    expect(cells(rows()[0]!)).toEqual(["Templar · Inquisitor", "Pious Path", "6 chaos", "3", "30"]);
     expect(cells(rows()[1]!).slice(0, 2)).toEqual(["Other notables", "Notable 1"]);
     expect(
         within(table).getByRole("link", { name: "Notable 25" }).getAttribute("aria-current"),
@@ -1227,7 +1232,7 @@ it("prices each variant link", async () => {
     showMarket("/1/market/items/Abberath's%20Hooves?league=Allflame&category=armour");
     const variants = await screen.findByRole("navigation", { name: "Item variants" });
     const link = within(variants).getByRole("link", { name: /Corrupted/ });
-    expect(link.textContent).toBe("Corrupted8 chaos · 1 sales");
+    expect(link.textContent).toBe("Corrupted6 chaos · 1 sales");
 });
 
 it("links an identified unique to its unidentified market", async () => {
@@ -1361,7 +1366,7 @@ it("sorts and filters the market list from its table headers through the URL", a
 
     const minimum = within(screen.getByRole("table", { name: "Unique armour markets" })).getByRole(
         "spinbutton",
-        { name: "Minimum Median asking price" },
+        { name: "Minimum Lowest asking price" },
     );
     fireEvent.change(minimum, { target: { value: "1.5" } });
     expect(getMarketData).not.toHaveBeenLastCalledWith(
@@ -1408,7 +1413,7 @@ it("keeps the column filters visible when they match nothing", async () => {
     expect(
         (
             within(table).getByRole("spinbutton", {
-                name: "Minimum Median asking price",
+                name: "Minimum Lowest asking price",
             }) as HTMLInputElement
         ).value,
     ).toBe("999");
@@ -1480,7 +1485,7 @@ it("shows one merged price history in the value display at each hour's rate", as
     const history = await screen.findByRole("region", { name: "Item price history" });
     // The price change follows the selected price currency, not the value display.
     const change = within(history).getByRole("region", { name: "Price change" });
-    expect(change.querySelector("p")!.textContent).toBe("Median asking price in divine");
+    expect(change.querySelector("p")!.textContent).toBe("Lowest asking price in divine");
     expect([...change.querySelectorAll("dd")].map((value) => value.textContent)).toEqual([
         "+11%",
         "—",
@@ -1596,7 +1601,7 @@ it("lists crafting bases apart from uniques without unique-only filters", async 
     const table = await screen.findByRole("table", { name: "Armour bases markets" });
     const row = within(table).getByText("Titan Plate").closest("tr")!;
     expect(row.textContent).toContain("ilvl 86+ · 6 links");
-    expect(row.textContent).toContain("60 chaos");
+    expect(row.textContent).toContain("40 chaos");
     expect(screen.queryByRole("link", { name: "Abberath's Hooves" })).toBeNull();
     expect(screen.queryByRole("combobox", { name: "Identification" })).toBeNull();
     expect(screen.queryByRole("combobox", { name: "Corruption" })).toBeNull();

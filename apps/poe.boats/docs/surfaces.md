@@ -103,7 +103,7 @@ Splendour [Armour] 6L). The `links` filter (`0`, `5` or `6`) selects one in hist
 history rows omit `links`, and variants carry it (null when merged). Rows ingested before the
 split, and listings whose stash has not been re-sent since, count as 0.
 Each variant carries its `latestHour` in the period with that hour's `listingCount` and `prices`;
-the item page shows the most listed currency's median beside each variant, and lists more than
+the item page shows its spike-protected lowest ask (`marketShownAsk`) beside each variant, and lists more than
 20 variants as a searchable table grouped by state, or by class and ascendancy for Forbidden
 Flame and Flesh. Those two jewels have their own `forbidden` category (left out of `jewels`),
 which pairs them by notable under each class and ascendancy with the pair's combined price and
@@ -174,8 +174,8 @@ item's market, with an empty `value`, which the category list and the item's var
 when it has at least two recognised mods, once at its full price in a market per masked mod and
 mod count (`3 mods: Haste: You have Phasing`). Per-mod totals therefore exceed the item's, and a
 mod's price includes the value of the mods alongside it. Every page of a pool unique, and the market
-operation's `modValues`, list those markets with the same corruption: listings, cheapest and median
-ask in the latest hour, likely sales and the median last ask before them over the period, in the
+operation's `modValues`, list those markets with the same corruption: listings, the lowest
+spike-protected lowest ask and the median ask in the latest hour, likely sales and the median last ask before them over the period, in the
 display currency. Each links to its own history. Corrupted Watcher's Eyes have no market: the
 worker keeps their listings, but its rollup leaves them out.
 Weapon, armour, accessory and flask categories list uniques only. Normal, magic and rare equipment is
@@ -227,8 +227,20 @@ rows carry `priceTrend` the same way, in the selected `currency`: the price lock
 market's hours over the last 7 UTC days (`priceChaos` or `priceDivine`, or chaos converted at
 that hour's rate), hourly for 24 hours and each day's newest priced hour for 3 and 7 days; the
 `forbidden` pairs page, which lists up to 1,000 markets and shows no trend, leaves it null. The
-item page's `priceTrend` takes `history`'s merged median in `currency` instead, since a page
-reading one link count cannot use the market's merged locked price.
+item page's `priceTrend` takes `history`'s spike-protected lowest ask in `currency` instead, since
+a page reading one link count cannot use the market's merged locked price.
+Every stash market's price is its spike-protected lowest ask (`marketProtectedAsk`): its listing
+currencies' asks are merged at the hour's exchange rates (`mergeMarketPrices`), and the price is
+the first of the lowest ask, the 10th percentile and the lower quartile that is at least half the
+median (`MARKET_BAIT_SHARE`), else the median. A cheap bait listing, in any currency, cannot set
+it, even in a market of a few listings: one 1c ask beside three Vaal Orb asks of 100c prices it at
+100c. Listings in currencies without a rate are left out. Ingest locks it on each merchant hour
+(`marketLockedPrice`); without a divine rate, the divine listings alone set `priceDivine`. The
+list's price cell, the forbidden pairs and the item page's variants show it at the season's latest
+rates (`marketShownAsk`): a market listed in one currency shows that currency's own ask. After
+changing this definition, run `vp run db:backfill-market-prices <league> --relock` for each league
+once the app is deployed: it prices every market's newest listed hour and the price trend's 7-day
+window again (`relockStashMarketPrices`), so the price order and trend compare like with like.
 Each base row links to its item page. `/1/market/bases/:base`, the old page by cohort ID, redirects
 there, or to the category's list when that base is no longer listed. Deploy the app before a worker
 that captures these markets: until then, its category filter would list base rows under the uniques
@@ -303,10 +315,12 @@ categories whose markets split by them (`marketHasIdentification`/`marketHasCorr
 equipment, flasks, jewels, tinctures, relics, maps, Other items and `all`, plus skill gems for
 corruption); elsewhere the filter is hidden and the query and returned `filters` use `all`. The list's TanStack Table headers sort through `order` and filter
 through the URL: the item column sets the text search, and range boxes bound the latest row's
-selected-currency median, listings and sellers, and the period's likely sales. The item page's
+locked spike-protected lowest ask in the selected currency, listings and sellers, and the
+period's likely sales. The item page's
 hourly table searches, filters and sorts its loaded rows in the browser. Categories use the verified per-game base catalog, grouped like
 [poe.ninja's economy navigation](https://poe.ninja/poe1/economy); unknown bases remain in Other items.
-Price ordering compares only the selected original currency, with missing quotes last.
+Price ordering compares the locked spike-protected lowest ask in the selected currency, with
+missing quotes last.
 The item chart plots each hour's min, interquartile (above 8 observations) and average asks and
 likely sales, the delisted listings' interquartile range (above 8 observations), total, new, likely
 sold and delisted listings (removals that are not likely sales, relists or pending), and
@@ -327,8 +341,9 @@ Every market page shares one value display (`ExchangeDisplayPicker` and `Exchang
 exchange unit, with the other as `≈`) or one of the game's price currencies, e.g.
 `1,132.67 divine ≈ 384,214 chaos`. The choice is held by `MarketDisplayProvider` in each game's
 market layout, so it carries between that game's list, item and exchange pages and stays
-separate for `/1` and `/2`. Exchange rows, stash listing prices (each listing currency's median
-converted through chaos, noting the listed amount when shown in another currency), the item
+separate for `/1` and `/2`. Exchange rows, stash listing prices (the spike-protected lowest ask
+converted through chaos, noting a single listing currency's listed amount when shown in another
+currency, and each listing currency's own ask behind it), the item
 history charts (plotted in the chosen currency at each hour's rate) and hourly tables all use
 it. Exchange list and detail values show items per currency whenever one item is worth less than
 one unit of that currency, e.g. `30 per chaos ≈ 4,500 per divine`.
@@ -436,7 +451,7 @@ the Magic purchase must have its own quote, and no rarity conversion is charged.
 | Solo boss rota profits | `boss-rota/profits` | `get_boss_rota_profits` and `/1/boss-rota` use `loadBossRota`. One player pays for each instance and keeps its drops. Quotes link to their market and include the observation hour. Exchange quotes take `getMarketExchangePrices`' 24-hour weighted rate and show traded units over 24 hours. Merchant asks show listings in the quote hour and inferred sales of the quoted variant over the last 24 completed hours. Eldritch invitation costs prefer a priced uncorrupted market within the observation window and fall back to a priced corrupted market. Players can set quantity separately for each craftable invitation. Only additional drop chances scale by 1 + quantity / 100, capped at 100%. The browser remembers submitted quantities and shares them in the URL. Atziri uses an open Apex of Atzoatl at area level 83 or 84 for Uber. Esh-Tul uses verified unidentified Foulborn asks when available and otherwise the lowest identified variant median in the latest quoted hour. Per-item and per-pool values show their share of priced loot. The overview filters by boss and price coverage and sorts by cost, returns, coverage and profit odds. Colours compare values within each metric, with a fixed 0–100% range for percentages and zero as the midpoint for net returns. The [Perandus Ledger pools](https://xddbsns.com/boss-profit.html) supply pool chances, invitation quantity and gem weights. One-run odds are exact for the model. For 5, 10, 50 and 100 runs, odds use 1,000 repeatable simulations and average total net uses expected loot less entry costs. Missing drops contribute zero to the priced estimate. Missing entry prices leave net and odds unknown. |
 | Manual boss rotas | `boss-rota/analyze` | `analyze_boss_rota_log` and the browser tracker use `analyzeRotaLog`. Each log keeps its starting quotes, entry cost, drop chances, kill count and manually recorded drops. The tracker compares each count with its lower binomial median, values the recorded loot and uses the player's seconds per kill to calculate net per hour. Players can edit the same kill time in the boss list or detail view. The browser saves rotas by league and boss. A missing kill time inherits the most recent earlier time for that boss in the same mode, with Standard or permanent Hardcore as a fallback. An explicit edit or clear takes precedence. The profits response lists eligible sources in `priorLeagues`, newest first. The API and MCP calculate from supplied counts without saving them. |
 | Manual recipe reference, calculator and trade links | `arbitrage/recipes`, `arbitrage/scenario`, `arbitrage/trade` | `list_vendor_recipes`, `calculate_recipe_scenario`, `build_recipe_trade_url` |
-| 5-for-1 Cluster Jewel recipe outcome prices | `arbitrage/cluster-jewels/market` | `get_cluster_recipe_market`; `loadClusterRecipeMarket` prices each rollable outcome in `CLUSTER_RECIPE_SIZES` (removed enchantments excluded) from its Cluster Jewel base market in the requested item level's band, through `findCraftingRecipeListings`, which Bestiary and temple crafting inputs share: the latest merchant-tab hour within 24 completed hours, at its lowest ask (Bestiary and temples use the median), the cheapest of the chaos, divine and exalted lowest asks converted at that hour's rate. A second read takes the lower quartile of those currencies' asks merged after conversion (`mergeMarketPrices`) as each outcome's `input` price, given only above `MARKET_IQR_MIN_COUNT` listings. The snapshot's `divine` is the PC exchange's chaos per Divine Orb from `getMarketExchangePrices`, and the page shows each outcome's ask in divines with it. The PoE 1 page loader calls it beside `loadArbitrageMarket`. Unit tests cover the band, league choice, missing asks and the input price's listing gate; MySQL tests cover the base market lookup and the lowest and lower-quartile asks; HTTP/MCP parity covers success and an invalid item level. |
+| 5-for-1 Cluster Jewel recipe outcome prices | `arbitrage/cluster-jewels/market` | `get_cluster_recipe_market`; `loadClusterRecipeMarket` prices each rollable outcome in `CLUSTER_RECIPE_SIZES` (removed enchantments excluded) from its Cluster Jewel base market in the requested item level's band, through `findCraftingRecipeListings`, which Bestiary and temple crafting inputs share: the latest merchant-tab hour within 24 completed hours, at its lowest ask (Bestiary and temples use the spike-protected lowest ask of every currency's asks merged after conversion, `marketProtectedAsk`), the cheapest of the chaos, divine and exalted lowest asks converted at that hour's rate. A second read takes the lower quartile of those currencies' asks merged after conversion (`mergeMarketPrices`) as each outcome's `input` price, given only above `MARKET_IQR_MIN_COUNT` listings. The snapshot's `divine` is the PC exchange's chaos per Divine Orb from `getMarketExchangePrices`, and the page shows each outcome's ask in divines with it. The PoE 1 page loader calls it beside `loadArbitrageMarket`. Unit tests cover the band, league choice, missing asks and the input price's listing gate; MySQL tests cover the base market lookup and the lowest and lower-quartile asks; HTTP/MCP parity covers success and an invalid item level. |
 | 5-for-1 Cluster Jewel recipe expected value | `arbitrage/cluster-jewels/calculate` | `calculate_cluster_recipe`; `calculateClusterRecipe`, shared with the PoE 1 page. Equal odds per outcome, unpriced outcomes as 0. Outcomes sell at their lowest ask; inputs cost the lowest `input` price among outcome markets, and `cheapestInputId` names that market; the page links it and every outcome to its Cluster Jewel base market page. Unit tests cover the catalog, expected value, cheapest input, buffer and recycling; UI tests cover the table, market links, buffer and missing asks; HTTP/MCP parity covers success and an invalid buffer. |
 | PoE 2 exchange market by category | `market/poe2-exchange` | `get_poe2_season_exchange`; `getPoe2MarketExchange`, sharing `marketExchangeRows` (in exalted) and the season, search and ordering of the PoE 1 exchange rows. Unit tests cover exalted pricing and its divine-then-chaos bridges; UI tests cover the category list, value display, item page, redirects and refusals; HTTP/MCP parity covers success and an invalid category. Not yet covered against MySQL. |
 | Season exchange item price, trend and pair history | `market/exchange-item` | `get_season_exchange_item`; `getMarketExchangeItem`, sharing `marketExchangeRows` with the list's exchange rows and adding the hourly `marketExchangeHistory` over the period (`days`). It reads only the item's markets and the chaos markets of the items it trades against. Unit tests cover latest-hour and earlier-day prices, conversions, 24-hour, 3-day and 7-day trends, volume, pairs and hourly ranges; MySQL tests cover the daily rollup through ingest and the item read; UI tests cover the table, value display and item page; HTTP/MCP parity covers success and an invalid item ID. |

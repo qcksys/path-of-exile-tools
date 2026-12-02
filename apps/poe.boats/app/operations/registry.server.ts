@@ -128,7 +128,12 @@ const watchersEyeModValues = z
             mod: z.string(),
             modCount: z.number(),
             listings: z.number(),
-            cheapest: z.number().nullable(),
+            cheapest: z
+                .number()
+                .nullable()
+                .describe(
+                    "The lowest spike-protected lowest ask of the mod's markets: each market's first of its lowest ask, 10th percentile and lower quartile that is at least half its median, else its median",
+                ),
             medianAsk: z.number().nullable(),
             sales: z.number(),
             saleMedian: z.number().nullable(),
@@ -399,7 +404,7 @@ export const operations = [
                             ),
                     }),
                     priceTrend: marketPriceTrendSchema.describe(
-                        "Prices in `currency`, each the price locked on the market hour when it was written (in chaos or divine, or chaos converted at that hour's rate for another currency), as the price cell and the price order read it. Every price and change is null in the `forbidden` category",
+                        "Prices in `currency`, each the market's spike-protected lowest ask locked on the market hour when it was written (in chaos or divine, or chaos converted at that hour's rate for another currency), as the price cell and the price order read it: of every listing currency's asks merged at the hour's rates, the first of the lowest ask, 10th percentile and lower quartile that is at least half the median, else the median. Every price and change is null in the `forbidden` category",
                     ),
                 }),
             ),
@@ -459,7 +464,7 @@ export const operations = [
             priceTrend: marketPriceTrendSchema
                 .nullable()
                 .describe(
-                    "With an item, the median asking price of `history` in `currency`, merging every listing currency at each hour's exchange rate; null otherwise",
+                    "With an item, the spike-protected lowest ask of `history` in `currency`, merging every listing currency at each hour's exchange rate: the first of the lowest ask, 10th percentile and lower quartile that is at least half the median, else the median; null otherwise",
                 ),
             history: z.array(
                 marketRow.extend({

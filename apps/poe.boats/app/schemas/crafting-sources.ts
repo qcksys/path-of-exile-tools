@@ -74,7 +74,7 @@ const recipeListing = {
     unitPrice: z.number().positive(),
     listingCount: z.number().int().positive(),
     hour: z.number().int().nonnegative().multipleOf(3600),
-    /** The listing currency whose median was converted at the hour's exchange rate. */
+    /** The one listing currency whose ask was converted at the hour's exchange rate. */
     exchange: z
         .strictObject({
             currency: scope.currency,

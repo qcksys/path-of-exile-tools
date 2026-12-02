@@ -113,8 +113,8 @@ export const tStashMarket = { poe1: tStashPoe1Market, poe2: tStashPoe2Market };
  * ingested before it was recorded.
  *
  * `priceChaos` and `priceDivine` are what the market list's price cell shows for this row's stash
- * tab kind: the most listed currency's median across the market's link counts, converted at the
- * hour's exchange rates when first written, so they never follow later rates. `allTabs*` are the
+ * tab kind: the spike-protected lowest ask (`marketLockedPrice`) across the market's link counts,
+ * converted at the hour's exchange rates when first written, so they never follow later rates. `allTabs*` are the
  * same across every tab kind. They stay null on a row without listings, and are written before
  * `prices` in the table's column order, so an upsert can clear them when `prices` changes.
  */
