@@ -117,6 +117,72 @@ describe("Chronicle of Atzoatl signature", () => {
         expect(extractModSignature(item)?.kind).toBe("temple");
         expect(signatureValue(extractModSignature(item))).toBe(value);
     });
+
+    const level = (areaLevel: string): Partial<Item> => ({
+        properties: [{ name: "Area Level", values: [[areaLevel, 0]], displayMode: 0, type: 34 }],
+    });
+    const soulCoreMarkets = (item: Item) =>
+        ((extractModSignature(item)?.roomMarkets ?? []) as string[]).filter((market) =>
+            market.endsWith("Soul Core chance"),
+        );
+
+    it.each([
+        // 100 + 225: the Sadist's Den's two possessing mods.
+        [
+            ["Apex of Atzoatl", "Locus of Corruption (Tier 3)", "Sadist's Den (Tier 3)"],
+            "83",
+            "Apex of Atzoatl · Area level 83 · 300–399% increased Soul Core chance",
+        ],
+        [
+            [
+                "Apex of Atzoatl",
+                "Cradle of Creation (Tier 3)",
+                "Factory (Tier 3)",
+                "Temple Nexus (Tier 3)",
+                "Hybridisation Chamber (Tier 3)",
+                "Locus of Corruption (Tier 3)",
+            ],
+            "84",
+            "Apex of Atzoatl · Area level 84 · 400–499% increased Soul Core chance",
+        ],
+        [
+            [
+                "Apex of Atzoatl",
+                "Factory (Tier 3)",
+                "Temple Nexus (Tier 3)",
+                "Locus of Corruption (Tier 3)",
+                "Sadist's Den (Tier 3)",
+            ],
+            "84",
+            "Apex of Atzoatl · Area level 84 · 500%+ increased Soul Core chance",
+        ],
+        [
+            ["Apex of Atzoatl", "Corruption Chamber (Tier 1)", "Trap Workshop (Tier 1)"],
+            "83",
+            "Apex of Atzoatl · Area level 83 · 0–99% increased Soul Core chance",
+        ],
+    ])("an open Apex with rooms %j at area level %s trades as %j", (open, areaLevel, market) => {
+        expect(soulCoreMarkets(chronicle(open, [], level(areaLevel)))).toEqual([market]);
+    });
+
+    it("leaves temples without an open Apex at area level 83 or 84 out of Soul Core markets", () => {
+        const rooms = ["Locus of Corruption (Tier 3)", "Sadist's Den (Tier 3)"];
+        expect(soulCoreMarkets(chronicle(rooms, ["Apex of Atzoatl"]))).toEqual([]);
+        expect(soulCoreMarkets(chronicle(["Apex of Atzoatl", ...rooms], [], level("82")))).toEqual(
+            [],
+        );
+    });
+
+    it("counts only open rooms toward the Soul Core chance", () => {
+        expect(
+            soulCoreMarkets(
+                chronicle(
+                    ["Apex of Atzoatl", "Locus of Corruption (Tier 3)"],
+                    ["Sadist's Den (Tier 3)"],
+                ),
+            ),
+        ).toEqual(["Apex of Atzoatl · Area level 83 · 100–199% increased Soul Core chance"]);
+    });
 });
 
 describe("beast and temple rollup", () => {
@@ -198,6 +264,9 @@ describe("beast and temple rollup", () => {
             [apex]: [3, 1],
             [`${apex} · Area level 83`]: [1, 1],
             [`${apex} · Area level 84`]: [1, 9],
+            // Hall of Lords is a pre-3.30 name, so these temples add no Soul Core chance.
+            [`${apex} · Area level 83 · 0–99% increased Soul Core chance`]: [1, 1],
+            [`${apex} · Area level 84 · 0–99% increased Soul Core chance`]: [1, 9],
         });
     });
 
