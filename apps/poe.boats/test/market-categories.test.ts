@@ -26,6 +26,8 @@ it.each([
     ["The Catalyst", "DivinationCards/DivinationCardTheCatalyst", "DivinationCard", "cards"],
     ["Gilded Divination Scarab", "Scarabs/ScarabDivinationCards3", "MapFragment", "scarabs"],
     ["Veiled Scarab", "Currency/CurrencyStackedScarab", "StackableCurrency", "currency"],
+    ["Abyss Thread", "Threads/ThreadAbyss", "MapFragment", "threads"],
+    ["Frayed Thread", "Currency/CurrencyStackedThread", "StackableCurrency", "currency"],
     ["Jagged Fossil", "Currency/CurrencyDelveCraftingPhysical", "StackableCurrency", "fossils"],
     [
         "Deafening Essence of Greed",
@@ -183,6 +185,19 @@ it("lists Forbidden Flame and Flesh apart from other jewels", () => {
     const jewels = categoryFilterQuery({ category: "jewels" });
     expect(jewels.sql).toContain("(`markets`.`name` is null)) or (`markets`.`name` not in");
     expect(jewels.params).toContain("Forbidden Flesh");
+});
+
+it("lists Threads apart from other fragments, in stash and exchange markets", () => {
+    const threads = categoryFilterQuery({ category: "threads" }).params;
+    expect(threads).toEqual(
+        expect.arrayContaining(["Abyss Thread", "Breach Thread", "Incursion Thread"]),
+    );
+    expect(threads).not.toContain("Frayed Thread");
+    expect(categoryFilterQuery({ category: "fragments" }).params).not.toContain("Abyss Thread");
+    expect(marketExchangeItem("pc", "Metadata/Items/Threads/ThreadAbyss")).toEqual({
+        name: "Abyss Thread",
+        category: "threads",
+    });
 });
 
 it("filters unique equipment by its base type's item class and attributes", () => {

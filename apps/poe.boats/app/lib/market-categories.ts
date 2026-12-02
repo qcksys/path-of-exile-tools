@@ -24,6 +24,7 @@ export const MARKET_CATEGORIES = {
     tinctures: { label: "Tinctures", group: "Equipment & gems", icon: "Prismatic Tincture" },
     relics: { label: "Relics", group: "Equipment & gems", icon: "Urn Relic" },
     maps: { label: "Maps", group: "Atlas", icon: "Map (Tier 16)" },
+    threads: { label: "Threads", group: "Atlas", icon: "Abyss Thread" },
     scarabs: { label: "Scarabs", group: null, icon: "Polished Bestiary Scarab" },
     delirium: { label: "Delirium orbs", group: "Atlas", icon: "Fine Delirium Orb" },
     invitations: { label: "Invitations", group: "Atlas", icon: "Maven's Invitation: The Feared" },
@@ -120,6 +121,8 @@ const ID_CATEGORIES: [RegExp, MarketCategory][] = [
     // Each Scrying Orb names the map it scries, and is listed per map.
     [/^Currency\/CurrencyScryingOrb$/, "maps"],
     [/^Scarabs\//, "scarabs"],
+    // The trade site lists Threads with Fragments; the market gives them their own category.
+    [/^Threads\//, "threads"],
     [/^Currency\/CurrencyAfflictionOrb/, "delirium"],
     [/^Currency\/CurrencyDelveCrafting/, "fossils"],
     [/^Currency\/(?:CurrencyEssence|CurrencyCorruptMonolith$)/, "essences"],
