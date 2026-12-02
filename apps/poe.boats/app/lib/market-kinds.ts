@@ -279,8 +279,11 @@ export type MarketSettings = {
     baseClasses: readonly string[];
     /** The options of the `ilvl` axis. */
     ilvlBands: "equipment" | "cluster";
-    /** One table of rows, or Forbidden jewels paired by notable. */
-    layout: "table" | "pairs";
+    /**
+     * One table of rows, Forbidden jewels paired by notable, or every Chronicle of Atzoatl market as
+     * the Chronicle's page lists them.
+     */
+    layout: "table" | "pairs" | "temples";
 };
 
 const STACKABLE: MarketSettings = {
@@ -329,6 +332,7 @@ const CATEGORY_SETTINGS: Partial<Record<MarketCategory | "all", MarketSettings>>
     // The `gemCorruption` axis splits corrupted gems into once and twice corrupted.
     gems: { ...STACKABLE, kind: "gem", axes: MARKET_GEM_AXES },
     maps: { ...LISTED, kind: "map", axes: MARKET_MAP_AXES },
+    temples: { ...STACKABLE, layout: "temples" },
     "armour-bases": base(MARKET_BASE_CLASSES["armour-bases"], [
         "baseClass",
         "attributes",

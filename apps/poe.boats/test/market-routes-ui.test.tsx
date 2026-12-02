@@ -840,6 +840,51 @@ it("prices tier 3 temple rooms alone and with the Apex at each area level", asyn
     ]);
 });
 
+it("lists a Chronicle's many markets with their Apex, room and Soul Core chance", async () => {
+    vi.mocked(getMarketData).mockImplementation(async (_db, filters) => {
+        const fixture = marketFixture(filters);
+        const market = (signatureValue: string) => ({
+            ...fixture.variants[0]!,
+            itemKey: "Chronicle of Atzoatl",
+            name: null,
+            baseType: "Chronicle of Atzoatl",
+            signatureKind: "temple-room",
+            signatureValue,
+        });
+        return {
+            ...fixture,
+            variants: [
+                market("Apex of Atzoatl · Area level 84 · 300–399% increased Soul Core chance"),
+                ...Array.from({ length: 20 }, (_, index) => market(`Room ${index} (Tier 1)`)),
+            ],
+        };
+    });
+    showMarket(
+        "/1/market/items/Chronicle%20of%20Atzoatl?league=Allflame&kind=temple-room&value=Room%200%20(Tier%201)",
+    );
+    const variants = await screen.findByRole(
+        "navigation",
+        { name: "Item variants" },
+        { timeout: 5000 },
+    );
+    const list = within(variants).getByRole("table", { name: "Item variants" });
+    expect(
+        within(list)
+            .getAllByRole("columnheader")
+            .slice(0, 4)
+            .map((cell) => cell.firstChild?.textContent),
+    ).toEqual(["Market", "Apex", "Room", "Soul Core chance"]);
+    fireEvent.change(within(list).getByRole("textbox", { name: "Filter Apex" }), {
+        target: { value: "84" },
+    });
+    expect(
+        within(list)
+            .getAllByRole("row")
+            .slice(1)
+            .map((row) => within(row).getAllByRole("cell")[3]!.textContent),
+    ).toEqual(["300–399%"]);
+});
+
 describe("a map's variant table", () => {
     const identified = ["1–6 mods", "8 mods"].flatMap((mods) =>
         ["Atlas Drops 100–119%", "Atlas Drops 60–79%"].flatMap((atlasDrops) =>
@@ -1081,53 +1126,121 @@ it("skips the item loader when only the variant table's filters change", () => {
     expect(check("days=7&mapMods=8", "days=30&mapMods=8")).toBe(true);
 });
 
-it("lists temple markets with their Apex, room and Soul Core chance as columns", async () => {
+it("lists every temple market as the Chronicle's page does, each linking to its page", async () => {
     vi.mocked(getMarketData).mockImplementation(async (_db, filters) => {
         const fixture = marketFixture(filters);
-        const [row] = fixture.rows;
-        const temple = (signatureValue: string, signatureKind = "temple-room") => ({
-            ...row!,
+        // A category page has no item, so the fixture lists no variants to copy.
+        const market = (signatureValue: string, median: number, signatureKind = "temple-room") => ({
             itemKey: "Chronicle of Atzoatl",
             name: null,
             baseType: "Chronicle of Atzoatl",
-            category: "temples" as const,
+            frameType: 0,
+            identified: true,
+            corrupted: false,
             signatureKind,
             signatureValue,
+            signatureData: null,
+            links: null,
+            periodSales: 1,
+            latestHour: fixture.rows[0]!.hour,
+            listingCount: 2,
+            prices: { chaos: { count: 2, min: median, median, max: median } },
         });
         return {
             ...fixture,
             exchange: [],
             hasMore: false,
-            rows: [
-                temple("Apex of Atzoatl · Area level 83 + Locus of Corruption (Tier 3)"),
-                temple("Apex of Atzoatl · Area level 84 · 200–299% increased Soul Core chance"),
-                temple("Hall of War (Tier 3)"),
-                temple("Locus of Corruption", "temple"),
+            rows: [],
+            variants: [
+                market("Locus of Corruption (Tier 3)", 10),
+                market("Apex of Atzoatl · Area level 84 + Locus of Corruption (Tier 3)", 40),
+                market("Apex of Atzoatl · Area level 83 · 100–199% increased Soul Core chance", 25),
+                market("Hall of War (Tier 2)", 3),
+                market("Locus of Corruption", 12, "temple"),
             ],
         };
     });
     showMarket("/1/market/temples?league=Allflame");
-    const table = await screen.findByRole("table", { name: "Temples markets" });
-    const [header, ...rows] = within(table).getAllByRole("row");
+    const temples = await screen.findByRole(
+        "region",
+        { name: "Temple markets" },
+        { timeout: 5000 },
+    );
+    const cells = (table: HTMLElement) =>
+        within(table)
+            .getAllByRole("row")
+            .map((row) => [...row.children].map((cell) => cell.textContent));
     expect(
-        within(header!)
+        cells(within(temples).getByRole("table", { name: "Tier 3 room prices with the Apex" })),
+    ).toEqual([
+        ["Tier 3 room", "Room open", "With Apex, area level 83", "With Apex, area level 84"],
+        ["Locus of Corruption", "10 chaos2 listings", "—", "40 chaos2 listings"],
+    ]);
+    expect(
+        cells(within(temples).getByRole("table", { name: "Apex prices by Soul Core chance" }))[2],
+    ).toEqual(["100–199%", "25 chaos2 listings", "—"]);
+    // Markets outside both tables, such as tier 2 rooms, list with every other market.
+    const list = within(temples).getByRole("table", { name: "Item variants" });
+    expect(
+        within(list).getByRole("link", { name: "Hall of War (Tier 2)" }).getAttribute("href"),
+    ).toMatch(/^\/1\/market\/items\/Chronicle%20of%20Atzoatl\?.*kind=temple-room/);
+    expect(
+        within(list)
             .getAllByRole("columnheader")
             .slice(0, 4)
-            .map((cell) => cell.textContent),
-    ).toEqual(["Item / variant", "Apex", "Room", "Soul Core chance"]);
-    expect(
-        rows.map((row) =>
-            within(row)
-                .getAllByRole("cell")
-                .slice(1, 4)
-                .map((cell) => cell.textContent),
-        ),
-    ).toEqual([
-        ["Area level 83", "Locus of Corruption (Tier 3)", "—"],
-        ["Area level 84", "—", "200–299%"],
-        ["—", "Hall of War (Tier 3)", "—"],
-        ["—", "Crafting: Locus of Corruption", "—"],
+            .map((cell) => cell.firstChild?.textContent),
+    ).toEqual(["Market", "Apex", "Room", "Soul Core chance"]);
+    const shown = () =>
+        within(list)
+            .getAllByRole("row")
+            .slice(1)
+            .map((row) =>
+                within(row)
+                    .getAllByRole("cell")
+                    .slice(0, 4)
+                    .map((cell) => cell.textContent),
+            );
+    expect(shown()).toContainEqual([
+        "Apex of Atzoatl · Area level 83 · 100–199% increased Soul Core chance",
+        "Area level 83",
+        "—",
+        "100–199%",
     ]);
+    expect(shown()).toContainEqual([
+        "Locus of Corruption",
+        "—",
+        "Crafting: Locus of Corruption",
+        "—",
+    ]);
+    // Each column filters the rows, and the search reads them all.
+    fireEvent.change(within(list).getByRole("textbox", { name: "Filter Apex" }), {
+        target: { value: "84" },
+    });
+    expect(shown().map(([market]) => market)).toEqual([
+        "Apex of Atzoatl · Area level 84 + Locus of Corruption (Tier 3)",
+    ]);
+    fireEvent.change(within(list).getByRole("textbox", { name: "Filter Apex" }), {
+        target: { value: "" },
+    });
+    const minimumSoulCores = within(list).getByRole("spinbutton", {
+        name: "Minimum Soul Core chance",
+    });
+    fireEvent.change(minimumSoulCores, { target: { value: "100" } });
+    expect(shown().map(([market]) => market)).toEqual([
+        "Apex of Atzoatl · Area level 83 · 100–199% increased Soul Core chance",
+    ]);
+    fireEvent.change(minimumSoulCores, { target: { value: "200" } });
+    expect(within(list).getByText("No rows match these filters.")).toBeTruthy();
+    fireEvent.change(minimumSoulCores, { target: { value: "" } });
+    fireEvent.change(within(temples).getByRole("searchbox", { name: "Search Item variants" }), {
+        target: { value: "crafting" },
+    });
+    expect(shown().map(([market]) => market)).toEqual(["Locus of Corruption"]);
+    expect(screen.getByText(/· 5 markets$/)).toBeTruthy();
+    expect(screen.queryByRole("navigation", { name: "Market pages" })).toBeNull();
+    // Its filters are the Chronicle page's: the list's search and order would not apply.
+    expect(screen.queryByRole("searchbox", { name: "Search items" })).toBeNull();
+    expect(screen.getByRole("searchbox", { name: "Search Item variants" })).toBeTruthy();
     const leagueMechanics = within(
         screen.getByRole("heading", { name: "League mechanics" }).parentElement!,
     );

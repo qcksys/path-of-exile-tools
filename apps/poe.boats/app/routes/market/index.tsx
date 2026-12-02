@@ -8,11 +8,13 @@ import { ExchangeDisplayPicker } from "~/components/market-exchange";
 import { MarketExchangeTable } from "~/components/market-exchange-table";
 import { MarketFiltersForm } from "~/components/market-filters";
 import { MarketForbiddenJewels } from "~/components/market-forbidden-jewels";
+import { MarketDetailFilters } from "~/components/market-form";
 import {
     type MarketListField,
     type MarketListPrices,
     marketListColumns,
 } from "~/components/market-list-table";
+import { MarketTemples } from "~/components/market-variants";
 import { RouteError } from "~/components/route-error";
 import { dbContext } from "~/context";
 import { getMarketData } from "~/db/queries/market.queries";
@@ -23,7 +25,6 @@ import { MARKET_CATEGORIES, type MarketCategory } from "~/lib/market-categories"
 import { MARKET_AXES, marketSettings } from "~/lib/market-kinds";
 import type { MarketPriceRates } from "~/lib/market-price-currencies";
 import { type MARKET_BAND_COLUMNS, marketTableState } from "~/lib/market-table";
-import { type TempleMarketFields, templeMarketFields } from "~/lib/temple-rooms";
 import { stashWatchEntry } from "~/lib/watch-lists";
 import {
     type MarketFilters,
@@ -132,12 +133,6 @@ function rowDetails(row: MarketRow) {
         .join(" · ");
 }
 
-const templeField = (id: keyof TempleMarketFields, header: string): MarketListField<MarketRow> => ({
-    id,
-    header,
-    value: (row) => templeMarketFields(row.signatureKind, row.signatureValue)[id],
-});
-
 /** A gem column, filtered by the same band axis as the list's toggles. */
 function gemField(
     id: (typeof MARKET_BAND_COLUMNS)[number],
@@ -162,11 +157,6 @@ const CATEGORY_FIELDS: Partial<Record<MarketCategory, MarketListField<MarketRow>
         gemField("gemLevel", "Level", "level"),
         gemField("gemQuality", "Quality", "quality"),
         gemField("gemCorruption", "Corruption", "corruption"),
-    ],
-    temples: [
-        templeField("apex", "Apex"),
-        templeField("room", "Room"),
-        templeField("soulCores", "Soul Core chance"),
     ],
 };
 
@@ -220,7 +210,7 @@ function StashTable({
 }
 
 export default function MarketIndex({ loaderData }: Pick<Route.ComponentProps, "loaderData">) {
-    const { filters, seasons, season, rows, hasMore, chaosRates, priceRates, exchange } =
+    const { filters, seasons, season, rows, hasMore, chaosRates, priceRates, exchange, variants } =
         loaderData;
     const navigate = useNavigate();
     const pendingParams = usePendingSearchParams();
@@ -236,6 +226,8 @@ export default function MarketIndex({ loaderData }: Pick<Route.ComponentProps, "
     const server = marketTableState(controls, (to) => navigate(to, { preventScrollReset: true }));
     const prices = useMemo(() => ({ chaosRates, rates: priceRates }), [chaosRates, priceRates]);
     const settings = marketSettings(filters.category);
+    // The Temples category lists every Chronicle of Atzoatl market at once, with no pages.
+    const temples = settings.layout === "temples";
     const table = { filters, game, prices, server };
     const empty = (
         <div role="status" className="py-6">
@@ -251,7 +243,19 @@ export default function MarketIndex({ loaderData }: Pick<Route.ComponentProps, "
     );
     return (
         <>
-            <MarketFiltersForm filters={controls} seasons={seasons} />
+            {temples ? (
+                // Its markets list as the Chronicle's page lists them, with that page's filters.
+                <MarketDetailFilters
+                    league={filters.league}
+                    days={filters.days}
+                    seasons={seasons}
+                    realm={filters.realm}
+                    currency={filters.currency}
+                    game={game}
+                />
+            ) : (
+                <MarketFiltersForm filters={controls} seasons={seasons} />
+            )}
             <section aria-label="Item markets" className="space-y-4">
                 <header className="flex flex-wrap items-end justify-between gap-2">
                     <div>
@@ -261,7 +265,10 @@ export default function MarketIndex({ loaderData }: Pick<Route.ComponentProps, "
                                 : MARKET_CATEGORIES[filters.category].label}
                         </h2>
                         <p className="mt-1 text-sm text-muted-foreground">
-                            {filters.league || "Season"} · {rows.length} variants on this page
+                            {filters.league || "Season"} ·{" "}
+                            {temples
+                                ? `${variants.length} markets`
+                                : `${rows.length} variants on this page`}
                         </p>
                     </div>
                     <div className="grid justify-items-end gap-1">
@@ -277,7 +284,16 @@ export default function MarketIndex({ loaderData }: Pick<Route.ComponentProps, "
                         <ExchangeDisplayPicker game={game} />
                     </div>
                 </header>
-                {settings.layout === "pairs" ? (
+                {temples ? (
+                    variants.length ? (
+                        <MarketTemples
+                            variants={variants}
+                            filters={filters}
+                            prices={prices}
+                            game={game}
+                        />
+                    ) : null
+                ) : settings.layout === "pairs" ? (
                     rows.length ? (
                         <MarketForbiddenJewels
                             rows={rows}
@@ -340,13 +356,18 @@ export default function MarketIndex({ loaderData }: Pick<Route.ComponentProps, "
                         );
                     })
                 )}
-                {!rows.length && (!exchange.length || server.columnFilters.length) ? (
+                {(
+                    temples
+                        ? !variants.length
+                        : !rows.length && (!exchange.length || server.columnFilters.length)
+                ) ? (
                     <div className="overflow-hidden rounded-xl border border-border bg-card">
                         <StashTable label="Item markets" rows={[]} {...table} empty={empty} />
                     </div>
                 ) : null}
                 <nav
                     aria-label="Market pages"
+                    hidden={temples}
                     className="flex items-center justify-between py-3 text-sm"
                 >
                     <span className="text-muted-foreground">Page {controls.page}</span>
