@@ -1,0 +1,518 @@
+{
+    "sources": [
+        "packages/poe-1-data/data/base_items/DivinationCard.json",
+        "https://www.pathofexile.com/api/trade/data/static"
+    ],
+    "cards": [
+        {
+            "id": "a-sea-of-blue",
+            "name": "A Sea of Blue",
+            "stack": 3,
+            "reward": {
+                "id": "alt",
+                "name": "Orb of Alteration",
+                "quantity": 13
+            }
+        },
+        {
+            "id": "abandoned-wealth",
+            "name": "Abandoned Wealth",
+            "stack": 5,
+            "reward": {
+                "id": "exalted",
+                "name": "Exalted Orb",
+                "quantity": 3
+            }
+        },
+        {
+            "id": "acclimatisation",
+            "name": "Acclimatisation",
+            "stack": 2,
+            "reward": {
+                "id": "alt",
+                "name": "Orb of Alteration",
+                "quantity": 20
+            }
+        },
+        {
+            "id": "alluring-bounty",
+            "name": "Alluring Bounty",
+            "stack": 7,
+            "reward": {
+                "id": "exalted",
+                "name": "Exalted Orb",
+                "quantity": 10
+            }
+        },
+        {
+            "id": "altered-perception",
+            "name": "Altered Perception",
+            "stack": 3,
+            "reward": {
+                "id": "simulacrum",
+                "name": "Simulacrum",
+                "quantity": 1
+            }
+        },
+        {
+            "id": "brothers-gift",
+            "name": "Brother's Gift",
+            "stack": 1,
+            "reward": {
+                "id": "divine",
+                "name": "Divine Orb",
+                "quantity": 5
+            }
+        },
+        {
+            "id": "brothers-stash",
+            "name": "Brother's Stash",
+            "stack": 1,
+            "reward": {
+                "id": "exalted",
+                "name": "Exalted Orb",
+                "quantity": 5
+            }
+        },
+        {
+            "id": "chaotic-disposition",
+            "name": "Chaotic Disposition",
+            "stack": 1,
+            "reward": {
+                "id": "chaos",
+                "name": "Chaos Orb",
+                "quantity": 5
+            }
+        },
+        {
+            "id": "checkmate",
+            "name": "Checkmate",
+            "stack": 8,
+            "reward": {
+                "id": "simulacrum-splinter",
+                "name": "Simulacrum Splinter",
+                "quantity": 76
+            }
+        },
+        {
+            "id": "coveted-possession",
+            "name": "Coveted Possession",
+            "stack": 9,
+            "reward": {
+                "id": "regal",
+                "name": "Regal Orb",
+                "quantity": 5
+            }
+        },
+        {
+            "id": "darker-half",
+            "name": "Darker Half",
+            "stack": 3,
+            "reward": {
+                "id": "eldritch-chaos-orb",
+                "name": "Eldritch Chaos Orb",
+                "quantity": 5
+            }
+        },
+        {
+            "id": "demigods-wager",
+            "name": "Demigod's Wager",
+            "stack": 7,
+            "reward": {
+                "id": "annul",
+                "name": "Orb of Annulment",
+                "quantity": 1
+            }
+        },
+        {
+            "id": "divine-beauty",
+            "name": "Divine Beauty",
+            "stack": 12,
+            "reward": {
+                "id": "divine",
+                "name": "Divine Orb",
+                "quantity": 7
+            }
+        },
+        {
+            "id": "ever-changing",
+            "name": "Ever-Changing",
+            "stack": 3,
+            "reward": {
+                "id": "orb-of-unmaking",
+                "name": "Orb of Unmaking",
+                "quantity": 10
+            }
+        },
+        {
+            "id": "history",
+            "name": "History",
+            "stack": 5,
+            "reward": {
+                "id": "hinekoras-lock",
+                "name": "Hinekora's Lock",
+                "quantity": 2
+            }
+        },
+        {
+            "id": "house-of-mirrors",
+            "name": "House of Mirrors",
+            "stack": 9,
+            "reward": {
+                "id": "mirror",
+                "name": "Mirror of Kalandra",
+                "quantity": 1
+            }
+        },
+        {
+            "id": "i-see-brothers",
+            "name": "I See Brothers",
+            "stack": 2,
+            "reward": {
+                "id": "fracturing-orb",
+                "name": "Fracturing Orb",
+                "quantity": 2
+            }
+        },
+        {
+            "id": "loyalty",
+            "name": "Loyalty",
+            "stack": 5,
+            "reward": {
+                "id": "fusing",
+                "name": "Orb of Fusing",
+                "quantity": 3
+            }
+        },
+        {
+            "id": "lucky-connections",
+            "name": "Lucky Connections",
+            "stack": 7,
+            "reward": {
+                "id": "fusing",
+                "name": "Orb of Fusing",
+                "quantity": 20
+            }
+        },
+        {
+            "id": "lucky-deck",
+            "name": "Lucky Deck",
+            "stack": 9,
+            "reward": {
+                "id": "stacked-deck",
+                "name": "Stacked Deck",
+                "quantity": 10
+            }
+        },
+        {
+            "id": "monochrome",
+            "name": "Monochrome",
+            "stack": 3,
+            "reward": {
+                "id": "valdos-puzzle-box",
+                "name": "Valdo's Puzzle Box",
+                "quantity": 1
+            }
+        },
+        {
+            "id": "no-traces",
+            "name": "No Traces",
+            "stack": 9,
+            "reward": {
+                "id": "scour",
+                "name": "Orb of Scouring",
+                "quantity": 30
+            }
+        },
+        {
+            "id": "outfoxed",
+            "name": "Outfoxed",
+            "stack": 2,
+            "reward": {
+                "id": "veiled-exalted-orb",
+                "name": "Veiled Exalted Orb",
+                "quantity": 1
+            }
+        },
+        {
+            "id": "rain-of-chaos",
+            "name": "Rain of Chaos",
+            "stack": 8,
+            "reward": {
+                "id": "chaos",
+                "name": "Chaos Orb",
+                "quantity": 1
+            }
+        },
+        {
+            "id": "seven-years-bad-luck",
+            "name": "Seven Years Bad Luck",
+            "stack": 13,
+            "reward": {
+                "id": "mirror-shard",
+                "name": "Mirror Shard",
+                "quantity": 1
+            }
+        },
+        {
+            "id": "societys-remorse",
+            "name": "Society's Remorse",
+            "stack": 1,
+            "reward": {
+                "id": "alt",
+                "name": "Orb of Alteration",
+                "quantity": 10
+            }
+        },
+        {
+            "id": "the-catalyst",
+            "name": "The Catalyst",
+            "stack": 3,
+            "reward": {
+                "id": "vaal",
+                "name": "Vaal Orb",
+                "quantity": 1
+            }
+        },
+        {
+            "id": "the-finishing-touch",
+            "name": "The Finishing Touch",
+            "stack": 2,
+            "reward": {
+                "id": "fertile-catalyst",
+                "name": "Fertile Catalyst",
+                "quantity": 1
+            }
+        },
+        {
+            "id": "the-fool",
+            "name": "The Fool",
+            "stack": 4,
+            "reward": {
+                "id": "chance",
+                "name": "Orb of Chance",
+                "quantity": 20
+            }
+        },
+        {
+            "id": "the-fortunate",
+            "name": "The Fortunate",
+            "stack": 12,
+            "reward": {
+                "id": "divine",
+                "name": "Divine Orb",
+                "quantity": 2
+            }
+        },
+        {
+            "id": "the-gemcutter",
+            "name": "The Gemcutter",
+            "stack": 3,
+            "reward": {
+                "id": "gcp",
+                "name": "Gemcutter's Prism",
+                "quantity": 1
+            }
+        },
+        {
+            "id": "the-heroic-shot",
+            "name": "The Heroic Shot",
+            "stack": 1,
+            "reward": {
+                "id": "chrome",
+                "name": "Chromatic Orb",
+                "quantity": 17
+            }
+        },
+        {
+            "id": "the-hoarder",
+            "name": "The Hoarder",
+            "stack": 12,
+            "reward": {
+                "id": "exalted",
+                "name": "Exalted Orb",
+                "quantity": 1
+            }
+        },
+        {
+            "id": "the-innocent",
+            "name": "The Innocent",
+            "stack": 10,
+            "reward": {
+                "id": "regret",
+                "name": "Orb of Regret",
+                "quantity": 40
+            }
+        },
+        {
+            "id": "the-inventor",
+            "name": "The Inventor",
+            "stack": 6,
+            "reward": {
+                "id": "vaal",
+                "name": "Vaal Orb",
+                "quantity": 10
+            }
+        },
+        {
+            "id": "the-lake",
+            "name": "The Lake",
+            "stack": 8,
+            "reward": {
+                "id": "reflecting-mist",
+                "name": "Reflecting Mist",
+                "quantity": 1
+            }
+        },
+        {
+            "id": "the-rusted-bard",
+            "name": "The Rusted Bard",
+            "stack": 9,
+            "reward": {
+                "id": "tainted-mythic-orb",
+                "name": "Tainted Mythic Orb",
+                "quantity": 4
+            }
+        },
+        {
+            "id": "the-saints-treasure",
+            "name": "The Saint's Treasure",
+            "stack": 10,
+            "reward": {
+                "id": "exalted",
+                "name": "Exalted Orb",
+                "quantity": 2
+            }
+        },
+        {
+            "id": "the-scholar",
+            "name": "The Scholar",
+            "stack": 3,
+            "reward": {
+                "id": "wisdom",
+                "name": "Scroll of Wisdom",
+                "quantity": 40
+            }
+        },
+        {
+            "id": "the-scout",
+            "name": "The Scout",
+            "stack": 8,
+            "reward": {
+                "id": "exalted",
+                "name": "Exalted Orb",
+                "quantity": 7
+            }
+        },
+        {
+            "id": "the-seeker",
+            "name": "The Seeker",
+            "stack": 9,
+            "reward": {
+                "id": "annul",
+                "name": "Orb of Annulment",
+                "quantity": 3
+            }
+        },
+        {
+            "id": "the-sephirot",
+            "name": "The Sephirot",
+            "stack": 11,
+            "reward": {
+                "id": "divine",
+                "name": "Divine Orb",
+                "quantity": 10
+            }
+        },
+        {
+            "id": "the-slumbering-beast",
+            "name": "The Slumbering Beast",
+            "stack": 5,
+            "reward": {
+                "id": "hinekoras-lock",
+                "name": "Hinekora's Lock",
+                "quantity": 1
+            }
+        },
+        {
+            "id": "the-survivalist",
+            "name": "The Survivalist",
+            "stack": 3,
+            "reward": {
+                "id": "alch",
+                "name": "Orb of Alchemy",
+                "quantity": 7
+            }
+        },
+        {
+            "id": "the-transformation",
+            "name": "The Transformation",
+            "stack": 5,
+            "reward": {
+                "id": "tainted-mythic-orb",
+                "name": "Tainted Mythic Orb",
+                "quantity": 1
+            }
+        },
+        {
+            "id": "the-union",
+            "name": "The Union",
+            "stack": 7,
+            "reward": {
+                "id": "gcp",
+                "name": "Gemcutter's Prism",
+                "quantity": 10
+            }
+        },
+        {
+            "id": "the-wrath",
+            "name": "The Wrath",
+            "stack": 8,
+            "reward": {
+                "id": "chaos",
+                "name": "Chaos Orb",
+                "quantity": 10
+            }
+        },
+        {
+            "id": "three-faces-in-the-dark",
+            "name": "Three Faces in the Dark",
+            "stack": 7,
+            "reward": {
+                "id": "chaos",
+                "name": "Chaos Orb",
+                "quantity": 3
+            }
+        },
+        {
+            "id": "underground-forest",
+            "name": "Underground Forest",
+            "stack": 4,
+            "reward": {
+                "id": "grand-eldritch-ichor",
+                "name": "Grand Eldritch Ichor",
+                "quantity": 10
+            }
+        },
+        {
+            "id": "unrequited-love",
+            "name": "Unrequited Love",
+            "stack": 16,
+            "reward": {
+                "id": "mirror-shard",
+                "name": "Mirror Shard",
+                "quantity": 19
+            }
+        },
+        {
+            "id": "vinias-token",
+            "name": "Vinia's Token",
+            "stack": 5,
+            "reward": {
+                "id": "regret",
+                "name": "Orb of Regret",
+                "quantity": 10
+            }
+        }
+    ]
+}

@@ -3,7 +3,14 @@ import { z } from "zod";
 export const ArbitrageGameSchema = z.enum(["1", "2"]);
 export type ArbitrageGame = z.infer<typeof ArbitrageGameSchema>;
 
-export const RecipeCategorySchema = z.enum(["oils", "essences", "emotions", "runes", "currency"]);
+export const RecipeCategorySchema = z.enum([
+    "oils",
+    "essences",
+    "emotions",
+    "runes",
+    "currency",
+    "cards",
+]);
 export type RecipeCategory = z.infer<typeof RecipeCategorySchema>;
 
 const RecipeItemSchema = z.object({
