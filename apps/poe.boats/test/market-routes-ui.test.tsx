@@ -1136,6 +1136,88 @@ it("lists temple markets with their Apex, room and Soul Core chance as columns",
     );
 });
 
+it("lists gem markets with level, quality and corruption columns that filter the list", async () => {
+    vi.mocked(getMarketData).mockImplementation(async (_db, filters) => {
+        const fixture = marketFixture(filters);
+        const [row] = fixture.rows;
+        const gem = (
+            itemKey: string,
+            baseType: string,
+            signatureValue: string,
+            corrupted = true,
+        ) => ({
+            ...row!,
+            itemKey,
+            name: null,
+            baseType,
+            category: "gems" as const,
+            corrupted,
+            signatureKind: "gem",
+            signatureValue,
+        });
+        return {
+            ...fixture,
+            exchange: [],
+            hasMore: false,
+            rows: [
+                gem("Fireball", "Fireball", "Level 20 (max) · Quality 20%", false),
+                gem("Fireball", "Fireball", "Level 21 · Quality 20%"),
+                gem("Fireball", "Fireball", "Level 21 · Quality 21–23% · Twice corrupted"),
+                gem(
+                    "Kinetic Bolt of Fragmentation",
+                    "Kinetic Bolt",
+                    "Level 1–19 · Quality 0–19%",
+                    false,
+                ),
+            ],
+        };
+    });
+    showMarket("/1/market/gems?league=Allflame&gemCorruption=-none");
+    const table = await screen.findByRole("table", { name: "Skill gems markets" });
+    const [, ...rows] = within(table).getAllByRole("row");
+    expect(
+        rows.map((row) =>
+            within(row)
+                .getAllByRole("cell")
+                .slice(1, 4)
+                .map((cell) => cell.textContent),
+        ),
+    ).toEqual([
+        ["20 (max)", "20%", "Not corrupted"],
+        ["21", "20%", "Corrupted"],
+        ["21", "21–23%", "Twice corrupted"],
+        ["1–19", "0–19%", "Not corrupted"],
+    ]);
+    // The variant moved to the columns; a transfigured gem still names its base gem.
+    expect(within(rows[1]!).getByRole("link", { name: "Fireball" }).textContent).toBe("Fireball");
+    expect(within(rows[3]!).getByRole("link").textContent).toBe(
+        "Kinetic Bolt of FragmentationKinetic Bolt",
+    );
+
+    const corruption = within(table).getByRole("combobox", { name: "Filter Corruption" });
+    expect((corruption as HTMLSelectElement).value).toBe("-none");
+    expect(within(corruption).getByRole("option", { name: "Custom" })).toBeTruthy();
+    fireEvent.change(within(table).getByRole("combobox", { name: "Filter Level" }), {
+        target: { value: "21" },
+    });
+    await waitFor(() =>
+        expect(getMarketData).toHaveBeenLastCalledWith(
+            expect.anything(),
+            expect.objectContaining({ gemLevel: "21", gemCorruption: "-none", page: 1 }),
+            "list",
+        ),
+    );
+    const level = screen.getByRole("group", { name: "Gem level" });
+    expect(within(level).getByRole("button", { name: "Over Max: included" })).toBeTruthy();
+
+    fireEvent.change(within(table).getByRole("combobox", { name: "Filter Corruption" }), {
+        target: { value: "twice" },
+    });
+    await waitFor(() =>
+        expect(screen.getByLabelText("Current URL").textContent).toContain("gemCorruption=twice"),
+    );
+});
+
 it("pairs Forbidden Flame and Flesh by notable under their class and ascendancy", async () => {
     vi.mocked(getMarketData).mockImplementation(async (_db, filters) => {
         const fixture = marketFixture(filters);
@@ -1760,6 +1842,7 @@ it("filters skill gems by tri-state level, quality and corruption toggles", asyn
     showMarket("/1/market/gems?league=Allflame");
     const level = await screen.findByRole("group", { name: "Gem level" });
     const quality = screen.getByRole("group", { name: "Gem quality" });
+    const corruption = screen.getByRole("group", { name: "Corruption" });
     expect(screen.queryByRole("combobox", { name: "Corruption" })).toBeNull();
 
     expect(within(level).getByRole("button", { name: "Under Max: any" })).toBeTruthy();
@@ -1767,8 +1850,9 @@ it("filters skill gems by tri-state level, quality and corruption toggles", asyn
     fireEvent.click(within(level).getByRole("button", { name: "Over Max: any" }));
     fireEvent.click(within(level).getByRole("button", { name: "Over Max: included" }));
     fireEvent.click(within(quality).getByRole("button", { name: "20%: any" }));
-    fireEvent.click(screen.getByRole("button", { name: "Corrupted: any" }));
-    fireEvent.click(screen.getByRole("button", { name: "Corrupted: included" }));
+    fireEvent.click(within(corruption).getByRole("button", { name: "Twice corrupted: any" }));
+    fireEvent.click(within(corruption).getByRole("button", { name: "Not corrupted: any" }));
+    fireEvent.click(within(corruption).getByRole("button", { name: "Not corrupted: included" }));
     fireEvent.click(screen.getByRole("button", { name: "Transfigured: any" }));
     fireEvent.click(screen.getByRole("button", { name: "Vaal: any" }));
     fireEvent.click(screen.getByRole("button", { name: "Vaal: included" }));
@@ -1780,7 +1864,7 @@ it("filters skill gems by tri-state level, quality and corruption toggles", asyn
                 category: "gems",
                 gemLevel: "20,-21",
                 gemQuality: "20",
-                corruption: "false",
+                gemCorruption: "-none,twice",
                 gemTransfigured: "true",
                 gemVaal: "false",
             }),

@@ -207,7 +207,7 @@ export function exchangeChange(change: number) {
 }
 
 /** Rises in green, falls in red, and a change that rounds to 0% muted. */
-function changeTone(change: number) {
+export function changeTone(change: number) {
     if (Math.round(change * 100) === 0) return "text-muted-foreground";
     return change > 0 ? "text-success" : "text-destructive";
 }

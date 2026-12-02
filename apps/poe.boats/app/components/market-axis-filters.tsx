@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { BandToggles, FlagToggle, MarketSelect } from "~/components/market-form";
 import { MARKET_AXES, type MarketAxisParam, type MarketSettings } from "~/lib/market-kinds";
-import { type MarketFilters, marketCorruption } from "~/schemas/market";
+import type { MarketFilters } from "~/schemas/market";
 
 type AxisChange = (name: string, value: string) => void;
 
@@ -18,7 +18,6 @@ export function MarketAxisToggles({
     axes,
     shown,
     onChange,
-    middle,
     children,
 }: {
     filters: Pick<MarketFilters, MarketAxisParam>;
@@ -26,8 +25,6 @@ export function MarketAxisToggles({
     /** On one item's page: the bands its variants have. */
     shown?: Partial<Record<MarketAxisParam, ReadonlySet<string>>>;
     onChange: AxisChange;
-    /** Controls between the band toggles and the flags. */
-    middle?: ReactNode;
     children?: ReactNode;
 }) {
     return (
@@ -56,7 +53,6 @@ export function MarketAxisToggles({
                     toggles
                 );
             })}
-            {middle}
             {flagAxes(axes).map(({ param, axis }) => (
                 <FlagToggle
                     key={param}
@@ -90,22 +86,7 @@ export function MarketListAxes({
     return (
         <>
             {toggles ? (
-                <MarketAxisToggles
-                    filters={filters}
-                    axes={settings.axes}
-                    onChange={onChange}
-                    middle={
-                        settings.corruption === "toggle" ? (
-                            <FlagToggle
-                                name="corruption"
-                                legend="Corruption"
-                                label="Corrupted"
-                                value={marketCorruption(filters)}
-                                onChange={onChange}
-                            />
-                        ) : null
-                    }
-                />
+                <MarketAxisToggles filters={filters} axes={settings.axes} onChange={onChange} />
             ) : null}
             {selects.length ? (
                 <div className="flex flex-wrap items-end gap-3">

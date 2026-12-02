@@ -14,6 +14,7 @@ import {
 import { MarketExchangeChart } from "~/components/market-exchange-chart";
 import { MarketDetailFilters } from "~/components/market-form";
 import { Button } from "~/components/ui/button";
+import { WatchButton } from "~/components/watch-lists";
 import type { getMarketExchangeItem } from "~/db/queries/market.queries";
 import {
     MARKET_EXCHANGE_DAYS,
@@ -84,15 +85,21 @@ export function MarketExchangeItem({
                     <Link to={backTo} className="text-sm text-muted-foreground underline">
                         ← Back to markets
                     </Link>
-                    <h2 className="mt-2 text-2xl font-semibold" aria-label={item.name}>
-                        <ExchangeItemName
-                            itemId={item.itemId}
-                            name={item.name}
+                    <div className="mt-2 flex flex-wrap items-center gap-2">
+                        <h2 className="text-2xl font-semibold" aria-label={item.name}>
+                            <ExchangeItemName
+                                itemId={item.itemId}
+                                name={item.name}
+                                game={game}
+                                className="gap-3"
+                                artClassName="size-16"
+                            />
+                        </h2>
+                        <WatchButton
                             game={game}
-                            className="gap-3"
-                            artClassName="size-16"
+                            entry={{ kind: "exchange", itemId: item.itemId, name: item.name }}
                         />
-                    </h2>
+                    </div>
                     <p className="text-sm text-muted-foreground">
                         {categoryLabel} · {league} · Currency exchange · Data through{" "}
                         <LocalTime at={latestHour * 1000} />
@@ -221,6 +228,17 @@ export function MarketExchangeItem({
                                     return (
                                         <tr key={entry.quoteId} className="border-t border-border">
                                             <td className="py-2">
+                                                <WatchButton
+                                                    game={game}
+                                                    entry={{
+                                                        kind: "pair",
+                                                        itemId: item.itemId,
+                                                        quoteId: entry.quoteId,
+                                                        name: item.name,
+                                                        quoteName: entry.name,
+                                                    }}
+                                                    className="mr-1 align-middle"
+                                                />
                                                 <ExchangeItemName
                                                     itemId={entry.quoteId}
                                                     name={entry.name}

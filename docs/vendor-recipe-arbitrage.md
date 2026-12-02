@@ -1,6 +1,6 @@
 # Vendor recipe arbitrage
 
-The game home pages link to `/1/arbitrage` and `/2/arbitrage`. Both pages use captured PC currency exchange prices. PoE 1 has tabs for upgrades, currency exchanges, Cluster Jewel rerolls and manually priced item recipes. PoE 2 groups Reforging Bench upgrades together.
+The game home pages link to `/1/arbitrage` and `/2/arbitrage`. Both pages use captured PC currency exchange prices. PoE 1 has tabs for upgrades, currency exchanges, currency divination cards, Cluster Jewel rerolls and manually priced item recipes. PoE 2 groups Reforging Bench upgrades together.
 
 ## Supported conversions
 
@@ -9,6 +9,7 @@ The game home pages link to `/1/arbitrage` and `/2/arbitrage`. Both pages use ca
 | PoE 1 | Oils | 12 | Clear through Golden, including Indigo |
 | PoE 1 | Essences | 80 | All 20 normal families, starting at each family's first existing tier and ending at Deafening |
 | PoE 1 | Currency | 17 | 12 NPC purchases and five currency-to-wisdom exchanges |
+| PoE 1 | Currency divination cards | 51 | Full card sets that pay a fixed amount of one currency exchange item |
 | PoE 2 | Liquid emotions | 9 | Diluted Liquid Ire through Concentrated Liquid Isolation |
 | PoE 2 | Essences | 38 | Lesser to regular and regular to Greater for 19 families |
 | PoE 2 | Runes | 26 | Lesser to regular and regular to Greater for 13 families |
@@ -16,6 +17,8 @@ The game home pages link to `/1/arbitrage` and `/2/arbitrage`. Both pages use ca
 Oil, essence, emotion, and rune upgrades convert three identical inputs into one output. PoE 1 uses vendors; PoE 2 uses the Reforging Bench unlocked in Act 3. Currency recipes have their own exact quantities, including four wisdom scrolls for one transmutation orb. NPC purchases use the Purchase Items window; currency downgrades use the sell window. Each row explains which action and vendor to use.
 
 The currency catalogue covers wisdom, portal, transmutation, augmentation, alteration, jeweller, fusing, chance, scouring, regret, alchemy, armourer scraps, and whetstones. Purchases are validated against [Vendor prices](https://www.poewiki.net/wiki/Vendor#Prices), and wisdom exchanges against [Downgrade recipes](https://www.poewiki.net/wiki/Vendor_recipe_system#Downgrade).
+
+Currency divination cards compare a full stack of a card with its reward, both at Currency Exchange prices, and list the sets worth more than their cards. `vp run game-data:divination-cards` (in `apps/poe.boats`) regenerates `app/data/divination-card-recipes.json` from the bundled game data's `DivinationCard.json` and the trade site's exchange IDs. It keeps released cards whose reward is a single `<currencyitem>` with a fixed quantity, such as `10x Chaos Orb`, and whose card and reward names each match one exchange item. Random rewards (Emperor's Luck, Disdain), item rewards and card-for-card rewards (The Nurse) are left out.
 
 ## Item-dependent and random recipes
 

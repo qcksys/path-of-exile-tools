@@ -1,7 +1,7 @@
 {
     "version": "6",
     "dialect": "mysql",
-    "id": "6be64c79-32c4-4499-a1e2-98efdc2c141e",
+    "id": "cb796260-9ca8-47fe-bd43-11ed4b32debc",
     "prevIds": ["b88a6416-cd46-46ea-a11e-14d978db54c1"],
     "ddl": [
         {
@@ -22,10 +22,6 @@
         },
         {
             "name": "qsPoeBoats__auth_verification",
-            "entityType": "tables"
-        },
-        {
-            "name": "qsPoeBoats__boss_rota_alert",
             "entityType": "tables"
         },
         {
@@ -61,7 +57,7 @@
             "entityType": "tables"
         },
         {
-            "name": "qsPoeBoats__push_subscription",
+            "name": "qsPoeBoats__market_watch_list",
             "entityType": "tables"
         },
         {
@@ -815,132 +811,6 @@
         {
             "table": "qsPoeBoats__auth_verification",
             "name": "updatedAt",
-            "type": "datetime",
-            "notNull": true,
-            "autoIncrement": false,
-            "default": "(now())",
-            "onUpdateNow": true,
-            "onUpdateNowFsp": null,
-            "charSet": null,
-            "collation": null,
-            "generated": null,
-            "entityType": "columns"
-        },
-        {
-            "table": "qsPoeBoats__boss_rota_alert",
-            "name": "userId",
-            "type": "varchar(36)",
-            "notNull": true,
-            "autoIncrement": false,
-            "default": null,
-            "onUpdateNow": false,
-            "onUpdateNowFsp": null,
-            "charSet": null,
-            "collation": null,
-            "generated": null,
-            "entityType": "columns"
-        },
-        {
-            "table": "qsPoeBoats__boss_rota_alert",
-            "name": "league",
-            "type": "varchar(100)",
-            "notNull": true,
-            "autoIncrement": false,
-            "default": null,
-            "onUpdateNow": false,
-            "onUpdateNowFsp": null,
-            "charSet": null,
-            "collation": null,
-            "generated": null,
-            "entityType": "columns"
-        },
-        {
-            "table": "qsPoeBoats__boss_rota_alert",
-            "name": "metric",
-            "type": "enum('perKill','perHour')",
-            "notNull": true,
-            "autoIncrement": false,
-            "default": null,
-            "onUpdateNow": false,
-            "onUpdateNowFsp": null,
-            "charSet": null,
-            "collation": null,
-            "generated": null,
-            "entityType": "columns"
-        },
-        {
-            "table": "qsPoeBoats__boss_rota_alert",
-            "name": "thresholdChaos",
-            "type": "double",
-            "notNull": true,
-            "autoIncrement": false,
-            "default": null,
-            "onUpdateNow": false,
-            "onUpdateNowFsp": null,
-            "charSet": null,
-            "collation": null,
-            "generated": null,
-            "entityType": "columns"
-        },
-        {
-            "table": "qsPoeBoats__boss_rota_alert",
-            "name": "secondsPerKill",
-            "type": "json",
-            "notNull": true,
-            "autoIncrement": false,
-            "default": null,
-            "onUpdateNow": false,
-            "onUpdateNowFsp": null,
-            "charSet": null,
-            "collation": null,
-            "generated": null,
-            "entityType": "columns"
-        },
-        {
-            "table": "qsPoeBoats__boss_rota_alert",
-            "name": "quantities",
-            "type": "json",
-            "notNull": true,
-            "autoIncrement": false,
-            "default": null,
-            "onUpdateNow": false,
-            "onUpdateNowFsp": null,
-            "charSet": null,
-            "collation": null,
-            "generated": null,
-            "entityType": "columns"
-        },
-        {
-            "table": "qsPoeBoats__boss_rota_alert",
-            "name": "aboveBosses",
-            "type": "json",
-            "notNull": true,
-            "autoIncrement": false,
-            "default": null,
-            "onUpdateNow": false,
-            "onUpdateNowFsp": null,
-            "charSet": null,
-            "collation": null,
-            "generated": null,
-            "entityType": "columns"
-        },
-        {
-            "table": "qsPoeBoats__boss_rota_alert",
-            "name": "rowCreatedAt",
-            "type": "datetime",
-            "notNull": true,
-            "autoIncrement": false,
-            "default": "(now())",
-            "onUpdateNow": false,
-            "onUpdateNowFsp": null,
-            "charSet": null,
-            "collation": null,
-            "generated": null,
-            "entityType": "columns"
-        },
-        {
-            "table": "qsPoeBoats__boss_rota_alert",
-            "name": "rowUpdatedAt",
             "type": "datetime",
             "notNull": true,
             "autoIncrement": false,
@@ -1751,21 +1621,7 @@
             "entityType": "columns"
         },
         {
-            "table": "qsPoeBoats__push_subscription",
-            "name": "id",
-            "type": "varchar(36)",
-            "notNull": true,
-            "autoIncrement": false,
-            "default": null,
-            "onUpdateNow": false,
-            "onUpdateNowFsp": null,
-            "charSet": null,
-            "collation": null,
-            "generated": null,
-            "entityType": "columns"
-        },
-        {
-            "table": "qsPoeBoats__push_subscription",
+            "table": "qsPoeBoats__market_watch_list",
             "name": "userId",
             "type": "varchar(36)",
             "notNull": true,
@@ -1779,9 +1635,9 @@
             "entityType": "columns"
         },
         {
-            "table": "qsPoeBoats__push_subscription",
-            "name": "endpointHash",
-            "type": "char(64)",
+            "table": "qsPoeBoats__market_watch_list",
+            "name": "lists",
+            "type": "json",
             "notNull": true,
             "autoIncrement": false,
             "default": null,
@@ -1793,49 +1649,7 @@
             "entityType": "columns"
         },
         {
-            "table": "qsPoeBoats__push_subscription",
-            "name": "endpoint",
-            "type": "text",
-            "notNull": true,
-            "autoIncrement": false,
-            "default": null,
-            "onUpdateNow": false,
-            "onUpdateNowFsp": null,
-            "charSet": null,
-            "collation": null,
-            "generated": null,
-            "entityType": "columns"
-        },
-        {
-            "table": "qsPoeBoats__push_subscription",
-            "name": "p256dh",
-            "type": "varchar(200)",
-            "notNull": true,
-            "autoIncrement": false,
-            "default": null,
-            "onUpdateNow": false,
-            "onUpdateNowFsp": null,
-            "charSet": null,
-            "collation": null,
-            "generated": null,
-            "entityType": "columns"
-        },
-        {
-            "table": "qsPoeBoats__push_subscription",
-            "name": "auth",
-            "type": "varchar(100)",
-            "notNull": true,
-            "autoIncrement": false,
-            "default": null,
-            "onUpdateNow": false,
-            "onUpdateNowFsp": null,
-            "charSet": null,
-            "collation": null,
-            "generated": null,
-            "entityType": "columns"
-        },
-        {
-            "table": "qsPoeBoats__push_subscription",
+            "table": "qsPoeBoats__market_watch_list",
             "name": "rowCreatedAt",
             "type": "datetime",
             "notNull": true,
@@ -1849,13 +1663,27 @@
             "entityType": "columns"
         },
         {
-            "table": "qsPoeBoats__push_subscription",
+            "table": "qsPoeBoats__market_watch_list",
             "name": "rowUpdatedAt",
             "type": "datetime",
             "notNull": true,
             "autoIncrement": false,
             "default": "(now())",
             "onUpdateNow": true,
+            "onUpdateNowFsp": null,
+            "charSet": null,
+            "collation": null,
+            "generated": null,
+            "entityType": "columns"
+        },
+        {
+            "table": "qsPoeBoats__market_watch_list",
+            "name": "rowDeletedAt",
+            "type": "datetime",
+            "notNull": false,
+            "autoIncrement": false,
+            "default": null,
+            "onUpdateNow": false,
             "onUpdateNowFsp": null,
             "charSet": null,
             "collation": null,
@@ -6084,12 +5912,6 @@
             "entityType": "pks"
         },
         {
-            "table": "qsPoeBoats__boss_rota_alert",
-            "name": "PRIMARY",
-            "columns": ["userId"],
-            "entityType": "pks"
-        },
-        {
             "table": "qsPoeBoats__crafting_share",
             "name": "PRIMARY",
             "columns": ["id"],
@@ -6138,9 +5960,9 @@
             "entityType": "pks"
         },
         {
-            "table": "qsPoeBoats__push_subscription",
+            "table": "qsPoeBoats__market_watch_list",
             "name": "PRIMARY",
-            "columns": ["id"],
+            "columns": ["userId"],
             "entityType": "pks"
         },
         {
@@ -6354,38 +6176,6 @@
         {
             "table": "qsPoeBoats__idol_planner_set",
             "name": "idx_idol_set_user",
-            "columns": [
-                {
-                    "value": "userId",
-                    "isExpression": false
-                }
-            ],
-            "isUnique": false,
-            "using": null,
-            "algorithm": null,
-            "lock": null,
-            "nameExplicit": true,
-            "entityType": "indexes"
-        },
-        {
-            "table": "qsPoeBoats__push_subscription",
-            "name": "uq_push_subscription_endpoint",
-            "columns": [
-                {
-                    "value": "endpointHash",
-                    "isExpression": false
-                }
-            ],
-            "isUnique": true,
-            "using": null,
-            "algorithm": null,
-            "lock": null,
-            "nameExplicit": true,
-            "entityType": "indexes"
-        },
-        {
-            "table": "qsPoeBoats__push_subscription",
-            "name": "idx_push_subscription_user",
             "columns": [
                 {
                     "value": "userId",

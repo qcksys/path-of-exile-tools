@@ -5,6 +5,8 @@ import {
     gemMarketKey,
     gemQualityBand,
     gemTier,
+    gemVariantFields,
+    gemVariantMatches,
     gemVariantValue,
     gemVariantValues,
     parseGemBandFilter,
@@ -65,6 +67,98 @@ describe("gem variants", () => {
             "Level 1–3 · Quality 20%",
         );
         expect(gemVariantValue("awakened", "21", "21-23")).toBe("Level 6 · Quality 21–23%");
+    });
+
+    it("names a twice corrupted gem apart from a once corrupted one", () => {
+        expect(gemVariantValue("normal", "21", "20", true)).toBe(
+            "Level 21 · Quality 20% · Twice corrupted",
+        );
+    });
+
+    it("reads a market's level, quality and corruption back for the list's columns", () => {
+        expect(gemVariantFields("Level 20 (max) · Quality 20%", false)).toEqual({
+            level: "20 (max)",
+            quality: "20%",
+            corruption: "Not corrupted",
+        });
+        expect(gemVariantFields("Level 1–4 · Quality 21–23%", true)).toEqual({
+            level: "1–4",
+            quality: "21–23%",
+            corruption: "Corrupted",
+        });
+        expect(gemVariantFields("Level 21 · Quality 0–19% · Twice corrupted", true)).toEqual({
+            level: "21",
+            quality: "0–19%",
+            corruption: "Twice corrupted",
+        });
+        expect(gemVariantFields("8 mods · Delirium 0%", false)).toBeUndefined();
+    });
+});
+
+describe("gem corruption filters", () => {
+    it("matches nothing extra without filters", () => {
+        expect(
+            gemVariantMatches({ gemLevel: "", gemQuality: "", gemCorruption: "" }),
+        ).toBeUndefined();
+    });
+
+    it("tells uncorrupted from once corrupted gems by the corrupted column", () => {
+        const [uncorrupted] = gemVariantMatches({
+            gemLevel: "21",
+            gemQuality: "20",
+            gemCorruption: "none",
+        })!;
+        expect(uncorrupted).toEqual({
+            values: gemVariantValues({ gemLevel: "21", gemQuality: "20" }),
+            corrupted: false,
+        });
+        expect(
+            gemVariantMatches({ gemLevel: "", gemQuality: "", gemCorruption: "once" })![0]!
+                .corrupted,
+        ).toBe(true);
+    });
+
+    it("tells twice corrupted gems by their value", () => {
+        expect(
+            gemVariantMatches({ gemLevel: "20", gemQuality: "20", gemCorruption: "twice" }),
+        ).toEqual([
+            {
+                values: [
+                    "Level 20 (max) · Quality 20% · Twice corrupted",
+                    "Level 3 (max) · Quality 20% · Twice corrupted",
+                    "Level 4 (max) · Quality 20% · Twice corrupted",
+                    "Level 5 (max) · Quality 20% · Twice corrupted",
+                ],
+                corrupted: true,
+            },
+        ]);
+    });
+
+    it("allows clean and once corrupted gems alike when only twice is excluded", () => {
+        const matches = gemVariantMatches({
+            gemLevel: "20",
+            gemQuality: "",
+            gemCorruption: "-twice",
+        });
+        expect(matches).toHaveLength(1);
+        expect(matches![0]).not.toHaveProperty("corrupted");
+        expect(matches![0]!.values.some((value) => value.endsWith("Twice corrupted"))).toBe(false);
+    });
+
+    it("keeps level and quality filters without a corruption filter", () => {
+        const matches = gemVariantMatches({ gemLevel: "21", gemQuality: "", gemCorruption: "" })!;
+        expect(matches.map(({ corrupted }) => corrupted)).toEqual([undefined, true]);
+        expect(matches[1]!.values).toContain("Level 21 · Quality 21–23% · Twice corrupted");
+    });
+
+    it("allows nothing when every corruption band is excluded", () => {
+        expect(
+            gemVariantMatches({
+                gemLevel: "",
+                gemQuality: "",
+                gemCorruption: "-none,-once,-twice",
+            }),
+        ).toEqual([]);
     });
 });
 

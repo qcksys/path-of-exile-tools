@@ -34,8 +34,13 @@ import {
 import { cn } from "~/lib/utils";
 
 export interface DataTableColumnMeta {
-    /** Shows a text box (`includesString`) or minimum/maximum boxes (`inNumberRange`) under the header. */
-    filter?: "text" | "range";
+    /**
+     * Shows a text box (`includesString`), minimum/maximum boxes (`inNumberRange`) or a choice of
+     * `options` under the header. Only server-filtered tables offer `select`.
+     */
+    filter?: "text" | "range" | "select";
+    /** A `select` filter's values and labels; the empty value clears the filter. */
+    options?: readonly (readonly [value: string, label: string])[];
     className?: string;
 }
 
@@ -249,7 +254,31 @@ function ColumnFilter<TData extends RowData>({
 }) {
     const name = String(column.columnDef.header);
     const value = column.getFilterValue();
-    if (column.columnDef.meta?.filter === "range") {
+    const meta = column.columnDef.meta;
+    if (meta?.filter === "select") {
+        const selected = String(value ?? "");
+        const options = meta.options ?? [];
+        // A value set elsewhere, such as an exclusion, that no option names.
+        const custom = selected && !options.some(([option]) => option === selected);
+        return (
+            <div className="mt-1.5 font-normal">
+                <select
+                    value={selected}
+                    onChange={(event) => column.setFilterValue(event.target.value)}
+                    aria-label={`Filter ${name}`}
+                    className="h-7 rounded-md border border-input bg-background px-1.5 text-xs text-foreground"
+                >
+                    {options.map(([option, label]) => (
+                        <option key={option} value={option}>
+                            {label}
+                        </option>
+                    ))}
+                    {custom ? <option value={selected}>Custom</option> : null}
+                </select>
+            </div>
+        );
+    }
+    if (meta?.filter === "range") {
         const [min = "", max = ""] = (value as RangeFilter | undefined) ?? [];
         const setBound = (index: 0 | 1, bound: string) =>
             column.setFilterValue((old: RangeFilter | undefined) => {
