@@ -21,15 +21,16 @@ export const BOSS_CHEAP_TIER_LISTINGS = 10;
 /**
  * A drop's ask when its market has a cheap tier: at least BOSS_CHEAP_TIER_LISTINGS listings, and
  * over a quarter of them, ask under MARKET_BAIT_SHARE of the median. `marketProtectedAsk` then takes
- * the median, which the dearer rolls of a high-variance unique set, so the drop takes the 10th
- * percentile ask instead. Undefined when there is no cheap tier and the market's locked ask stands.
+ * the median, which the dearer rolls of a high-variance unique set. With that many cheap listings
+ * the cheapest is not bait, so the drop takes the lowest ask instead. Undefined when there is no
+ * cheap tier and the market's locked ask stands.
  */
 export function bossCheapTierAsk(
-    price: Pick<MergedMarketPrice, "count" | "p10" | "p25" | "median">,
+    price: Pick<MergedMarketPrice, "count" | "min" | "p25" | "median">,
 ) {
     const cheapTier =
         price.p25 < price.median * MARKET_BAIT_SHARE && price.count / 4 >= BOSS_CHEAP_TIER_LISTINGS;
-    return cheapTier ? price.p10 : undefined;
+    return cheapTier ? price.min : undefined;
 }
 
 export function calculateBossRota(
