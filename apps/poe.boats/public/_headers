@@ -11,3 +11,6 @@
 /game-data/history/worker.mjs
   Cache-Control: no-cache
   Content-Type: text/javascript; charset=utf-8
+
+/push-sw.js
+  Cache-Control: no-cache

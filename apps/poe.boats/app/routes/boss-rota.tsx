@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from "react";
 import { Form, Link, useSearchParams } from "react-router";
 import { bossMoney as money } from "~/components/boss-money";
+import { BossRotaAlerts } from "~/components/boss-rota-alerts";
 import { BossKillTime, BossRotaTracker, useBossPace } from "~/components/boss-rota-tracker";
 import { CurrencyLabel } from "~/components/currency-label";
 import { DataTable, dataTableColumns } from "~/components/data-table";
@@ -18,13 +19,14 @@ import {
     TableHeader,
     TableRow,
 } from "~/components/ui/table";
-import { dbContext } from "~/context";
+import { dbContext, envContext } from "~/context";
 import { bossInvitation, INVITATION_QUANTITY_FIELDS } from "~/data/boss-encounters";
 import { PROFIT_TRIALS } from "~/lib/boss-profit-chances";
 import { netPerHour } from "~/lib/boss-rota-log";
 import { marketItemArtUrl } from "~/lib/item-presentation";
 import { marketNumber } from "~/lib/market-number";
 import { fractionScale, type RotaValueScale, rotaValueScale } from "~/lib/rota-value-scale";
+import { parseVapidJwk, vapidPublicKey } from "~/lib/web-push.server";
 import type { SiteHandle } from "~/routes/layouts/site";
 import {
     type BossOrder,
@@ -50,9 +52,11 @@ export async function loader({ request, context, params }: Route.LoaderArgs) {
     });
     if (!input.success)
         throw new Response(null, { status: 400, statusText: "Invalid boss rota settings" });
+    const vapidJwk = parseVapidJwk(context.get(envContext).VAPID_PRIVATE_JWK);
     return {
         ...input.data,
         result: await loadBossRota(context.get(dbContext), input.data),
+        pushPublicKey: vapidJwk && vapidPublicKey(vapidJwk),
     };
 }
 
@@ -293,7 +297,7 @@ function ItemTable({
 const quantityFields = Object.values(INVITATION_QUANTITY_FIELDS);
 
 export default function BossRotaPage({ loaderData }: Pick<Route.ComponentProps, "loaderData">) {
-    const { boss, result, q, pricing, order, direction } = loaderData;
+    const { boss, result, q, pricing, order, direction, pushPublicKey } = loaderData;
     const invitation = bossInvitation(boss);
     const [params, setParams] = useSearchParams();
     useEffect(() => {
@@ -497,6 +501,16 @@ export default function BossRotaPage({ loaderData }: Pick<Route.ComponentProps, 
                     </Link>
                 )}
             </Form>
+            {pushPublicKey && leagues.includes(league) && (
+                <BossRotaAlerts
+                    league={league}
+                    pace={pace}
+                    quantities={Object.fromEntries(
+                        quantityParams.map(([field, value]) => [field, Number(value)]),
+                    )}
+                    publicKey={pushPublicKey}
+                />
+            )}
             {encounters.length ? (
                 <>
                     <section>

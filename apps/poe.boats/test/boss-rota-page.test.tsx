@@ -12,7 +12,7 @@ import {
 import { createRoutesStub, RouterContextProvider, useLoaderData } from "react-router";
 import { afterEach, expect, it, vi } from "vite-plus/test";
 import { useBossPace } from "~/components/boss-rota-tracker";
-import { dbContext } from "~/context";
+import { dbContext, envContext } from "~/context";
 import { createDbConnection } from "~/db/client";
 import { findBossStashQuotes } from "~/db/queries/boss-rota.queries";
 import { getMarketExchangePrices, getMarketSeasons } from "~/db/queries/market.queries";
@@ -28,10 +28,43 @@ vi.mock("~/db/queries/market.queries", () => ({
     getMarketSeasons: vi.fn(),
     getMarketExchangePrices: vi.fn(),
 }));
+const session = vi.hoisted(() => ({
+    current: { data: null as { user: { id: string } } | null, isPending: false },
+}));
+vi.mock("~/lib/auth.client", () => ({ authClient: { useSession: () => session.current } }));
 afterEach(() => {
     cleanup();
     localStorage.clear();
+    vi.unstubAllGlobals();
+    session.current = { data: null, isPending: false };
 });
+
+const vapidJwk = JSON.stringify({
+    kty: "EC",
+    crv: "P-256",
+    x: "A".repeat(43),
+    y: "A".repeat(43),
+    d: "A".repeat(43),
+});
+function stubPush() {
+    const subscribe = vi.fn(async () => ({
+        toJSON: () => ({
+            endpoint: "https://push.example/1",
+            keys: { p256dh: "key", auth: "secret" },
+        }),
+    }));
+    vi.stubGlobal("PushManager", class {});
+    vi.stubGlobal("Notification", { requestPermission: vi.fn(async () => "granted") });
+    vi.stubGlobal("navigator", {
+        ...navigator,
+        serviceWorker: {
+            register: vi.fn(async () => ({})),
+            ready: Promise.resolve({ pushManager: { subscribe } }),
+            getRegistration: vi.fn(async () => undefined),
+        },
+    });
+    return subscribe;
+}
 
 it("inherits each boss's most recent saved time and keeps league overrides and clears after reload", () => {
     localStorage.setItem("boss-rota:pace:Standard", JSON.stringify({ atziri: 75, shaper: 150 }));
@@ -58,7 +91,7 @@ it("inherits each boss's most recent saved time and keeps league overrides and c
     expect(next.result.current[0].shaper).toBe(55);
 });
 
-function setupRoutes() {
+function setupRoutes(vapidJwk = "") {
     vi.mocked(getMarketSeasons).mockResolvedValue({
         seasons: [
             { league: "Standard", firstHour: 3600, latestHour: 3600 },
@@ -76,6 +109,7 @@ function setupRoutes() {
     vi.mocked(findBossStashQuotes).mockResolvedValue(new Map());
     const context = new RouterContextProvider();
     context.set(dbContext, createDbConnection("mysql://user:pass@example.invalid/test"));
+    context.set(envContext, { VAPID_PRIVATE_JWK: vapidJwk } as CloudflareBindings);
     const path = "/1/boss-rota/:boss?";
     const Component = () => <BossRotaPage loaderData={useLoaderData()} />;
     return createRoutesStub([
@@ -214,4 +248,77 @@ it("opens a boss breakdown and reprices the requested number of solo kills", asy
         "64",
     );
     expect(screen.queryByRole("table", { name: "Recorded drops" })).toBeNull();
+});
+
+it("hides profit notifications without a server key and asks signed-out players to sign in", async () => {
+    stubPush();
+    const Unconfigured = setupRoutes();
+    render(<Unconfigured initialEntries={["/1/boss-rota?league=Standard"]} />);
+    expect(await screen.findByRole("heading", { name: "Boss rota profits" })).toBeTruthy();
+    expect(screen.queryByRole("region", { name: "Profit notifications" })).toBeNull();
+    cleanup();
+    const Routes = setupRoutes(vapidJwk);
+    render(<Routes initialEntries={["/1/boss-rota?league=Standard"]} />);
+    const section = await screen.findByRole("region", { name: "Profit notifications" });
+    expect(within(section).getByRole("link", { name: "Sign in" }).getAttribute("href")).toBe(
+        "/login",
+    );
+});
+
+it("subscribes this browser and saves the alert with the page's league and quantities", async () => {
+    session.current = { data: { user: { id: "owner" } }, isPending: false };
+    const subscribe = stubPush();
+    const requests: [string, unknown][] = [];
+    let state: unknown = { alert: null, devices: 0 };
+    vi.stubGlobal(
+        "fetch",
+        vi.fn(async (url: string, init?: RequestInit) => {
+            const body = init?.body ? JSON.parse(String(init.body)) : undefined;
+            if (url.startsWith("/api/")) requests.push([url, body]);
+            if (url.endsWith("/alert/save"))
+                state = {
+                    alert: {
+                        ...body,
+                        aboveBosses: [],
+                        updatedAt: "2026-12-03T00:00:00.000Z",
+                    },
+                    devices: 1,
+                };
+            return Response.json(
+                url.endsWith("/push/subscribe") ? { alert: null, devices: 1 } : state,
+            );
+        }),
+    );
+    const Routes = setupRoutes(vapidJwk);
+    render(<Routes initialEntries={["/1/boss-rota?league=Standard&exarchQuantity=80"]} />);
+    const section = await screen.findByRole("region", { name: "Profit notifications" });
+    expect(await within(section).findByText(/No alert is set/)).toBeTruthy();
+    fireEvent.change(within(section).getByLabelText("At least (chaos)"), {
+        target: { value: "250" },
+    });
+    fireEvent.click(within(section).getByRole("button", { name: "Notify me" }));
+    expect(
+        await within(section).findByText(
+            /Notifying when any boss reaches 250c net per kill in Standard\. 1 browser receives it, including this one\./,
+        ),
+    ).toBeTruthy();
+    expect(subscribe).toHaveBeenCalledTimes(1);
+    expect(requests).toEqual([
+        ["/api/v1/boss-rota/alert/get", undefined],
+        [
+            "/api/v1/boss-rota/push/subscribe",
+            { endpoint: "https://push.example/1", keys: { p256dh: "key", auth: "secret" } },
+        ],
+        [
+            "/api/v1/boss-rota/alert/save",
+            {
+                league: "Standard",
+                metric: "perKill",
+                thresholdChaos: 250,
+                secondsPerKill: {},
+                quantities: { exarchQuantity: 80 },
+            },
+        ],
+    ]);
+    expect(within(section).getByRole("button", { name: "Update alert" })).toBeTruthy();
 });

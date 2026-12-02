@@ -38,6 +38,7 @@ import { watchListPricesInputSchema, watchPairRateSchema } from "~/schemas/watch
 import { loadArbitrageMarket } from "~/services/arbitrage.server";
 import { loadBossRota } from "~/services/boss-rota.server";
 import { loadClusterRecipeMarket } from "~/services/cluster-recipe.server";
+import { bossRotaAlertOperations } from "./boss-rota-alerts";
 import { calculatorOperations } from "./calculators";
 import { craftingBuyInOperations } from "./crafting-buy-in";
 import { craftingCloudOperations } from "./crafting-cloud";
@@ -215,6 +216,7 @@ export const operations = [
         output: bossRotaResultSchema,
         execute: (input, context) => loadBossRota(context.db, input),
     }),
+    ...bossRotaAlertOperations,
     ...calculatorOperations,
     ...craftingGraphOperations,
     ...craftingMethodProjectOperations,
