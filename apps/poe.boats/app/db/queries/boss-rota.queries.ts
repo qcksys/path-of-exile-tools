@@ -14,11 +14,14 @@ import {
     tStashPoe1Market as catalog,
     tStashPoe1UniqueHourly as market,
 } from "~/db/schema/stash.unique-hourly";
+import { bossCheapTierAsk } from "~/lib/boss-rota";
 import { marketCategory } from "~/lib/market-categories.server";
+import { mergeMarketPrices, mergePriceSummaries } from "~/lib/market-price-merge";
 import { MOD_POOL_KINDS } from "~/lib/mod-pools";
 import type { LocatedBossQuote } from "~/schemas/boss-rota";
 import { marketFiltersSchema, marketLink } from "~/schemas/market";
 import { traceQuery } from "~/services/tracing.server";
+import { chaosRatesAt } from "./stash-market-price.queries";
 
 /** Includes ended leagues whose market history may no longer be available. */
 export function findBossLeagues(db: TDatabase) {
@@ -36,7 +39,10 @@ export function findBossLeagues(db: TDatabase) {
     );
 }
 
-/** Lowest matching variant's locked chaos ask (`marketLockedPrice`) in the newest listed merchant hour. */
+/**
+ * Lowest matching variant's locked chaos ask (`marketLockedPrice`) in the newest listed merchant
+ * hour, or its `bossCheapTierAsk` when its asks have a cheap tier.
+ */
 export async function findBossStashQuotes(db: TDatabase, league: string, items: BossItem[]) {
     const names = (kind: BossItem[2]) =>
         items.filter((item) => item[2] === kind).map(([name]) => name);
@@ -176,14 +182,19 @@ export async function findBossStashQuotes(db: TDatabase, league: string, items: 
             ),
         )
         .as("boss_variants");
-    const rows = await traceQuery(
-        "boss_rota.stash_quotes",
-        db.select().from(ranked).where(eq(ranked.rank, 1)),
+    const rows = (
+        await traceQuery(
+            "boss_rota.stash_quotes",
+            db.select().from(ranked).where(eq(ranked.rank, 1)),
+        )
+    ).filter(
+        (row): row is typeof row & { unitChaos: number } =>
+            Boolean(row.listings) && row.unitChaos !== null && row.unitChaos > 0,
     );
+    const cheapTierAsks = await findCheapTierAsks(db, league, rows);
 
     const filters = marketFiltersSchema.parse({ league, currency: "chaos" });
     for (const row of rows) {
-        if (!row.listings || row.unitChaos === null || row.unitChaos <= 0) continue;
         const category = marketCategory("pc", row.baseType, row.signatureKind, row.name);
         quotes.set(row.label, {
             source: "stash",
@@ -199,7 +210,7 @@ export async function findBossStashQuotes(db: TDatabase, league: string, items: 
                         : "unidentified"
                     : undefined,
             hour: row.hour,
-            unitChaos: row.unitChaos,
+            unitChaos: cheapTierAsks.get(variantKey(row)) ?? row.unitChaos,
             listings: row.listings,
             likelySales24h: row.likelySales24h,
             market: {
@@ -211,6 +222,80 @@ export async function findBossStashQuotes(db: TDatabase, league: string, items: 
         });
     }
     return quotes;
+}
+
+type QuotedVariant = {
+    itemKey: string;
+    identified: boolean;
+    corrupted: boolean;
+    signatureKind: string;
+    signatureValue: string;
+    hour: number;
+};
+
+function variantKey(row: QuotedVariant) {
+    return JSON.stringify([
+        row.itemKey,
+        Boolean(row.identified),
+        Boolean(row.corrupted),
+        row.signatureKind,
+        row.signatureValue,
+        row.hour,
+    ]);
+}
+
+/**
+ * Each quoted variant's `bossCheapTierAsk`, keyed by `variantKey`. Its link counts' merchant asks
+ * in the quote hour are merged at that hour's chaos rates, as the locked ask merges them.
+ */
+async function findCheapTierAsks(db: TDatabase, league: string, quoted: QuotedVariant[]) {
+    const asks = new Map<string, number>();
+    if (!quoted.length) return asks;
+    const hours = [...new Set(quoted.map((row) => row.hour))];
+    const listed = await traceQuery(
+        "boss_rota.quote_asks",
+        db
+            .select({
+                itemKey: market.itemKey,
+                identified: market.identified,
+                corrupted: market.corrupted,
+                signatureKind: market.signatureKind,
+                signatureValue: market.signatureValue,
+                hour: market.hour,
+                prices: market.prices,
+            })
+            .from(market)
+            .where(
+                and(
+                    eq(market.realm, "pc"),
+                    eq(market.league, league),
+                    eq(market.tab, "merchant"),
+                    inArray(market.itemKey, [...new Set(quoted.map((row) => row.itemKey))]),
+                    inArray(market.hour, hours),
+                    gt(market.listingCount, 0),
+                ),
+            ),
+    );
+    const byVariant = Map.groupBy(listed, variantKey);
+    for (const hour of hours) {
+        const variants = quoted.filter((row) => row.hour === hour);
+        const summaries = variants.map((row) =>
+            mergePriceSummaries((byVariant.get(variantKey(row)) ?? []).map((row) => row.prices)),
+        );
+        const rates = await chaosRatesAt(
+            db,
+            { game: "poe1", realm: "pc", league, hour },
+            summaries.flatMap((summary) => Object.keys(summary ?? {})),
+        );
+        variants.forEach((row, index) => {
+            const merged = mergeMarketPrices(summaries[index]!, (currency) =>
+                currency === "chaos" ? 1 : rates[currency],
+            );
+            const ask = merged && bossCheapTierAsk(merged);
+            if (ask) asks.set(variantKey(row), ask);
+        });
+    }
+    return asks;
 }
 
 /** Variant-specific drops without a comparable price can still show their base unique's artwork. */

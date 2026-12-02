@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vite-plus/test";
 import { BOSS_ENCOUNTERS } from "~/data/boss-encounters";
 import { bossProfitChances } from "~/lib/boss-profit-chances";
-import { calculateBossRota } from "~/lib/boss-rota";
+import { bossCheapTierAsk, calculateBossRota } from "~/lib/boss-rota";
 import { analyzeRotaLog, medianDropCount, rotaLogSchema, startRotaLog } from "~/lib/boss-rota-log";
+import { marketProtectedAsk, mergeMarketPrices } from "~/lib/market-price-merge";
 import type { BossQuote } from "~/schemas/boss-rota";
 
 const shaper = BOSS_ENCOUNTERS.shaper;
@@ -155,6 +156,50 @@ describe("solo boss rota", () => {
             ).toBeCloseTo(expected);
         },
     );
+});
+
+describe("boss drop cheap-tier ask", () => {
+    // Nebulis' merchant asks in Covens: cheap rolls in chaos, high rolls and price-fixers in divine.
+    const nebulis = mergeMarketPrices(
+        {
+            chaos: {
+                count: 808,
+                min: 4,
+                p10: 10,
+                p25: 20,
+                median: 50,
+                p75: 88,
+                p90: 100,
+                max: 700,
+            },
+            divine: { count: 1901, min: 1, p10: 1, p25: 1, median: 2, p75: 9, p90: 25, max: 1000 },
+        },
+        (currency) => ({ chaos: 1, divine: 169.27 })[currency],
+    )!;
+
+    it("prices a high-variance unique from its cheap tier, not its median ask", () => {
+        expect(marketProtectedAsk(nebulis)).toBe(nebulis.median);
+        expect(nebulis.median).toBeGreaterThan(200);
+        expect(bossCheapTierAsk(nebulis)).toBe(nebulis.p10);
+        expect(nebulis.p10).toBeCloseTo(30.3, 0);
+    });
+
+    it("leaves a market whose asks agree to its locked ask", () => {
+        const apostate = { count: 71, min: 2031, p10: 2200, p25: 2298, median: 2574 };
+        expect(bossCheapTierAsk(apostate)).toBeUndefined();
+        expect(marketProtectedAsk(apostate)).toBe(2031);
+    });
+
+    it.each([
+        ["a quarter of the asks", { count: 400, p10: 5, p25: 50, median: 100 }],
+        ["fewer than ten cheap listings", { count: 36, p10: 1, p25: 2, median: 100 }],
+    ])("keeps the locked ask when the cheap tier is under %s", (_, price) => {
+        expect(bossCheapTierAsk(price)).toBeUndefined();
+    });
+
+    it("takes a cheap tier of ten listings", () => {
+        expect(bossCheapTierAsk({ count: 40, p10: 1, p25: 2, median: 100 })).toBe(1);
+    });
 });
 
 describe("manual rota log", () => {
