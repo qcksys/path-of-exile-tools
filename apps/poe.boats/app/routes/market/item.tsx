@@ -51,7 +51,7 @@ import { marketItemArtUrl } from "~/lib/item-presentation";
 import { formatTime } from "~/lib/local-time";
 import { MARKET_BASE_NOTE } from "~/lib/market-bases";
 import { MARKET_MAP_AXES } from "~/lib/market-kinds";
-import { marketListingPrices, marketMostListedPrice } from "~/lib/market-listing-prices";
+import { marketShownAsk } from "~/lib/market-listing-prices";
 import { marketNumber as number } from "~/lib/market-number";
 import type { MarketPriceRates } from "~/lib/market-price-currencies";
 import {
@@ -147,8 +147,10 @@ function VariantPrice({
     prices: Prices;
     game: "poe1" | "poe2";
 }) {
-    const price = marketMostListedPrice(marketListingPrices(variant.prices, prices.chaosRates));
-    return price ? <MarketListingPrice price={price} rates={prices.rates} game={game} /> : null;
+    const shown = marketShownAsk(variant.prices, prices.chaosRates);
+    return shown ? (
+        <MarketListingPrice price={shown.price} rates={prices.rates} game={game} />
+    ) : null;
 }
 
 const variantColumn = dataTableColumns<VariantRow>();
@@ -216,13 +218,10 @@ function VariantTable({
             ...identity,
             ...variantColumn.columns([
                 variantColumn.accessor(
-                    (variant) =>
-                        marketMostListedPrice(
-                            marketListingPrices(variant.prices, prices.chaosRates),
-                        )?.chaos,
+                    (variant) => marketShownAsk(variant.prices, prices.chaosRates)?.price.chaos,
                     {
                         id: "price",
-                        header: "Median ask",
+                        header: "Lowest ask",
                         ...count,
                         sortUndefined: "last",
                         cell: ({ row: { original: variant } }) => (
@@ -939,7 +938,7 @@ export default function MarketItem({ loaderData }: Pick<Route.ComponentProps, "l
                             {priceTrend ? (
                                 <section aria-label="Price change" className="space-y-1">
                                     <p className="text-xs text-muted-foreground">
-                                        Median asking price in{" "}
+                                        Lowest asking price in{" "}
                                         <CurrencyLabel currency={filters.currency} game={game} />
                                     </p>
                                     <MarketPriceTrends trend={priceTrend} />

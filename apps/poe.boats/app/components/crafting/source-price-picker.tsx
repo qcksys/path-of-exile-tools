@@ -154,12 +154,12 @@ export function SourcePricePicker({
                     <>
                         <p className="text-muted-foreground">
                             Captured PoE 1 PC merchant-tab asks for the project league: each
-                            market's median ask in its latest priced hour within 24 completed hours,
-                            converted at that hour's exchange rate when listed in another currency.
-                            Beast prices include all four sacrifices; temple prices buy one
-                            Chronicle of Atzoatl whose only open tier 3 crafting room is the Locus
-                            of Corruption. Listing counts are not unique sellers, and confidence is
-                            uncalibrated.
+                            market's lowest ask in its latest priced hour within 24 completed hours,
+                            skipping bait under half the median ask, with asks in other currencies
+                            converted at that hour's exchange rate. Beast prices include all four
+                            sacrifices; temple prices buy one Chronicle of Atzoatl whose only open
+                            tier 3 crafting room is the Locus of Corruption. Listing counts are not
+                            unique sellers, and confidence is uncalibrated.
                         </p>
                         <p className="text-muted-foreground">
                             Extra rare sacrifices use one generic Yellow Beast pool, priced as a

@@ -1,12 +1,14 @@
 import type { MarketPriceSummary } from "~/db/schema/stash.unique-hourly";
+import { marketProtectedAsk, mergeMarketPrices } from "~/lib/market-price-merge";
 
 export type MarketListingPrice = {
     currency: string;
-    median: number;
+    /** The currency's spike-protected lowest ask (`marketProtectedAsk`). */
+    ask: number;
     count: number;
-    /** The median in chaos; undefined when the currency has no exchange rate. */
+    /** The ask in chaos; undefined when the currency has no exchange rate. */
     chaos?: number;
-    /** The median restated in chaos or divine so currencies can be compared. */
+    /** The ask restated in chaos or divine so currencies can be compared. */
     equivalent?: { amount: number; currency: "chaos" | "divine" };
     /** Costs more than MARKET_OUTLIER_FACTOR times the most listed currency, in chaos. */
     outlier: boolean;
@@ -59,42 +61,92 @@ export function marketMostListedPrice<Price extends { count: number; chaos?: num
     );
 }
 
+function protectedAsk(
+    prices: Record<string, MarketPriceSummary> | null,
+    rate: (currency: string) => number | undefined,
+) {
+    const merged = mergeMarketPrices(prices, rate);
+    return merged && marketProtectedAsk(merged);
+}
+
 /**
- * What a market's price cell shows, its most listed currency's median, in chaos and in divine.
- * A value is null when the market has no prices or the rates cannot convert it.
+ * A market's spike-protected lowest ask in chaos, its listings in every currency with an exchange
+ * rate merged at that rate; null when no currency has one.
+ */
+export function marketListingAsk(
+    prices: Record<string, MarketPriceSummary> | null,
+    chaosRates: Record<string, number>,
+) {
+    return protectedAsk(prices, (currency) => (currency === "chaos" ? 1 : chaosRates[currency]));
+}
+
+/**
+ * What a market's price cell shows, its spike-protected lowest ask (`marketListingAsk`), in chaos
+ * and in divine. Without a divine rate, its divine listings alone price it in divine. A value is
+ * null when the market has no prices or the rates cannot convert it.
  */
 export function marketLockedPrice(
     prices: Record<string, MarketPriceSummary> | null,
     chaosRates: Record<string, number>,
 ) {
-    const primary = marketMostListedPrice(marketListingPrices(prices, chaosRates));
-    const chaos = primary?.chaos ?? null;
+    const chaos = marketListingAsk(prices, chaosRates);
     const divine = chaosRates.divine;
     return {
         priceChaos: chaos,
-        priceDivine:
-            primary?.currency === "divine"
-                ? primary.median
-                : chaos !== null && divine
-                  ? chaos / divine
-                  : null,
+        priceDivine: divine
+            ? chaos === null
+                ? null
+                : chaos / divine
+            : protectedAsk(prices, (currency) => (currency === "divine" ? 1 : undefined)),
     };
 }
 
 /**
- * A row's listing currencies, cheapest first by chaos value and then most listed. Chaos is
- * restated in divine, divine in chaos, and other currencies in divine once they are worth at
- * least one divine, otherwise in chaos. Currencies costing more than MARKET_OUTLIER_FACTOR
- * times the most listed currency are flagged as outliers.
+ * The ask a market's price cell shows, with its listing currencies (`marketListingPrices`). Listed
+ * in several currencies, `merged` is set and `price` is the market's ask in chaos
+ * (`marketListingAsk`); listed in one, or with no rate for any, `price` is the most listed
+ * currency's own ask.
+ */
+export function marketShownAsk(
+    prices: Record<string, MarketPriceSummary> | null,
+    chaosRates: Record<string, number>,
+) {
+    const listed = marketListingPrices(prices, chaosRates);
+    const primary = marketMostListedPrice(listed);
+    if (!primary) return undefined;
+    const chaos = listed.length > 1 ? marketListingAsk(prices, chaosRates) : null;
+    if (chaos === null) return { price: primary, listed, merged: false };
+    const price: MarketListingPrice = {
+        currency: "chaos",
+        ask: chaos,
+        count: listed.reduce((total, entry) => total + entry.count, 0),
+        chaos,
+        equivalent: equivalent("chaos", chaos, chaosRates.divine),
+        outlier: false,
+    };
+    return { price, listed, merged: true };
+}
+
+/**
+ * A row's listing currencies with each one's spike-protected lowest ask, cheapest first by chaos
+ * value and then most listed. Chaos is restated in divine, divine in chaos, and other currencies
+ * in divine once they are worth at least one divine, otherwise in chaos. Currencies costing more
+ * than MARKET_OUTLIER_FACTOR times the most listed currency are flagged as outliers.
  */
 export function marketListingPrices(
     prices: Record<string, MarketPriceSummary> | null,
     chaosRates: Record<string, number>,
 ): MarketListingPrice[] {
     const divine = chaosRates.divine;
-    const entries = Object.entries(prices ?? {}).map(([currency, { median, count }]) => {
+    const entries = Object.entries(prices ?? {}).map(([currency, summary]) => {
+        const ask = protectedAsk({ [currency]: summary }, () => 1)!;
         const rate = currency === "chaos" ? 1 : chaosRates[currency];
-        return { currency, median, count, chaos: rate === undefined ? undefined : median * rate };
+        return {
+            currency,
+            ask,
+            count: summary.count,
+            chaos: rate === undefined ? undefined : ask * rate,
+        };
     });
     const common = marketMostListedPrice(entries)?.chaos;
     return entries

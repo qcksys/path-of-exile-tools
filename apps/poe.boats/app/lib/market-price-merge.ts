@@ -196,6 +196,21 @@ export function mergeMarketPrices(
     return mixed && { ...mixed, unconverted };
 }
 
+/** An ask under this share of its market's median ask is taken as bait. */
+export const MARKET_BAIT_SHARE = 0.5;
+
+/**
+ * The spike-protected lowest ask of merged asks: the first of the lowest ask, the 10th percentile,
+ * the lower quartile and the median that is at least MARKET_BAIT_SHARE of the median. A cheap bait
+ * listing, in any currency, cannot set it, even in a market of a few listings.
+ */
+export function marketProtectedAsk(
+    price: Pick<MergedMarketPrice, "min" | "p10" | "p25" | "median">,
+) {
+    const floor = price.median * MARKET_BAIT_SHARE;
+    return [price.min, price.p10, price.p25].find((ask) => ask >= floor) ?? price.median;
+}
+
 /** Combines the same currency's summaries from several markets, e.g. every foil variation of an item. */
 export function mergePriceSummaries(
     records: (Record<string, MarketPriceSummary> | null)[],

@@ -9,12 +9,15 @@ import {
     tStashMarketHour,
 } from "~/db/schema/stash.unique-hourly";
 import { marketLockedPrice } from "~/lib/market-listing-prices";
+import { MARKET_PRICE_DAYS } from "~/lib/market-price-change";
 import { chaosRatesByHour, marketDisplayRate, mergePriceSummaries } from "~/lib/market-price-merge";
 import { MOD_POOL_KINDS } from "~/lib/mod-pools";
 import { marketRateSnapshots } from "./market-rates.queries";
 
 const UPSERT_CHUNK = 200;
 const ITEM_CHUNK = 1000;
+const HOUR = 3600;
+const DAY = 86400;
 
 type PriceScope = { game: StashGame; realm: string; league: string; hour: number };
 
@@ -45,11 +48,17 @@ async function chaosRatesAt(db: TDatabase, scope: PriceScope, currencies: string
 }
 
 /**
- * Locks the prices of the items' markets listed in the hour with a row not yet priced, merging each
- * market's rows as the market list does. Markets whose rows are all priced keep their prices, so
- * re-delivering an hour reads no rates and writes nothing.
+ * Locks the prices of the items' markets (every market without `itemKeys`) listed in the hour with
+ * a row not yet priced, merging each market's rows as the market list does. Markets whose rows are
+ * all priced keep their prices, so re-delivering an hour reads no rates and writes nothing; with
+ * `relock`, they are priced again.
  */
-async function lockMarketPrices(db: TDatabase, scope: PriceScope, itemKeys: string[]) {
+async function lockMarketPrices(
+    db: TDatabase,
+    scope: PriceScope,
+    itemKeys?: string[],
+    relock = false,
+) {
     const { game, realm, league, hour } = scope;
     const market = tStashMarket[game];
     const table = tStashMarketHour[game];
@@ -72,7 +81,7 @@ async function lockMarketPrices(db: TDatabase, scope: PriceScope, itemKeys: stri
                 eq(market.realm, realm),
                 eq(market.league, league),
                 eq(market.tab, "merchant"),
-                inArray(market.itemKey, itemKeys),
+                itemKeys && inArray(market.itemKey, itemKeys),
                 sql`${table.listingCount} > 0`,
                 // A mod pool unique's per-mod markets are not listed.
                 or(
@@ -95,8 +104,7 @@ async function lockMarketPrices(db: TDatabase, scope: PriceScope, itemKeys: stri
         group.some(
             (row) =>
                 Object.keys(row.prices ?? {}).length > 0 &&
-                row.priceChaos === null &&
-                row.priceDivine === null,
+                (relock || (row.priceChaos === null && row.priceDivine === null)),
         ),
     );
     if (!markets.length) return;
@@ -150,13 +158,16 @@ export async function lockDeliveredMarketPrices(
     }
 }
 
+type RefreshScope = { game: StashGame; realm?: string; league?: string };
+
 /**
  * Locks the prices of stored hours written before ingest locked them, each at its own hour's rates:
- * every market's newest listed hour, which is the one the market list reads.
+ * every market's newest listed hour, which is the one the market list reads. With `relock`, locked
+ * prices are priced again.
  */
 export async function refreshStashMarketPrices(
     db: TDatabase,
-    scope: { game: StashGame; realm?: string; league?: string },
+    scope: RefreshScope & { relock?: boolean },
 ) {
     const daily = tStashMarketDaily[scope.game];
     const latest = await db
@@ -194,6 +205,40 @@ export async function refreshStashMarketPrices(
                 db,
                 { game: scope.game, realm, league, hour: Number(hour) },
                 keys,
+                scope.relock,
+            );
+    }
+}
+
+/**
+ * Prices stored hours again after the price cell's definition changes, each at its own hour's
+ * rates: every market's newest listed hour, which the list's price order reads, and every hour of
+ * the price trend's window to each league's newest listed hour, so the trend compares like with
+ * like.
+ */
+export async function relockStashMarketPrices(db: TDatabase, scope: RefreshScope) {
+    await refreshStashMarketPrices(db, { ...scope, relock: true });
+    const daily = tStashMarketDaily[scope.game];
+    const leagues = await db
+        .select({ realm: daily.realm, league: daily.league, hour: max(daily.listedHour) })
+        .from(daily)
+        .where(
+            and(
+                scope.realm === undefined ? undefined : eq(daily.realm, scope.realm),
+                scope.league === undefined ? undefined : eq(daily.league, scope.league),
+                eq(daily.tab, "merchant"),
+                isNotNull(daily.listedHour),
+            ),
+        )
+        .groupBy(daily.realm, daily.league);
+    for (const { realm, league, hour } of leagues) {
+        const latest = Number(hour);
+        for (let at = latest - MARKET_PRICE_DAYS * DAY; at <= latest; at += HOUR)
+            await lockMarketPrices(
+                db,
+                { game: scope.game, realm, league, hour: at },
+                undefined,
+                true,
             );
     }
 }

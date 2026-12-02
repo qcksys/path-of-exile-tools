@@ -73,6 +73,7 @@ import {
     marketDisplayRate,
     marketGame,
     marketPriceRates,
+    marketProtectedAsk,
     mergeMarketPrices,
     mergeMarketRows,
     mergePriceSummaries,
@@ -893,7 +894,7 @@ async function readMarketData(db: TDatabase, input: MarketFilters, view: MarketV
                             ...mod,
                             signatureValue: row.signatureValue,
                             listings: row.current ? row.listingCount : 0,
-                            ask: asks?.min ?? null,
+                            ask: asks && marketProtectedAsk(asks),
                             medianAsk: asks?.median ?? null,
                             sales: row.likelySales,
                             salePrice: mergeMarketPrices(row.salesPrices, rate)?.median ?? null,
@@ -908,17 +909,16 @@ async function readMarketData(db: TDatabase, input: MarketFilters, view: MarketV
         priceRates,
         /** The currency `history` prices are in: the game's first price currency. */
         historyUnit,
-        /** With an item, its merged median asking price's trend in the filters' currency. */
+        /** With an item, its spike-protected lowest ask's trend in the filters' currency. */
         priceTrend: filters.item
             ? marketPriceTrendFromHours(
-                  history.map((row) => ({
-                      hour: row.hour,
-                      price:
-                          mergeMarketPrices(
-                              row.prices,
-                              marketDisplayRate(rates, filters.currency, row.hour),
-                          )?.median ?? null,
-                  })),
+                  history.map((row) => {
+                      const asks = mergeMarketPrices(
+                          row.prices,
+                          marketDisplayRate(rates, filters.currency, row.hour),
+                      );
+                      return { hour: row.hour, price: asks && marketProtectedAsk(asks) };
+                  }),
                   latestHour,
               )
             : null,
