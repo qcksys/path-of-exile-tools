@@ -76,6 +76,23 @@ describe("market table state", () => {
         ]);
     });
 
+    it("maps gem band columns to their axis's URL value and back", () => {
+        const filters = marketFiltersSchema.parse({
+            category: "gems",
+            gemLevel: "20,-21",
+            gemCorruption: "twice",
+        });
+        expect(marketTableFilters(filters)).toEqual([
+            { id: "gemLevel", value: "20,-21" },
+            { id: "gemCorruption", value: "twice" },
+        ]);
+        const next = applyMarketTableFilters(filters, [
+            { id: "gemLevel", value: "20,-21" },
+            { id: "gemQuality", value: "21-23" },
+        ]);
+        expect(next).toMatchObject({ gemLevel: "20,-21", gemQuality: "21-23", gemCorruption: "" });
+    });
+
     it("keeps range bounds in links and drops unset ones", () => {
         const filters = marketFiltersSchema.parse({ priceMin: "0.5", salesMax: "3" });
         const params = new URL(marketLink(filters), "https://example.invalid").searchParams;

@@ -133,6 +133,33 @@ describe("arbitrage page", () => {
         expect(screen.getByRole("tab", { name: "Item recipes Scenario ROI 100%" })).toBeTruthy();
     });
 
+    it("lists currency divination card sets worth more than their cards in their own tab", () => {
+        const cards = getVendorRecipes("1").filter(({ category }) => category === "cards");
+        const wrath = cards.find(({ input }) => input.name === "The Wrath")!;
+        const rain = cards.find(({ input }) => input.name === "Rain of Chaos")!;
+        showPage({
+            ...data,
+            recipes: [...data.recipes, wrath, rain],
+            snapshot: {
+                ...data.snapshot!,
+                quotes: {
+                    ...data.snapshot!.quotes,
+                    "the-wrath": { value: 1, units24h: 80 },
+                    "rain-of-chaos": { value: 0.5, units24h: 400 },
+                    chaos: { value: 1, units24h: 10_000 },
+                },
+            },
+        });
+        expect(screen.queryByRole("link", { name: /8 × The Wrath/ })).toBeNull();
+        fireEvent.click(
+            screen.getByRole("tab", { name: "Currency divination cards Best ROI 25%" }),
+        );
+        expect(screen.getByText("1 opportunity")).toBeTruthy();
+        expect(screen.getByRole("link", { name: "8 × The Wrath → 10 × Chaos Orb" })).toBeTruthy();
+        expect(screen.queryByRole("link", { name: /Rain of Chaos/ })).toBeNull();
+        expect(screen.queryByRole("link", { name: /3 × Clear Oil/ })).toBeNull();
+    });
+
     it("ignores a cleared minimum profit when all recipes are requested", () => {
         showPage();
         fireEvent.change(screen.getByLabelText("Minimum profit (chaos)"), {

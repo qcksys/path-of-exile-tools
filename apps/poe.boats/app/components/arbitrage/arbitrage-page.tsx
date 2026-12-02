@@ -116,29 +116,39 @@ export function ArbitragePage({
               ? Number(minimumProfit)
               : Number.NaN,
     });
-    const upgrades = recipes.filter((recipe) => recipe.category !== "currency");
+    const upgrades = recipes.filter(
+        (recipe) => recipe.category !== "currency" && recipe.category !== "cards",
+    );
     const exchanges = recipes.filter((recipe) => recipe.category === "currency");
-    const upgradeResults =
+    const cardSets = recipes.filter((recipe) => recipe.category === "cards");
+    const allResults = (list: typeof recipes) =>
         snapshot && parsed.success
-            ? findArbitrage(upgrades, snapshot, { ...parsed.data, category: "all" })
+            ? findArbitrage(list, snapshot, { ...parsed.data, category: "all" })
             : null;
-    const currencyResults =
-        snapshot && parsed.success
-            ? findArbitrage(exchanges, snapshot, { ...parsed.data, category: "all" })
-            : null;
+    const upgradeResults = allResults(upgrades);
+    const currencyResults = allResults(exchanges);
+    const cardResults = allResults(cardSets);
     const results =
         tab === "currency"
             ? currencyResults
-            : snapshot && parsed.success && parsed.data.category !== "all"
-              ? findArbitrage(upgrades, snapshot, parsed.data)
-              : upgradeResults;
-    const automatic = tab === "upgrades" || tab === "currency";
+            : tab === "cards"
+              ? cardResults
+              : snapshot && parsed.success && parsed.data.category !== "all"
+                ? findArbitrage(upgrades, snapshot, parsed.data)
+                : upgradeResults;
+    const automatic = tab === "upgrades" || tab === "currency" || tab === "cards";
     const tabs = [{ id: "upgrades", label: "Upgrades", detail: roiLabel(upgradeResults?.bestRoi) }];
     if (exchanges.length)
         tabs.push({
             id: "currency",
             label: "Currency exchanges",
             detail: roiLabel(currencyResults?.bestRoi),
+        });
+    if (cardSets.length)
+        tabs.push({
+            id: "cards",
+            label: RECIPE_CATEGORY_LABELS.cards,
+            detail: roiLabel(cardResults?.bestRoi),
         });
     if (clusterRecipe)
         tabs.push({
@@ -161,7 +171,9 @@ export function ArbitragePage({
     const categories = [...new Set(upgrades.map((recipe) => recipe.category))];
     const unavailableCategories =
         snapshot?.unavailableCategories.filter((category) =>
-            tab === "currency" ? category === "currency" : categories.includes(category),
+            tab === "currency" || tab === "cards"
+                ? category === tab
+                : categories.includes(category),
         ) ?? [];
     const invalidBuffer =
         !Number.isFinite(Number(buffer)) ||
@@ -604,7 +616,7 @@ export function ArbitragePage({
                             </p>
                             <p>
                                 {game === "1"
-                                    ? "Automatic estimates cover standard oils through Golden, essences through Deafening, NPC currency purchases, and currency-to-wisdom exchanges. Item-dependent and random 3-for-1 / 5-for-1 recipes use the separate calculator. Special oils are excluded."
+                                    ? "Automatic estimates cover standard oils through Golden, essences through Deafening, NPC currency purchases, currency-to-wisdom exchanges, and divination card sets that pay a fixed amount of one currency item. Item-dependent and random 3-for-1 / 5-for-1 recipes use the separate calculator. Special oils are excluded."
                                     : "Covers regular liquid emotions through Isolation, Lesser/regular essences, and Lesser/regular runes. Unlock the Reforging Bench in Act 3. Random rerolls, Ancient/Potent emotions, and equipment recipes are excluded."}
                             </p>
                             <p>

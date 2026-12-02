@@ -111,7 +111,7 @@ describe("arbitrage market", () => {
         mockPrices((itemId) => itemId === clearOil);
         const result = await loadArbitrageMarket(db, "1", null);
         expect(result.error).toBeNull();
-        expect(result.snapshot?.unavailableCategories).toEqual(["currency", "essences"]);
+        expect(result.snapshot?.unavailableCategories).toEqual(["cards", "currency", "essences"]);
         expect(Object.keys(result.snapshot?.quotes ?? {})).toEqual(["clear-oil"]);
     });
 

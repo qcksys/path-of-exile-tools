@@ -44,6 +44,7 @@ import {
 import { RouteError } from "~/components/route-error";
 import { withTempleRoomDetails } from "~/components/temple-room-details";
 import { Button } from "~/components/ui/button";
+import { WatchButton } from "~/components/watch-lists";
 import { dbContext } from "~/context";
 import { getMarketData } from "~/db/queries/market.queries";
 import { usePendingSearchParams } from "~/hooks/use-pending-search-params";
@@ -52,6 +53,7 @@ import { formatTime } from "~/lib/local-time";
 import { MARKET_BASE_NOTE } from "~/lib/market-bases";
 import { MARKET_MAP_AXES } from "~/lib/market-kinds";
 import { marketNumber as number } from "~/lib/market-number";
+import { stashWatchEntry } from "~/lib/watch-lists";
 import {
     MARKET_ITEM_VIEW_PARAMS,
     type MarketFilters,
@@ -605,6 +607,11 @@ export default function MarketItem({ loaderData }: Pick<Route.ComponentProps, "l
                                         {selected.name || selected.itemKey}
                                     </Button>
                                 </ItemTooltip>
+                                <WatchButton
+                                    game={game}
+                                    entry={stashWatchEntry(selected)}
+                                    className="ml-2 align-middle"
+                                />
                             </h2>
                             <p className="text-sm text-muted-foreground">
                                 {/* A map's signature already says it is unidentified. */}

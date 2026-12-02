@@ -1,6 +1,7 @@
-import { Outlet, useParams, useSearchParams } from "react-router";
+import { Outlet, useLocation, useParams, useSearchParams } from "react-router";
 import { MarketCategoryNav, MarketPageContent } from "~/components/market-category-nav";
 import { MarketDisplayProvider } from "~/components/market-exchange";
+import { WatchListsProvider } from "~/context/watch-lists";
 import { usePendingSearchParams } from "~/hooks/use-pending-search-params";
 import { MARKET_CATEGORIES, type MarketCategory } from "~/lib/market-categories";
 import { MARKET_AXIS_DEFAULTS } from "~/lib/market-kinds";
@@ -10,6 +11,7 @@ import {
     marketCorruption,
     marketFiltersSchema,
     marketLink,
+    watchListsLink,
 } from "~/schemas/market";
 import type { Route } from "./+types/market";
 
@@ -21,6 +23,7 @@ export default function Market() {
     const [searchParams] = useSearchParams();
     const pending = usePendingSearchParams();
     const { category } = useParams();
+    const { pathname } = useLocation();
     const parsed = marketFiltersSchema.safeParse({
         ...Object.fromEntries(pending ?? searchParams),
         ...(category ? { category } : {}),
@@ -45,28 +48,34 @@ export default function Market() {
                     Browse items by category and compare asking prices across seasons.
                 </p>
             </header>
-            <div className="grid items-start gap-6 lg:grid-cols-[13rem_minmax(0,1fr)]">
-                <MarketCategoryNav
-                    categories={MARKET_CATEGORIES}
-                    current={current}
-                    link={(category: MarketCategory) =>
-                        marketLink({
-                            ...filters,
-                            ...MARKET_AXIS_DEFAULTS,
-                            category,
-                            page: 1,
-                            q: "",
-                            corruption,
-                        })
-                    }
-                    game="poe1"
-                />
-                <MarketPageContent prefix="/1/market">
-                    <MarketDisplayProvider>
-                        <Outlet />
-                    </MarketDisplayProvider>
-                </MarketPageContent>
-            </div>
+            <WatchListsProvider>
+                <div className="grid items-start gap-6 lg:grid-cols-[13rem_minmax(0,1fr)]">
+                    <MarketCategoryNav
+                        categories={MARKET_CATEGORIES}
+                        current={current}
+                        link={(category: MarketCategory) =>
+                            marketLink({
+                                ...filters,
+                                ...MARKET_AXIS_DEFAULTS,
+                                category,
+                                page: 1,
+                                q: "",
+                                corruption,
+                            })
+                        }
+                        game="poe1"
+                        myLists={{
+                            to: watchListsLink(filters),
+                            current: pathname === "/1/market/lists",
+                        }}
+                    />
+                    <MarketPageContent prefix="/1/market">
+                        <MarketDisplayProvider>
+                            <Outlet />
+                        </MarketDisplayProvider>
+                    </MarketPageContent>
+                </div>
+            </WatchListsProvider>
             <details className="rounded-xl border border-border bg-card p-4 text-sm text-muted-foreground">
                 <summary className="cursor-pointer font-medium text-foreground">
                     About prices &amp; likely sales

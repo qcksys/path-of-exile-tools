@@ -187,8 +187,8 @@ describe("market browsing", () => {
         const split = { identification: "false", corruption: "true" };
         expect(applied({ category: "jewels", ...split })).toEqual(["false", "true"]);
         expect(applied({ category: "maps", ...split })).toEqual(["false", "true"]);
-        expect(applied({ category: "gems", ...split })).toEqual(["all", "true"]);
-        for (const category of ["currency", "cards", "scarabs", "armour-bases"])
+        // Skill gems filter corruption by their `gemCorruption` bands instead.
+        for (const category of ["gems", "currency", "cards", "scarabs", "armour-bases"])
             expect(applied({ category, ...split })).toEqual(["all", "all"]);
     });
     it.each([

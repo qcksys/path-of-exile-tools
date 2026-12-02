@@ -3,6 +3,7 @@ import {
     getMarketData,
     getMarketExchangeItem,
     getPoe2MarketExchange,
+    getWatchListMarkets,
 } from "~/db/queries/market.queries";
 import { sStashUniqueHourlyS } from "~/db/schema/stash.unique-hourly";
 import { analyzeRotaLog, analyzeRotaSchema, rotaAnalysisSchema } from "~/lib/boss-rota-log";
@@ -33,6 +34,7 @@ import {
 import { recombinatorCatalogSchema } from "~/schemas/recombinator-catalog";
 import { ScarabPricesDataSchema } from "~/schemas/scarab";
 import { SharedSetSchema } from "~/schemas/share";
+import { watchListPricesInputSchema, watchPairRateSchema } from "~/schemas/watch-lists";
 import { loadArbitrageMarket } from "~/services/arbitrage.server";
 import { loadBossRota } from "~/services/boss-rota.server";
 import { loadClusterRecipeMarket } from "~/services/cluster-recipe.server";
@@ -72,6 +74,7 @@ import {
 } from "./saved-planner.server";
 import { serverStatusOperation } from "./server-status";
 import { createPlannerShare, getPlannerShare, getScarabPrices } from "./shares.server";
+import { watchListOperations } from "./watch-lists";
 
 const saved = {
     family: "sets",
@@ -107,6 +110,30 @@ const marketRow = sStashUniqueHourlyS
                 "Mean age in seconds at likely sale, weighted across the selected link groups",
             ),
     });
+const marketListRow = marketRow.extend({
+    category: marketCategorySchema,
+    rank: z.coerce.number(),
+    periodSales: z.number(),
+    periodRemovals: z.number(),
+    periodPending: z.number(),
+    baseDescription: z
+        .string()
+        .nullable()
+        .describe("A crafting base's item class, attributes and level requirement; null otherwise"),
+    recentSales: z.object({
+        hourly: z
+            .array(z.number())
+            .describe("Likely sales in each of the 24 hours to the season's latest, oldest first"),
+        daily: z
+            .array(z.number())
+            .describe(
+                "Likely sales on each of the 7 UTC days to the season's latest hour, oldest first",
+            ),
+    }),
+    priceTrend: marketPriceTrendSchema.describe(
+        "Prices in `currency`, each the market's spike-protected lowest ask locked on the market hour when it was written (in chaos or divine, or chaos converted at that hour's rate for another currency), as the price cell and the price order read it: of every listing currency's asks merged at the hour's rates, the first of the lowest ask, 10th percentile and lower quartile that is at least half the median, else the median. Every price and change is null in the `forbidden` category",
+    ),
+});
 const priceRates = (when: string) =>
     z
         .record(z.string(), z.number())
@@ -372,42 +399,13 @@ export const operations = [
         name: "get_season_market",
         ui: "/1/market/currency",
         description:
-            "Read season market rows with the UI's filters and pagination; category `all` lists every unique, currency and other item category. Without `corruption`, the `weapons`, `armour`, `accessories` and `forbidden` categories list uncorrupted markets and the others any corruption; the returned `filters` carry the applied value. The `forbidden` category lists Forbidden Flame and Forbidden Flesh (kind `forbidden-jewel`, `value` the allocated ascendancy notable), which `jewels` leaves out, all on one page. The crafting base categories (`armour-bases`, `weapon-bases`, `accessory-bases`, `flask-bases`, `cluster-jewel-bases`) list clean normal, magic and rare equipment (kind `base`) per base, with `value` naming its item level band, links, quality band or Cluster Jewel skill and passive count (e.g. `ilvl 86+ · 6 links · Quality 30%+`). With an item, returns that item's history and every variant of it in the period instead of rows; history merges every listing currency at each hour's exchange rate into `historyUnit`, whatever `currency` is.Rows and an item without `links` merge every link count; `links` (0 for under 5, 5 or 6) reads one linked-socket market of a unique, as poe.ninja splits body armours and two-handed weapons. Skill gems (kind `gem`) list one market per gem, level band, quality band and corruption state, with `value` naming the bands (e.g. `Level 20 (max) · Quality 20%`); `gemLevel` and `gemQuality` include or exclude bands, and `gemTransfigured` and `gemVaal` keep only transfigured or Vaal gems, or only others. Tier and Nightmare maps (kind `map`, item `Map (Tier 16)` or `Nightmare Map`) list one market per base, corruption, identification, mod count band, delirium, league content suffixes (Mirror of Delirium, Mirage, Viridian Wildwood, a buried Sentinel or an Evocator), influence (Shaper, Elder, Elder Guardian for any guardian, or Memory, and Citadel for any Conqueror's Citadel alongside it) and, for tier 16 and Nightmare maps, Atlas Drops band, with `value` naming them (e.g. `8 mods · Atlas Drops 100–119% · Delirium 40%`, `Unidentified · Delirium 0%`, `1–6 mods · Atlas Drops 60–79% · Delirium 0% · Mirage · Apex Sentinel`, `1–6 mods · Delirium 0% · Memory`, or `1–6 mods · Delirium 0% · Memory · Citadel`); `mapMods`, `mapAtlasDrops`, `mapDelirium`, `mapContent` and `mapInfluence` include or exclude bands.",
+            "Read season market rows with the UI's filters and pagination; category `all` lists every unique, currency and other item category. Without `corruption`, the `weapons`, `armour`, `accessories` and `forbidden` categories list uncorrupted markets and the others any corruption; the returned `filters` carry the applied value. The `forbidden` category lists Forbidden Flame and Forbidden Flesh (kind `forbidden-jewel`, `value` the allocated ascendancy notable), which `jewels` leaves out, all on one page. The crafting base categories (`armour-bases`, `weapon-bases`, `accessory-bases`, `flask-bases`, `cluster-jewel-bases`) list clean normal, magic and rare equipment (kind `base`) per base, with `value` naming its item level band, links, quality band or Cluster Jewel skill and passive count (e.g. `ilvl 86+ · 6 links · Quality 30%+`). With an item, returns that item's history and every variant of it in the period instead of rows; history merges every listing currency at each hour's exchange rate into `historyUnit`, whatever `currency` is.Rows and an item without `links` merge every link count; `links` (0 for under 5, 5 or 6) reads one linked-socket market of a unique, as poe.ninja splits body armours and two-handed weapons. Skill gems (kind `gem`) list one market per gem, level band, quality band and corruption state, with `value` naming the bands (e.g. `Level 20 (max) · Quality 20%`, or `Level 21 · Quality 20% · Twice corrupted` for a twice corrupted gem); `gemLevel`, `gemQuality` and `gemCorruption` (`none`, `once`, `twice`) include or exclude bands, `corruption` does not apply to them, and `gemTransfigured` and `gemVaal` keep only transfigured or Vaal gems, or only others. Tier and Nightmare maps (kind `map`, item `Map (Tier 16)` or `Nightmare Map`) list one market per base, corruption, identification, mod count band, delirium, league content suffixes (Mirror of Delirium, Mirage, Viridian Wildwood, a buried Sentinel or an Evocator), influence (Shaper, Elder, Elder Guardian for any guardian, or Memory, and Citadel for any Conqueror's Citadel alongside it) and, for tier 16 and Nightmare maps, Atlas Drops band, with `value` naming them (e.g. `8 mods · Atlas Drops 100–119% · Delirium 40%`, `Unidentified · Delirium 0%`, `1–6 mods · Atlas Drops 60–79% · Delirium 0% · Mirage · Apex Sentinel`, `1–6 mods · Delirium 0% · Memory`, or `1–6 mods · Delirium 0% · Memory · Citadel`); `mapMods`, `mapAtlasDrops`, `mapDelirium`, `mapContent` and `mapInfluence` include or exclude bands.",
         input: marketFiltersSchema,
         output: z.object({
             filters: marketFiltersSchema,
             seasons: z.array(season),
             season: season.optional(),
-            rows: z.array(
-                marketRow.extend({
-                    category: marketCategorySchema,
-                    rank: z.coerce.number(),
-                    periodSales: z.number(),
-                    periodRemovals: z.number(),
-                    periodPending: z.number(),
-                    baseDescription: z
-                        .string()
-                        .nullable()
-                        .describe(
-                            "A crafting base's item class, attributes and level requirement; null otherwise",
-                        ),
-                    recentSales: z.object({
-                        hourly: z
-                            .array(z.number())
-                            .describe(
-                                "Likely sales in each of the 24 hours to the season's latest, oldest first",
-                            ),
-                        daily: z
-                            .array(z.number())
-                            .describe(
-                                "Likely sales on each of the 7 UTC days to the season's latest hour, oldest first",
-                            ),
-                    }),
-                    priceTrend: marketPriceTrendSchema.describe(
-                        "Prices in `currency`, each the market's spike-protected lowest ask locked on the market hour when it was written (in chaos or divine, or chaos converted at that hour's rate for another currency), as the price cell and the price order read it: of every listing currency's asks merged at the hour's rates, the first of the lowest ask, 10th percentile and lower quartile that is at least half the median, else the median. Every price and change is null in the `forbidden` category",
-                    ),
-                }),
-            ),
+            rows: z.array(marketListRow),
             hasMore: z.boolean(),
             baseDescription: z
                 .string()
@@ -585,6 +583,34 @@ export const operations = [
         }),
         execute: (input, context) => getPoe2MarketExchange(context.db, input),
     }),
+    defineOperation({
+        ...shared,
+        family: "market",
+        path: "/watch-list-prices",
+        name: "get_watch_list_prices",
+        method: "post",
+        ui: "/1/market/lists",
+        description:
+            "Price watched markets in one season: exchange items as get_season_market's `exchange` rows price them (realm `poe2` prices in exalted), exchange pairs at their newest hourly rate with 24-hour and 7-day changes, and PoE 1 stash markets as its `rows` do. Pass the entries of get_watch_lists, or any entries; PoE 2 has no stash markets, so they are left out. Markets with no data in the season are absent. An empty league reads the latest season.",
+        input: watchListPricesInputSchema,
+        output: z.object({
+            league: z.string(),
+            seasons: z.array(season),
+            latestHour: z.number(),
+            exchangeUnit: marketExchangeUnitSchema,
+            exchange: z.array(marketExchangeListRowSchema),
+            stash: z.array(marketListRow),
+            pairs: z.array(watchPairRateSchema),
+            chaosRates: z
+                .record(z.string(), z.number())
+                .describe(
+                    "Chaos per unit of each listing currency of the stash markets, at the season's latest hour",
+                ),
+            priceRates: priceRates("at the season's latest hour"),
+        }),
+        execute: (input, context) => getWatchListMarkets(context.db, input),
+    }),
+    ...watchListOperations,
 ];
 
 export function getOperation(name: string) {

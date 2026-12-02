@@ -24,6 +24,15 @@ export const GEM_LEVEL_LABELS = ["Under Max", "Max", "Over Max"] as const;
 export const GEM_QUALITY_LABELS = ["0–19%", "20%", "21–23%"] as const;
 
 /**
+ * Uncorrupted, corrupted once, and twice corrupted. The market's `corrupted` column holds
+ * whether a gem is corrupted; its `signatureValue` ends in `· Twice corrupted` when twice.
+ */
+export const GEM_CORRUPTION_BANDS = ["none", "once", "twice"] as const;
+export const GEM_CORRUPTION_LABELS = ["Not corrupted", "Corrupted", "Twice corrupted"] as const;
+export type GemCorruptionBand = (typeof GEM_CORRUPTION_BANDS)[number];
+const TWICE_CORRUPTED = "Twice corrupted";
+
+/**
  * Transfigured gems' market keys, from the trade site (`vp run game-data:gems`):
  * `Kinetic Bolt of Fragmentation`, or `Vaal Arc (Arc of Surging)` for a Vaal gem whose skill is
  * transfigured. Regenerate when a league adds transfigured gems.
@@ -68,13 +77,32 @@ export function gemQualityBand(quality: number): GemQualityBand {
 
 /**
  * The market's `signatureValue`, e.g. `Level 1–19 · Quality 20%`, or `Level 3 (max) · …` for an
- * exceptional gem. Marking the max band keeps each tier's bands apart: an exceptional gem's
- * corrupted level 4 is not an awakened exceptional gem's max level 4.
+ * exceptional gem, ending in `· Twice corrupted` for a twice corrupted gem. Marking the max band
+ * keeps each tier's bands apart: an exceptional gem's corrupted level 4 is not an awakened
+ * exceptional gem's max level 4.
  */
-export function gemVariantValue(tier: GemTier, level: GemLevelBand, quality: GemQualityBand) {
+export function gemVariantValue(
+    tier: GemTier,
+    level: GemLevelBand,
+    quality: GemQualityBand,
+    twiceCorrupted = false,
+) {
     const levelLabel = GEM_TIERS[tier].levels[GEM_LEVEL_BANDS.indexOf(level)];
     const max = level === "20" ? " (max)" : "";
-    return `Level ${levelLabel}${max} · Quality ${GEM_QUALITY_LABELS[GEM_QUALITY_BANDS.indexOf(quality)]}`;
+    const twice = twiceCorrupted ? ` · ${TWICE_CORRUPTED}` : "";
+    return `Level ${levelLabel}${max} · Quality ${GEM_QUALITY_LABELS[GEM_QUALITY_BANDS.indexOf(quality)]}${twice}`;
+}
+
+/** A gem market's level (e.g. `20 (max)`), quality and corruption, for the list's columns. */
+export function gemVariantFields(value: string, corrupted: boolean) {
+    const match = /^Level (.+?) · Quality (.+?)( · Twice corrupted)?$/.exec(value);
+    if (!match) return undefined;
+    const corruption: GemCorruptionBand = match[3] ? "twice" : corrupted ? "once" : "none";
+    return {
+        level: match[1]!,
+        quality: match[2]!,
+        corruption: GEM_CORRUPTION_LABELS[GEM_CORRUPTION_BANDS.indexOf(corruption)],
+    };
 }
 
 export type GemBandState = "include" | "exclude";
@@ -116,15 +144,47 @@ function allowedBands<Band extends string>(value: string, bands: readonly Band[]
 
 /**
  * Every gem `signatureValue` passing level and quality band filters, across gem tiers, or
- * undefined when neither filter is set.
+ * undefined when neither filter is set. Values of twice corrupted gems when `twiceCorrupted`.
  */
-export function gemVariantValues(filters: { gemLevel: string; gemQuality: string }) {
+export function gemVariantValues(
+    filters: { gemLevel: string; gemQuality: string },
+    twiceCorrupted = false,
+) {
     if (!filters.gemLevel && !filters.gemQuality) return undefined;
+    return bandValues(filters, twiceCorrupted);
+}
+
+function bandValues(filters: { gemLevel: string; gemQuality: string }, twiceCorrupted: boolean) {
     const levels = allowedBands(filters.gemLevel, GEM_LEVEL_BANDS);
     const qualities = allowedBands(filters.gemQuality, GEM_QUALITY_BANDS);
     return (Object.keys(GEM_TIERS) as GemTier[]).flatMap((tier) =>
         levels.flatMap((level) =>
-            qualities.map((quality) => gemVariantValue(tier, level, quality)),
+            qualities.map((quality) => gemVariantValue(tier, level, quality, twiceCorrupted)),
         ),
     );
+}
+
+/**
+ * The gem markets passing level, quality and corruption band filters: each alternative lists the
+ * `signatureValue`s it allows and the `corrupted` it needs (undefined for either). Undefined when
+ * no filter is set; empty when no market passes.
+ */
+export function gemVariantMatches(filters: {
+    gemLevel: string;
+    gemQuality: string;
+    gemCorruption: string;
+}) {
+    if (!filters.gemLevel && !filters.gemQuality && !filters.gemCorruption) return undefined;
+    const corruption = allowedBands(filters.gemCorruption, GEM_CORRUPTION_BANDS);
+    const none = corruption.includes("none");
+    const once = corruption.includes("once");
+    const matches: { values: string[]; corrupted?: boolean }[] = [];
+    if (none || once)
+        matches.push({
+            values: bandValues(filters, false),
+            ...(none && once ? {} : { corrupted: once }),
+        });
+    if (corruption.includes("twice"))
+        matches.push({ values: bandValues(filters, true), corrupted: true });
+    return matches.filter(({ values }) => values.length);
 }

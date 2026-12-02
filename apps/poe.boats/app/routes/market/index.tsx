@@ -1,3 +1,4 @@
+import { gemVariantFields } from "@poe-tools/market";
 import { type ReactNode, useCallback, useMemo } from "react";
 import { Link, redirect, useNavigate } from "react-router";
 import { DataTable, type DataTableServerState } from "~/components/data-table";
@@ -8,7 +9,11 @@ import { MarketExchangeTable } from "~/components/market-exchange-table";
 import { MarketFiltersForm } from "~/components/market-filters";
 import { MarketForbiddenJewels } from "~/components/market-forbidden-jewels";
 import { MarketDetailFilters } from "~/components/market-form";
-import { type MarketListPrices, marketListColumns } from "~/components/market-list-table";
+import {
+    type MarketListField,
+    type MarketListPrices,
+    marketListColumns,
+} from "~/components/market-list-table";
 import { MarketTemples } from "~/components/market-variants";
 import { RouteError } from "~/components/route-error";
 import { dbContext } from "~/context";
@@ -17,9 +22,10 @@ import { usePendingSearchParams } from "~/hooks/use-pending-search-params";
 import { marketItemArtUrl } from "~/lib/item-presentation";
 import { MARKET_BASE_NOTE } from "~/lib/market-bases";
 import { MARKET_CATEGORIES, type MarketCategory } from "~/lib/market-categories";
-import { marketSettings } from "~/lib/market-kinds";
+import { MARKET_AXES, marketSettings } from "~/lib/market-kinds";
 import type { MarketPriceRates } from "~/lib/market-price-currencies";
-import { marketTableState } from "~/lib/market-table";
+import { type MARKET_BAND_COLUMNS, marketTableState } from "~/lib/market-table";
+import { stashWatchEntry } from "~/lib/watch-lists";
 import {
     type MarketFilters,
     marketCategorySchema,
@@ -108,10 +114,15 @@ type ListTableProps<Row> = {
     empty?: ReactNode;
 };
 
-/** A crafting base's bands and description, or an item's base type and state. */
+/**
+ * A crafting base's bands and description, a gem's base gem when it is transfigured (its level,
+ * quality and corruption have columns), or an item's base type and state.
+ */
 function rowDetails(row: MarketRow) {
     if (row.signatureKind === "base")
         return [row.signatureValue, row.baseDescription].filter(Boolean).join(" · ");
+    if (row.signatureKind === "gem" && gemVariantFields(row.signatureValue, row.corrupted))
+        return row.baseType === (row.name || row.itemKey) ? "" : row.baseType;
     return [
         row.baseType,
         row.identified ? "Identified" : "Unidentified",
@@ -122,6 +133,33 @@ function rowDetails(row: MarketRow) {
         .join(" · ");
 }
 
+/** A gem column, filtered by the same band axis as the list's toggles. */
+function gemField(
+    id: (typeof MARKET_BAND_COLUMNS)[number],
+    header: string,
+    field: keyof NonNullable<ReturnType<typeof gemVariantFields>>,
+): MarketListField<MarketRow> {
+    const axis = MARKET_AXES[id];
+    return {
+        id,
+        header,
+        value: (row) => gemVariantFields(row.signatureValue, row.corrupted)?.[field],
+        options: [
+            ["", "Any"],
+            ...axis.bands.map((band, index) => [band, axis.labels[index]!] as const),
+        ],
+    };
+}
+
+/** The columns a category's markets add after the item. */
+const CATEGORY_FIELDS: Partial<Record<MarketCategory, MarketListField<MarketRow>[]>> = {
+    gems: [
+        gemField("gemLevel", "Level", "level"),
+        gemField("gemQuality", "Quality", "quality"),
+        gemField("gemCorruption", "Corruption", "corruption"),
+    ],
+};
+
 function StashTable({
     label,
     rows,
@@ -130,10 +168,12 @@ function StashTable({
     prices,
     server,
     empty,
-}: ListTableProps<MarketRow>) {
+    category,
+}: ListTableProps<MarketRow> & { category?: MarketCategory }) {
     const columns = useMemo(
         () =>
             marketListColumns<MarketRow>(filters, game, prices, {
+                fields: category && CATEGORY_FIELDS[category],
                 itemText: (row) => row.name || row.itemKey,
                 item: (row) => ({
                     name: row.name || row.itemKey,
@@ -153,8 +193,9 @@ function StashTable({
                     pending: row.periodPending,
                     recent: row.recentSales,
                 }),
+                watch: stashWatchEntry,
             }),
-        [filters, game, prices],
+        [filters, game, prices, category],
     );
     return (
         <DataTable
@@ -307,6 +348,7 @@ export default function MarketIndex({ loaderData }: Pick<Route.ComponentProps, "
                                     <StashTable
                                         label={`${label} markets`}
                                         rows={entries}
+                                        category={category}
                                         {...table}
                                     />
                                 ) : null}

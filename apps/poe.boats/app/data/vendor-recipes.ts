@@ -1,5 +1,6 @@
 import type { ArbitrageGame, RecipeCategory, VendorRecipe } from "~/schemas/arbitrage";
 import { CURRENCY_VENDOR_RECIPES } from "./currency-vendor-recipes";
+import { DIVINATION_CARD_RECIPES } from "./divination-card-recipes";
 
 function upgradeChain(
     game: ArbitrageGame,
@@ -72,8 +73,12 @@ export const RECIPE_CATEGORY_LABELS: Record<RecipeCategory, string> = {
     essences: "Essences",
     emotions: "Liquid emotions",
     runes: "Runes",
+    cards: "Currency divination cards",
 };
 
+/** The game's vendor recipes and, for PoE 1, its currency divination card sets. */
 export function getVendorRecipes(game: ArbitrageGame): VendorRecipe[] {
-    return VENDOR_RECIPES.filter((recipe) => recipe.game === game);
+    return [...VENDOR_RECIPES, ...DIVINATION_CARD_RECIPES].filter(
+        (recipe) => recipe.game === game,
+    );
 }

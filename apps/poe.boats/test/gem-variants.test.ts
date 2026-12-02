@@ -118,6 +118,18 @@ describe("gem capture", () => {
         },
     );
 
+    it("splits a twice corrupted gem from a once corrupted one", () => {
+        const corrupted = (overrides: Partial<Item>) =>
+            extractModSignature(gem("g", "Fireball", 21, 20, { corrupted: true, ...overrides }));
+        expect(corrupted({})).not.toHaveProperty("twiceCorrupted");
+        expect(signatureValue(corrupted({ doubleCorrupted: false }))).toBe(
+            "Level 21 · Quality 20%",
+        );
+        expect(signatureValue(corrupted({ doubleCorrupted: true }))).toBe(
+            "Level 21 · Quality 20% · Twice corrupted",
+        );
+    });
+
     it("reads no tags from a gem whose first property has values", () => {
         const untagged = gem("g", "Empower Support", 3, 0);
         untagged.properties = untagged.properties!.slice(1);
@@ -181,6 +193,11 @@ describe("gem split in ingest", () => {
             gem("b", "Fireball", 20, 20, { note: "~price 7 chaos" }),
             gem("c", "Fireball", 20, 20, { corrupted: true, note: "~price 3 chaos" }),
             gem("d", "Fireball", 21, 20, { corrupted: true, note: "~price 40 chaos" }),
+            gem("t", "Fireball", 21, 20, {
+                corrupted: true,
+                doubleCorrupted: true,
+                note: "~price 90 chaos",
+            }),
             gem("e", "Fireball", 12, 4, { note: "~price 1 chaos" }),
             gem("f", "Fireball of Fragmentation", 20, 20, { note: "~price 9 chaos" }),
         ]);
@@ -206,6 +223,7 @@ describe("gem split in ingest", () => {
             ["Fireball", "Level 1–19 · Quality 0–19%", false, 1, 1],
             ["Fireball", "Level 20 (max) · Quality 20%", false, 2, 6],
             ["Fireball", "Level 20 (max) · Quality 20%", true, 1, 3],
+            ["Fireball", "Level 21 · Quality 20% · Twice corrupted", true, 1, 90],
             ["Fireball", "Level 21 · Quality 20%", true, 1, 40],
         ]);
     });

@@ -10,6 +10,7 @@ import {
     MarketPriceChanges,
 } from "~/components/market-exchange";
 import { MarketRecentSales } from "~/components/market-recent-sales";
+import { WatchButton } from "~/components/watch-lists";
 import {
     MARKET_EXCHANGE_DAYS,
     type MarketExchangeListRow,
@@ -36,13 +37,19 @@ function exchangeColumns(
             sortDescFirst: false,
             meta: { filter: "text" },
             cell: ({ row: { original: row } }) => (
-                <ExchangeItemName
-                    to={itemLink(row.itemId)}
-                    itemId={row.itemId}
-                    name={row.name}
-                    game={game}
-                    className="gap-3 font-medium text-primary hover:underline"
-                />
+                <span className="inline-flex items-center gap-1">
+                    <WatchButton
+                        game={game}
+                        entry={{ kind: "exchange", itemId: row.itemId, name: row.name }}
+                    />
+                    <ExchangeItemName
+                        to={itemLink(row.itemId)}
+                        itemId={row.itemId}
+                        name={row.name}
+                        game={game}
+                        className="gap-3 font-medium text-primary hover:underline"
+                    />
+                </span>
             ),
         }),
         column.accessor((row) => row.price ?? undefined, {
