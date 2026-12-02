@@ -20,6 +20,27 @@ function apexLines(level?: TempleApexLevel) {
     });
 }
 
+export type TempleMarketFields = { apex?: string; room?: string; soulCores?: string };
+
+/**
+ * A Chronicle of Atzoatl market's fields as text: the open Apex's area level, the room it trades by
+ * (for a `temple` market, its tier 3 crafting rooms), and its band of Soul Core chance.
+ */
+export function templeMarketFields(kind: string | undefined, value: string): TempleMarketFields {
+    if (kind === "temple") return { room: `Crafting: ${value || "none"}` };
+    if (kind !== "temple-room") return {};
+    const { apexLevel, soulCoreBand, rooms } = parseTempleRoomMarket(value);
+    return {
+        apex: apexLevel
+            ? `Area level ${apexLevel}`
+            : rooms.includes(TEMPLE_APEX)
+              ? "Any area level"
+              : undefined,
+        room: rooms.find((room) => room !== TEMPLE_APEX),
+        soulCores: soulCoreBand,
+    };
+}
+
 /**
  * What each room of a Chronicle of Atzoatl market contains: the open rooms of a `temple-room`
  * market, or the tier 3 crafting rooms a `temple` market lists. Rooms without a description are

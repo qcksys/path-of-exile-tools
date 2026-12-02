@@ -35,15 +35,32 @@ export type MarketListColumnSettings<Row> = {
         pending: number;
         recent: { hourly: number[]; daily: number[] };
     };
+    /** Text columns after the item, such as a Chronicle's Apex, room and Soul Core chance. */
+    fields?: readonly MarketListField<Row>[];
+};
+
+/** A column of text the list shows but neither sorts nor filters by, since the server pages it. */
+export type MarketListField<Row> = {
+    id: string;
+    header: string;
+    value: (row: Row) => string | undefined;
 };
 
 export function marketListColumns<Row extends MarketListRow>(
     filters: MarketFilters,
     game: Game,
     { chaosRates, rates }: MarketListPrices,
-    { itemText, item, sales }: MarketListColumnSettings<Row>,
+    { itemText, item, sales, fields = [] }: MarketListColumnSettings<Row>,
 ) {
     const column = dataTableColumns<Row>();
+    const fieldColumns = fields.map(({ id, header, value }) =>
+        column.display({
+            id,
+            header,
+            cell: ({ row: { original: row } }) =>
+                value(row) ?? <span className="text-muted-foreground">—</span>,
+        }),
+    );
     return column.columns([
         column.accessor(itemText, {
             id: "item",
@@ -73,6 +90,7 @@ export function marketListColumns<Row extends MarketListRow>(
                 );
             },
         }),
+        ...fieldColumns,
         // The server orders and filters this column by the ask locked at ingest.
         column.accessor((row) => marketShownAsk(row.prices, chaosRates)?.price.chaos, {
             id: "price",

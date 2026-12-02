@@ -42,8 +42,9 @@ export const MARKET_CATEGORIES = {
     encounters: {
         label: "Encounter items",
         group: "League mechanics",
-        icon: "Chronicle of Atzoatl",
+        icon: "Inscribed Ultimatum",
     },
+    temples: { label: "Temples", group: "League mechanics", icon: "Chronicle of Atzoatl" },
     fossils: { label: "Fossils", group: "Crafting", icon: "Jagged Fossil" },
     resonators: { label: "Resonators", group: "Crafting", icon: "Primitive Chaotic Resonator" },
     essences: { label: "Essences", group: "Crafting", icon: "Deafening Essence of Greed" },
@@ -123,6 +124,8 @@ const ID_CATEGORIES: [RegExp, MarketCategory][] = [
     [/^Scarabs\//, "scarabs"],
     // The trade site lists Threads with Fragments; the market gives them their own category.
     [/^Threads\//, "threads"],
+    // A Chronicle of Atzoatl trades as many room markets, so it has its own category.
+    [/^Incursion\/ItemisedTemple$/, "temples"],
     [/^Currency\/CurrencyAfflictionOrb/, "delirium"],
     [/^Currency\/CurrencyDelveCrafting/, "fossils"],
     [/^Currency\/(?:CurrencyEssence|CurrencyCorruptMonolith$)/, "essences"],

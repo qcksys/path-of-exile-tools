@@ -80,7 +80,8 @@ it.each([
     ["Golden Grotesque", "Heist/HeistFinalObjective46", "HeistObjective", "heist"],
     ["Simple Lockpick", "Heist/HeistEquipmentLockpicking1", "HeistEquipmentTool", "heist"],
     ["Ancient Wombgift", "Chayula/UniqueItemFruit", "BrequelFruit", "wombgifts"],
-    ["Chronicle of Atzoatl", "Incursion/ItemisedTemple", "MiscMapItem", "encounters"],
+    ["Chronicle of Atzoatl", "Incursion/ItemisedTemple", "MiscMapItem", "temples"],
+    ["Inscribed Ultimatum", "Ultimatum/ItemisedTrial", "MiscMapItem", "encounters"],
     ["Forbidden Tome", "Sanctum/SanctumKey", "ItemisedSanctum", "encounters"],
     ["Offering to the Goddess", "Labyrinth/OfferingToTheGoddess", "LabyrinthMapItem", "fragments"],
     ["Map (Tier 16)", "Maps/MapKeyTier16", "MapKey", "maps"],
@@ -198,6 +199,13 @@ it("lists Threads apart from other fragments, in stash and exchange markets", ()
         name: "Abyss Thread",
         category: "threads",
     });
+});
+
+it("lists Chronicles of Atzoatl as Temples, apart from other encounter items", () => {
+    expect(categoryFilterQuery({ category: "temples" }).params).toContain("Chronicle of Atzoatl");
+    const encounters = categoryFilterQuery({ category: "encounters" }).params;
+    expect(encounters).toContain("Inscribed Ultimatum");
+    expect(encounters).not.toContain("Chronicle of Atzoatl");
 });
 
 it("filters unique equipment by its base type's item class and attributes", () => {
