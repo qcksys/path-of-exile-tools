@@ -694,6 +694,7 @@ it("lists gem markets under Skill gems by band and filters them by included and 
     await insertMarket([
         gem("Fireball", "Level 20 (max) · Quality 20%", { listingCount: 5 }),
         gem("Fireball", "Level 21 · Quality 20%", { corrupted: true, listingCount: 2 }),
+        gem("Fireball", "Level 21 · Quality 20% · Twice corrupted", { corrupted: true }),
         gem("Fireball", "Level 1–19 · Quality 0–19%", { listingCount: 9 }),
         gem("Empower Support", "Level 3 (max) · Quality 20%", { listingCount: 4 }),
         // An exceptional gem corrupted to level 4, apart from an awakened exceptional gem's max level 4.
@@ -720,10 +721,21 @@ it("lists gem markets under Skill gems by band and filters them by included and 
         ["Fireball", "Level 1–19 · Quality 0–19%", false, "gems"],
         ["Fireball", "Level 20 (max) · Quality 20%", false, "gems"],
         ["Fireball", "Level 21 · Quality 20%", true, "gems"],
+        ["Fireball", "Level 21 · Quality 20% · Twice corrupted", true, "gems"],
         ["Fireball of Fragmentation", "Level 20 (max) · Quality 20%", false, "gems"],
         ["Greater Multistrike Support", "Level 4 · Quality 20%", true, "gems"],
     ]);
     expect(await list({ category: "other" })).toEqual([]);
+    expect(await list({ category: "gems", gemCorruption: "twice" })).toEqual([
+        ["Fireball", "Level 21 · Quality 20% · Twice corrupted", true, "gems"],
+    ]);
+    expect(await list({ category: "gems", gemCorruption: "once" })).toEqual([
+        ["Fireball", "Level 21 · Quality 20%", true, "gems"],
+        ["Greater Multistrike Support", "Level 4 · Quality 20%", true, "gems"],
+    ]);
+    expect(
+        (await list({ category: "gems", gemLevel: "21", gemCorruption: "-once" })).map(String),
+    ).toEqual(["Fireball,Level 21 · Quality 20% · Twice corrupted,true,gems"]);
     expect(
         (await list({ category: "gems", gemLevel: "20", gemQuality: "20" })).map(String),
     ).toEqual([
@@ -734,10 +746,11 @@ it("lists gem markets under Skill gems by band and filters them by included and 
     ]);
     expect((await list({ category: "gems", gemLevel: "21" })).map(([key]) => key)).toEqual([
         "Fireball",
+        "Fireball",
         "Greater Multistrike Support",
     ]);
     expect(
-        await list({ category: "gems", gemLevel: "-21", gemQuality: "-20", corruption: "false" }),
+        await list({ category: "gems", gemLevel: "-21", gemQuality: "-20", gemCorruption: "none" }),
     ).toEqual([["Fireball", "Level 1–19 · Quality 0–19%", false, "gems"]]);
     expect(await list({ category: "gems", gemLevel: "-1-19,-20,-21" })).toEqual([]);
 });

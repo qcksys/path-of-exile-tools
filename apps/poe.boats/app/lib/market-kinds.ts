@@ -1,4 +1,6 @@
 import {
+    GEM_CORRUPTION_BANDS,
+    GEM_CORRUPTION_LABELS,
     GEM_LEVEL_BANDS,
     GEM_LEVEL_LABELS,
     GEM_QUALITY_BANDS,
@@ -117,6 +119,12 @@ export const MARKET_AXES = {
     /** A normal gem's level bands; for exceptional and awakened gems, below, at and above max level. */
     gemLevel: gemBands("Gem level", GEM_LEVEL_BANDS, GEM_LEVEL_LABELS, "level"),
     gemQuality: gemBands("Gem quality", GEM_QUALITY_BANDS, GEM_QUALITY_LABELS, "quality"),
+    gemCorruption: gemBands(
+        "Corruption",
+        GEM_CORRUPTION_BANDS,
+        GEM_CORRUPTION_LABELS,
+        "corruption",
+    ),
     gemTransfigured: flag(
         "Transfigured",
         "Transfigured",
@@ -245,6 +253,7 @@ export const MARKET_AXIS_DEFAULTS = Object.fromEntries(
 export const MARKET_GEM_AXES = [
     "gemLevel",
     "gemQuality",
+    "gemCorruption",
     "gemTransfigured",
     "gemVaal",
 ] as const satisfies readonly MarketAxisParam[];
@@ -262,7 +271,7 @@ export type MarketSettings = {
     /** Its markets split by identification, so the list can filter by it. */
     identification: boolean;
     /** How the list filters by corruption, when its markets split by it. */
-    corruption: "select" | "toggle" | null;
+    corruption: "select" | null;
     /** The corruption searched without a choice. */
     defaultCorruption: "all" | "false";
     axes: readonly MarketAxisParam[];
@@ -317,7 +326,8 @@ const CATEGORY_SETTINGS: Partial<Record<MarketCategory | "all", MarketSettings>>
     accessories: unique(MARKET_BASE_CLASSES["accessory-bases"]),
     flasks: unique(MARKET_BASE_CLASSES["flask-bases"]),
     forbidden: { ...LISTED, kind: "forbidden", layout: "pairs" },
-    gems: { ...STACKABLE, kind: "gem", corruption: "toggle", axes: MARKET_GEM_AXES },
+    // The `gemCorruption` axis splits corrupted gems into once and twice corrupted.
+    gems: { ...STACKABLE, kind: "gem", axes: MARKET_GEM_AXES },
     maps: { ...LISTED, kind: "map", axes: MARKET_MAP_AXES },
     "armour-bases": base(MARKET_BASE_CLASSES["armour-bases"], [
         "baseClass",

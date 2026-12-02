@@ -24,7 +24,10 @@ function gemTags(item: Item) {
     return line && !line.values.length ? line.name.split(", ") : [];
 }
 
-/** Skill gems trade by level band and quality band, as well as corruption. */
+/**
+ * Skill gems trade by level band and quality band, as well as corruption, which the signature
+ * splits into once and twice corrupted.
+ */
 export const gemExtractor: ModExtractor = {
     kind: "gem",
     value: (signature) =>
@@ -32,6 +35,7 @@ export const gemExtractor: ModExtractor = {
             signature.tier as GemTier,
             signature.level as GemLevelBand,
             signature.quality as GemQualityBand,
+            signature.twiceCorrupted === true,
         ),
     matches: isGemItem,
     extract(item) {
@@ -43,6 +47,8 @@ export const gemExtractor: ModExtractor = {
             tier,
             level: gemLevelBand(level, tier),
             quality: gemQualityBand(propertyNumber(item, "Quality") ?? 0),
+            // Left out when false, so a once corrupted or clean gem's signature is unchanged.
+            ...(item.doubleCorrupted ? { twiceCorrupted: true } : {}),
         };
     },
 };

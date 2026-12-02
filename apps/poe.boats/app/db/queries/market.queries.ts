@@ -1,7 +1,7 @@
 import {
     exchangeCurrencyId,
     exchangeSnapshotSchema,
-    gemVariantValues,
+    gemVariantMatches,
     MAP_VALUE_SEPARATOR,
     mapVariantConditions,
     marketBaseEntry,
@@ -121,13 +121,19 @@ function marketTables(realm: string) {
 type MarketTable = ReturnType<typeof marketTables>["market"];
 type DailyTable = ReturnType<typeof marketTables>["daily"];
 
-/** Gem level and quality band filters list only the gem markets in the bands they allow. */
+/** Gem level, quality and corruption band filters list only the gem markets they allow. */
 function gemFilter(daily: DailyTable, filters: MarketFilters) {
-    const values = gemVariantValues(filters);
-    if (!values) return undefined;
-    return values.length
-        ? and(eq(daily.signatureKind, "gem"), inArray(daily.signatureValue, values))
-        : sql`false`;
+    const matches = gemVariantMatches(filters);
+    if (!matches) return undefined;
+    const allowed = or(
+        ...matches.map(({ values, corrupted }) =>
+            and(
+                inArray(daily.signatureValue, values),
+                corrupted === undefined ? undefined : eq(daily.corrupted, corrupted),
+            ),
+        ),
+    );
+    return allowed ? and(eq(daily.signatureKind, "gem"), allowed) : sql`false`;
 }
 
 /**

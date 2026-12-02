@@ -269,13 +269,17 @@ Labyrinth, and stash items do not record one. Each gem lists one market per leve
 below, at and above the gem's maximum level: 1–19, 20, 21 for normal gems, 1–2, 3, 4 for gems with
 the Exceptional gem tag, 1–3, 4, 5 for awakened exceptional gems (Awakened Empower, Enhance and
 Enlighten), and 1–4, 5, 6 for other awakened gems; the max band says `(max)` so the tiers' bands
-never share a value. Quality bands are 0–19%, 20% and 21–23%. Gem
+never share a value. Quality bands are 0–19%, 20% and 21–23%. A twice corrupted gem
+(`doubleCorrupted` on the stash item) is corrupted and its value ends in `· Twice corrupted`, so
+once and twice corrupted gems are separate markets. Gem
 markets belong to Skill gems whatever their base type. The Skill gems list replaces its corruption
 select with tri-state toggles for each level band (Under Max, Max and Over Max, which match each
-gem against its own tier's levels), each quality band, corruption, transfigured and
-Vaal (include, exclude or neither; `gemTransfigured` and `gemVaal` are `all`, `true` or `false`); `gemLevel` and `gemQuality` hold the bands as `20,-21` (band tokens are a
-normal gem's: `1-19`, `20`, `21` and `0-19`, `20`, `21-23`), and links to other categories drop
-them.
+gem against its own tier's levels), each quality band, each corruption band (Not corrupted,
+Corrupted, Twice corrupted), transfigured and
+Vaal (include, exclude or neither; `gemTransfigured` and `gemVaal` are `all`, `true` or `false`); `gemLevel`, `gemQuality` and `gemCorruption` hold the bands as `20,-21` (band tokens are a
+normal gem's: `1-19`, `20`, `21`, `0-19`, `20`, `21-23` and `none`, `once`, `twice`), and links to other categories drop
+them. Its table shows each market's level, quality and corruption as columns whose header filters
+set the same band parameters; `corruption` does not apply to Skill gems.
 PoE 1 tier maps (`Map (Tier 1)` to `Map (Tier 16)`) and Nightmare maps are captured from public
 stashes, keyed by base type whether identified or not; unique maps stay keyed by name, and blighted
 maps (type line `Blighted …` or `Blight-ravaged …`, same base type) are not captured. Both bases
