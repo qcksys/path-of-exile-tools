@@ -7,7 +7,11 @@ import { ExchangeDisplayPicker } from "~/components/market-exchange";
 import { MarketExchangeTable } from "~/components/market-exchange-table";
 import { MarketFiltersForm } from "~/components/market-filters";
 import { MarketForbiddenJewels } from "~/components/market-forbidden-jewels";
-import { type MarketListPrices, marketListColumns } from "~/components/market-list-table";
+import {
+    type MarketListField,
+    type MarketListPrices,
+    marketListColumns,
+} from "~/components/market-list-table";
 import { RouteError } from "~/components/route-error";
 import { dbContext } from "~/context";
 import { getMarketData } from "~/db/queries/market.queries";
@@ -18,6 +22,7 @@ import { MARKET_CATEGORIES, type MarketCategory } from "~/lib/market-categories"
 import { marketSettings } from "~/lib/market-kinds";
 import type { MarketPriceRates } from "~/lib/market-price-currencies";
 import { marketTableState } from "~/lib/market-table";
+import { type TempleMarketFields, templeMarketFields } from "~/lib/temple-rooms";
 import {
     type MarketFilters,
     marketCategorySchema,
@@ -120,6 +125,21 @@ function rowDetails(row: MarketRow) {
         .join(" · ");
 }
 
+const templeField = (id: keyof TempleMarketFields, header: string): MarketListField<MarketRow> => ({
+    id,
+    header,
+    value: (row) => templeMarketFields(row.signatureKind, row.signatureValue)[id],
+});
+
+/** The columns a category's markets add after the item. */
+const CATEGORY_FIELDS: Partial<Record<MarketCategory, MarketListField<MarketRow>[]>> = {
+    temples: [
+        templeField("apex", "Apex"),
+        templeField("room", "Room"),
+        templeField("soulCores", "Soul Core chance"),
+    ],
+};
+
 function StashTable({
     label,
     rows,
@@ -128,10 +148,12 @@ function StashTable({
     prices,
     server,
     empty,
-}: ListTableProps<MarketRow>) {
+    category,
+}: ListTableProps<MarketRow> & { category?: MarketCategory }) {
     const columns = useMemo(
         () =>
             marketListColumns<MarketRow>(filters, game, prices, {
+                fields: category && CATEGORY_FIELDS[category],
                 itemText: (row) => row.name || row.itemKey,
                 item: (row) => ({
                     name: row.name || row.itemKey,
@@ -152,7 +174,7 @@ function StashTable({
                     recent: row.recentSales,
                 }),
             }),
-        [filters, game, prices],
+        [filters, game, prices, category],
     );
     return (
         <DataTable
@@ -279,6 +301,7 @@ export default function MarketIndex({ loaderData }: Pick<Route.ComponentProps, "
                                     <StashTable
                                         label={`${label} markets`}
                                         rows={entries}
+                                        category={category}
                                         {...table}
                                     />
                                 ) : null}

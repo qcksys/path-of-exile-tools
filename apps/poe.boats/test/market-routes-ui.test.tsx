@@ -1081,6 +1081,61 @@ it("skips the item loader when only the variant table's filters change", () => {
     expect(check("days=7&mapMods=8", "days=30&mapMods=8")).toBe(true);
 });
 
+it("lists temple markets with their Apex, room and Soul Core chance as columns", async () => {
+    vi.mocked(getMarketData).mockImplementation(async (_db, filters) => {
+        const fixture = marketFixture(filters);
+        const [row] = fixture.rows;
+        const temple = (signatureValue: string, signatureKind = "temple-room") => ({
+            ...row!,
+            itemKey: "Chronicle of Atzoatl",
+            name: null,
+            baseType: "Chronicle of Atzoatl",
+            category: "temples" as const,
+            signatureKind,
+            signatureValue,
+        });
+        return {
+            ...fixture,
+            exchange: [],
+            hasMore: false,
+            rows: [
+                temple("Apex of Atzoatl · Area level 83 + Locus of Corruption (Tier 3)"),
+                temple("Apex of Atzoatl · Area level 84 · 200–299% increased Soul Core chance"),
+                temple("Hall of War (Tier 3)"),
+                temple("Locus of Corruption", "temple"),
+            ],
+        };
+    });
+    showMarket("/1/market/temples?league=Allflame");
+    const table = await screen.findByRole("table", { name: "Temples markets" });
+    const [header, ...rows] = within(table).getAllByRole("row");
+    expect(
+        within(header!)
+            .getAllByRole("columnheader")
+            .slice(0, 4)
+            .map((cell) => cell.textContent),
+    ).toEqual(["Item / variant", "Apex", "Room", "Soul Core chance"]);
+    expect(
+        rows.map((row) =>
+            within(row)
+                .getAllByRole("cell")
+                .slice(1, 4)
+                .map((cell) => cell.textContent),
+        ),
+    ).toEqual([
+        ["Area level 83", "Locus of Corruption (Tier 3)", "—"],
+        ["Area level 84", "—", "200–299%"],
+        ["—", "Hall of War (Tier 3)", "—"],
+        ["—", "Crafting: Locus of Corruption", "—"],
+    ]);
+    const leagueMechanics = within(
+        screen.getByRole("heading", { name: "League mechanics" }).parentElement!,
+    );
+    expect(leagueMechanics.getByRole("link", { name: "Temples" }).getAttribute("href")).toMatch(
+        /^\/1\/market\/temples\?/,
+    );
+});
+
 it("pairs Forbidden Flame and Flesh by notable under their class and ascendancy", async () => {
     vi.mocked(getMarketData).mockImplementation(async (_db, filters) => {
         const fixture = marketFixture(filters);
