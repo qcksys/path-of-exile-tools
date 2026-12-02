@@ -1,4 +1,4 @@
-import { LoaderCircleIcon } from "lucide-react";
+import { LoaderCircleIcon, Star } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { Link, useNavigation } from "react-router";
 import { ItemArt } from "~/components/item-art";
@@ -33,11 +33,14 @@ export function MarketCategoryNav<Category extends string>({
     current,
     link,
     game,
+    myLists,
 }: {
     categories: Record<Category, CategoryDefinition>;
     current: Category;
     link: (category: Category) => string;
     game: "poe1" | "poe2";
+    /** The watch lists page, listed above the categories; `current` when it is open. */
+    myLists?: { to: string; current: boolean };
 }) {
     const [open, setOpen] = useState(false);
     const pendingPath = usePendingPath();
@@ -45,10 +48,21 @@ export function MarketCategoryNav<Category extends string>({
     const art = (name: string) => findItemPresentation(items, undefined, name)?.art;
     const entries = Object.entries(categories) as [Category, CategoryDefinition][];
     const groups = [...new Set(entries.flatMap(([, category]) => category.group ?? []))];
+    const listsPending =
+        myLists !== undefined && !myLists.current && myLists.to.split("?")[0] === pendingPath;
     const pending = entries.find(
-        ([id]) => id !== current && link(id).split("?")[0] === pendingPath,
+        ([id]) => (id !== current || myLists?.current) && link(id).split("?")[0] === pendingPath,
     )?.[0];
-    const selected = pending ?? current;
+    const selected = listsPending
+        ? undefined
+        : (pending ?? (myLists?.current ? undefined : current));
+    const linkClass = (active: boolean) =>
+        cn(
+            "flex items-center gap-2 rounded-md px-2 py-1 text-sm transition-colors",
+            active
+                ? "bg-primary/10 font-medium text-primary"
+                : "text-muted-foreground hover:bg-muted hover:text-foreground",
+        );
     return (
         <nav aria-label="Market categories" className="rounded-xl border border-border bg-card p-3">
             <Button
@@ -59,10 +73,31 @@ export function MarketCategoryNav<Category extends string>({
                 aria-controls="market-category-links"
                 onClick={() => setOpen(!open)}
             >
-                Categories: {categories[selected].label}
+                Categories: {selected ? categories[selected].label : "My lists"}
                 <span aria-hidden="true">{open ? "−" : "+"}</span>
             </Button>
             <div id="market-category-links" className={open ? "block" : "hidden lg:block"}>
+                {myLists ? (
+                    <Link
+                        to={myLists.to}
+                        aria-current={myLists.current ? "page" : undefined}
+                        aria-busy={listsPending || undefined}
+                        onClick={() => setOpen(false)}
+                        className={cn(
+                            linkClass(listsPending || (myLists.current && !pending)),
+                            "mt-2 lg:mt-0",
+                        )}
+                    >
+                        <Star aria-hidden className="size-6 fill-amber-400 p-0.5 text-amber-500" />
+                        <span className="min-w-0 flex-1">My lists</span>
+                        {listsPending ? (
+                            <LoaderCircleIcon
+                                className="size-4 shrink-0 animate-spin"
+                                aria-label="Loading"
+                            />
+                        ) : null}
+                    </Link>
+                ) : null}
                 <div className="grid grid-cols-2 gap-x-3 sm:grid-cols-3 lg:grid-cols-1">
                     {groups.map((group) => (
                         <div key={group} className="mt-4">
@@ -78,12 +113,7 @@ export function MarketCategoryNav<Category extends string>({
                                         aria-current={current === id ? "page" : undefined}
                                         aria-busy={pending === id || undefined}
                                         onClick={() => setOpen(false)}
-                                        className={cn(
-                                            "flex items-center gap-2 rounded-md px-2 py-1 text-sm transition-colors",
-                                            selected === id
-                                                ? "bg-primary/10 font-medium text-primary"
-                                                : "text-muted-foreground hover:bg-muted hover:text-foreground",
-                                        )}
+                                        className={linkClass(selected === id)}
                                     >
                                         <CategoryIcon art={art(category.icon)} />
                                         <span className="min-w-0 flex-1">{category.label}</span>

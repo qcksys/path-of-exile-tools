@@ -11,6 +11,7 @@ import { tIdolPlannerSet } from "~/db/schema/idol-planner.set";
 import { tIdolPlannerSharedSet } from "~/db/schema/idol-planner.shared-set";
 import { tIdolPlannerUserPrefs } from "~/db/schema/idol-planner.user-prefs";
 import { tIngestWorker } from "~/db/schema/ingest.worker";
+import { tMarketWatchList } from "~/db/schema/market.watch-list";
 import {
     tStashPoe1BasemapSnapshot,
     tStashPoe2BasemapSnapshot,
@@ -59,6 +60,7 @@ export const schema = {
     tIdolPlannerPlacement,
     tIdolPlannerUserPrefs,
     tIdolPlannerSharedSet,
+    tMarketWatchList,
     tStashPoe1Market,
     tStashPoe2Market,
     tStashPoe1MarketHour,

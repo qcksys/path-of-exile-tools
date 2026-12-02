@@ -15,6 +15,7 @@ import {
     getMarketExchangeLeagues,
     getMarketExchangePrices,
     getPoe2MarketExchange,
+    getWatchListMarkets,
 } from "~/db/queries/market.queries";
 import {
     upsertStashCurrencyHourly,
@@ -40,6 +41,7 @@ import { marketProtectedAsk, mergeMarketPrices } from "~/lib/market-price-merge"
 import { getServerStatus } from "~/operations/server-status.server";
 import { bossRotaInputSchema } from "~/schemas/boss-rota";
 import { marketFiltersSchema } from "~/schemas/market";
+import { watchListPricesInputSchema } from "~/schemas/watch-lists";
 import { loadBossRota } from "~/services/boss-rota.server";
 
 const hour = 1_792_836_000;
@@ -2036,6 +2038,96 @@ it("prices exchange-traded items from the exchange and leaves out their stash li
         "list",
     );
     expect(searched.exchange.map((row) => row.name)).toEqual(["Scroll of Wisdom"]);
+});
+
+it("prices only watched stash markets, exchange items and pairs", async () => {
+    const league = "Watched";
+    const chaosId = "Metadata/Items/Currency/CurrencyRerollRare";
+    const divineId = "Metadata/Items/Currency/CurrencyModValues";
+    const wisdomId = "Metadata/Items/Currency/CurrencyIdentification";
+    const snapshot = (marketId: string, at: number, volumeTraded: Record<string, number>) => ({
+        realm: "pc",
+        league,
+        marketId,
+        hour: at,
+        volumeTraded,
+        lowestRatio: null,
+        highestRatio: null,
+        lowestStock: null,
+        highestStock: null,
+    });
+    await upsertStashCurrencyHourly(db as unknown as TDatabase, [
+        snapshot(`${divineId}|${chaosId}`, hour - 7200, { [divineId]: 10, [chaosId]: 1900 }),
+        snapshot(`${divineId}|${chaosId}`, hour, { [divineId]: 10, [chaosId]: 2000 }),
+        snapshot(`${wisdomId}|${chaosId}`, hour, { [wisdomId]: 500, [chaosId]: 1 }),
+    ]);
+    const chaosPrices = { chaos: { count: 2, min: 5, median: 5, max: 5 } };
+    await insertMarket([
+        observation({ league, itemKey: "Watched", name: "Watched", prices: chaosPrices }),
+        observation({ league, itemKey: "Watched", name: "Watched", corrupted: true }),
+        observation({ league, itemKey: "Unwatched", name: "Unwatched", likelySales: 9 }),
+    ]);
+    await refreshStashRollups(db as unknown as TDatabase);
+    const stash = {
+        kind: "stash" as const,
+        itemKey: "Watched",
+        identified: true,
+        corrupted: false,
+        signatureKind: "",
+        signatureValue: "",
+    };
+    const input = watchListPricesInputSchema.parse({
+        league,
+        entries: [
+            stash,
+            { kind: "exchange", itemId: divineId },
+            { kind: "pair", itemId: divineId, quoteId: chaosId },
+            { kind: "pair", itemId: divineId, quoteId: wisdomId },
+        ],
+    });
+    const result = await getWatchListMarkets(db as unknown as TDatabase, input);
+    expect(result.league).toBe(league);
+    expect(result.stash.map((row) => [row.itemKey, row.corrupted])).toEqual([["Watched", false]]);
+    expect(result.stash[0]!.prices).toEqual(chaosPrices);
+    expect(result.exchange.map((row) => [row.name, row.price])).toEqual([["Divine Orb", 200]]);
+    expect(result.pairs).toEqual([
+        {
+            itemId: divineId,
+            quoteId: chaosId,
+            name: "Divine Orb",
+            quoteName: "Chaos Orb",
+            rate: 200,
+            hour,
+            current: true,
+            change24h: expect.closeTo(200 / 190 - 1, 9),
+            change7d: expect.closeTo(200 / 190 - 1, 9),
+            units24h: 20,
+        },
+        // No market trades the pair, so it has no rate.
+        {
+            itemId: divineId,
+            quoteId: wisdomId,
+            name: "Divine Orb",
+            quoteName: "Scroll of Wisdom",
+            rate: null,
+            hour: null,
+            current: false,
+            change24h: null,
+            change7d: null,
+            units24h: 0,
+        },
+    ]);
+    // Nothing watched reads no stash rows; PoE 2 lists have no stash markets.
+    const empty = await getWatchListMarkets(
+        db as unknown as TDatabase,
+        watchListPricesInputSchema.parse({ league, entries: [] }),
+    );
+    expect([empty.stash, empty.exchange, empty.pairs]).toEqual([[], [], []]);
+    const poe2 = await getWatchListMarkets(
+        db as unknown as TDatabase,
+        watchListPricesInputSchema.parse({ realm: "poe2", league, entries: [stash] }),
+    );
+    expect(poe2.stash).toEqual([]);
 });
 
 it("keeps latest-hour trades and display rates when projecting a searched currency category", async () => {

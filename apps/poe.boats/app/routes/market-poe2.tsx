@@ -1,6 +1,7 @@
-import { Outlet, useParams, useSearchParams } from "react-router";
+import { Outlet, useLocation, useParams, useSearchParams } from "react-router";
 import { MarketCategoryNav, MarketPageContent } from "~/components/market-category-nav";
 import { MarketDisplayProvider } from "~/components/market-exchange";
+import { WatchListsProvider } from "~/context/watch-lists";
 import { usePendingSearchParams } from "~/hooks/use-pending-search-params";
 import { POE2_EXCHANGE_CATEGORIES, type Poe2ExchangeCategory } from "~/lib/market-categories";
 import type { SiteHandle } from "~/routes/layouts/site";
@@ -8,6 +9,7 @@ import {
     POE2_MARKET_DEFAULT_CATEGORY,
     poe2MarketFiltersSchema,
     poe2MarketLink,
+    poe2WatchListsLink,
 } from "~/schemas/market";
 import type { Route } from "./+types/market-poe2";
 
@@ -19,6 +21,7 @@ export default function Poe2Market() {
     const [searchParams] = useSearchParams();
     const pending = usePendingSearchParams();
     const { category } = useParams();
+    const { pathname } = useLocation();
     const parsed = poe2MarketFiltersSchema.safeParse({
         ...Object.fromEntries(pending ?? searchParams),
         ...(category ? { category } : {}),
@@ -38,21 +41,27 @@ export default function Poe2Market() {
                     Browse currency exchange items by category, valued in exalted orbs.
                 </p>
             </header>
-            <div className="grid items-start gap-6 lg:grid-cols-[13rem_minmax(0,1fr)]">
-                <MarketCategoryNav
-                    categories={POE2_EXCHANGE_CATEGORIES}
-                    current={current}
-                    link={(category: Poe2ExchangeCategory) =>
-                        poe2MarketLink({ ...filters, category })
-                    }
-                    game="poe2"
-                />
-                <MarketPageContent prefix="/2/market">
-                    <MarketDisplayProvider>
-                        <Outlet />
-                    </MarketDisplayProvider>
-                </MarketPageContent>
-            </div>
+            <WatchListsProvider>
+                <div className="grid items-start gap-6 lg:grid-cols-[13rem_minmax(0,1fr)]">
+                    <MarketCategoryNav
+                        categories={POE2_EXCHANGE_CATEGORIES}
+                        current={current}
+                        link={(category: Poe2ExchangeCategory) =>
+                            poe2MarketLink({ ...filters, category })
+                        }
+                        game="poe2"
+                        myLists={{
+                            to: poe2WatchListsLink(filters),
+                            current: pathname === "/2/market/lists",
+                        }}
+                    />
+                    <MarketPageContent prefix="/2/market">
+                        <MarketDisplayProvider>
+                            <Outlet />
+                        </MarketDisplayProvider>
+                    </MarketPageContent>
+                </div>
+            </WatchListsProvider>
             <details className="rounded-xl border border-border bg-card p-4 text-sm text-muted-foreground">
                 <summary className="cursor-pointer font-medium text-foreground">
                     About exchange prices

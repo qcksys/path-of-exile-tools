@@ -23,6 +23,7 @@ import { marketSettings } from "~/lib/market-kinds";
 import type { MarketPriceRates } from "~/lib/market-price-currencies";
 import { marketTableState } from "~/lib/market-table";
 import { type TempleMarketFields, templeMarketFields } from "~/lib/temple-rooms";
+import { stashWatchEntry } from "~/lib/watch-lists";
 import {
     type MarketFilters,
     marketCategorySchema,
@@ -173,6 +174,7 @@ function StashTable({
                     pending: row.periodPending,
                     recent: row.recentSales,
                 }),
+                watch: stashWatchEntry,
             }),
         [filters, game, prices, category],
     );

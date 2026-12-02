@@ -84,9 +84,11 @@ import {
     type MarketFilters,
     type MarketOrder,
     marketCorruption,
+    marketFiltersSchema,
     marketIdentification,
     type Poe2MarketFilters,
 } from "~/schemas/market";
+import type { WatchListPricesInput, WatchPairRate } from "~/schemas/watch-lists";
 import { type Span, traceQuery, traceSpan } from "~/services/tracing.server";
 import { cachedExchangeValue, exchangePricingCache } from "./exchange-pricing-cache.server";
 import {
@@ -201,10 +203,27 @@ function mergeMarket(rows: TStashUniqueHourlyS[]) {
     return row;
 }
 
-type MarketRowKey = Pick<
+export type MarketRowKey = Pick<
     TStashUniqueHourlyS,
     "itemKey" | "identified" | "corrupted" | "signatureKind" | "signatureValue"
 >;
+
+/** Lists only these stash markets and exchange items, ignoring category, search and pages. */
+export type MarketSelection = { markets: MarketRowKey[]; exchange: string[] };
+
+function marketSelectionFilter(daily: DailyTable, markets: MarketRowKey[]) {
+    return or(
+        ...markets.map((key) =>
+            and(
+                eq(daily.itemKey, key.itemKey),
+                eq(daily.identified, key.identified),
+                eq(daily.corrupted, key.corrupted),
+                eq(daily.signatureKind, key.signatureKind),
+                eq(daily.signatureValue, key.signatureValue),
+            ),
+        ),
+    );
+}
 
 function marketRowKey(row: MarketRowKey, hour: number) {
     return JSON.stringify([
@@ -469,8 +488,13 @@ function baseDescription(baseType: string) {
 
 type MarketView = "all" | "list" | "history";
 
-export function getMarketData(db: TDatabase, input: MarketFilters, view: MarketView = "all") {
-    return traceSpan("market.data", (span) => readMarketData(db, input, view, span));
+export function getMarketData(
+    db: TDatabase,
+    input: MarketFilters,
+    view: MarketView = "all",
+    selection?: MarketSelection,
+) {
+    return traceSpan("market.data", (span) => readMarketData(db, input, view, span, selection));
 }
 
 export async function getMarketSeasons(
@@ -505,7 +529,13 @@ export async function getMarketSeasons(
     return { seasons, exchangeSeasons };
 }
 
-async function readMarketData(db: TDatabase, input: MarketFilters, view: MarketView, span: Span) {
+async function readMarketData(
+    db: TDatabase,
+    input: MarketFilters,
+    view: MarketView,
+    span: Span,
+    selection?: MarketSelection,
+) {
     const { market, daily } = marketTables(input.realm);
     const exchangeHour = marketObservationRange().latestHour;
     const { seasons, exchangeSeasons } = await getMarketSeasons(db, input.realm, exchangeHour);
@@ -529,6 +559,7 @@ async function readMarketData(db: TDatabase, input: MarketFilters, view: MarketV
         "market.corruption": filters.corruption,
         "market.search": Boolean(filters.q),
         "market.item": Boolean(filters.item),
+        "market.selected_markets": selection?.markets.length ?? -1,
     });
     const season = seasons.find((entry) => entry.league === filters.league);
     const latestHour = Number(season?.latestHour ?? 0);
@@ -673,6 +704,7 @@ async function readMarketData(db: TDatabase, input: MarketFilters, view: MarketV
                 settings.kind === "base" ? baseFilter(daily, filters) : undefined,
                 gemListFilter(daily, filters.gemTransfigured, TRANSFIGURED_GEMS),
                 gemListFilter(daily, filters.gemVaal, VAAL_GEMS),
+                selection ? marketSelectionFilter(daily, selection.markets) : undefined,
                 filters.identification === "all"
                     ? undefined
                     : eq(daily.identified, filters.identification === "true"),
@@ -769,7 +801,7 @@ async function readMarketData(db: TDatabase, input: MarketFilters, view: MarketV
         .$dynamic();
     if (pageLatestRows) marketsQuery.limit(pageSize + 1).offset((filters.page - 1) * pageSize);
     const rowsPromise =
-        view === "history"
+        view === "history" || selection?.markets.length === 0
             ? Promise.resolve([])
             : traceQuery("market.rows", marketsQuery, {
                   "market.page_latest_rows": pageLatestRows,
@@ -805,9 +837,11 @@ async function readMarketData(db: TDatabase, input: MarketFilters, view: MarketV
                       filters,
                       exchangeHour,
                       listedMarkets,
-                      (item) =>
-                          exchangeListed(filters) &&
-                          exchangeMatch(item, filters.category, filters.q),
+                      selection
+                          ? (_, itemId) => selection.exchange.includes(itemId)
+                          : (item) =>
+                                exchangeListed(filters) &&
+                                exchangeMatch(item, filters.category, filters.q),
                   ),
               )
             : { value: [], status: "bypass" },
@@ -838,7 +872,9 @@ async function readMarketData(db: TDatabase, input: MarketFilters, view: MarketV
     const listCurrencies = priced.length
         ? new Set(["divine", ...priced.flatMap((row) => Object.keys(row.prices ?? {}))])
         : [];
-    const exchangeRows = exchangeMatches(exchange, filters);
+    const exchangeRows = selection
+        ? exchange.filter((row) => selection.exchange.includes(row.itemId))
+        : exchangeMatches(exchange, filters);
     const exchangeUnit = marketExchangeUnit(filters.realm);
     // Exalted-priced exchange rows (PoE 2) give no chaos rate for divine.
     const exchangeChaos = exchangeRows.length > 0 && exchangeUnit === "chaos";
@@ -1254,14 +1290,14 @@ async function marketExchange(
     scope: { realm: string; league: string },
     latestHour: number,
     markets: ExchangeMarket[],
-    shown: (item: { name: string; category: string }) => boolean,
+    shown: (item: { name: string; category: string }, itemId: string) => boolean,
 ) {
     const listed = new Set(markets.flatMap((row) => row.marketId.split("|")));
     const describe = (itemId: string) => marketExchangeItem(scope.realm, itemId);
     const charted = new Set(
         [...listed].filter((itemId) => {
             const item = describe(itemId);
-            return item !== undefined && shown(item);
+            return item !== undefined && shown(item, itemId);
         }),
     );
     // The shown items' markets and the exchange unit markets that convert them, before the latest hour.
@@ -1299,7 +1335,7 @@ async function marketExchange(
         }
         for (const id of unlisted) {
             const item = describe(id);
-            if (item && (currencies.has(id) || shown(item))) output.push(id);
+            if (item && (currencies.has(id) || shown(item, id))) output.push(id);
         }
         return marketExchangeRows(
             snapshots,
@@ -1705,6 +1741,145 @@ export function getPoe2MarketExchange(db: TDatabase, input: Poe2MarketFilters) {
             priceRates: marketExchangePriceRates(rows, realm),
             rows: matches,
             uniqueItems: searchPoe2Uniques(filters.q),
+        };
+    });
+}
+
+/** The change from the first to the last of some rates, as a fraction; null under two rates. */
+function rateChange(rates: number[]) {
+    if (rates.length < 2) return null;
+    return rates.at(-1)! / rates[0]! - 1;
+}
+
+/** Each watched pair's newest rate in the last MARKET_EXCHANGE_DAYS days, and its changes. */
+async function watchPairRates(
+    db: TDatabase,
+    scope: { realm: string; league: string },
+    latestHour: number,
+    markets: ExchangeMarket[],
+    pairs: { itemId: string; quoteId: string }[],
+): Promise<WatchPairRate[]> {
+    if (!pairs.length) return [];
+    const marketOf = (pair: { itemId: string; quoteId: string }) =>
+        markets.find(({ marketId }) => {
+            const ids = marketId.split("|");
+            return ids.length === 2 && ids.includes(pair.itemId) && ids.includes(pair.quoteId);
+        })?.marketId;
+    const marketIds = [...new Set(pairs.flatMap((pair) => marketOf(pair) ?? []))];
+    const snapshots = marketIds.length
+        ? await exchangeSnapshots(
+              db,
+              scope,
+              [latestHour - (MARKET_EXCHANGE_DAYS * 24 - 1) * 3600, latestHour],
+              marketIds,
+              "market.watch_pairs",
+          )
+        : [];
+    const describe = (itemId: string) => marketExchangeItem(scope.realm, itemId);
+    const unit = marketExchangeUnit(scope.realm);
+    const histories = new Map<string, ReturnType<typeof marketExchangeHistory>["pairs"]>();
+    return traceSpan("market.watch_pair_rates", () =>
+        pairs.map(({ itemId, quoteId }) => {
+            let history = histories.get(itemId);
+            if (!history) {
+                const own = snapshots.filter((row) => row.marketId.split("|").includes(itemId));
+                history = marketExchangeHistory(own, itemId, describe, unit).pairs;
+                histories.set(itemId, history);
+            }
+            const hours = history.find((pair) => pair.quoteId === quoteId)?.hours ?? [];
+            const day = hours.filter((point) => point.hour > latestHour - 86400);
+            const last = hours.at(-1);
+            return {
+                itemId,
+                quoteId,
+                name: describe(itemId)?.name ?? itemId,
+                quoteName: describe(quoteId)?.name ?? quoteId,
+                rate: last?.rate ?? null,
+                hour: last?.hour ?? null,
+                current: last?.hour === latestHour,
+                change24h: rateChange(day.map((point) => point.rate)),
+                change7d: rateChange(hours.map((point) => point.rate)),
+                units24h: day.reduce((total, point) => total + point.units, 0),
+            };
+        }),
+    );
+}
+
+/**
+ * Prices of watched markets in one season: PoE 1 stash markets as the market list prices them,
+ * exchange items as its exchange rows do, and pairs from their hourly rates. PoE 2 has no stash
+ * markets, so its stash entries are left out. An empty league reads the latest season.
+ */
+export function getWatchListMarkets(db: TDatabase, input: WatchListPricesInput) {
+    return traceSpan("market.watch_lists", async (span) => {
+        const stash = input.entries.flatMap((entry) => (entry.kind === "stash" ? [entry] : []));
+        const exchangeIds = [
+            ...new Set(
+                input.entries.flatMap((entry) => (entry.kind === "exchange" ? [entry.itemId] : [])),
+            ),
+        ];
+        const pairs = input.entries.flatMap((entry) => (entry.kind === "pair" ? [entry] : []));
+        span.setAttributes({
+            "market.realm": input.realm,
+            "market.watch_stash": stash.length,
+            "market.watch_exchange": exchangeIds.length,
+            "market.watch_pairs": pairs.length,
+        });
+        const latestHour = marketObservationRange().latestHour;
+        const exchangeUnit = marketExchangeUnit(input.realm);
+        if (input.realm === "poe2") {
+            const seasons = await activeExchangeSeasons(db, input.realm, latestHour);
+            const league = input.league || seasons[0]?.league || "";
+            const scope = { realm: input.realm, league };
+            const markets = league ? await marketExchangeMarkets(db, scope, latestHour) : [];
+            const [rows, pairRates] = await Promise.all([
+                markets.length && exchangeIds.length
+                    ? marketExchange(db, scope, latestHour, markets, (_, itemId) =>
+                          exchangeIds.includes(itemId),
+                      )
+                    : [],
+                watchPairRates(db, scope, latestHour, markets, pairs),
+            ]);
+            return {
+                league,
+                seasons,
+                latestHour,
+                exchangeUnit,
+                exchange: rows.filter((row) => exchangeIds.includes(row.itemId)),
+                stash: [],
+                pairs: pairRates,
+                chaosRates: {},
+                priceRates: marketExchangePriceRates(rows, input.realm),
+            };
+        }
+        const filters = marketFiltersSchema.parse({
+            realm: input.realm,
+            league: input.league,
+            days: input.days,
+            currency: input.currency,
+            category: "all",
+            identification: "all",
+            corruption: "all",
+        });
+        const data = await getMarketData(db, filters, "list", {
+            markets: stash,
+            exchange: exchangeIds,
+        });
+        const scope = { realm: input.realm, league: data.filters.league };
+        const markets =
+            pairs.length && scope.league
+                ? await marketExchangeMarkets(db, scope, latestHour, "market.watch_pair_markets")
+                : [];
+        return {
+            league: data.filters.league,
+            seasons: data.seasons,
+            latestHour,
+            exchangeUnit,
+            exchange: data.exchange,
+            stash: data.rows,
+            pairs: await watchPairRates(db, scope, latestHour, markets, pairs),
+            chaosRates: data.chaosRates,
+            priceRates: data.priceRates,
         };
     });
 }
