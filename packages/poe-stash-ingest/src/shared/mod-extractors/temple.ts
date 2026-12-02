@@ -1,5 +1,13 @@
 import type { Item } from "@poe-tools/api-client";
-import { apexRoomMarket, parseTempleRoom, TEMPLE_APEX, TEMPLE_CHRONICLE } from "@poe-tools/market";
+import {
+    apexRoomMarket,
+    apexSoulCoreMarket,
+    parseTempleRoom,
+    soulCoreBand,
+    TEMPLE_APEX,
+    TEMPLE_CHRONICLE,
+    templeSoulCoreChance,
+} from "@poe-tools/market";
 import { propertyNumber } from "#src/shared/mod-extractors/gem.ts";
 import { withoutMarkup } from "#src/shared/mod-extractors/lines.ts";
 import type { ModExtractor } from "#src/shared/mod-extractors/types.ts";
@@ -26,7 +34,8 @@ function openRooms(item: Item) {
 /**
  * Temples trade by which of TEMPLE_ROOMS they have open at tier 3, comma-separated in that order
  * (`Locus of Corruption`), and empty without either. Each open room is also its own market; an
- * open Apex at area level 83 or 84 is one more, and so is that Apex with each open tier 3 room.
+ * open Apex at area level 83 or 84 is one more, and so are that Apex with the band of Soul Core
+ * chance its open rooms add, and that Apex with each open tier 3 room.
  */
 export const templeExtractor: ModExtractor = {
     kind: "temple",
@@ -38,6 +47,7 @@ export const templeExtractor: ModExtractor = {
         const level = propertyNumber(item, "Area Level");
         if (open.has(TEMPLE_APEX) && (level === 83 || level === 84)) {
             roomMarkets.push(apexRoomMarket(level));
+            roomMarkets.push(apexSoulCoreMarket(level, soulCoreBand(templeSoulCoreChance(open))));
             for (const room of open)
                 if (parseTempleRoom(room).tier === 3) roomMarkets.push(apexRoomMarket(level, room));
         }

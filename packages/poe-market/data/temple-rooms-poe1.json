@@ -3,530 +3,620 @@
     "build": "3.30.0.4.3",
     "schemaSha256": "e0fb7662ce2bbdf1b600d042a0788abf5239a42a527acc4b2babd08b8a727b59",
     "tables": {
-        "IncursionRooms": "0da7fee98abf9384c764493f504e6a4919617109828e3dbeeda3456820106640"
+        "IncursionRooms": "0da7fee98abf9384c764493f504e6a4919617109828e3dbeeda3456820106640",
+        "Mods": "38eec5eac3c12011777e6a6b14f66f4dcbd5ba9a8eb08c44b85e0e570d065064",
+        "Stats": "30af913763b5fa76e0d8cce0cd678c4f6a8ed08810b0fa3700ab962cf403e383"
     },
+    "soulCoreStat": "map_atziri_soul_core_drop_chance_+%",
     "rooms": [
         {
             "id": "EntranceRoom",
             "name": "Entrance",
             "tier": 0,
-            "description": ""
+            "description": "",
+            "soulCoreChance": 0
         },
         {
             "id": "Boss",
             "name": "Apex of Atzoatl",
             "tier": 0,
-            "description": ""
+            "description": "",
+            "soulCoreChance": 0
         },
         {
             "id": "PoisonRoomI",
             "name": "Poison Garden",
             "tier": 1,
-            "description": "Spreads poisonous plants throughout the Temple."
+            "description": "Spreads poisonous plants throughout the Temple.",
+            "soulCoreChance": 0
         },
         {
             "id": "SacrificeRoomI",
             "name": "Sacrificial Chamber",
             "tier": 1,
-            "description": "Allows you to sacrifice a unique item.\nMazcotl drops an additional Unique Item."
+            "description": "Allows you to sacrifice a unique item.\nMazcotl drops an additional Unique Item.",
+            "soulCoreChance": 0
         },
         {
             "id": "StormRoomI",
             "name": "Tempest Generator",
             "tier": 1,
-            "description": "Adds certain Tempests to the Temple.\nBuffs from Tempests have increased duration."
+            "description": "Adds certain Tempests to the Temple.\nBuffs from Tempests have increased duration.",
+            "soulCoreChance": 0
         },
         {
             "id": "TrapRoomI",
             "name": "Trap Workshop",
             "tier": 1,
-            "description": "Monsters throughout the Temple have increased area of effect.\nAdds traps throughout the Temple."
+            "description": "Monsters throughout the Temple have increased area of effect.\nAdds traps throughout the Temple.",
+            "soulCoreChance": 40
         },
         {
             "id": "CartographyRoomI",
             "name": "Surveyor's Study",
             "tier": 1,
-            "description": "Contains chests full of corrupted maps and a device that can corrupt maps in a special way."
+            "description": "Contains chests full of corrupted maps and a device that can corrupt maps in a special way.",
+            "soulCoreChance": 0
         },
         {
             "id": "QueensChambersI",
             "name": "Cradle of Creation",
             "tier": 1,
-            "description": "All monsters within the Temple have increased difficulty and reward.\nTemple modifiers from other rooms have more effect."
+            "description": "All monsters within the Temple have increased difficulty and reward.\nTemple modifiers from other rooms have more effect.",
+            "soulCoreChance": 0
         },
         {
             "id": "ChestsI",
             "name": "Storage Room",
             "tier": 1,
-            "description": "Contains chests full of items."
+            "description": "Contains chests full of items.",
+            "soulCoreChance": 0
         },
         {
             "id": "CorruptionRoomI",
             "name": "Corruption Chamber",
             "tier": 1,
-            "description": "Reduces player maximum resistances throughout the Temple."
+            "description": "Reduces player maximum resistances throughout the Temple.",
+            "soulCoreChance": 50
         },
         {
             "id": "ExplosivesRoomI",
             "name": "Explosives Room",
             "tier": 1,
-            "description": "Contains an Explosive Charge.\nContains one Sealed Coffer."
+            "description": "Contains an Explosive Charge.\nContains one Sealed Coffer.",
+            "soulCoreChance": 0
         },
         {
             "id": "ArmourRoomI",
             "name": "Armourer's Workshop",
             "tier": 1,
-            "description": "Monsters throughout the Temple have increased resistances.\nContains chests full of armour."
+            "description": "Monsters throughout the Temple have increased resistances.\nContains chests full of armour.",
+            "soulCoreChance": 40
         },
         {
             "id": "WeaponRoomI",
             "name": "Sparring Room",
             "tier": 1,
-            "description": "Increases monster criticals throughout the Temple.\nContains chests full of weapons."
+            "description": "Increases monster criticals throughout the Temple.\nContains chests full of weapons.",
+            "soulCoreChance": 40
         },
         {
             "id": "BreedingRoomI",
             "name": "Guardhouse",
             "tier": 1,
-            "description": "Increases monster pack size throughout the Temple."
+            "description": "Increases monster pack size throughout the Temple.",
+            "soulCoreChance": 0
         },
         {
             "id": "BreachRoomI",
             "name": "Anomaly Research Lab",
             "tier": 1,
-            "description": "Contains an Unstable Breach."
+            "description": "Contains an Unstable Breach.",
+            "soulCoreChance": 0
         },
         {
             "id": "GemRoomI",
             "name": "Gemcutter's Workshop",
             "tier": 1,
-            "description": "Contains chests full of gems."
+            "description": "Contains chests full of gems.",
+            "soulCoreChance": 0
         },
         {
             "id": "CurrencyVaultI",
             "name": "Vault",
             "tier": 1,
-            "description": "Contains chests full of currency items."
+            "description": "Contains chests full of currency items.",
+            "soulCoreChance": 0
         },
         {
             "id": "TrinketRoomI",
             "name": "Jeweller's Workshop",
             "tier": 1,
-            "description": "Increases the rarity of items dropped in the Temple.\nContains chests full of jewellery."
+            "description": "Increases the rarity of items dropped in the Temple.\nContains chests full of jewellery.",
+            "soulCoreChance": 0
         },
         {
             "id": "WorkshopI",
             "name": "Workshop",
             "tier": 1,
-            "description": "Increases the life of Monsters throughout the Temple.\nIncreases item yield of the Temple."
+            "description": "Increases the life of Monsters throughout the Temple.\nIncreases item yield of the Temple.",
+            "soulCoreChance": 50
         },
         {
             "id": "EmpoweringRoomI",
             "name": "Shrine of Empowerment",
             "tier": 1,
-            "description": "Increases the speed of monsters throughout the Temple.\nUpgrades one random adjacent and connected room by one Tier."
+            "description": "Increases the speed of monsters throughout the Temple.\nUpgrades one random adjacent and connected room by one Tier.",
+            "soulCoreChance": 50
         },
         {
             "id": "HealingRoomI",
             "name": "Pools of Restoration",
             "tier": 1,
-            "description": "Heals monsters in the Temple."
+            "description": "Heals monsters in the Temple.",
+            "soulCoreChance": 0
         },
         {
             "id": "BossMinionsI",
             "name": "Hatchery",
             "tier": 1,
-            "description": "Increases monster damage throughout the Temple.\nAdds additional Minion monster packs throughout the Temple."
+            "description": "Increases monster damage throughout the Temple.\nAdds additional Minion monster packs throughout the Temple.",
+            "soulCoreChance": 50
         },
         {
             "id": "BossFireI",
             "name": "Flame Workshop",
             "tier": 1,
-            "description": "Monsters throughout the Temple have additional fire damage.\nAdds additional Fire monster packs throughout the Temple."
+            "description": "Monsters throughout the Temple have additional fire damage.\nAdds additional Fire monster packs throughout the Temple.",
+            "soulCoreChance": 40
         },
         {
             "id": "BossLightningI",
             "name": "Lightning Workshop",
             "tier": 1,
-            "description": "Monsters throughout the Temple have additional lightning damage.\nAdds additional Lightning monster packs throughout the Temple."
+            "description": "Monsters throughout the Temple have additional lightning damage.\nAdds additional Lightning monster packs throughout the Temple.",
+            "soulCoreChance": 40
         },
         {
             "id": "PoisonRoomII",
             "name": "Cultivar Chamber",
             "tier": 2,
-            "description": "Spreads poisonous and parasitic plants throughout the Temple."
+            "description": "Spreads poisonous and parasitic plants throughout the Temple.",
+            "soulCoreChance": 0
         },
         {
             "id": "SacrificeRoomII",
             "name": "Hall of Offerings",
             "tier": 2,
-            "description": "Allows you to sacrifice a unique item.\nMazcotl drops an additional Unique Item."
+            "description": "Allows you to sacrifice a unique item.\nMazcotl drops an additional Unique Item.",
+            "soulCoreChance": 0
         },
         {
             "id": "StormRoomII",
             "name": "Hurricane Engine",
             "tier": 2,
-            "description": "Adds certain Tempests to the Temple.\nBuffs from Tempests have increased duration."
+            "description": "Adds certain Tempests to the Temple.\nBuffs from Tempests have increased duration.",
+            "soulCoreChance": 0
         },
         {
             "id": "TrapRoomII",
             "name": "Temple Defense Workshop",
             "tier": 2,
-            "description": "Monsters throughout the Temple have increased area of effect.\nAdds traps throughout the Temple."
+            "description": "Monsters throughout the Temple have increased area of effect.\nAdds traps throughout the Temple.",
+            "soulCoreChance": 60
         },
         {
             "id": "CartographyRoomII",
             "name": "Office of Cartography",
             "tier": 2,
-            "description": "Contains chests full of corrupted maps and a device that can corrupt maps in a special way."
+            "description": "Contains chests full of corrupted maps and a device that can corrupt maps in a special way.",
+            "soulCoreChance": 0
         },
         {
             "id": "QueensChambersII",
             "name": "Cradle of Creation",
             "tier": 2,
-            "description": "All monsters within the Temple have increased difficulty and reward.\nTemple modifiers from other rooms have more effect."
+            "description": "All monsters within the Temple have increased difficulty and reward.\nTemple modifiers from other rooms have more effect.",
+            "soulCoreChance": 0
         },
         {
             "id": "ChestsII",
             "name": "Warehouses",
             "tier": 2,
-            "description": "Contains chests full of items."
+            "description": "Contains chests full of items.",
+            "soulCoreChance": 0
         },
         {
             "id": "CorruptionRoomII",
             "name": "Catalyst of Corruption",
             "tier": 2,
-            "description": "Reduces player maximum resistances throughout the Temple."
+            "description": "Reduces player maximum resistances throughout the Temple.",
+            "soulCoreChance": 75
         },
         {
             "id": "ExplosivesRoomII",
             "name": "Demolition Lab",
             "tier": 2,
-            "description": "Contains Explosive Charges.\nContains two Sealed Coffers."
+            "description": "Contains Explosive Charges.\nContains two Sealed Coffers.",
+            "soulCoreChance": 0
         },
         {
             "id": "ArmourRoomII",
             "name": "Armoury",
             "tier": 2,
-            "description": "Monsters throughout the Temple have increased resistances.\nContains chests full of armour."
+            "description": "Monsters throughout the Temple have increased resistances.\nContains chests full of armour.",
+            "soulCoreChance": 60
         },
         {
             "id": "WeaponRoomII",
             "name": "Arena of Valour",
             "tier": 2,
-            "description": "Increases monster criticals throughout the Temple.\nContains chests full of weapons."
+            "description": "Increases monster criticals throughout the Temple.\nContains chests full of weapons.",
+            "soulCoreChance": 60
         },
         {
             "id": "BreedingRoomII",
             "name": "Barracks",
             "tier": 2,
-            "description": "Increases monster pack size throughout the Temple."
+            "description": "Increases monster pack size throughout the Temple.",
+            "soulCoreChance": 0
         },
         {
             "id": "BreachRoomII",
             "name": "Breach Containment Chamber",
             "tier": 2,
-            "description": "Contains two Unstable Breaches.\nBreaches are faster and contain more monsters"
+            "description": "Contains two Unstable Breaches.\nBreaches are faster and contain more monsters",
+            "soulCoreChance": 0
         },
         {
             "id": "GemRoomII",
             "name": "Department of Thaumaturgy",
             "tier": 2,
-            "description": "Contains chests full of gems."
+            "description": "Contains chests full of gems.",
+            "soulCoreChance": 0
         },
         {
             "id": "CurrencyVaultII",
             "name": "Treasury",
             "tier": 2,
-            "description": "Contains chests full of currency items."
+            "description": "Contains chests full of currency items.",
+            "soulCoreChance": 0
         },
         {
             "id": "TrinketRoomII",
             "name": "Jewellery Forge",
             "tier": 2,
-            "description": "Increases the rarity of items dropped in the Temple.\nContains chests full of jewellery."
+            "description": "Increases the rarity of items dropped in the Temple.\nContains chests full of jewellery.",
+            "soulCoreChance": 0
         },
         {
             "id": "WorkshopII",
             "name": "Engineering Department",
             "tier": 2,
-            "description": "Increases the life of Monsters throughout the Temple.\nIncreases item yield of the Temple."
+            "description": "Increases the life of Monsters throughout the Temple.\nIncreases item yield of the Temple.",
+            "soulCoreChance": 75
         },
         {
             "id": "EmpoweringRoomII",
             "name": "Sanctum of Unity",
             "tier": 2,
-            "description": "Increases the speed of monsters throughout the Temple.\nUpgrades two random adjacent and connected rooms by one Tier."
+            "description": "Increases the speed of monsters throughout the Temple.\nUpgrades two random adjacent and connected rooms by one Tier.",
+            "soulCoreChance": 75
         },
         {
             "id": "HealingRoomII",
             "name": "Sanctum of Vitality",
             "tier": 2,
-            "description": "Heals monsters in the Temple."
+            "description": "Heals monsters in the Temple.",
+            "soulCoreChance": 0
         },
         {
             "id": "BossMinionsII",
             "name": "Automaton Lab",
             "tier": 2,
-            "description": "Increases monster damage throughout the Temple.\nAdds additional Minion monster packs throughout the Temple."
+            "description": "Increases monster damage throughout the Temple.\nAdds additional Minion monster packs throughout the Temple.",
+            "soulCoreChance": 75
         },
         {
             "id": "BossFireII",
             "name": "Royal Forge",
             "tier": 2,
-            "description": "Monsters throughout the Temple have additional fire damage.\nAdds additional Fire monster packs throughout the Temple."
+            "description": "Monsters throughout the Temple have additional fire damage.\nAdds additional Fire monster packs throughout the Temple.",
+            "soulCoreChance": 60
         },
         {
             "id": "BossLightningII",
             "name": "Grand Reactor",
             "tier": 2,
-            "description": "Monsters throughout the Temple have additional lightning damage.\nAdds additional Lightning monster packs throughout the Temple."
+            "description": "Monsters throughout the Temple have additional lightning damage.\nAdds additional Lightning monster packs throughout the Temple.",
+            "soulCoreChance": 60
         },
         {
             "id": "PoisonRoomIII",
             "name": "Toxic Grove",
             "tier": 3,
-            "description": "Spreads poisonous and parasitic plants throughout the Temple.\nMay contain a Grove Vessel"
+            "description": "Spreads poisonous and parasitic plants throughout the Temple.\nMay contain a Grove Vessel",
+            "soulCoreChance": 0
         },
         {
             "id": "SacrificeRoomIII",
             "name": "Apex of Ascension",
             "tier": 3,
-            "description": "Allows you to sacrifice a unique item.\nMazcotl drops an additional Unique Item."
+            "description": "Allows you to sacrifice a unique item.\nMazcotl drops an additional Unique Item.",
+            "soulCoreChance": 0
         },
         {
             "id": "StormRoomIII",
             "name": "Storm of Corruption",
             "tier": 3,
-            "description": "Adds Corrupting or Radiating Tempests to the Temple.\nBuffs from Tempests have increased duration."
+            "description": "Adds Corrupting or Radiating Tempests to the Temple.\nBuffs from Tempests have increased duration.",
+            "soulCoreChance": 0
         },
         {
             "id": "TrapRoomIII",
             "name": "Defense Research Lab",
             "tier": 3,
-            "description": "Monsters throughout the Temple have increased area of effect.\nAdds traps throughout the Temple.\nMay contain a Fortified Casket"
+            "description": "Monsters throughout the Temple have increased area of effect.\nAdds traps throughout the Temple.\nMay contain a Fortified Casket",
+            "soulCoreChance": 80
         },
         {
             "id": "CartographyRoomIII",
             "name": "Atlas of Worlds",
             "tier": 3,
-            "description": "Contains chests full of corrupted maps and a device that can corrupt maps in a special way."
+            "description": "Contains chests full of corrupted maps and a device that can corrupt maps in a special way.",
+            "soulCoreChance": 0
         },
         {
             "id": "QueensChambersIII",
             "name": "Cradle of Creation",
             "tier": 3,
-            "description": "All monsters within the Temple have increased difficulty and reward.\nTemple modifiers from other rooms have more effect."
+            "description": "All monsters within the Temple have increased difficulty and reward.\nTemple modifiers from other rooms have more effect.",
+            "soulCoreChance": 0
         },
         {
             "id": "ChestsIII",
             "name": "Museum of Artefacts",
             "tier": 3,
-            "description": "Contains chests full of items."
+            "description": "Contains chests full of items.",
+            "soulCoreChance": 0
         },
         {
             "id": "CorruptionRoomIII",
             "name": "Locus of Corruption",
             "tier": 3,
-            "description": "Reduces player maximum resistances throughout the Temple.\nContains an Altar of Corruption."
+            "description": "Reduces player maximum resistances throughout the Temple.\nContains an Altar of Corruption.",
+            "soulCoreChance": 100
         },
         {
             "id": "ExplosivesRoomIII",
             "name": "Shrine of Unmaking",
             "tier": 3,
-            "description": "Contains Explosive Charges.\nContains three Sealed Coffers."
+            "description": "Contains Explosive Charges.\nContains three Sealed Coffers.",
+            "soulCoreChance": 0
         },
         {
             "id": "ArmourRoomIII",
             "name": "Chamber of Iron",
             "tier": 3,
-            "description": "Monsters throughout the Temple have increased resistances.\nContains chests full of armour."
+            "description": "Monsters throughout the Temple have increased resistances.\nContains chests full of armour.",
+            "soulCoreChance": 80
         },
         {
             "id": "WeaponRoomIII",
             "name": "Hall of Champions",
             "tier": 3,
-            "description": "Increases monster criticals throughout the Temple.\nContains chests full of weapons."
+            "description": "Increases monster criticals throughout the Temple.\nContains chests full of weapons.",
+            "soulCoreChance": 80
         },
         {
             "id": "BreedingRoomIII",
             "name": "Hall of War",
             "tier": 3,
-            "description": "Increases monster pack size throughout the Temple."
+            "description": "Increases monster pack size throughout the Temple.",
+            "soulCoreChance": 0
         },
         {
             "id": "BreachRoomIII",
             "name": "House of the Others",
             "tier": 3,
-            "description": "Contains three Unstable Breaches.\nBreaches are faster and contain more monsters"
+            "description": "Contains three Unstable Breaches.\nBreaches are faster and contain more monsters",
+            "soulCoreChance": 0
         },
         {
             "id": "GemRoomIII",
             "name": "Doryani's Institute",
             "tier": 3,
-            "description": "Contains chests full of gems and a device that can corrupt gems in a special way."
+            "description": "Contains chests full of gems and a device that can corrupt gems in a special way.",
+            "soulCoreChance": 0
         },
         {
             "id": "CurrencyVaultIII",
             "name": "Wealth of the Vaal",
             "tier": 3,
-            "description": "Contains chests full of currency items."
+            "description": "Contains chests full of currency items.",
+            "soulCoreChance": 0
         },
         {
             "id": "TrinketRoomIII",
             "name": "Glittering Halls",
             "tier": 3,
-            "description": "Increases the rarity of items dropped in the Temple.\nContains chests full of jewellery."
+            "description": "Increases the rarity of items dropped in the Temple.\nContains chests full of jewellery.",
+            "soulCoreChance": 0
         },
         {
             "id": "WorkshopIII",
             "name": "Factory",
             "tier": 3,
-            "description": "Increases the life of Monsters throughout the Temple.\nIncreases item yield of the Temple."
+            "description": "Increases the life of Monsters throughout the Temple.\nIncreases item yield of the Temple.",
+            "soulCoreChance": 100
         },
         {
             "id": "EmpoweringRoomIII",
             "name": "Temple Nexus",
             "tier": 3,
-            "description": "Increases the speed of monsters throughout the Temple.\nUpgrades all adjacent rooms by one Tier, regardless of connections."
+            "description": "Increases the speed of monsters throughout the Temple.\nUpgrades all adjacent rooms by one Tier, regardless of connections.",
+            "soulCoreChance": 100
         },
         {
             "id": "HealingRoomIII",
             "name": "Sanctum of Immortality",
             "tier": 3,
-            "description": "Heals monsters in the Temple.\nMay contain a Pools Coffer"
+            "description": "Heals monsters in the Temple.\nMay contain a Pools Coffer",
+            "soulCoreChance": 0
         },
         {
             "id": "BossMinionsIII",
             "name": "Hybridisation Chamber",
             "tier": 3,
-            "description": "Increases monster damage throughout the Temple.\nAdds additional Minion monster packs throughout the Temple.\nMay contain an Experimental Chest"
+            "description": "Increases monster damage throughout the Temple.\nAdds additional Minion monster packs throughout the Temple.\nMay contain an Experimental Chest",
+            "soulCoreChance": 100
         },
         {
             "id": "BossFireIII",
             "name": "Crucible of Flame",
             "tier": 3,
-            "description": "Monsters throughout the Temple deal additional fire damage.\nAdds additional Fire monster packs throughout the Temple.\nMay contain a Fireproof Chest"
+            "description": "Monsters throughout the Temple deal additional fire damage.\nAdds additional Fire monster packs throughout the Temple.\nMay contain a Fireproof Chest",
+            "soulCoreChance": 80
         },
         {
             "id": "BossLightningIII",
             "name": "Conduit of Lightning",
             "tier": 3,
-            "description": "Monsters throughout the Temple deal additional lightning damage.\nAdds additional Lightning monster packs throughout the Temple.\nMay contain a Thunder Coffer"
+            "description": "Monsters throughout the Temple deal additional lightning damage.\nAdds additional Lightning monster packs throughout the Temple.\nMay contain a Thunder Coffer",
+            "soulCoreChance": 80
         },
         {
             "id": "ChasmRoom",
             "name": "Chasm",
             "tier": 0,
-            "description": ""
+            "description": "",
+            "soulCoreChance": 0
         },
         {
             "id": "Passageways",
             "name": "Passageways",
             "tier": 0,
-            "description": ""
+            "description": "",
+            "soulCoreChance": 0
         },
         {
             "id": "Halls",
             "name": "Halls",
             "tier": 0,
-            "description": ""
+            "description": "",
+            "soulCoreChance": 0
         },
         {
             "id": "Tunnels",
             "name": "Tunnels",
             "tier": 0,
-            "description": ""
+            "description": "",
+            "soulCoreChance": 0
         },
         {
             "id": "ThePits",
             "name": "Pits",
             "tier": 0,
-            "description": ""
+            "description": "",
+            "soulCoreChance": 0
         },
         {
             "id": "BanquetHall",
             "name": "Banquet Hall",
             "tier": 0,
-            "description": ""
+            "description": "",
+            "soulCoreChance": 0
         },
         {
             "id": "Tombs",
             "name": "Tombs",
             "tier": 0,
-            "description": ""
+            "description": "",
+            "soulCoreChance": 0
         },
         {
             "id": "Antechamber",
             "name": "Antechamber",
             "tier": 0,
-            "description": ""
+            "description": "",
+            "soulCoreChance": 0
         },
         {
             "id": "Cellar",
             "name": "Cellar",
             "tier": 0,
-            "description": ""
+            "description": "",
+            "soulCoreChance": 0
         },
         {
             "id": "Cloister",
             "name": "Cloister",
             "tier": 0,
-            "description": ""
+            "description": "",
+            "soulCoreChance": 0
         },
         {
             "id": "TormentI",
             "name": "Torment Cells",
             "tier": 1,
-            "description": "Contains Tormented Spirits.\nContains additional roaming Tormented Spirits."
+            "description": "Contains Tormented Spirits.\nContains additional roaming Tormented Spirits.",
+            "soulCoreChance": 0
         },
         {
             "id": "TormentII",
             "name": "Torture Cages",
             "tier": 2,
-            "description": "Contains Tormented Spirits.\nContains additional roaming Tormented Spirits.\nUnique monsters are possessed by a Tormented Spirit."
+            "description": "Contains Tormented Spirits.\nContains additional roaming Tormented Spirits.\nUnique monsters are possessed by a Tormented Spirit.",
+            "soulCoreChance": 100
         },
         {
             "id": "TormentIII",
             "name": "Sadist's Den",
             "tier": 3,
-            "description": "Contains Tormented Spirits.\nContains additional roaming Tormented Spirits.\nUnique monsters are possessed by Tormented Spirits."
+            "description": "Contains Tormented Spirits.\nContains additional roaming Tormented Spirits.\nUnique monsters are possessed by Tormented Spirits.",
+            "soulCoreChance": 225
         },
         {
             "id": "StrongboxI",
             "name": "Strongbox Chamber",
             "tier": 1,
-            "description": "Contains Strongboxes."
+            "description": "Contains Strongboxes.",
+            "soulCoreChance": 0
         },
         {
             "id": "StrongboxII",
             "name": "Hall of Locks",
             "tier": 2,
-            "description": "Contains Strongboxes."
+            "description": "Contains Strongboxes.",
+            "soulCoreChance": 0
         },
         {
             "id": "StrongboxIII",
             "name": "Court of Sealed Death",
             "tier": 3,
-            "description": "Contains Strongboxes."
+            "description": "Contains Strongboxes.",
+            "soulCoreChance": 0
         },
         {
             "id": "LegionI",
             "name": "Hall of Mettle",
             "tier": 1,
-            "description": "Contains a Timeless Monolith."
+            "description": "Contains a Timeless Monolith.",
+            "soulCoreChance": 0
         },
         {
             "id": "LegionII",
             "name": "Hall of Heroes",
             "tier": 2,
-            "description": "Contains a valuable Timeless Monolith."
+            "description": "Contains a valuable Timeless Monolith.",
+            "soulCoreChance": 0
         },
         {
             "id": "LegionIII",
             "name": "Hall of Legends",
             "tier": 3,
-            "description": "Contains a Timeless Monolith that will reveal two Generals."
+            "description": "Contains a Timeless Monolith that will reveal two Generals.",
+            "soulCoreChance": 0
         }
     ]
 }

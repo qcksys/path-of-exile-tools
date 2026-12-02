@@ -17,6 +17,7 @@ import {
     parseTempleRoomMarket,
     TEMPLE_APEX_LEVELS,
     TEMPLE_CHRONICLE,
+    TEMPLE_SOUL_CORE_BAND_LABELS,
     type TempleApexLevel,
 } from "@poe-tools/market";
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -121,10 +122,11 @@ function variantLabel(variant: VariantRow, linkSplit: boolean) {
 
 /** The variant table's group: a Forbidden jewel's class and ascendancy, else its state. */
 function variantGroup(variant: VariantRow) {
-    if (variant.signatureKind === "temple-room")
-        return parseTempleRoomMarket(variant.signatureValue).rooms.length > 1
-            ? "Apex and tier 3 room"
-            : "Open room";
+    if (variant.signatureKind === "temple-room") {
+        const market = parseTempleRoomMarket(variant.signatureValue);
+        if (market.soulCoreBand) return "Apex by Soul Core chance";
+        return market.rooms.length > 1 ? "Apex and tier 3 room" : "Open room";
+    }
     if (variant.signatureKind === "temple") return "Crafting room combination";
     // A crafting base's first band: its item level, or a Cluster Jewel's skill.
     if (variant.signatureKind === "base") return variant.signatureValue.split(" · ")[0]!;
@@ -365,18 +367,88 @@ function GroupedVariantTable({
 /** The matrix's price columns: the room's own market, then with an open Apex at each area level. */
 const TEMPLE_MATRIX_COLUMNS = [undefined, ...TEMPLE_APEX_LEVELS] as const;
 
-/** Tier 3 rooms' open-room markets, alone and with an open Apex at each area level. */
-function TempleRoomMatrix({
-    variants,
-    links,
-    prices,
-    game,
-}: {
+type TempleTableProps = {
     variants: VariantRow[];
     links: VariantLinks;
     prices: Prices;
     game: "poe1" | "poe2";
-}) {
+};
+
+/** One temple market's price and listing count, or a dash when it has none. */
+function TempleMarketCell({
+    variant,
+    links,
+    prices,
+    game,
+}: Omit<TempleTableProps, "variants"> & { variant: VariantRow | undefined }) {
+    return (
+        <TableCell>
+            {variant ? (
+                <>
+                    <VariantLink variant={variant} links={links}>
+                        {variant.prices ? (
+                            <VariantPrice variant={variant} prices={prices} game={game} />
+                        ) : (
+                            "Unpriced"
+                        )}
+                    </VariantLink>
+                    <span className="block text-xs text-muted-foreground">
+                        {number(variant.listingCount)} listings
+                    </span>
+                </>
+            ) : (
+                "—"
+            )}
+        </TableCell>
+    );
+}
+
+/** Open-Apex markets by the band of Soul Core chance the temple's open rooms add. */
+function TempleSoulCoreMatrix({ variants, links, prices, game }: TempleTableProps) {
+    const cells = useMemo(() => {
+        const byBand = new Map<string, VariantRow>();
+        for (const variant of variants) {
+            if (variant.signatureKind !== "temple-room") continue;
+            const { apexLevel, soulCoreBand } = parseTempleRoomMarket(variant.signatureValue);
+            if (!apexLevel || !soulCoreBand) continue;
+            const key = `${apexLevel} ${soulCoreBand}`;
+            if (!byBand.has(key)) byBand.set(key, variant);
+        }
+        return byBand;
+    }, [variants]);
+    if (!cells.size) return null;
+    return (
+        <Table aria-label="Apex prices by Soul Core chance" className="text-sm">
+            <TableHeader>
+                <TableRow>
+                    <TableHead>Increased Soul Core chance</TableHead>
+                    {TEMPLE_APEX_LEVELS.map((level) => (
+                        <TableHead key={level}>Apex, area level {level}</TableHead>
+                    ))}
+                </TableRow>
+            </TableHeader>
+            <TableBody>
+                {TEMPLE_SOUL_CORE_BAND_LABELS.map((band) => (
+                    <TableRow key={band}>
+                        <TableHead scope="row">{band}</TableHead>
+                        {TEMPLE_APEX_LEVELS.map((level) => (
+                            <TempleMarketCell
+                                key={level}
+                                variant={cells.get(`${level} ${band}`)}
+                                links={links}
+                                prices={prices}
+                                game={game}
+                            />
+                        ))}
+                    </TableRow>
+                ))}
+            </TableBody>
+        </Table>
+    );
+}
+
+/** Tier 3 rooms' open-room markets, alone and with an open Apex at each area level. */
+function TempleRoomMatrix({ variants, links, prices, game }: TempleTableProps) {
     const rows = useMemo(() => {
         const byRoom = new Map<string, Map<TempleApexLevel | undefined, VariantRow>>();
         for (const variant of variants) {
@@ -418,33 +490,15 @@ function TempleRoomMatrix({
                                 <span>{parseTempleRoom(room).name}</span>
                             </ItemTooltip>
                         </TableHead>
-                        {TEMPLE_MATRIX_COLUMNS.map((level) => {
-                            const variant = cells.get(level);
-                            return (
-                                <TableCell key={level ?? "room"}>
-                                    {variant ? (
-                                        <>
-                                            <VariantLink variant={variant} links={links}>
-                                                {variant.prices ? (
-                                                    <VariantPrice
-                                                        variant={variant}
-                                                        prices={prices}
-                                                        game={game}
-                                                    />
-                                                ) : (
-                                                    "Unpriced"
-                                                )}
-                                            </VariantLink>
-                                            <span className="block text-xs text-muted-foreground">
-                                                {number(variant.listingCount)} listings
-                                            </span>
-                                        </>
-                                    ) : (
-                                        "—"
-                                    )}
-                                </TableCell>
-                            );
-                        })}
+                        {TEMPLE_MATRIX_COLUMNS.map((level) => (
+                            <TempleMarketCell
+                                key={level ?? "room"}
+                                variant={cells.get(level)}
+                                links={links}
+                                prices={prices}
+                                game={game}
+                            />
+                        ))}
                     </TableRow>
                 ))}
             </TableBody>
@@ -835,6 +889,12 @@ export default function MarketItem({ loaderData }: Pick<Route.ComponentProps, "l
                                 open rooms contributes to each matching row.
                             </p>
                             <TempleRoomMatrix
+                                variants={variants}
+                                links={links}
+                                prices={prices}
+                                game={game}
+                            />
+                            <TempleSoulCoreMatrix
                                 variants={variants}
                                 links={links}
                                 prices={prices}

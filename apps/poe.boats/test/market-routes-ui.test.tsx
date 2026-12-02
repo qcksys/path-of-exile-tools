@@ -782,6 +782,8 @@ it("prices tier 3 temple rooms alone and with the Apex at each area level", asyn
                 market("Hall of Lords (Tier 2)", 3),
                 market("Apex of Atzoatl · Area level 83", 20),
                 market("Locus of Corruption", 12, "temple"),
+                market("Apex of Atzoatl · Area level 84 · 500%+ increased Soul Core chance", 60),
+                market("Apex of Atzoatl · Area level 83 · 100–199% increased Soul Core chance", 25),
             ],
         };
     });
@@ -812,6 +814,22 @@ it("prices tier 3 temple rooms alone and with the Apex at each area level", asyn
             })
             .getAttribute("href"),
     ).toContain("kind=temple-room");
+    const soulCores = within(variants).getByRole("table", {
+        name: "Apex prices by Soul Core chance",
+    });
+    expect(
+        within(soulCores)
+            .getAllByRole("row")
+            .map((row) => [...row.children].map((cell) => cell.textContent)),
+    ).toEqual([
+        ["Increased Soul Core chance", "Apex, area level 83", "Apex, area level 84"],
+        ["0–99%", "—", "—"],
+        ["100–199%", "25 chaos2 listings", "—"],
+        ["200–299%", "—", "—"],
+        ["300–399%", "—", "—"],
+        ["400–499%", "—", "—"],
+        ["500%+", "—", "60 chaos2 listings"],
+    ]);
 });
 
 describe("a map's variant table", () => {
