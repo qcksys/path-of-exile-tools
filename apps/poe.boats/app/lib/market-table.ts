@@ -4,6 +4,7 @@ import {
     type SortingState,
 } from "@tanstack/react-table";
 import type { DataTableServerState, RangeFilter } from "~/components/data-table";
+import type { MarketAxisParam } from "~/lib/market-kinds";
 import {
     MARKET_RANGE_COLUMNS,
     MARKET_SORT_COLUMNS,
@@ -19,6 +20,13 @@ const rangeColumns = Object.entries(MARKET_RANGE_COLUMNS) as [
     (typeof MARKET_RANGE_COLUMNS)[MarketRangeColumn],
 ][];
 
+/** Columns named after the band axis they filter by, holding its URL value. */
+export const MARKET_BAND_COLUMNS = [
+    "gemLevel",
+    "gemQuality",
+    "gemCorruption",
+] as const satisfies readonly MarketAxisParam[];
+
 export function marketTableSorting(order: MarketOrder): SortingState {
     for (const [id, orders] of Object.entries(MARKET_SORT_COLUMNS)) {
         if (orders.asc === order) return [{ id, desc: false }];
@@ -33,10 +41,11 @@ export function marketTableOrder(sorting: SortingState): MarketOrder {
     return orders ? orders[sort.desc ? "desc" : "asc"] : "sales";
 }
 
-/** The item column filters by the text search; range columns by their URL bounds. */
+/** The item column filters by the text search; range and band columns by their URL values. */
 export function marketTableFilters(filters: MarketFilters): ColumnFiltersState {
     return [
         ...(filters.q ? [{ id: "item", value: filters.q }] : []),
+        ...MARKET_BAND_COLUMNS.flatMap((id) => (filters[id] ? [{ id, value: filters[id] }] : [])),
         ...rangeColumns.flatMap(([id, [minParam, maxParam]]) => {
             const min = filters[minParam];
             const max = filters[maxParam];
@@ -60,6 +69,7 @@ export function applyMarketTableFilters(
 ): MarketFilters {
     const value = (id: string) => columnFilters.find((filter) => filter.id === id)?.value;
     const next = { ...filters, q: String(value("item") ?? "").slice(0, 100), page: 1 };
+    for (const id of MARKET_BAND_COLUMNS) next[id] = String(value(id) ?? "");
     for (const [id, [minParam, maxParam]] of rangeColumns) {
         const [min, max] = (value(id) as RangeFilter | undefined) ?? [];
         next[minParam] = bound(min);

@@ -39,11 +39,15 @@ export type MarketListColumnSettings<Row> = {
     fields?: readonly MarketListField<Row>[];
 };
 
-/** A column of text the list shows but neither sorts nor filters by, since the server pages it. */
+/**
+ * A column of text the list shows but does not sort by, since the server pages it. With
+ * `options`, it filters by them; its `id` then names the URL parameter the server filters by.
+ */
 export type MarketListField<Row> = {
     id: string;
     header: string;
     value: (row: Row) => string | undefined;
+    options?: readonly (readonly [value: string, label: string])[];
 };
 
 export function marketListColumns<Row extends MarketListRow>(
@@ -53,12 +57,14 @@ export function marketListColumns<Row extends MarketListRow>(
     { itemText, item, sales, fields = [] }: MarketListColumnSettings<Row>,
 ) {
     const column = dataTableColumns<Row>();
-    const fieldColumns = fields.map(({ id, header, value }) =>
-        column.display({
+    const fieldColumns = fields.map(({ id, header, value, options }) =>
+        column.accessor(value, {
             id,
             header,
-            cell: ({ row: { original: row } }) =>
-                value(row) ?? <span className="text-muted-foreground">—</span>,
+            enableSorting: false,
+            enableColumnFilter: options !== undefined,
+            meta: options ? { filter: "select", options } : {},
+            cell: ({ getValue }) => getValue() ?? <span className="text-muted-foreground">—</span>,
         }),
     );
     return column.columns([
