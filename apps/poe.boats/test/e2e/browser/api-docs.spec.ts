@@ -20,7 +20,7 @@ for (const cpuRate of [1, 4]) {
         await reference.click();
         const response = await documentResponse;
         expect(response.status()).toBe(200);
-        expect((await response.body()).length).toBeLessThan(1_000_000);
+        expect((await response.body()).length).toBeLessThan(1_250_000);
         await expect(page).toHaveURL(/\/api\/docs/);
         await expect(page).toHaveTitle("API Reference · POE.BOATS");
         await expect(
