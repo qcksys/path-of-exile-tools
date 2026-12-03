@@ -23,6 +23,7 @@ import { ArrowDown, ArrowUp, ArrowUpDown, ChevronDown, ChevronUp } from "lucide-
 import { type ComponentProps, type ReactNode, useId } from "react";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
+import { NativeSelect } from "~/components/ui/native-select";
 import {
     Table,
     TableBody,
@@ -262,11 +263,11 @@ function ColumnFilter<TData extends RowData>({
         const custom = selected && !options.some(([option]) => option === selected);
         return (
             <div className="mt-1.5 font-normal">
-                <select
+                <NativeSelect
                     value={selected}
                     onChange={(event) => column.setFilterValue(event.target.value)}
                     aria-label={`Filter ${name}`}
-                    className="h-7 rounded-md border border-input bg-background px-1.5 text-xs text-foreground"
+                    className="h-7 px-1.5 text-xs"
                 >
                     {options.map(([option, label]) => (
                         <option key={option} value={option}>
@@ -274,7 +275,7 @@ function ColumnFilter<TData extends RowData>({
                         </option>
                     ))}
                     {custom ? <option value={selected}>Custom</option> : null}
-                </select>
+                </NativeSelect>
             </div>
         );
     }

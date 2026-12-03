@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { VendorRecipe } from "~/schemas/arbitrage";
-import data from "./divination-card-recipes.json";
+// Playwright's specs reach this module through Node's own loader, which needs the attribute.
+import data from "./divination-card-recipes.json" with { type: "json" };
 
 const itemSchema = z.object({
     id: z.string().min(1),

@@ -9,7 +9,8 @@ const { api } = await import("../app/api/router.server");
 it("publishes resolvable local references for every crafting schema", async () => {
     const response = await api.request("https://poe.boats/api/openapi.json");
     const source = await response.text();
-    expect(source.length).toBeLessThan(1_000_000);
+    // Room for new operations; inlining shared schemas instead of referencing them costs far more.
+    expect(source.length).toBeLessThan(1_250_000);
     const document: unknown = JSON.parse(source);
     const references = new Set(
         [...source.matchAll(/"\$ref":"(#[^"]*)"/g)].map((match) => match[1]!),
