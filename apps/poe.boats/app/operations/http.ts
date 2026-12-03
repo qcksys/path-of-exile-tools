@@ -1,10 +1,12 @@
 import { z } from "zod";
 import { OperationError } from "./errors";
 
-export const ErrorSchema = z.object({
-    error: z.string(),
-    issues: z.array(z.object({ path: z.string(), message: z.string() })).optional(),
-});
+export const ErrorSchema = z
+    .object({
+        error: z.string(),
+        issues: z.array(z.object({ path: z.string(), message: z.string() })).optional(),
+    })
+    .meta({ id: "OperationError" });
 export const MAX_OPERATION_BODY_BYTES = 1024 * 1024;
 
 export async function readOperationBody(request: Request) {

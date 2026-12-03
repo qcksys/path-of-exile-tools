@@ -1,14 +1,13 @@
 import { expect, test } from "@playwright/test";
 import { GAME_TOOLS } from "../../../app/data/game-tools";
-import { selectValue } from "./control-helpers";
+import { hoverTooltip, selectValue } from "./control-helpers";
 
 test("market item cards show game text on hover and focus while links still open item history", async ({
     page,
 }, testInfo) => {
     await page.goto("/1/market/currency?league=Exchange+One");
     const scroll = page.getByRole("link", { name: "Scroll of Wisdom", exact: true });
-    await scroll.locator("[data-item-art]").hover();
-    const card = page.getByRole("tooltip");
+    const card = await hoverTooltip(scroll.locator("[data-item-art]"));
     await expect(card).toContainText("Identifies an item");
     await expect(card).toHaveAttribute("data-rarity", "currency");
     expect(await scroll.getAttribute("aria-describedby")).toBe(await card.getAttribute("id"));
@@ -24,7 +23,7 @@ test("market item cards show game text on hover and focus while links still open
 
     await page.goto("/1/market/accessories?league=Allflame&q=Headhunter");
     const belt = page.getByRole("link", { name: "Headhunter", exact: true }).first();
-    await belt.hover();
+    await hoverTooltip(belt);
     await expect(card).toHaveAttribute("data-rarity", "unique");
     await expect(card).toContainText("Leather Belt");
     for (const line of [
@@ -59,8 +58,7 @@ test("shows divination card rewards and lets users inspect the asking currency",
 }, testInfo) => {
     await page.goto("/1/market/cards?league=Exchange+One");
     const doctor = page.getByRole("link", { name: "The Doctor", exact: true });
-    await doctor.hover();
-    const card = page.getByRole("tooltip");
+    const card = await hoverTooltip(doctor);
     await expect(card).toHaveAttribute("data-rarity", "card");
     await expect(card).toContainText("Set of 8");
     await expect(card).toContainText("Reward");

@@ -11,6 +11,18 @@ export async function hoverOpen(trigger: Locator) {
     );
 }
 
+// A hover that lands before the page hydrates opens nothing, so leave and hover again until the
+// item card shows.
+export async function hoverTooltip(trigger: Locator) {
+    const tooltip = trigger.page().getByRole("tooltip");
+    await expect(async () => {
+        await trigger.page().mouse.move(0, 0);
+        await trigger.hover();
+        await expect(tooltip).toBeVisible({ timeout: 1_000 });
+    }).toPass();
+    return tooltip;
+}
+
 export async function selectValue(
     control: Locator,
     value: string | { label: string } | { index: number },
