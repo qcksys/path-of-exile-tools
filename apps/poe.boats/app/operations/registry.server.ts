@@ -39,6 +39,7 @@ import { loadArbitrageMarket } from "~/services/arbitrage.server";
 import { loadBossRota } from "~/services/boss-rota.server";
 import { loadClusterRecipeMarket } from "~/services/cluster-recipe.server";
 import { bossRotaAlertOperations } from "./boss-rota-alerts";
+import { bossRotaLogOperations } from "./boss-rota-logs";
 import { calculatorOperations } from "./calculators";
 import { craftingBuyInOperations } from "./crafting-buy-in";
 import { craftingCloudOperations } from "./crafting-cloud";
@@ -217,6 +218,7 @@ export const operations = [
         execute: (input, context) => loadBossRota(context.db, input),
     }),
     ...bossRotaAlertOperations,
+    ...bossRotaLogOperations,
     ...calculatorOperations,
     ...craftingGraphOperations,
     ...craftingMethodProjectOperations,

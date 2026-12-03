@@ -3264,6 +3264,58 @@ it("prices solo boss runs alike over HTTP and MCP and rejects invalid runs", asy
             ).status,
         ).toBe(400);
         expect((await quantityCall(-1)).isError).toBe(true);
+        const editInput = {
+            boss: "shaper",
+            prices: "Dying Sun=50;Fragment of the Hydra=1",
+            chances: "shaper:Dying Sun=10;shaper:Shaper's Touch=47",
+        };
+        const editCall = async (input: Record<string, string>) =>
+            CallToolResultSchema.parse(
+                RpcSchema.parse(
+                    await (
+                        await mcp("tools/call", { name: "get_boss_rota_profits", arguments: input })
+                    ).json(),
+                ).result,
+            );
+        const editResponse = await api.request(
+            `https://poe.boats/api/v1/boss-rota/profits?${new URLSearchParams(editInput)}`,
+            {},
+            { runtime },
+        );
+        const edited = await editResponse.json();
+        expect(edited).toMatchObject({
+            encounters: [
+                {
+                    entries: expect.arrayContaining([
+                        expect.objectContaining({
+                            name: "Fragment of the Hydra",
+                            quote: { source: "custom", unitChaos: 1, marketUnitChaos: 5 },
+                        }),
+                    ]),
+                    drops: expect.arrayContaining([
+                        expect.objectContaining({
+                            name: "Dying Sun",
+                            quantityPerKill: 0.1,
+                            ledgerQuantityPerKill: 0.02,
+                            quote: { source: "custom", unitChaos: 50, marketUnitChaos: 100 },
+                            valueChaos: 5,
+                        }),
+                    ]),
+                },
+            ],
+        });
+        expect((await editCall(editInput)).structuredContent).toEqual(edited);
+        const unknown = { boss: "shaper", prices: "Mirror of Kalandra=1" };
+        expect(
+            (
+                await api.request(
+                    `https://poe.boats/api/v1/boss-rota/profits?${new URLSearchParams(unknown)}`,
+                    {},
+                    { runtime },
+                )
+            ).status,
+        ).toBe(400);
+        expect((await editCall(unknown)).isError).toBe(true);
         for (const [league, priorLeagues] of [
             ["Hardcore Covens", ["Hard event", "Hardcore"]],
             ["Standard", []],

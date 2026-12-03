@@ -1,5 +1,5 @@
-import { isForbiddenJewelLevel } from "@poe-tools/market";
 import { type BossEncounter, type BossId, type BossItem, bossIcon } from "~/data/boss-encounters";
+import { bossItemLabel } from "~/lib/boss-drop-chances";
 import { MARKET_BAIT_SHARE } from "~/lib/market-price-merge";
 import {
     type BossItemMarket,
@@ -10,10 +10,7 @@ import {
 import type { MergedMarketPrice } from "~/schemas/market";
 import { bossProfitChances } from "./boss-profit-chances";
 
-export function bossItemLabel([name, , market]: BossItem) {
-    if (isForbiddenJewelLevel(market)) return `Unidentified ${name} (${market})`;
-    return market === "unidentified" ? `Unidentified ${name}` : name;
-}
+export { bossItemLabel };
 
 /** The fewest listings under half the median that make a cheap tier rather than bait. */
 export const BOSS_CHEAP_TIER_LISTINGS = 10;
@@ -40,16 +37,21 @@ export function calculateBossRota(
     quotes: ReadonlyMap<string, LocatedBossQuote>,
     markets?: ReadonlyMap<string, BossItemMarket>,
     invitationQuantity?: number,
+    /** Edited per-kill chances by drop label; they replace the Ledger chance and quantity bonus. */
+    chances?: Readonly<Record<string, number>>,
 ) {
     function value(item: BossItem, quantityPerKill: number) {
         const name = bossItemLabel(item);
-        const located = item[2] === "unpriced" ? null : quotes.get(name);
+        const found = quotes.get(name);
+        // An unpriced drop has no comparable market, but the player can still price it.
+        const located = item[2] === "unpriced" && found?.source !== "custom" ? null : found;
         const quote = located
             ? {
                   source: located.source,
                   foulbornState: located.foulbornState,
                   invitationState: located.invitationState,
                   unitChaos: located.unitChaos,
+                  marketUnitChaos: located.marketUnitChaos,
                   hour: located.hour,
                   units24h: located.units24h,
                   listings: located.listings,
@@ -68,7 +70,8 @@ export function calculateBossRota(
     const quantityBonus =
         boss.quantityBonus === undefined ? 0 : (invitationQuantity ?? boss.quantityBonus);
     const drop = (item: BossItem, chance: number, pool: DropPool) => ({
-        ...value(item, chance),
+        ...value(item, chances?.[bossItemLabel(item)] ?? chance),
+        ledgerQuantityPerKill: chance,
         pool,
     });
     const drops = [

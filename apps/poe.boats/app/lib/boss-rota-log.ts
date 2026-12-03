@@ -11,7 +11,12 @@ const logDropSchema = z.object({
 });
 export const rotaLogSchema = z
     .object({
-        kills: z.number().int().min(1).max(10000),
+        kills: z
+            .number()
+            .int()
+            .min(0)
+            .max(10000)
+            .describe("Kills so far; a rota tracked kill by kill starts at 0"),
         entryPerKill: z.number().nonnegative().nullable(),
         drops: z.array(logDropSchema).min(1).max(150),
     })
@@ -119,6 +124,8 @@ export function analyzeRotaLog({ log, secondsPerKill }: z.infer<typeof analyzeRo
     const entryChaos = log.entryPerKill === null ? null : log.entryPerKill * log.kills;
     const pricedNetChaos = entryChaos === null ? null : pricedLootChaos - entryChaos;
     const netChaos = lootChaos === null ? null : pricedNetChaos;
+    const perKill = (amount: number | null) =>
+        amount === null || !log.kills ? null : amount / log.kills;
     return {
         entryChaos,
         pricedLootChaos,
@@ -126,10 +133,7 @@ export function analyzeRotaLog({ log, secondsPerKill }: z.infer<typeof analyzeRo
         pricedNetChaos,
         netChaos,
         drops,
-        netPerHour: netPerHour(netChaos === null ? null : netChaos / log.kills, secondsPerKill),
-        pricedNetPerHour: netPerHour(
-            pricedNetChaos === null ? null : pricedNetChaos / log.kills,
-            secondsPerKill,
-        ),
+        netPerHour: netPerHour(perKill(netChaos), secondsPerKill),
+        pricedNetPerHour: netPerHour(perKill(pricedNetChaos), secondsPerKill),
     };
 }

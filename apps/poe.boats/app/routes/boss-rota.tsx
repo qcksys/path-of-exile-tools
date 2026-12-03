@@ -1,8 +1,14 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Form, Link, useSearchParams } from "react-router";
+import { toast } from "sonner";
 import { bossMoney as money } from "~/components/boss-money";
 import { BossRotaAlerts } from "~/components/boss-rota-alerts";
-import { BossKillTime, BossRotaTracker, useBossPace } from "~/components/boss-rota-tracker";
+import {
+    BossKillTime,
+    BossRotaOverview,
+    BossRotaTracker,
+    useBossPace,
+} from "~/components/boss-rota-tracker";
 import { CurrencyLabel } from "~/components/currency-label";
 import { DataTable, dataTableColumns } from "~/components/data-table";
 import { CatalogItemArt, ItemArt } from "~/components/item-art";
@@ -20,7 +26,14 @@ import {
     TableRow,
 } from "~/components/ui/table";
 import { dbContext, envContext } from "~/context";
-import { bossInvitation, INVITATION_QUANTITY_FIELDS } from "~/data/boss-encounters";
+import {
+    BOSS_ENCOUNTERS,
+    type BossId,
+    bossInvitation,
+    INVITATION_QUANTITY_FIELDS,
+} from "~/data/boss-encounters";
+import { formatDropChances, parseDropChances } from "~/lib/boss-drop-chances";
+import { formatItemPrices, parseItemPrices } from "~/lib/boss-item-prices";
 import { PROFIT_TRIALS } from "~/lib/boss-profit-chances";
 import { netPerHour } from "~/lib/boss-rota-log";
 import { marketItemArtUrl } from "~/lib/item-presentation";
@@ -61,7 +74,7 @@ export async function loader({ request, context, params }: Route.LoaderArgs) {
 }
 
 type Encounter = BossRotaResult["encounters"][number];
-type RotaItem = Encounter["entries"][number];
+type RotaItem = Encounter["entries"][number] & { ledgerQuantityPerKill?: number };
 const itemColumn = dataTableColumns<RotaItem>();
 
 function BossArt({ boss }: { boss: Encounter }) {
@@ -106,7 +119,18 @@ function QuoteActivity({
     scales: ReturnType<typeof itemScales>;
 }) {
     if (!quote) return <span className="text-muted-foreground">Unpriced</span>;
-    const observed = new Date(quote.hour * 1000).toISOString();
+    if (quote.source === "custom")
+        return (
+            <div className="mt-1 grid gap-0.5 whitespace-normal text-xs text-muted-foreground">
+                <span className="font-medium text-foreground">Your price</span>
+                <span>
+                    {quote.marketUnitChaos === undefined
+                        ? "No market price"
+                        : `Market ${marketNumber(quote.marketUnitChaos)}c`}
+                </span>
+            </div>
+        );
+    const observed = new Date((quote.hour ?? 0) * 1000).toISOString();
     return (
         <div className="mt-1 grid gap-0.5 whitespace-normal text-xs text-muted-foreground">
             {quote.foulbornState && (
@@ -165,7 +189,13 @@ function ItemTable({
     pricedLoot,
     scales,
     poolScale,
+    chanceForm,
+    priceForm,
 }: {
+    /** The id of the form whose submission applies edited chances; set to make chances editable. */
+    chanceForm?: string;
+    /** The id of the form whose submission applies your prices; set to make unit prices editable. */
+    priceForm?: string;
     entries?: boolean;
     items: RotaItem[];
     title: string;
@@ -223,11 +253,41 @@ function ItemTable({
                     enableColumnFilter: false,
                     header: entries ? "Per kill" : "Chance",
                     sortDescFirst: true,
-                    cell: ({ getValue }) => (
-                        <span style={(entries ? scales.quantity : fractionScale)(getValue())}>
-                            {entries ? getValue() : `${marketNumber(getValue() * 100)}%`}
-                        </span>
-                    ),
+                    cell: ({ getValue, row: { original: item } }) => {
+                        const ledger = item.ledgerQuantityPerKill;
+                        return (
+                            <div className="grid gap-0.5">
+                                {chanceForm && ledger !== undefined ? (
+                                    <Input
+                                        form={chanceForm}
+                                        name={`chance:${item.name}`}
+                                        aria-label={`${item.name} chance per kill (%)`}
+                                        className="h-7 w-28"
+                                        type="number"
+                                        min={0}
+                                        max={100}
+                                        step="any"
+                                        defaultValue={chancePercent(getValue())}
+                                    />
+                                ) : (
+                                    <span
+                                        style={(entries ? scales.quantity : fractionScale)(
+                                            getValue(),
+                                        )}
+                                    >
+                                        {entries
+                                            ? getValue()
+                                            : `${marketNumber(getValue() * 100)}%`}
+                                    </span>
+                                )}
+                                {ledger !== undefined && !sameAmount(ledger, getValue()) && (
+                                    <small className="text-muted-foreground">
+                                        Edited · Ledger {marketNumber(ledger * 100)}%
+                                    </small>
+                                )}
+                            </div>
+                        );
+                    },
                 }),
                 itemColumn.accessor((item) => item.quote?.unitChaos, {
                     id: "unit",
@@ -237,7 +297,21 @@ function ItemTable({
                     sortUndefined: "last",
                     cell: ({ row: { original: item } }) => (
                         <>
-                            {item.quote && money(divine, item.quote.unitChaos, null, scales.unit)}
+                            {priceForm ? (
+                                <Input
+                                    form={priceForm}
+                                    name={`price:${item.name}`}
+                                    aria-label={`${item.name} unit price (chaos)`}
+                                    className="h-7 w-28"
+                                    type="number"
+                                    min={0}
+                                    step="any"
+                                    placeholder="No price"
+                                    defaultValue={item.quote?.unitChaos ?? ""}
+                                />
+                            ) : (
+                                item.quote && money(divine, item.quote.unitChaos, null, scales.unit)
+                            )}
                             <QuoteActivity quote={item.quote} scales={scales} />
                         </>
                     ),
@@ -264,7 +338,7 @@ function ItemTable({
                     ),
                 }),
             ]),
-        [entries, divine, pricedLoot, scales],
+        [entries, divine, pricedLoot, scales, chanceForm, priceForm],
     );
     return (
         <section className="min-w-0">
@@ -295,11 +369,23 @@ function ItemTable({
 }
 
 const quantityFields = Object.values(INVITATION_QUANTITY_FIELDS);
+const CHANCE_FORM = "drop-chances";
+const PRICE_FORM = "item-prices";
+
+function chancePercent(chance: number) {
+    return Number((chance * 100).toPrecision(8));
+}
+/** A chance or price read back from an input, rounded to eight significant figures, matches. */
+function sameAmount(a: number, b: number) {
+    return Math.abs(a - b) <= 1e-6 * Math.max(a, b);
+}
 
 export default function BossRotaPage({ loaderData }: Pick<Route.ComponentProps, "loaderData">) {
     const { boss, result, q, pricing, order, direction, pushPublicKey } = loaderData;
     const invitation = bossInvitation(boss);
     const [params, setParams] = useSearchParams();
+    const [editingChances, setEditingChances] = useState(false);
+    const [editingPrices, setEditingPrices] = useState(false);
     useEffect(() => {
         const next = new URLSearchParams(params);
         try {
@@ -311,13 +397,64 @@ export default function BossRotaPage({ loaderData }: Pick<Route.ComponentProps, 
                 if (parsed.success && parsed.data !== undefined)
                     next.set(field, String(parsed.data));
             }
+            for (const [field, valid] of [
+                ["chances", (text: string) => !parseDropChances(text).issues.length],
+                ["prices", (text: string) => !parseItemPrices(text).issues.length],
+            ] as const) {
+                const saved = next.has(field) ? null : localStorage.getItem(`boss-rota:${field}`);
+                if (saved && valid(saved)) next.set(field, saved);
+            }
         } catch {
             return;
         }
         if (next.size !== params.size) setParams(next, { replace: true, preventScrollReset: true });
     }, [params, setParams]);
+    const edited = useMemo(
+        () => parseDropChances(loaderData.chances).chances,
+        [loaderData.chances],
+    );
+    const chances = formatDropChances(edited);
+    const ownPrices = useMemo(() => parseItemPrices(loaderData.prices).prices, [loaderData.prices]);
+    const prices = formatItemPrices(ownPrices);
     const quantityParams = quantityFields.flatMap((field) =>
         loaderData[field] === undefined ? [] : [[field, String(loaderData[field])] as const],
+    );
+    const carriedParams = [
+        ...quantityParams,
+        ...(chances ? [["chances", chances] as const] : []),
+        ...(prices ? [["prices", prices] as const] : []),
+    ];
+    /** Shares an edit in the URL and remembers it in this browser; refuses an invalid one. */
+    function saveEdits(field: "chances" | "prices", text: string, issue: string | undefined) {
+        if (issue) {
+            toast.error(issue);
+            return false;
+        }
+        const next = new URLSearchParams(params);
+        if (text) next.set(field, text);
+        else next.delete(field);
+        try {
+            if (text) localStorage.setItem(`boss-rota:${field}`, text);
+            else localStorage.removeItem(`boss-rota:${field}`);
+        } catch {
+            // The URL retains the edits when browser storage is unavailable.
+        }
+        setParams(next, { preventScrollReset: true });
+        return true;
+    }
+    function saveChances(id: string | null, edits: Record<string, number> | null) {
+        const { [id ?? ""]: _, ...others } = id === null ? {} : edited;
+        const text = formatDropChances(
+            id !== null && edits && Object.keys(edits).length ? { ...others, [id]: edits } : others,
+        );
+        return saveEdits("chances", text, parseDropChances(text).issues[0]);
+    }
+    function savePrices(next: Record<string, number>) {
+        const text = formatItemPrices(next);
+        return saveEdits("prices", text, parseItemPrices(text).issues[0]);
+    }
+    const editedBosses = Object.keys(edited).flatMap((id) =>
+        Object.hasOwn(BOSS_ENCOUNTERS, id) ? [BOSS_ENCOUNTERS[id as BossId].name] : [],
     );
     const { leagues, league, runs, encounters, chaosPerDivine: divine } = result;
     const [pace, savePace] = useBossPace(league, result.priorLeagues);
@@ -351,7 +488,7 @@ export default function BossRotaPage({ loaderData }: Pick<Route.ComponentProps, 
     );
     const link = (id: string, sort = order, dir = direction) => {
         const path = id === "all" ? "/1/boss-rota" : `/1/boss-rota/${id}`;
-        return `${path}?${new URLSearchParams({ league, runs: String(runs), ...(q && { q }), pricing, order: sort, direction: dir, ...Object.fromEntries(quantityParams) })}`;
+        return `${path}?${new URLSearchParams({ league, runs: String(runs), ...(q && { q }), pricing, order: sort, direction: dir, ...Object.fromEntries(carriedParams) })}`;
     };
     function heading(label: string, key: BossOrder) {
         const active = order === key;
@@ -416,7 +553,7 @@ export default function BossRotaPage({ loaderData }: Pick<Route.ComponentProps, 
             >
                 <Input type="hidden" name="order" value={order} />
                 <Input type="hidden" name="direction" value={direction} />
-                {quantityParams.map(
+                {carriedParams.map(
                     ([field, value]) =>
                         field !== invitation?.field && (
                             <Input key={field} type="hidden" name={field} value={value} />
@@ -501,6 +638,33 @@ export default function BossRotaPage({ loaderData }: Pick<Route.ComponentProps, 
                     </Link>
                 )}
             </Form>
+            {editedBosses.length > 0 && (
+                <p className="text-sm" role="status">
+                    Edited drop chances apply to {editedBosses.join(", ")}.{" "}
+                    <Button
+                        type="button"
+                        variant="link"
+                        className="h-auto p-0"
+                        onClick={() => saveChances(null, null)}
+                    >
+                        Reset all to Perandus Ledger chances
+                    </Button>
+                </p>
+            )}
+            {Object.keys(ownPrices).length > 0 && (
+                <p className="text-sm" role="status">
+                    Your prices replace market quotes for {Object.keys(ownPrices).sort().join(", ")}
+                    .{" "}
+                    <Button
+                        type="button"
+                        variant="link"
+                        className="h-auto p-0"
+                        onClick={() => savePrices({})}
+                    >
+                        Reset all to market prices
+                    </Button>
+                </p>
+            )}
             {pushPublicKey && leagues.includes(league) && (
                 <BossRotaAlerts
                     league={league}
@@ -699,23 +863,82 @@ export default function BossRotaPage({ loaderData }: Pick<Route.ComponentProps, 
                             )}
                         </p>
                     </section>
+                    {boss === "all" && <BossRotaOverview league={league} link={link} />}
                     {selected && details && (
                         <>
                             <BossRotaTracker
                                 key={league + selected.id}
                                 boss={selected}
                                 league={league}
-                                runs={runs}
                                 divine={divine}
                                 seconds={pace[selected.id] ?? null}
                                 setSeconds={(seconds) => savePace(selected.id, seconds)}
                             />
+                            <form
+                                id={PRICE_FORM}
+                                aria-label="Your prices"
+                                className="flex flex-wrap items-center gap-3 text-sm"
+                                onSubmit={(event) => {
+                                    event.preventDefault();
+                                    const data = new FormData(event.currentTarget);
+                                    const next = { ...ownPrices };
+                                    for (const item of [...selected.entries, ...selected.drops]) {
+                                        const raw = data.get(`price:${item.name}`);
+                                        if (typeof raw !== "string") continue;
+                                        const market =
+                                            item.quote?.source === "custom"
+                                                ? item.quote.marketUnitChaos
+                                                : item.quote?.unitChaos;
+                                        const chaos = Number(raw);
+                                        if (
+                                            !raw.trim() ||
+                                            (market !== undefined && sameAmount(chaos, market))
+                                        )
+                                            delete next[item.name];
+                                        else next[item.name] = chaos;
+                                    }
+                                    if (savePrices(next)) setEditingPrices(false);
+                                }}
+                            >
+                                {editingPrices ? (
+                                    <>
+                                        <span className="text-muted-foreground">
+                                            Enter your own unit price in chaos for any entry item or
+                                            drop below. It applies to every boss that uses the item.
+                                            Clear a price or enter the market price to use the
+                                            market again.
+                                        </span>
+                                        <Button type="submit" size="sm">
+                                            Apply prices
+                                        </Button>
+                                        <Button
+                                            type="button"
+                                            size="sm"
+                                            variant="ghost"
+                                            onClick={() => setEditingPrices(false)}
+                                        >
+                                            Cancel
+                                        </Button>
+                                    </>
+                                ) : (
+                                    <Button
+                                        type="button"
+                                        size="sm"
+                                        variant="outline"
+                                        onClick={() => setEditingPrices(true)}
+                                    >
+                                        Edit prices
+                                    </Button>
+                                )}
+                            </form>
                             <ItemTable
+                                key={`entries:${prices}`}
                                 entries
                                 title="Entry set"
                                 items={selected.entries}
                                 scales={details.entries}
                                 divine={divine}
+                                priceForm={editingPrices ? PRICE_FORM : undefined}
                             />
                             <h2 className="font-heading text-xl font-semibold">Expected drops</h2>
                             {selected.perKill.pricedLootChaos !== null && (
@@ -729,13 +952,75 @@ export default function BossRotaPage({ loaderData }: Pick<Route.ComponentProps, 
                             {invitation && (
                                 <p className="text-sm">
                                     Additional drop chances use {selected.quantityBonus}% invitation
-                                    quantity and cap at 100% per drop.
+                                    quantity and cap at 100% per drop. An edited chance replaces
+                                    this.
                                 </p>
                             )}
+                            <form
+                                id={CHANCE_FORM}
+                                aria-label="Drop chances"
+                                className="flex flex-wrap items-center gap-3 text-sm"
+                                onSubmit={(event) => {
+                                    event.preventDefault();
+                                    const data = new FormData(event.currentTarget);
+                                    const edits: Record<string, number> = {};
+                                    for (const row of selected.drops) {
+                                        const raw = data.get(`chance:${row.name}`);
+                                        if (typeof raw !== "string" || !raw.trim()) continue;
+                                        const chance = Number(raw) / 100;
+                                        if (!sameAmount(chance, row.ledgerQuantityPerKill))
+                                            edits[row.name] = chance;
+                                    }
+                                    if (saveChances(selected.id, edits)) setEditingChances(false);
+                                }}
+                            >
+                                {editingChances ? (
+                                    <>
+                                        <span className="text-muted-foreground">
+                                            Enter each drop's chance per kill in the tables below.
+                                            Guaranteed, Unique Pool and Awakened Gems each drop once
+                                            per kill at most, so their chances cannot add up to more
+                                            than 100%.
+                                        </span>
+                                        <Button type="submit" size="sm">
+                                            Apply chances
+                                        </Button>
+                                        <Button
+                                            type="button"
+                                            size="sm"
+                                            variant="ghost"
+                                            onClick={() => setEditingChances(false)}
+                                        >
+                                            Cancel
+                                        </Button>
+                                    </>
+                                ) : (
+                                    <Button
+                                        type="button"
+                                        size="sm"
+                                        variant="outline"
+                                        onClick={() => setEditingChances(true)}
+                                    >
+                                        Edit drop chances
+                                    </Button>
+                                )}
+                                {edited[selected.id] && (
+                                    <Button
+                                        type="button"
+                                        size="sm"
+                                        variant="outline"
+                                        onClick={() => saveChances(selected.id, null)}
+                                    >
+                                        Reset to Perandus Ledger chances
+                                    </Button>
+                                )}
+                            </form>
                             <div className="grid items-start gap-x-6 gap-y-6 [grid-template-columns:repeat(auto-fit,minmax(min(100%,38rem),1fr))]">
                                 {selected.poolValues.map((value) => (
                                     <ItemTable
-                                        key={value.pool}
+                                        key={`${value.pool}:${chances}:${prices}`}
+                                        chanceForm={editingChances ? CHANCE_FORM : undefined}
+                                        priceForm={editingPrices ? PRICE_FORM : undefined}
                                         title={value.pool}
                                         poolValue={value}
                                         poolScale={details.pool}

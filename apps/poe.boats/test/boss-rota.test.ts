@@ -1,10 +1,13 @@
 import { describe, expect, it } from "vite-plus/test";
+import { minimumRotaKills } from "~/components/boss-rota-tracker";
 import { BOSS_ENCOUNTERS } from "~/data/boss-encounters";
+import { bossDropRows, formatDropChances, parseDropChances } from "~/lib/boss-drop-chances";
+import { formatItemPrices, parseItemPrices } from "~/lib/boss-item-prices";
 import { bossProfitChances } from "~/lib/boss-profit-chances";
 import { bossCheapTierAsk, calculateBossRota } from "~/lib/boss-rota";
 import { analyzeRotaLog, medianDropCount, rotaLogSchema, startRotaLog } from "~/lib/boss-rota-log";
 import { marketProtectedAsk, mergeMarketPrices } from "~/lib/market-price-merge";
-import type { BossQuote } from "~/schemas/boss-rota";
+import { type BossQuote, bossRotaInputSchema } from "~/schemas/boss-rota";
 
 const shaper = BOSS_ENCOUNTERS.shaper;
 const quotes = new Map<string, BossQuote>();
@@ -201,7 +204,144 @@ describe("boss drop cheap-tier ask", () => {
     });
 });
 
+describe("edited drop chances", () => {
+    it("reads and writes boss:drop=percent edits as fractions", () => {
+        const text =
+            "shaper:Dying Sun=10; shaper:Shaper's Touch=47;uber-cortex:Mask of the Tribunal=25";
+        const { chances, issues } = parseDropChances(text);
+        expect(issues).toEqual([]);
+        expect(chances).toEqual({
+            shaper: { "Dying Sun": 0.1, "Shaper's Touch": 0.47 },
+            "uber-cortex": { "Mask of the Tribunal": 0.25 },
+        });
+        expect(formatDropChances(chances)).toBe(
+            "shaper:Dying Sun=10;shaper:Shaper's Touch=47;uber-cortex:Mask of the Tribunal=25",
+        );
+        expect(parseDropChances("")).toEqual({ chances: {}, issues: [] });
+    });
+
+    it.each([
+        ["shaper:Dying Sun=101", "is not a boss:drop=percent chance"],
+        ["shaper:Dying Sun=-1", "is not a boss:drop=percent chance"],
+        ["shaper:Dying Sun", "is not a boss:drop=percent chance"],
+        ["nobody:Dying Sun=5", "is not a drop of boss nobody"],
+        ["shaper:Fragment of the Hydra=5", "is not a drop of boss shaper"],
+        // The other Unique Pool drops still add up to 98%.
+        ["shaper:Dying Sun=3", "Unique Pool chances add up to 101%"],
+    ])("refuses %s", (text, message) => {
+        expect(parseDropChances(text).issues.join(" ")).toContain(message);
+        expect(bossRotaInputSchema.safeParse({ chances: text }).success).toBe(false);
+    });
+
+    it("keeps every drop name free of the separators edits use", () => {
+        for (const id of Object.keys(BOSS_ENCOUNTERS) as (keyof typeof BOSS_ENCOUNTERS)[])
+            for (const { label } of bossDropRows(id)) expect(label).not.toMatch(/[:;=]/);
+    });
+
+    it("replaces a drop's Ledger chance, including an additional drop's quantity bonus", () => {
+        const exarch = BOSS_ENCOUNTERS["searing-exarch"];
+        const ledger = calculateBossRota("searing-exarch", exarch, 1, new Map());
+        const edited = calculateBossRota(
+            "searing-exarch",
+            exarch,
+            1,
+            new Map(),
+            undefined,
+            undefined,
+            {
+                "Dissolution of the Flesh": 0.01,
+                "Exceptional Eldritch Ember": 0.2,
+            },
+        );
+        const row = (rows: typeof ledger.drops, name: string) =>
+            rows.find((drop) => drop.name === name)!;
+        expect(row(ledger.drops, "Exceptional Eldritch Ember")).toMatchObject({
+            quantityPerKill: 0.255,
+            ledgerQuantityPerKill: 0.255,
+        });
+        expect(row(edited.drops, "Exceptional Eldritch Ember")).toMatchObject({
+            quantityPerKill: 0.2,
+            ledgerQuantityPerKill: 0.255,
+        });
+        expect(row(edited.drops, "Dissolution of the Flesh")).toMatchObject({
+            quantityPerKill: 0.01,
+            ledgerQuantityPerKill: 0.02,
+        });
+        expect(row(edited.drops, "Dawnstrider").quantityPerKill).toBe(0.35);
+    });
+
+    it("values Shaper's drops and profit odds at edited chances", () => {
+        const ledger = calculateBossRota("shaper", shaper, 1, quotes);
+        const edited = calculateBossRota("shaper", shaper, 1, quotes, undefined, undefined, {
+            "Shaper's Exalted Orb": 0,
+        });
+        // Shaper's Exalted Orb is worth 4c at a 12% chance in the shared quotes.
+        expect(edited.perKill.lootChaos).toBeCloseTo(ledger.perKill.lootChaos! - 0.48);
+        expect(
+            startRotaLog(edited, 0).drops.find((d) => d.name === "Shaper's Exalted Orb"),
+        ).toMatchObject({ chance: 0 });
+    });
+});
+
+describe("your item prices", () => {
+    it("reads and writes Item=chaos prices for entry items and drops", () => {
+        const { prices, issues } = parseItemPrices(
+            "Synthesising Fragment=10; Unidentified Watcher's Eye (2-mod)=900;Dying Sun=0",
+        );
+        expect(issues).toEqual([]);
+        expect(prices).toEqual({
+            "Synthesising Fragment": 10,
+            "Unidentified Watcher's Eye (2-mod)": 900,
+            "Dying Sun": 0,
+        });
+        expect(formatItemPrices(prices)).toBe(
+            "Dying Sun=0;Synthesising Fragment=10;Unidentified Watcher's Eye (2-mod)=900",
+        );
+    });
+
+    it.each([
+        ["Dying Sun=-1", "is not an item=chaos price"],
+        ["Dying Sun=", "is not an item=chaos price"],
+        ["Dying Sun", "is not an item=chaos price"],
+        ["Mirror of Kalandra=1", "is not a boss entry item or drop"],
+    ])("refuses %s", (text, message) => {
+        expect(parseItemPrices(text).issues.join(" ")).toContain(message);
+        expect(bossRotaInputSchema.safeParse({ prices: text }).success).toBe(false);
+    });
+
+    it("prices a drop without a comparable market from your price", () => {
+        const elder = BOSS_ENCOUNTERS.elder;
+        const eye = "Unidentified Watcher's Eye (2-mod)";
+        const mine = new Map<string, BossQuote>([[eye, { source: "custom", unitChaos: 900 }]]);
+        const market = new Map<string, BossQuote>([
+            [eye, { source: "stash", unitChaos: 5, hour: 3600 }],
+        ]);
+        const row = (quoted: Map<string, BossQuote>) =>
+            calculateBossRota("elder", elder, 1, quoted).drops.find((drop) => drop.name === eye)!;
+        expect(row(mine)).toMatchObject({
+            quote: { source: "custom", unitChaos: 900 },
+            valueChaos: 360,
+        });
+        // Without your price, the 2-mod jewel stays unpriced even when a quote happens to exist.
+        expect(row(market).quote).toBeNull();
+    });
+});
+
 describe("manual rota log", () => {
+    it("starts with no kills and leaves per-kill returns unknown until the first kill", () => {
+        const log = startRotaLog(calculateBossRota("shaper", shaper, 1, quotes), 0);
+        expect(rotaLogSchema.safeParse(log).success).toBe(true);
+        expect(analyzeRotaLog({ log, secondsPerKill: 90 })).toMatchObject({
+            pricedLootChaos: 0,
+            netPerHour: null,
+            pricedNetPerHour: null,
+        });
+        const dropped = { ...log, drops: log.drops.map((d) => ({ ...d, count: 1 })) };
+        expect(rotaLogSchema.safeParse(dropped).success).toBe(false);
+        expect(minimumRotaKills(dropped)).toBe(4);
+        expect(rotaLogSchema.safeParse({ ...dropped, kills: 4 }).success).toBe(true);
+    });
+
     it.each([
         [1, 0, 0],
         [10, 1, 10],

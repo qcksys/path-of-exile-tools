@@ -153,6 +153,77 @@ it("applies, shares and clears a saved invitation quantity per boss", async () =
     expect(screen.queryByLabelText("Invitation quantity (%)")).toBeNull();
 });
 
+it("edits, shares, remembers and resets a boss's drop chances", async () => {
+    const Routes = setupRoutes();
+    const path = "/1/boss-rota/shaper?league=Standard";
+    render(<Routes initialEntries={[path]} />);
+    fireEvent.click(await screen.findByRole("button", { name: "Edit drop chances" }));
+    const dyingSun = screen.getByRole("spinbutton", { name: "Dying Sun chance per kill (%)" });
+    expect((dyingSun as HTMLInputElement).value).toBe("2");
+    // The other Unique Pool drops already take 98%.
+    fireEvent.change(dyingSun, { target: { value: "5" } });
+    fireEvent.click(screen.getByRole("button", { name: "Apply chances" }));
+    expect(screen.getByRole("button", { name: "Apply chances" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "All bosses" }).getAttribute("href")).not.toContain(
+        "chances",
+    );
+    fireEvent.change(
+        screen.getByRole("spinbutton", { name: "Shaper's Touch chance per kill (%)" }),
+        {
+            target: { value: "52" },
+        },
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Apply chances" }));
+    expect(await screen.findByText("Edited · Ledger 2%")).toBeTruthy();
+    expect(screen.getByText("Edited · Ledger 55%")).toBeTruthy();
+    expect(screen.getByRole("status").textContent).toContain(
+        "Edited drop chances apply to Shaper.",
+    );
+    const href = screen.getByRole("link", { name: "All bosses" }).getAttribute("href")!;
+    expect(new URL(href, "https://poe.boats").searchParams.get("chances")).toBe(
+        "shaper:Dying Sun=5;shaper:Shaper's Touch=52",
+    );
+    cleanup();
+    render(<Routes initialEntries={[path]} />);
+    expect(await screen.findByText("Edited · Ledger 2%")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Reset to Perandus Ledger chances" }));
+    await vi.waitFor(() => expect(screen.queryByText("Edited · Ledger 2%")).toBeNull());
+    expect(localStorage.getItem("boss-rota:chances")).toBeNull();
+});
+
+it("prices entry items and drops at your own prices, shares them and resets them", async () => {
+    const Routes = setupRoutes();
+    const path = "/1/boss-rota/shaper?league=Standard";
+    render(<Routes initialEntries={[path]} />);
+    fireEvent.click(await screen.findByRole("button", { name: "Edit prices" }));
+    const hydra = screen.getByRole("spinbutton", {
+        name: "Fragment of the Hydra unit price (chaos)",
+    });
+    const dyingSun = screen.getByRole("spinbutton", { name: "Dying Sun unit price (chaos)" });
+    expect((hydra as HTMLInputElement).value).toBe("2");
+    expect((dyingSun as HTMLInputElement).value).toBe("");
+    fireEvent.change(hydra, { target: { value: "10" } });
+    fireEvent.change(dyingSun, { target: { value: "50" } });
+    fireEvent.click(screen.getByRole("button", { name: "Apply prices" }));
+    expect(
+        await screen.findByText(
+            /Your prices replace market quotes for Dying Sun, Fragment of the Hydra\./,
+        ),
+    ).toBeTruthy();
+    expect(screen.getByText("Market 2c")).toBeTruthy();
+    expect(screen.getByText("No market price")).toBeTruthy();
+    const href = screen.getByRole("link", { name: "All bosses" }).getAttribute("href")!;
+    expect(new URL(href, "https://poe.boats").searchParams.get("prices")).toBe(
+        "Dying Sun=50;Fragment of the Hydra=10",
+    );
+    cleanup();
+    render(<Routes initialEntries={[path]} />);
+    expect(await screen.findByText("Market 2c")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Reset all to market prices" }));
+    await vi.waitFor(() => expect(screen.queryByText("Market 2c")).toBeNull());
+    expect(localStorage.getItem("boss-rota:prices")).toBeNull();
+});
+
 it("opens a boss breakdown and reprices the requested number of solo kills", async () => {
     const Routes = setupRoutes();
     render(<Routes initialEntries={["/1/boss-rota"]} />);
@@ -210,9 +281,19 @@ it("opens a boss breakdown and reprices the requested number of solo kills", asy
     const seconds = screen.getByRole("spinbutton", { name: "Seconds per kill" });
     fireEvent.change(seconds, { target: { value: "90" } });
     fireEvent.blur(seconds);
-    fireEvent.click(screen.getByRole("button", { name: "Track 10 kills" }));
+    fireEvent.click(screen.getByRole("button", { name: "Start a rota" }));
     const add = await screen.findByRole("button", { name: "Add one Fragment of Shape" });
+    // A new rota has no kills, so nothing can drop until a kill is logged.
+    expect(add.hasAttribute("disabled")).toBe(true);
+    fireEvent.click(screen.getByRole("button", { name: "Log a kill" }));
     fireEvent.click(add);
+    expect(screen.getByRole("button", { name: "Remove a kill" }).hasAttribute("disabled")).toBe(
+        true,
+    );
+    const kills = screen.getByRole("spinbutton", { name: "Rota kills" });
+    fireEvent.change(kills, { target: { value: "10" } });
+    fireEvent.blur(kills);
+    expect((kills as HTMLInputElement).value).toBe("10");
     fireEvent.click(add);
     const row = within(screen.getByRole("table", { name: "Recorded drops" })).getByRole("row", {
         name: /Fragment of Shape/,
@@ -235,6 +316,12 @@ it("opens a boss breakdown and reprices the requested number of solo kills", asy
     );
     fireEvent.click(screen.getByRole("link", { name: "All bosses" }));
     const saved = await screen.findByLabelText("Seconds per kill for Shaper");
+    const tracked = within(screen.getByRole("table", { name: "Tracked rotas" }));
+    const shaperRota = tracked.getByRole("row", { name: /Shaper/ });
+    expect(within(shaperRota).getAllByRole("cell")[2]?.textContent).toBe("10");
+    expect(tracked.getByRole("link", { name: "Shaper" }).getAttribute("href")).toContain(
+        "/1/boss-rota/shaper?",
+    );
     expect((saved as HTMLInputElement).value).toBe("90");
     fireEvent.change(saved, { target: { value: "0" } });
     fireEvent.blur(saved);
@@ -274,6 +361,8 @@ it("subscribes this browser and saves the alert with the page's league and quant
         "fetch",
         vi.fn(async (url: string, init?: RequestInit) => {
             const body = init?.body ? JSON.parse(String(init.body)) : undefined;
+            // The overview lists the signed-in account's tracked rotas.
+            if (url.startsWith("/api/v1/boss-rota/logs?")) return Response.json({ rotas: [] });
             if (url.startsWith("/api/")) requests.push([url, body]);
             if (url.endsWith("/alert/save"))
                 state = {
