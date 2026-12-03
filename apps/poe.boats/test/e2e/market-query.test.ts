@@ -2902,7 +2902,7 @@ it("prices boss drops from the latest eligible merchant hour and exact item stat
     );
 });
 
-it("prices a boss drop whose asks have a cheap tier from its 10th percentile ask", async () => {
+it("prices a boss drop whose asks have a cheap tier at its lowest ask", async () => {
     const league = "BossCheapTier";
     const database = db as unknown as TDatabase;
     const chaosId = "Metadata/Items/Currency/CurrencyRerollRare";
@@ -2923,7 +2923,7 @@ it("prices a boss drop whose asks have a cheap tier from its 10th percentile ask
     const ask = (name: string, overrides: Partial<TStashUniqueHourlyI>) =>
         observation({ league, name, itemKey: name, ...overrides });
     // Cheap rolls listed in chaos on the unlinked market, dear rolls in divine on the 6-link one.
-    const cheap = { count: 300, min: 1, p10: 4, p25: 10, median: 30, p75: 60, p90: 80, max: 100 };
+    const cheap = { count: 300, min: 2, p10: 4, p25: 10, median: 30, p75: 60, p90: 80, max: 100 };
     const dear = { count: 600, min: 1, p10: 1, p25: 1, median: 2, p75: 5, p90: 9, max: 50 };
     await upsertStashUniqueHourly(database, [
         ask("Nebulis", { listingCount: 300, prices: { chaos: cheap } }),
@@ -2947,8 +2947,7 @@ it("prices a boss drop whose asks have a cheap tier from its 10th percentile ask
         ["Voidwalker", 32],
     ]);
     expect(quotes.get("Nebulis")).toMatchObject({ listings: 900, hour });
-    expect(quotes.get("Nebulis")!.unitChaos).toBeCloseTo(merged.p10);
-    expect(merged.p10).toBeLessThan(merged.median / 10);
+    expect(quotes.get("Nebulis")!.unitChaos).toBe(2);
     // Asks that agree, and a cheap tier of fewer than ten listings, keep the locked ask.
     expect(quotes.get("Dying Sun")!.unitChaos).toBe(80);
     expect(quotes.get("Voidwalker")!.unitChaos).toBe(100);

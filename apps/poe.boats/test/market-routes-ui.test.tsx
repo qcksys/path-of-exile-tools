@@ -1308,7 +1308,7 @@ it("lists gem markets with level, quality and corruption columns that filter the
     );
 
     const corruption = within(table).getByRole("combobox", { name: "Filter Corruption" });
-    expect((corruption as HTMLSelectElement).value).toBe("-none");
+    expect(corruption).toHaveProperty("value", "-none");
     expect(within(corruption).getByRole("option", { name: "Custom" })).toBeTruthy();
     fireEvent.change(within(table).getByRole("combobox", { name: "Filter Level" }), {
         target: { value: "21" },

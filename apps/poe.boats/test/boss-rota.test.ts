@@ -177,11 +177,10 @@ describe("boss drop cheap-tier ask", () => {
         (currency) => ({ chaos: 1, divine: 169.27 })[currency],
     )!;
 
-    it("prices a high-variance unique from its cheap tier, not its median ask", () => {
+    it("prices a high-variance unique at its lowest ask, not its median ask", () => {
         expect(marketProtectedAsk(nebulis)).toBe(nebulis.median);
         expect(nebulis.median).toBeGreaterThan(200);
-        expect(bossCheapTierAsk(nebulis)).toBe(nebulis.p10);
-        expect(nebulis.p10).toBeCloseTo(30.3, 0);
+        expect(bossCheapTierAsk(nebulis)).toBe(4);
     });
 
     it("leaves a market whose asks agree to its locked ask", () => {
@@ -191,14 +190,14 @@ describe("boss drop cheap-tier ask", () => {
     });
 
     it.each([
-        ["a quarter of the asks", { count: 400, p10: 5, p25: 50, median: 100 }],
-        ["fewer than ten cheap listings", { count: 36, p10: 1, p25: 2, median: 100 }],
+        ["a quarter of the asks", { count: 400, min: 1, p25: 50, median: 100 }],
+        ["fewer than ten cheap listings", { count: 36, min: 1, p25: 2, median: 100 }],
     ])("keeps the locked ask when the cheap tier is under %s", (_, price) => {
         expect(bossCheapTierAsk(price)).toBeUndefined();
     });
 
     it("takes a cheap tier of ten listings", () => {
-        expect(bossCheapTierAsk({ count: 40, p10: 1, p25: 2, median: 100 })).toBe(1);
+        expect(bossCheapTierAsk({ count: 40, min: 1, p25: 2, median: 100 })).toBe(1);
     });
 });
 
