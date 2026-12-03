@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { BOSS_ENCOUNTERS, type BossId } from "~/data/boss-encounters";
 import { parseDropChances } from "~/lib/boss-drop-chances";
+import { parseItemPrices } from "~/lib/boss-item-prices";
 
 export const PROFIT_RUNS = [1, 5, 10, 50, 100] as const;
 export const DROP_POOLS = [
@@ -35,6 +36,17 @@ export const dropChancesSchema = z
     .describe(
         "Edited drop chances, as `boss:Drop name=percent` entries separated by `;` (e.g. `uber-cortex:Nebulis=35;uber-cortex:Mask of the Tribunal=25`). Each percent is the drop's chance per kill from 0 to 100 and replaces its Perandus Ledger chance, including any invitation quantity bonus. A boss's Guaranteed, Unique Pool and Awakened Gems chances, edited or not, cannot add up to more than 100%",
     );
+export const itemPricesSchema = z
+    .string()
+    .max(8000)
+    .default("")
+    .superRefine((text, context) => {
+        for (const message of parseItemPrices(text).issues)
+            context.addIssue({ code: "custom", message });
+    })
+    .describe(
+        "Your own unit prices, as `Item name=chaos` entries separated by `;` (e.g. `Synthesising Fragment=10;Dying Sun=50`). Each names a boss entry item or drop and replaces its market quote for every boss that uses it, including drops without a market price. An entry's quote then has source `custom` and keeps the market price in `marketUnitChaos`",
+    );
 export const invitationQuantitySchema = z
     .union([z.literal("").transform(() => undefined), z.coerce.number().nonnegative()])
     .optional();
@@ -59,15 +71,23 @@ export const bossRotaInputSchema = z.object({
         "Additional drop quantity percent on the Writhing Invitation (default 50)",
     ),
     chances: dropChancesSchema,
+    prices: itemPricesSchema,
 });
 export type BossRotaInput = z.infer<typeof bossRotaInputSchema>;
 
 const quoteSchema = z.object({
-    source: z.enum(["exchange", "stash"]),
+    source: z
+        .enum(["exchange", "stash", "custom"])
+        .describe("`custom` is the caller's own price from `prices`"),
     foulbornState: z.enum(["identified", "unidentified"]).optional(),
     invitationState: z.enum(["uncorrupted", "corrupted"]).optional(),
-    unitChaos: z.number().positive(),
-    hour: z.number().int(),
+    unitChaos: z.number().nonnegative(),
+    marketUnitChaos: z
+        .number()
+        .positive()
+        .optional()
+        .describe("The market price a `custom` price replaced, when the item has one"),
+    hour: z.number().int().optional().describe("When the market observed it; absent for `custom`"),
     listings: z.number().int().nonnegative().optional(),
     likelySales24h: z.number().int().nonnegative().optional(),
     units24h: z.number().nonnegative().optional(),

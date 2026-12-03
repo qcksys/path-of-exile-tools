@@ -191,6 +191,39 @@ it("edits, shares, remembers and resets a boss's drop chances", async () => {
     expect(localStorage.getItem("boss-rota:chances")).toBeNull();
 });
 
+it("prices entry items and drops at your own prices, shares them and resets them", async () => {
+    const Routes = setupRoutes();
+    const path = "/1/boss-rota/shaper?league=Standard";
+    render(<Routes initialEntries={[path]} />);
+    fireEvent.click(await screen.findByRole("button", { name: "Edit prices" }));
+    const hydra = screen.getByRole("spinbutton", {
+        name: "Fragment of the Hydra unit price (chaos)",
+    });
+    const dyingSun = screen.getByRole("spinbutton", { name: "Dying Sun unit price (chaos)" });
+    expect((hydra as HTMLInputElement).value).toBe("2");
+    expect((dyingSun as HTMLInputElement).value).toBe("");
+    fireEvent.change(hydra, { target: { value: "10" } });
+    fireEvent.change(dyingSun, { target: { value: "50" } });
+    fireEvent.click(screen.getByRole("button", { name: "Apply prices" }));
+    expect(
+        await screen.findByText(
+            /Your prices replace market quotes for Dying Sun, Fragment of the Hydra\./,
+        ),
+    ).toBeTruthy();
+    expect(screen.getByText("Market 2c")).toBeTruthy();
+    expect(screen.getByText("No market price")).toBeTruthy();
+    const href = screen.getByRole("link", { name: "All bosses" }).getAttribute("href")!;
+    expect(new URL(href, "https://poe.boats").searchParams.get("prices")).toBe(
+        "Dying Sun=50;Fragment of the Hydra=10",
+    );
+    cleanup();
+    render(<Routes initialEntries={[path]} />);
+    expect(await screen.findByText("Market 2c")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Reset all to market prices" }));
+    await vi.waitFor(() => expect(screen.queryByText("Market 2c")).toBeNull());
+    expect(localStorage.getItem("boss-rota:prices")).toBeNull();
+});
+
 it("opens a boss breakdown and reprices the requested number of solo kills", async () => {
     const Routes = setupRoutes();
     render(<Routes initialEntries={["/1/boss-rota"]} />);

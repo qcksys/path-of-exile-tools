@@ -2,6 +2,7 @@ import { describe, expect, it } from "vite-plus/test";
 import { minimumRotaKills } from "~/components/boss-rota-tracker";
 import { BOSS_ENCOUNTERS } from "~/data/boss-encounters";
 import { bossDropRows, formatDropChances, parseDropChances } from "~/lib/boss-drop-chances";
+import { formatItemPrices, parseItemPrices } from "~/lib/boss-item-prices";
 import { bossProfitChances } from "~/lib/boss-profit-chances";
 import { bossCheapTierAsk, calculateBossRota } from "~/lib/boss-rota";
 import { analyzeRotaLog, medianDropCount, rotaLogSchema, startRotaLog } from "~/lib/boss-rota-log";
@@ -279,6 +280,50 @@ describe("edited drop chances", () => {
         expect(
             startRotaLog(edited, 0).drops.find((d) => d.name === "Shaper's Exalted Orb"),
         ).toMatchObject({ chance: 0 });
+    });
+});
+
+describe("your item prices", () => {
+    it("reads and writes Item=chaos prices for entry items and drops", () => {
+        const { prices, issues } = parseItemPrices(
+            "Synthesising Fragment=10; Unidentified Watcher's Eye (2-mod)=900;Dying Sun=0",
+        );
+        expect(issues).toEqual([]);
+        expect(prices).toEqual({
+            "Synthesising Fragment": 10,
+            "Unidentified Watcher's Eye (2-mod)": 900,
+            "Dying Sun": 0,
+        });
+        expect(formatItemPrices(prices)).toBe(
+            "Dying Sun=0;Synthesising Fragment=10;Unidentified Watcher's Eye (2-mod)=900",
+        );
+    });
+
+    it.each([
+        ["Dying Sun=-1", "is not an item=chaos price"],
+        ["Dying Sun=", "is not an item=chaos price"],
+        ["Dying Sun", "is not an item=chaos price"],
+        ["Mirror of Kalandra=1", "is not a boss entry item or drop"],
+    ])("refuses %s", (text, message) => {
+        expect(parseItemPrices(text).issues.join(" ")).toContain(message);
+        expect(bossRotaInputSchema.safeParse({ prices: text }).success).toBe(false);
+    });
+
+    it("prices a drop without a comparable market from your price", () => {
+        const elder = BOSS_ENCOUNTERS.elder;
+        const eye = "Unidentified Watcher's Eye (2-mod)";
+        const mine = new Map<string, BossQuote>([[eye, { source: "custom", unitChaos: 900 }]]);
+        const market = new Map<string, BossQuote>([
+            [eye, { source: "stash", unitChaos: 5, hour: 3600 }],
+        ]);
+        const row = (quoted: Map<string, BossQuote>) =>
+            calculateBossRota("elder", elder, 1, quoted).drops.find((drop) => drop.name === eye)!;
+        expect(row(mine)).toMatchObject({
+            quote: { source: "custom", unitChaos: 900 },
+            valueChaos: 360,
+        });
+        // Without your price, the 2-mod jewel stays unpriced even when a quote happens to exist.
+        expect(row(market).quote).toBeNull();
     });
 });
 

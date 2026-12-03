@@ -42,13 +42,16 @@ export function calculateBossRota(
 ) {
     function value(item: BossItem, quantityPerKill: number) {
         const name = bossItemLabel(item);
-        const located = item[2] === "unpriced" ? null : quotes.get(name);
+        const found = quotes.get(name);
+        // An unpriced drop has no comparable market, but the player can still price it.
+        const located = item[2] === "unpriced" && found?.source !== "custom" ? null : found;
         const quote = located
             ? {
                   source: located.source,
                   foulbornState: located.foulbornState,
                   invitationState: located.invitationState,
                   unitChaos: located.unitChaos,
+                  marketUnitChaos: located.marketUnitChaos,
                   hour: located.hour,
                   units24h: located.units24h,
                   listings: located.listings,

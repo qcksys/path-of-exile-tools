@@ -21,6 +21,7 @@ import {
 } from "~/db/queries/boss-rota.queries";
 import { getMarketExchangePrices, getMarketSeasons } from "~/db/queries/market.queries";
 import { parseDropChances } from "~/lib/boss-drop-chances";
+import { parseItemPrices } from "~/lib/boss-item-prices";
 import { bossItemLabel, calculateBossRota } from "~/lib/boss-rota";
 import { isForbiddenJewel } from "~/lib/forbidden-jewels";
 import { marketCategory } from "~/lib/market-categories.server";
@@ -125,15 +126,18 @@ export async function loadBossRota(db: TDatabase, input: BossRotaInput): Promise
         itemIds: [...new Set([...ids.values(), divineId])],
         includeVolume: true,
     });
-    const quotes = await findBossStashQuotes(
-        db,
-        league,
-        [...items]
-            .filter(([name, item]) => {
-                const id = ids.get(name);
-                return item[2] !== "unpriced" && (!id || !prices.has(id));
-            })
-            .map(([, item]) => item),
+    // A copy, so adding exchange quotes and the caller's prices never changes a shared result.
+    const quotes = new Map(
+        await findBossStashQuotes(
+            db,
+            league,
+            [...items]
+                .filter(([name, item]) => {
+                    const id = ids.get(name);
+                    return item[2] !== "unpriced" && (!id || !prices.has(id));
+                })
+                .map(([, item]) => item),
+        ),
     );
     for (const [name, id] of ids) {
         const quote = prices.get(id);
@@ -144,6 +148,14 @@ export async function loadBossRota(db: TDatabase, input: BossRotaInput): Promise
                 hour: quote.hour,
                 units24h: quote.units24h,
             });
+    }
+    for (const [label, unitChaos] of Object.entries(parseItemPrices(input.prices).prices)) {
+        const market = quotes.get(label);
+        quotes.set(label, {
+            source: "custom",
+            unitChaos,
+            ...(market && { marketUnitChaos: market.unitChaos, market: market.market }),
+        });
     }
     const filters = marketFiltersSchema.parse({ league, currency: "chaos" });
     const markets = new Map<string, BossItemMarket>();
