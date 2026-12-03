@@ -50,6 +50,7 @@ import { getMarketData } from "~/db/queries/market.queries";
 import { usePendingSearchParams } from "~/hooks/use-pending-search-params";
 import { marketItemArtUrl } from "~/lib/item-presentation";
 import { formatTime } from "~/lib/local-time";
+import { marketAnyVariant } from "~/lib/market-any-variants";
 import { MARKET_BASE_NOTE } from "~/lib/market-bases";
 import { MARKET_MAP_AXES } from "~/lib/market-kinds";
 import { marketNumber as number } from "~/lib/market-number";
@@ -607,11 +608,14 @@ export default function MarketItem({ loaderData }: Pick<Route.ComponentProps, "l
                                         {selected.name || selected.itemKey}
                                     </Button>
                                 </ItemTooltip>
-                                <WatchButton
-                                    game={game}
-                                    entry={stashWatchEntry(selected)}
-                                    className="ml-2 align-middle"
-                                />
+                                {/* Watch lists price stored markets, not ones merged on read. */}
+                                {marketAnyVariant(selected) ? null : (
+                                    <WatchButton
+                                        game={game}
+                                        entry={stashWatchEntry(selected)}
+                                        className="ml-2 align-middle"
+                                    />
+                                )}
                             </h2>
                             <p className="text-sm text-muted-foreground">
                                 {/* A map's signature already says it is unidentified. */}

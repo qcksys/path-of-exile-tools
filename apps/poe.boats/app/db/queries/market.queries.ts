@@ -45,6 +45,7 @@ import {
     tStashMarketHour,
     tStashUniqueHourly,
 } from "~/db/schema/stash.unique-hourly";
+import { marketSignatureValues, withAnyVariants } from "~/lib/market-any-variants";
 import { marketBaseDescription } from "~/lib/market-bases";
 import { marketCategory, marketCategoryFilter } from "~/lib/market-categories.server";
 import {
@@ -579,6 +580,13 @@ async function readMarketData(
         gte(market.hour, windowStart),
         merchantTab(market),
     );
+    const signatureValues = marketSignatureValues({
+        itemKey: filters.item ?? "",
+        identified: filters.identified === "true",
+        corrupted: filters.corrupted === "true",
+        signatureKind: filters.kind,
+        signatureValue: filters.value,
+    });
     const historyPromise =
         filters.item && view !== "list"
             ? traceQuery(
@@ -593,14 +601,19 @@ async function readMarketData(
                               eq(market.identified, filters.identified === "true"),
                               eq(market.corrupted, filters.corrupted === "true"),
                               eq(market.signatureKind, filters.kind),
-                              eq(market.signatureValue, filters.value),
+                              inArray(market.signatureValue, [...signatureValues]),
                               linksMatch(market, filters),
                           ),
                       )
                       .orderBy(desc(market.hour))
-                      // 90 days of hours per link count.
-                      .limit(2160 * 3),
-              ).then((rows) => traceSpan("market.merge_history", () => mergeByHour(rows)))
+                      // 90 days of hours per link count and merged market.
+                      .limit(2160 * 3 * signatureValues.length),
+              ).then((rows) =>
+                  traceSpan("market.merge_history", () =>
+                      // A merged market's hours keep its own value rather than their largest part's.
+                      mergeByHour(rows).map((row) => ({ ...row, signatureValue: filters.value })),
+                  ),
+              )
             : Promise.resolve([]);
     // The Temples category lists every Chronicle of Atzoatl market at once, as variants of the item.
     const templeList = !filters.item && settings.layout === "temples";
@@ -1086,7 +1099,7 @@ async function marketVariants(
         const markets = Map.groupBy(variants, (row) => marketRowKey(row, 0));
         // Each market first merges its link counts (`links` null, as the list shows it), then lists
         // them separately when any copy has 5 or 6 links.
-        return [...markets.values()].flatMap((group) => {
+        const merged = [...markets.values()].flatMap((group) => {
             const latestHour = Math.max(...group.map((row) => row.latestHour));
             const current = group.filter((row) => row.latestHour === latestHour);
             const merged = {
@@ -1103,6 +1116,7 @@ async function marketVariants(
             const linked = group.some((row) => row.links > 0);
             return [merged, ...(linked ? group : [])];
         });
+        return withAnyVariants(merged);
     });
 }
 
