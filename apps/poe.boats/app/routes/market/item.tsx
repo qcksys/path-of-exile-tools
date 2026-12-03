@@ -589,34 +589,32 @@ export default function MarketItem({ loaderData }: Pick<Route.ComponentProps, "l
                             >
                                 ← Back to markets
                             </Link>
-                            <h2 className="mt-2 text-2xl font-semibold">
-                                <ItemTooltip
-                                    openOnClick
-                                    item={withTempleRoomDetails(selected)}
-                                    game={game}
-                                >
-                                    <Button
-                                        variant="ghost"
-                                        className="h-auto gap-3 p-0 text-2xl font-semibold"
+                            <div className="mt-2 flex flex-wrap items-center gap-2">
+                                <h2 className="text-2xl font-semibold">
+                                    <ItemTooltip
+                                        openOnClick
+                                        item={withTempleRoomDetails(selected)}
+                                        game={game}
                                     >
-                                        <ItemArt
-                                            src={marketItemArtUrl(selected.iconAsset, game)}
-                                            name={selected.name || selected.baseType}
-                                            className="size-16"
-                                            decorative
-                                        />
-                                        {selected.name || selected.itemKey}
-                                    </Button>
-                                </ItemTooltip>
+                                        <Button
+                                            variant="ghost"
+                                            className="h-auto gap-3 p-0 text-2xl font-semibold"
+                                        >
+                                            <ItemArt
+                                                src={marketItemArtUrl(selected.iconAsset, game)}
+                                                name={selected.name || selected.baseType}
+                                                className="size-16"
+                                                decorative
+                                            />
+                                            {selected.name || selected.itemKey}
+                                        </Button>
+                                    </ItemTooltip>
+                                </h2>
                                 {/* Watch lists price stored markets, not ones merged on read. */}
                                 {marketAnyVariant(selected) ? null : (
-                                    <WatchButton
-                                        game={game}
-                                        entry={stashWatchEntry(selected)}
-                                        className="ml-2 align-middle"
-                                    />
+                                    <WatchButton game={game} entry={stashWatchEntry(selected)} />
                                 )}
-                            </h2>
+                            </div>
                             <p className="text-sm text-muted-foreground">
                                 {/* A map's signature already says it is unidentified. */}
                                 {[
