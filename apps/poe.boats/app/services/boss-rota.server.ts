@@ -20,6 +20,7 @@ import {
     findBossStashQuotes,
 } from "~/db/queries/boss-rota.queries";
 import { getMarketExchangePrices, getMarketSeasons } from "~/db/queries/market.queries";
+import { parseDropChances } from "~/lib/boss-drop-chances";
 import { bossItemLabel, calculateBossRota } from "~/lib/boss-rota";
 import { isForbiddenJewel } from "~/lib/forbidden-jewels";
 import { marketCategory } from "~/lib/market-categories.server";
@@ -205,6 +206,7 @@ export async function loadBossRota(db: TDatabase, input: BossRotaInput): Promise
     for (const family of families)
         family.iconAsset =
             art.get(family.artName) ?? art.get(family.artName.replace(/^Foulborn /, ""));
+    const { chances } = parseDropChances(input.chances);
     const encounters = bosses
         .map(([id, boss]) => {
             const invitation = bossInvitation(id);
@@ -215,6 +217,7 @@ export async function loadBossRota(db: TDatabase, input: BossRotaInput): Promise
                 quotes,
                 markets,
                 invitation && input[invitation.field],
+                chances[id],
             );
         })
         .filter(({ perKill }) => {

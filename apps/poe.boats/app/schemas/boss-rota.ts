@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { BOSS_ENCOUNTERS, type BossId } from "~/data/boss-encounters";
+import { parseDropChances } from "~/lib/boss-drop-chances";
 
 export const PROFIT_RUNS = [1, 5, 10, 50, 100] as const;
 export const DROP_POOLS = [
@@ -23,6 +24,17 @@ const orderSchema = z.enum([
     "chance100",
 ]);
 export type BossOrder = z.infer<typeof orderSchema>;
+export const dropChancesSchema = z
+    .string()
+    .max(8000)
+    .default("")
+    .superRefine((text, context) => {
+        for (const message of parseDropChances(text).issues)
+            context.addIssue({ code: "custom", message });
+    })
+    .describe(
+        "Edited drop chances, as `boss:Drop name=percent` entries separated by `;` (e.g. `uber-cortex:Nebulis=35;uber-cortex:Mask of the Tribunal=25`). Each percent is the drop's chance per kill from 0 to 100 and replaces its Perandus Ledger chance, including any invitation quantity bonus. A boss's Guaranteed, Unique Pool and Awakened Gems chances, edited or not, cannot add up to more than 100%",
+    );
 export const invitationQuantitySchema = z
     .union([z.literal("").transform(() => undefined), z.coerce.number().nonnegative()])
     .optional();
@@ -46,6 +58,7 @@ export const bossRotaInputSchema = z.object({
     hungerQuantity: invitationQuantitySchema.describe(
         "Additional drop quantity percent on the Writhing Invitation (default 50)",
     ),
+    chances: dropChancesSchema,
 });
 export type BossRotaInput = z.infer<typeof bossRotaInputSchema>;
 
@@ -102,7 +115,17 @@ export const bossRotaResultSchema = z.object({
             icon: z.string().nullable(),
             quantityBonus: z.number(),
             entries: z.array(itemSchema),
-            drops: z.array(itemSchema.extend({ pool: z.enum(DROP_POOLS) })),
+            drops: z.array(
+                itemSchema.extend({
+                    pool: z.enum(DROP_POOLS),
+                    ledgerQuantityPerKill: z
+                        .number()
+                        .nonnegative()
+                        .describe(
+                            "The Perandus Ledger chance per kill, with the invitation quantity bonus; quantityPerKill differs when `chances` edits it",
+                        ),
+                }),
+            ),
             profitChances: z.array(
                 z.object({
                     runs: z.number().int(),
