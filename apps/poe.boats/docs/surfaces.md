@@ -418,7 +418,8 @@ PoE 1 uses GGG's official image endpoint. PoE 2 uses the [PoE2DB artwork mirror]
 because the equivalent paths on the PoE 1 endpoint return 404. Both derive paths from the extracted
 visual identity; artwork availability never changes item identity or crafting rules.
 
-Crafting schemas publish named OpenAPI components for repeated item, modifier and method shapes.
+Crafting schemas publish named OpenAPI components for repeated item, modifier and method shapes,
+and every operation's error responses reference one `OperationError` component.
 The workbench project uses the same converter as other operations; embedding native JSON Schema
 with root-relative `$defs` would produce invalid references inside the OpenAPI document. Contract
 tests resolve every local reference and bound document size, while the production browser test
