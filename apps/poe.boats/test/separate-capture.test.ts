@@ -328,6 +328,8 @@ function capture(
         rateLimits?: RateLimitInfo[];
         /** How long each response takes to arrive. */
         latencyMs?: number;
+        seal?: Parameters<typeof runCapture>[1]["seal"];
+        upload?: Parameters<typeof runCapture>[1]["upload"];
     } = {},
 ) {
     const stop = new AbortController();
@@ -360,7 +362,9 @@ function capture(
             requestSpacingMs: 1,
             headPollMs: 1,
             errorDelayMs: 1,
-            maintain: async () => ({ sealed: [], uploaded: 0 }),
+            maintenanceIntervalMs: 0,
+            seal: options.seal ?? (async () => []),
+            upload: options.upload ?? (async () => 0),
         }),
     };
 }
@@ -535,4 +539,48 @@ it("keeps capturing when status reports fail", async () => {
     });
     await run.done;
     expect(await readCaptureState(dir)).toEqual({ cursor: "c" });
+});
+
+it("keeps sealing new hours while an upload is still packing older ones", async () => {
+    await writeCaptureState(dir, { cursor: "a" });
+    let seals = 0;
+    let uploads = 0;
+    let finishUpload = () => {};
+    const run = capture([page("b"), page("c"), page("d"), page("e")], {
+        seal: async () => {
+            seals++;
+            return [];
+        },
+        upload: () => {
+            uploads++;
+            return new Promise<number>((resolve) => {
+                finishUpload = () => resolve(0);
+            });
+        },
+    });
+    await run.done;
+    finishUpload();
+    expect(uploads).toBe(1);
+    expect(seals).toBeGreaterThan(1);
+});
+
+it("keeps sealing after an upload fails", async () => {
+    await writeCaptureState(dir, { cursor: "a" });
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    let seals = 0;
+    const run = capture([page("b"), page("c"), page("d")], {
+        seal: async () => {
+            seals++;
+            return [];
+        },
+        upload: async () => {
+            throw new Error("B2 is down");
+        },
+    });
+    await run.done;
+    expect(log).toHaveBeenCalledWith(
+        expect.stringContaining("Raw archive upload failed: B2 is down"),
+    );
+    log.mockRestore();
+    expect(seals).toBeGreaterThan(1);
 });

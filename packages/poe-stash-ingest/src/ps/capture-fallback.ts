@@ -241,10 +241,12 @@ export async function runFallbackCapture(
             synced: () => {},
         },
         store: (page) => segments.append(page),
-        maintain: async () => {
+        // Where home seals hours, the fallback closes its current segment.
+        seal: async () => {
             await segments.tick();
-            return { sealed: [], uploaded: 0 };
+            return [];
         },
+        upload: async () => 0,
     });
 
     const progress = (): CaptureLeaseRequest => {

@@ -215,7 +215,8 @@ describe("home's lease", () => {
             archive: { dir },
             signal: stop.signal,
             ...fast,
-            maintain: async () => ({ sealed: [], uploaded: 0 }),
+            seal: async () => [],
+            upload: async () => 0,
             lease: {
                 holding: () => holding,
                 takeHandover: () => {
