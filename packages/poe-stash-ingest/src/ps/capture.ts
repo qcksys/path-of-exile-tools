@@ -12,12 +12,13 @@ import {
 import type { IngestStatus } from "@poe-tools/market";
 import {
     appendRawPage,
-    maintainRawArchive,
     RAW_POSITION_STREAM,
     type RawArchiveOptions,
     RawPageReader,
     type RawPosition,
     rawEndPosition,
+    sealRawArchive,
+    uploadRawArchive,
 } from "#src/ps/raw-archive.ts";
 import { getCursor, setCursor } from "#src/shared/cursor.ts";
 import { failureMessage } from "#src/shared/watch.ts";
@@ -232,7 +233,9 @@ export async function runCapture(
         headPollMs?: number;
         errorDelayMs?: number;
         leasePollMs?: number;
-        maintain?: typeof maintainRawArchive;
+        maintenanceIntervalMs?: number;
+        seal?: typeof sealRawArchive;
+        upload?: typeof uploadRawArchive;
         lease?: CaptureLeaseHooks;
         /** Where a fetched page goes; the hourly spool unless a fallback writes segments. */
         store?: (page: CapturedPage) => Promise<void>;
@@ -244,7 +247,8 @@ export async function runCapture(
             ? setTimeout(ms, undefined, { signal: opts.signal }).catch(() => undefined)
             : undefined;
     const spacing = opts.requestSpacingMs ?? REQUEST_SPACING_MS;
-    const maintain = opts.maintain ?? maintainRawArchive;
+    const seal = opts.seal ?? sealRawArchive;
+    const upload = opts.upload ?? uploadRawArchive;
     const store = opts.store ?? ((page: CapturedPage) => spoolPage(dir, page));
     const { lease } = opts;
 
@@ -256,31 +260,50 @@ export async function runCapture(
         void opts.onStatus?.(patch).catch(() => {});
     };
 
-    let maintenanceRunning: Promise<void> | undefined;
-    let maintainedAt = 0;
-    let maintenanceFailed = false;
-    const startMaintenance = () => {
-        if (maintenanceRunning || Date.now() - maintainedAt < MAINTENANCE_INTERVAL_MS) return;
-        maintainedAt = Date.now();
-        // Without the lease, another holder's pages may still be imported into the latest hour.
-        maintenanceRunning = maintain(opts.archive, Date.now(), {
-            keepLatest: lease ? !lease.holding() : false,
-        })
-            .then((result) => {
-                maintenanceFailed = false;
-                if (result.sealed.length || result.uploaded)
-                    console.log(
-                        `raw archive: sealed ${result.sealed.join(", ") || "none"}; uploaded ${result.uploaded}`,
-                    );
-            })
-            .catch((error: unknown) => {
-                maintenanceFailed = true;
-                console.error(`Raw archive maintenance failed: ${failureMessage(error)}`);
-            })
-            .finally(() => {
-                maintenanceRunning = undefined;
-            });
+    // Sealing and uploading run apart. A stash-v1 upload packs each hour against the day's history
+    // for minutes, and behind an outage's queue of hours, sealing would otherwise wait for all of
+    // them, and so would the worker and the fallback's import.
+    const interval = opts.maintenanceIntervalMs ?? MAINTENANCE_INTERVAL_MS;
+    const job = (name: string, run: () => Promise<string | undefined>) => {
+        let running: Promise<void> | undefined;
+        let startedAt = 0;
+        let failed = false;
+        return {
+            failed: () => failed,
+            start() {
+                if (running || Date.now() - startedAt < interval) return;
+                startedAt = Date.now();
+                running = run()
+                    .then((done) => {
+                        failed = false;
+                        if (done) console.log(`raw archive: ${done}`);
+                    })
+                    .catch((error: unknown) => {
+                        failed = true;
+                        console.error(`Raw archive ${name} failed: ${failureMessage(error)}`);
+                    })
+                    .finally(() => {
+                        running = undefined;
+                    });
+            },
+        };
     };
+    const sealing = job("sealing", async () => {
+        // Without the lease, another holder's pages may still be imported into the latest hour.
+        const sealed = await seal(opts.archive, Date.now(), {
+            keepLatest: lease ? !lease.holding() : false,
+        });
+        return sealed.length ? `sealed ${sealed.join(", ")}` : undefined;
+    });
+    const uploading = job("upload", async () => {
+        const uploaded = await upload(opts.archive);
+        return uploaded ? `uploaded ${uploaded}` : undefined;
+    });
+    const startMaintenance = () => {
+        sealing.start();
+        uploading.start();
+    };
+    const maintenanceFailed = () => sealing.failed() || uploading.failed();
 
     let state = await readCaptureState(dir);
     while (!state && !opts.signal.aborted) {
@@ -360,7 +383,7 @@ export async function runCapture(
                 {
                     state: caughtUp ? "idle" : "running",
                     stage: caughtUp ? null : "stash",
-                    failedStages: maintenanceFailed ? ["delivery"] : [],
+                    failedStages: maintenanceFailed() ? ["delivery"] : [],
                     cycles: pages,
                     pages,
                     stashCaughtUp: caughtUp,

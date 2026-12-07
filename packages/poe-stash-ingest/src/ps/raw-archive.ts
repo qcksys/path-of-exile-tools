@@ -929,19 +929,34 @@ export async function uploadRawHours(
     return uploaded;
 }
 
+/** Seals finished hours and returns them; see `sealRawHours`. */
+export async function sealRawArchive(
+    opts: RawArchiveOptions,
+    now = Date.now(),
+    options: { keepLatest?: boolean } = {},
+) {
+    return (await sealRawHours(opts.dir, now, opts.sealThreads, options)).map((m) => m.hour);
+}
+
+/**
+ * Uploads every sealed hour without a B2 copy and returns how many; none without B2 settings.
+ * Safe beside `sealRawArchive`: an hour is listed only once its seal has written the manifest.
+ */
+export async function uploadRawArchive(opts: RawArchiveOptions) {
+    if (!opts.b2) return 0;
+    return uploadRawHours(opts.dir, opts.b2, {
+        format: opts.b2Format,
+        threads: opts.sealThreads,
+        stateDir: opts.dedupWorkDir,
+    });
+}
+
 /** Seals finished hours, then uploads any sealed hour without a B2 copy. */
 export async function maintainRawArchive(
     opts: RawArchiveOptions,
     now = Date.now(),
     options: { keepLatest?: boolean } = {},
 ) {
-    const sealed = await sealRawHours(opts.dir, now, opts.sealThreads, options);
-    const uploaded = opts.b2
-        ? await uploadRawHours(opts.dir, opts.b2, {
-              format: opts.b2Format,
-              threads: opts.sealThreads,
-              stateDir: opts.dedupWorkDir,
-          })
-        : 0;
-    return { sealed: sealed.map((m) => m.hour), uploaded };
+    const sealed = await sealRawArchive(opts, now, options);
+    return { sealed, uploaded: await uploadRawArchive(opts) };
 }

@@ -73,8 +73,9 @@ services:
     <<: *worker
     command: [capture]
     # On one thread, sealing a league-start hour took longer than the hour. Eight zstd threads
-    # use about eight cores and 1.5 GB while an hour seals, beside fetching.
-    cpus: 9.0
+    # use about eight cores and 1.5 GB while an hour seals, beside fetching. Uploading runs beside
+    # sealing: packing an hour takes about one core, and compressing its frame up to eight more.
+    cpus: 17.0
     mem_limit: 4g
     env_file: ./config/pc.env
     environment:
