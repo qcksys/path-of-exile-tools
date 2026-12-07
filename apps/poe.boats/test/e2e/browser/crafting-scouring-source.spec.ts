@@ -23,6 +23,9 @@ for (const [revision, preset, acquisition] of [
     test(`${revision} ${preset}: paid Scouring source selection, cleanup policy and manual prices survive reload`, async ({
         page,
     }, testInfo) => {
+        // These presets' graphs are slow to calculate, as in crafting-presets.spec.ts: on CI,
+        // tailwind-boots took 22–30 s against the default 30 s timeout and once exceeded it.
+        test.setTimeout(90_000);
         const ruleset = historyIndex.revisions.find(
             (entry) => entry.game === "poe1" && entry.revision === revision,
         )!;
