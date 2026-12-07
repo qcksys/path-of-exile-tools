@@ -207,14 +207,23 @@ set `INGEST_IMAGE` to `previousImage` from `deployment.json` and run
 the release is repaired. Restore incompatible database backups into separate directories
 before switching. Do not use `down --volumes` or clear cursors.
 
+With Docker's containerd image store, a `<image>@sha256:…` reference resolves only while a tag in
+that repository points at the image, and each pull of `:dev` moves that tag. The updater therefore
+tags every verified image `<image>:deployed`, so the running image's digest keeps resolving.
+`previousImage` usually has no tag left: run the rollback without `--pull never` so Compose pulls
+it again. The updater refuses an image built before the deployed one (`imageCreated` in
+`deployment.json`). After an unclean shutdown, one pull of `:dev` once returned a build three
+weeks old, and deploying it left the workers unable to open their DuckDB 2 databases. To deploy an
+older image on purpose, stop the timer and use the rollback steps above.
+
 Image and data retention are separate: this updater deletes neither archives nor Docker
 images. Monitor free space and arrange off-host data backups as described in the runbook.
 
 ### Image pruning
 
-Each deploy leaves the previous image on disk. Docker's containerd image store keeps it under its
-digest, so it is not dangling and `docker image prune` without `--all` keeps it. The images of
-every Compose project on the host build up this way until the root filesystem fills.
+An image pulled by digest keeps a `<image>@sha256:…` name in Docker's containerd image store, so it
+is not dangling and `docker image prune` without `--all` keeps it. The images of every Compose
+project on the host build up this way until the root filesystem fills.
 `docker-image-prune.timer` runs `docker image prune --all --filter until=24h` every morning. It
 removes every image on the host, from any project, that no container uses (running or stopped) and
 that was built more than a day ago. A rollback to `previousImage` pulls it from the registry again,
