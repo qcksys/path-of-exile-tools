@@ -25,6 +25,8 @@ class DeploymentTests(unittest.TestCase):
         self.state = self.directory / "deployment.json"
         self.state.write_text(json.dumps({"image": self.old}))
         self.commands = []
+        self.created = {self.old: "2026-12-03T02:03:47.305250047Z", self.new: "2026-12-04T09:15:02.5Z"}
+        self.untagged = set()
 
     def docker(self, args, directory, env=None):
         self.commands.append((args, env))
@@ -32,7 +34,17 @@ class DeploymentTests(unittest.TestCase):
             return json.dumps(["unrelated/image@sha256:other", self.new])
         if "{{.Id}}" in args:
             return "sha256:config"
+        if "{{.Created}}" in args:
+            image = args[3]
+            if image in self.untagged:
+                raise subprocess.CalledProcessError(1, args, stderr=f"No such image: {image}")
+            return self.created[image]
+        if args[:2] == ["docker", "pull"]:
+            self.untagged.discard(args[2])
         return ""
+
+    def composed(self):
+        return [args for args, _ in self.commands if "up" in args]
 
     def test_disabled_deployment_never_contacts_docker(self):
         (self.directory / "enabled").unlink()
@@ -71,10 +83,51 @@ class DeploymentTests(unittest.TestCase):
         verify.assert_called_once()
         state = json.loads(self.state.read_text())
         self.assertEqual(state["image"], self.new)
+        self.assertEqual(state["imageCreated"], self.created[self.new])
         self.assertEqual(state["previousImage"], self.old)
         for service in update.SERVICES:
             self.assertEqual((self.directory / "data" / service / "market.duckdb").read_bytes(), b"saved cursor and observations")
         self.assertFalse(any("down" in args or "prune" in args for args, _ in self.commands))
+
+    def test_verified_image_keeps_a_tag_that_resolves_its_digest(self):
+        with patch.object(update, "run", side_effect=self.docker):
+            with patch.object(update, "verify_workers"):
+                update.update(self.directory)
+        commands = [args for args, _ in self.commands]
+        tag = ["docker", "tag", self.new, update.DEPLOYED_TAG]
+        self.assertIn(tag, commands)
+        self.assertGreater(commands.index(tag), commands.index(self.composed()[0]))
+
+    def test_unverified_image_is_not_tagged_as_deployed(self):
+        with patch.object(update, "run", side_effect=self.docker):
+            with patch.object(update, "verify_workers", side_effect=RuntimeError("receiver missing")):
+                with self.assertRaises(RuntimeError):
+                    update.update(self.directory)
+        self.assertFalse(any(args[:2] == ["docker", "tag"] for args, _ in self.commands))
+
+    def test_image_built_before_the_recorded_deployment_is_refused(self):
+        # After an unclean shutdown, :dev once resolved to a three-week-old build for one pull.
+        self.state.write_text(json.dumps({"image": self.old, "imageCreated": "2026-12-05T00:00:00Z"}))
+        with patch.object(update, "run", side_effect=self.docker):
+            with self.assertRaisesRegex(RuntimeError, "Refusing to deploy .* before the deployed image"):
+                update.update(self.directory)
+        self.assertEqual(self.composed(), [])
+        self.assertEqual(json.loads(self.state.read_text())["image"], self.old)
+
+    def test_build_time_of_an_older_record_comes_from_the_deployed_image(self):
+        self.created[self.old] = "2026-12-04T09:15:02.6Z"
+        with patch.object(update, "run", side_effect=self.docker):
+            with self.assertRaisesRegex(RuntimeError, "Refusing to deploy"):
+                update.update(self.directory)
+        self.assertEqual(self.composed(), [])
+
+    def test_untagged_deployed_digest_is_pulled_to_read_its_build_time(self):
+        self.untagged.add(self.old)
+        with patch.object(update, "run", side_effect=self.docker):
+            with patch.object(update, "verify_workers"):
+                update.update(self.directory)
+        self.assertIn(["docker", "pull", self.old], [args for args, _ in self.commands])
+        self.assertEqual(len(self.composed()), 1)
 
     def test_unhealthy_rollout_does_not_replace_last_successful_digest(self):
         with patch.object(update, "run", side_effect=self.docker):

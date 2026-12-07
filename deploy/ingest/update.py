@@ -10,6 +10,7 @@ from datetime import datetime
 from urllib.request import Request, urlopen
 
 IMAGE = "ghcr.io/qcksys/poe-stash-ingest"
+DEPLOYED_TAG = f"{IMAGE}:deployed"
 STATUS_URL = "https://dev.poe.boats/api/v1/server/status?view=workers"
 SERVICES = ("pc", "poe2")
 
@@ -19,6 +20,20 @@ def run(args, directory, env=None):
         args, cwd=directory, env=env, text=True, capture_output=True,
         check=True, timeout=600,
     ).stdout.strip()
+
+
+def parse_time(value):
+    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+
+def image_created(directory, image):
+    """When the image was built. A digest no local tag points at is pulled first."""
+    inspect = ["docker", "image", "inspect", image, "--format", "{{.Created}}"]
+    try:
+        return run(inspect, directory)
+    except subprocess.CalledProcessError:
+        run(["docker", "pull", image], directory)
+        return run(inspect, directory)
 
 
 def verified_report(report, started_at, now):
@@ -90,6 +105,15 @@ def update(directory):
         print(f"Already deployed {digest}")
         return
 
+    created = image_created(directory, digest)
+    deployed_created = previous.get("imageCreated")
+    if not deployed_created and previous.get("image"):
+        deployed_created = image_created(directory, previous["image"])
+    if deployed_created and parse_time(created) < parse_time(deployed_created):
+        raise RuntimeError(
+            f"Refusing to deploy {digest}: it was built at {created}, before the deployed image ({deployed_created})"
+        )
+
     env = {**os.environ, "INGEST_IMAGE": digest}
     compose = ["docker", "compose", "--file", str(directory / "compose.yaml")]
     run([*compose, "config", "--quiet"], directory, env)
@@ -97,7 +121,15 @@ def update(directory):
     print(f"Deploying {digest}; existing data and secret files are retained", flush=True)
     run([*compose, "up", "--detach", "--wait", "--wait-timeout", "360", "--pull", "never"], directory, env)
     verify_workers(directory, compose, env, image_id)
-    state = {"image": digest, "previousImage": previous.get("image"), "deployedAt": int(time.time())}
+    # With the containerd image store a digest only resolves while a tag in the repository points at
+    # it, and the next pull moves :dev. This tag keeps the running image addressable by its digest.
+    run(["docker", "tag", digest, DEPLOYED_TAG], directory)
+    state = {
+        "image": digest,
+        "imageCreated": created,
+        "previousImage": previous.get("image"),
+        "deployedAt": int(time.time()),
+    }
     temporary = directory / "deployment.json.tmp"
     temporary.write_text(json.dumps(state, indent=2) + "\n")
     temporary.replace(state_file)
