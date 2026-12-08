@@ -14,6 +14,8 @@ const fixture = vi.hoisted(() => ({
     events: [] as string[],
     failedStage: "",
     error: undefined as unknown,
+    // Committed updates DuckDB reports holding; above a quarter of the limit, rollups checkpoint.
+    heldBytes: 3 * 1024 ** 3,
     capture: vi.fn(),
     visit(stage: string) {
         this.events.push(stage);
@@ -45,6 +47,12 @@ vi.mock("../../../packages/poe-stash-ingest/src/ps/equipment-reclassify.ts", () 
 vi.mock("../../../packages/poe-stash-ingest/src/ps/checkpoints.ts", () => ({
     flushCheckpoints: async () => fixture.visit("checkpoint-delivery"),
 }));
+vi.mock("../../../packages/poe-stash-ingest/src/shared/memory.ts", async (importOriginal) => ({
+    ...(await importOriginal<
+        typeof import("../../../packages/poe-stash-ingest/src/shared/memory")
+    >()),
+    heldUpdates: async () => ({ held: fixture.heldBytes, limit: "8.0 GiB" }),
+}));
 vi.mock("../../../packages/poe-stash-ingest/src/ps/equipment-rollup.ts", () => ({
     rollupEquipment: async () => {
         fixture.visit("rollup-delivery");
@@ -69,6 +77,7 @@ beforeEach(() => {
     fixture.events.length = 0;
     fixture.failedStage = "";
     fixture.error = undefined;
+    fixture.heldBytes = 3 * 1024 ** 3;
     fixture.capture.mockReset().mockImplementation(async () => {
         fixture.visit("capture");
         return { caughtUp: false };
@@ -103,6 +112,26 @@ it.each([true, false])(
         }
     },
 );
+
+it("rolls up equipment without a checkpoint while DuckDB holds under a quarter of its limit in updates", async () => {
+    const db = await database();
+    // 1.9 GiB is under a quarter of the fixture's 8 GiB limit.
+    fixture.heldBytes = 1.9 * 1024 ** 3;
+    try {
+        await runPipeline(db.conn, client, { pages: 5, league: "Allflame" });
+        expect(fixture.events).toEqual([
+            "capture",
+            "exchange",
+            "checkpoint",
+            "reclassify",
+            "checkpoint-delivery",
+            "rollup-delivery",
+        ]);
+    } finally {
+        vi.restoreAllMocks();
+        await db.close();
+    }
+});
 
 it("checkpoints earlier committed work after an ordinary capture transaction rolls back", async () => {
     const db = await database();

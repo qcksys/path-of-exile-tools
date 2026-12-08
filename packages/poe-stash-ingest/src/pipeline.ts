@@ -31,7 +31,7 @@ import { collectStandardAlongsideLeague } from "#src/shared/collector-art.ts";
 import { getCursor } from "#src/shared/cursor.ts";
 import { queryAll, TransactionRollbackError } from "#src/shared/db.ts";
 import { deliverLeagues } from "#src/shared/leagues.ts";
-import { memoryByTag } from "#src/shared/memory.ts";
+import { heldUpdates, holdsTooManyUpdates, memoryByTag } from "#src/shared/memory.ts";
 import { configureSource } from "#src/shared/source.ts";
 
 const ARCHIVE_INTERVAL_MS = 3_600_000;
@@ -374,19 +374,23 @@ export async function runPipeline(
                 onBatch: async () => {
                     await update({ progressAt: Date.now() });
                 },
-                // An equipment hour's windows scan a day of observations. A batch's indexes and
-                // updates stay in memory until a checkpoint and can leave too little of the
-                // limit for them; replay's checkpoint only runs while replay has work.
+                // An equipment hour's windows scan a day of observations, and committed updates
+                // held in memory until a checkpoint leave less of the limit for them. On a large
+                // database a checkpoint rewrites tens of gigabytes, so, as after a replay batch,
+                // it runs only once those updates pass a quarter of the limit.
                 beforeEquipment: async () => {
                     const started = performance.now();
-                    await conn.run("CHECKPOINT").then(
-                        () =>
+                    await heldUpdates(conn)
+                        .then(async ({ held, limit }) => {
+                            if (!holdsTooManyUpdates(held, limit)) return;
+                            await conn.run("CHECKPOINT");
                             console.log(
-                                `checkpointed before equipment rollups in ${((performance.now() - started) / 1000).toFixed(1)} s`,
-                            ),
-                        (error: unknown) =>
+                                `checkpointed ${(held / 1024 ** 3).toFixed(1)} GiB of held updates before equipment rollups in ${((performance.now() - started) / 1000).toFixed(1)} s`,
+                            );
+                        })
+                        .catch((error: unknown) =>
                             failStage("delivery", "Checkpoint before equipment rollups", error),
-                    );
+                        );
                 },
                 onProgress: async (hours, rows) => {
                     await update({

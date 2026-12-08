@@ -41,7 +41,7 @@ import { collectStandardAlongsideLeague } from "#src/shared/collector-art.ts";
 import { getCursor, setCursor } from "#src/shared/cursor.ts";
 import { queryAll, sqlTimestamp, TransactionRollbackError } from "#src/shared/db.ts";
 import { Laps } from "#src/shared/laps.ts";
-import { memoryByTag } from "#src/shared/memory.ts";
+import { heldUpdates, holdsTooManyUpdates, memoryByTag } from "#src/shared/memory.ts";
 import { configureSource } from "#src/shared/source.ts";
 import { listingTab } from "#src/shared/stash-tab.ts";
 
@@ -63,27 +63,6 @@ const hourStart = (micros: number) => Math.floor(micros / HOUR_US) * HOUR_US;
 /** Equipment hours are seconds, as `ps_equipment_hour.observed_hour`. */
 const equipmentHour = (at: Date) => Math.floor(at.getTime() / 3_600_000) * 3600;
 
-const BINARY_UNITS: Record<string, number> = {
-    bytes: 1,
-    kib: 1024,
-    mib: 1024 ** 2,
-    gib: 1024 ** 3,
-    tib: 1024 ** 4,
-};
-
-/** Bytes of a DuckDB size setting as `current_setting` shows it, such as "7.4 GiB". */
-export function settingBytes(text: string) {
-    const match = /^\s*([\d.]+)\s*([a-z]+)\s*$/i.exec(text);
-    const unit = match && BINARY_UNITS[match[2]!.toLowerCase()];
-    return match && unit ? Number(match[1]) * unit : undefined;
-}
-
-/** Whether committed updates held in memory (bytes) have passed a quarter of DuckDB's limit. */
-export function holdsTooManyUpdates(held: number, memoryLimit: string) {
-    const limit = settingBytes(memoryLimit);
-    return limit !== undefined && held > limit / 4;
-}
-
 /**
  * With `PS_CHECKPOINT_THRESHOLD`, DuckDB checkpoints at a commit only when its WAL would pass that
  * size, which can be set so a batch's commit just appends to the WAL. DuckDB holds each committed
@@ -92,16 +71,12 @@ export function holdsTooManyUpdates(held: number, memoryLimit: string) {
  */
 async function checkpointHeldUpdates(conn: DuckDBConnection) {
     if (!process.env.PS_CHECKPOINT_THRESHOLD) return;
-    const [memory] = await queryAll<{ held: number; limit: string }>(
-        conn,
-        `SELECT coalesce((SELECT sum(memory_usage_bytes) FROM duckdb_memory() WHERE tag = 'TRANSACTION'), 0)::DOUBLE AS held,
-            current_setting('memory_limit') AS limit`,
-    );
-    if (!holdsTooManyUpdates(memory!.held, memory!.limit)) return;
+    const memory = await heldUpdates(conn);
+    if (!holdsTooManyUpdates(memory.held, memory.limit)) return;
     const started = performance.now();
     await conn.run("CHECKPOINT");
     console.log(
-        `checkpointed ${(memory!.held / 1024 ** 3).toFixed(1)} GiB of held updates in ${((performance.now() - started) / 1000).toFixed(1)} s`,
+        `checkpointed ${(memory.held / 1024 ** 3).toFixed(1)} GiB of held updates in ${((performance.now() - started) / 1000).toFixed(1)} s`,
     );
 }
 
