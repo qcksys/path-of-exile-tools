@@ -27,7 +27,7 @@ services:
     # The PC database is large; enough memory lets DuckDB checkpoint by WAL size, not per page.
     # Index memory is not bounded by PS_MEMORY_LIMIT, hence the headroom above it, and the worker
     # also holds every listing's key and market in memory (a few GB in a busy league).
-    mem_limit: 20g
+    mem_limit: 24g
     env_file: ./config/pc.env
     environment:
       PS_ARCHIVE_DIR: /backups
@@ -42,8 +42,9 @@ services:
       # A cycle's checkpoint and deliveries take about as long whatever its size, so longer cycles
       # spend less of each hour on them. The site's figures update once a cycle.
       INGEST_PAGES: "200"
-      # DuckDB keeps cached blocks up to this, and writing a batch adds a few GB on top of it.
-      PS_MEMORY_LIMIT: 8GB
+      # DuckDB keeps cached blocks up to this, and writing a batch adds a few GB on top of it. A
+      # quarter of it is how much committed update data the worker holds before it checkpoints.
+      PS_MEMORY_LIMIT: 12GB
       PS_THREADS: "4"
       # Classifies each page's equipment while its listings and sales are written.
       PS_CLASSIFY_THREADS: "3"

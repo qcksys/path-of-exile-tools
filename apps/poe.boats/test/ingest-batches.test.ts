@@ -12,11 +12,7 @@ import {
     captureEquipmentPage,
     defaultEquipmentClassifier,
 } from "../../../packages/poe-stash-ingest/src/ps/equipment";
-import {
-    holdsTooManyUpdates,
-    ingestPs,
-    settingBytes,
-} from "../../../packages/poe-stash-ingest/src/ps/ingest";
+import { ingestPs } from "../../../packages/poe-stash-ingest/src/ps/ingest";
 import { ListingBatch } from "../../../packages/poe-stash-ingest/src/ps/listing-batch";
 import { loadListingState, NONE } from "../../../packages/poe-stash-ingest/src/ps/listing-state";
 import {
@@ -31,6 +27,10 @@ import {
 } from "../../../packages/poe-stash-ingest/src/ps/raw-archive";
 import { type DbHandle, openDb, queryAll } from "../../../packages/poe-stash-ingest/src/shared/db";
 import { Laps } from "../../../packages/poe-stash-ingest/src/shared/laps";
+import {
+    holdsTooManyUpdates,
+    settingBytes,
+} from "../../../packages/poe-stash-ingest/src/shared/memory";
 
 type DuckDBConnection = DbHandle["conn"];
 
