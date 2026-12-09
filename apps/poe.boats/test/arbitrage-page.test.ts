@@ -9,6 +9,7 @@ import { getVendorRecipes } from "~/data/vendor-recipes";
 import { shouldRevalidateArbitrage } from "~/lib/arbitrage-volume-filters";
 import type { ArbitrageMarketData } from "~/services/arbitrage.server";
 import type { ClusterRecipeMarketData } from "~/services/cluster-recipe.server";
+import type { ForbiddenIdentifyMarketData } from "~/services/forbidden-identify.server";
 import { byText } from "./control-helpers";
 
 afterEach(cleanup);
@@ -302,5 +303,112 @@ describe("cluster jewel recipe calculator", () => {
         });
         expect(screen.getByText("Cluster Jewel prices unavailable")).toBeTruthy();
         expect(screen.queryByRole("table", { name: "Cluster Jewel recipe estimates" })).toBeNull();
+    });
+});
+
+describe("Forbidden jewel identify calculator", () => {
+    const forbiddenIdentify: ForbiddenIdentifyMarketData = {
+        leagues: ["Standard"],
+        league: "Standard",
+        error: null,
+        snapshot: {
+            league: "Standard",
+            fetchedAt: "2026-12-09T09:00:00.000Z",
+            divine: 200,
+            jewels: {
+                "Forbidden Flame": {
+                    unidentified: { "ilvl 86-": { value: 10, listingCount: 20, input: 12 } },
+                    identified: { Deadeye: { value: 2520, listingCount: 4 } },
+                },
+                "Forbidden Flesh": { unidentified: {}, identified: {} },
+            },
+        },
+    };
+    function showForbidden(market = forbiddenIdentify) {
+        const Component = () => createElement(ArbitragePage, { data, forbiddenIdentify: market });
+        const Routes = createRoutesStub([{ path: "/1/arbitrage", Component }]);
+        const view = render(createElement(Routes, { initialEntries: ["/1/arbitrage"] }));
+        fireEvent.click(screen.getByRole("tab", { name: /Forbidden jewel identify/ }));
+        return view;
+    }
+
+    it("shows each unidentified market's expected value against its price", () => {
+        showForbidden();
+        // Deadeye is one of the Scion's 18 notables: 2520 / 7 / 18 = 20 chaos against 12.
+        expect(
+            screen.getByRole("tab", { name: /Forbidden jewel identify Best expected ROI 66.7%/ }),
+        ).toBeTruthy();
+        const table = within(
+            screen.getByRole("table", { name: "Forbidden jewel identify estimates" }),
+        );
+        const [normal] = table.getAllByText("Searing Exarch · ilvl 86-");
+        const row = within(normal!.closest("tr")!);
+        expect(row.getByText(byText("12 chaos"))).toBeTruthy();
+        expect(row.getByText("Lower quartile of 20 listings")).toBeTruthy();
+        expect(row.getByText(byText("20 chaos"))).toBeTruthy();
+        expect(row.getByText(byText("8 chaos"))).toBeTruthy();
+        expect(row.getByText("1 of 158 notables priced (0.79% of rolls)")).toBeTruthy();
+        const unidentified = new URL(
+            row.getByRole("link", { name: "Forbidden Flame" }).getAttribute("href")!,
+            "https://poe.boats",
+        );
+        expect(unidentified.searchParams.get("value")).toBe("ilvl 86-");
+        expect(
+            within(table.getByText("Uber Eater of Worlds · ilvl 87+").closest("tr")!).getByText(
+                "No ask",
+            ),
+        ).toBeTruthy();
+        const notables = within(
+            screen.getByRole("table", { name: "Forbidden Flame (Searing Exarch) notables" }),
+        );
+        const deadeye = notables.getByRole("link", { name: "Deadeye" });
+        expect(new URL(deadeye.getAttribute("href")!, "https://poe.boats").pathname).toBe(
+            "/1/market/items/Forbidden%20Flame",
+        );
+        // 2520 chaos at 200 chaos per divine.
+        expect(notables.getByText(byText("12.6 divine"))).toBeTruthy();
+        expect(
+            within(
+                screen.getByRole("table", {
+                    name: "Forbidden Flame (Uber Searing Exarch) notables",
+                }),
+            ).getAllByText("Uber only"),
+        ).toHaveLength(7);
+    });
+
+    it("recalculates with the buffer and refuses an invalid one", () => {
+        showForbidden();
+        fireEvent.change(screen.getByLabelText("Forbidden jewel buffer (%)"), {
+            target: { value: "10" },
+        });
+        // 20 × 0.9 = 18 against 12 × 1.1 = 13.2.
+        expect(
+            screen.getByRole("tab", { name: /Forbidden jewel identify Best expected ROI 36.4%/ }),
+        ).toBeTruthy();
+        fireEvent.change(screen.getByLabelText("Forbidden jewel buffer (%)"), {
+            target: { value: "100" },
+        });
+        expect(
+            screen.queryByRole("table", { name: "Forbidden jewel identify estimates" }),
+        ).toBeNull();
+    });
+
+    it("explains when no Forbidden jewel ask was captured", () => {
+        showForbidden({
+            ...forbiddenIdentify,
+            snapshot: {
+                ...forbiddenIdentify.snapshot!,
+                fetchedAt: null,
+                jewels: {
+                    "Forbidden Flame": { unidentified: {}, identified: {} },
+                    "Forbidden Flesh": { unidentified: {}, identified: {} },
+                },
+            },
+            error: "No Forbidden jewel asks were captured in this league within the last 24 hours.",
+        });
+        expect(screen.getByText("Forbidden jewel prices unavailable")).toBeTruthy();
+        expect(
+            screen.queryByRole("table", { name: "Forbidden jewel identify estimates" }),
+        ).toBeNull();
     });
 });

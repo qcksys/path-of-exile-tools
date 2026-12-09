@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Form, Link, useNavigation, useSearchParams } from "react-router";
 import { ClusterRecipeCalculator } from "~/components/arbitrage/cluster-recipe-calculator";
+import { ForbiddenIdentifyCalculator } from "~/components/arbitrage/forbidden-identify-calculator";
 import { ManualRecipeCalculator } from "~/components/arbitrage/manual-recipe-calculator";
 import { OpportunityRow } from "~/components/arbitrage/opportunity-row";
 import { RecipeItems } from "~/components/arbitrage/recipe-items";
@@ -43,14 +44,17 @@ import { usePendingSearchParams } from "~/hooks/use-pending-search-params";
 import { findArbitrage } from "~/lib/arbitrage";
 import { ARBITRAGE_VOLUME_FILTERS } from "~/lib/arbitrage-volume-filters";
 import { calculateClusterRecipe } from "~/lib/cluster-recipe";
+import { calculateForbiddenIdentify } from "~/lib/forbidden-identify";
 import {
     ArbitrageOptionsSchema,
     ClusterRecipeOptionsSchema,
     DEFAULT_ARBITRAGE_OPTIONS,
+    ForbiddenIdentifyOptionsSchema,
     MARKET_CURRENCIES,
 } from "~/schemas/arbitrage";
 import type { ArbitrageMarketData } from "~/services/arbitrage.server";
 import type { ClusterRecipeMarketData } from "~/services/cluster-recipe.server";
+import type { ForbiddenIdentifyMarketData } from "~/services/forbidden-identify.server";
 
 const roiFormat = new Intl.NumberFormat("en", { maximumFractionDigits: 1 });
 
@@ -61,9 +65,11 @@ function roiLabel(roi: number | null | undefined, label = "Best ROI") {
 export function ArbitragePage({
     data,
     clusterRecipe,
+    forbiddenIdentify,
 }: {
     data: ArbitrageMarketData;
     clusterRecipe?: ClusterRecipeMarketData;
+    forbiddenIdentify?: ForbiddenIdentifyMarketData;
 }) {
     const { game, leagues, league, recipes, snapshot, error } = data;
     const navigation = useNavigation();
@@ -105,6 +111,21 @@ export function ArbitragePage({
     );
     const clusterRois =
         clusterResult?.sizes.flatMap(({ roi }) => (roi === null ? [] : [roi])) ?? [];
+    const [forbiddenBuffer, setForbiddenBuffer] = useState("0");
+    const forbiddenOptions = ForbiddenIdentifyOptionsSchema.safeParse({
+        buffer: forbiddenBuffer.trim() ? Number(forbiddenBuffer) : Number.NaN,
+    });
+    const forbiddenValue = forbiddenOptions.data?.buffer;
+    const forbiddenSnapshot = forbiddenIdentify?.snapshot;
+    const forbiddenResult = useMemo(
+        () =>
+            forbiddenSnapshot?.fetchedAt && forbiddenValue !== undefined
+                ? calculateForbiddenIdentify(forbiddenSnapshot, { buffer: forbiddenValue })
+                : null,
+        [forbiddenSnapshot, forbiddenValue],
+    );
+    const forbiddenRois =
+        forbiddenResult?.results.flatMap(({ roi }) => (roi === null ? [] : [roi])) ?? [];
     const parsed = ArbitrageOptionsSchema.safeParse({
         ...options,
         minimumInputUnits24h: Number(viewParams.get("minimumInputUnits24h")),
@@ -156,6 +177,15 @@ export function ArbitragePage({
             label: "Cluster Jewel rerolls",
             detail: roiLabel(
                 clusterRois.length ? Math.max(...clusterRois) : null,
+                "Best expected ROI",
+            ),
+        });
+    if (forbiddenIdentify)
+        tabs.push({
+            id: "forbidden",
+            label: "Forbidden jewel identify",
+            detail: roiLabel(
+                forbiddenRois.length ? Math.max(...forbiddenRois) : null,
                 "Best expected ROI",
             ),
         });
@@ -643,6 +673,17 @@ export function ArbitragePage({
                             buffer={clusterBuffer}
                             setBuffer={setClusterBuffer}
                             validBuffer={clusterOptions.success}
+                        />
+                    </TabsContent>
+                ) : null}
+                {forbiddenIdentify ? (
+                    <TabsContent value="forbidden">
+                        <ForbiddenIdentifyCalculator
+                            data={forbiddenIdentify}
+                            result={forbiddenResult}
+                            buffer={forbiddenBuffer}
+                            setBuffer={setForbiddenBuffer}
+                            validBuffer={forbiddenOptions.success}
                         />
                     </TabsContent>
                 ) : null}

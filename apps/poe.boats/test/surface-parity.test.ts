@@ -40,6 +40,7 @@ import {
     emulateCraftingItem,
 } from "~/lib/crafting-workbench";
 import { parseCraftingWorkspace } from "~/lib/crafting-workspace";
+import { calculateForbiddenIdentify } from "~/lib/forbidden-identify";
 import { calculateRecombinatorPlan } from "~/lib/recombinator";
 import { exampleRecombinatorDraft, parseRecombinatorDraft } from "~/lib/recombinator-plan";
 import { handleMcpRequest } from "~/mcp/server.server";
@@ -47,7 +48,11 @@ import { importPlannerShare } from "~/operations/import-share";
 import type { OperationContext } from "~/operations/operation";
 import { editPlanner, newPlannerSet } from "~/operations/planner";
 import { operations } from "~/operations/registry.server";
-import { ClusterRecipeSnapshotSchema, DEFAULT_ARBITRAGE_OPTIONS } from "~/schemas/arbitrage";
+import {
+    ClusterRecipeSnapshotSchema,
+    DEFAULT_ARBITRAGE_OPTIONS,
+    ForbiddenIdentifySnapshotSchema,
+} from "~/schemas/arbitrage";
 import { craftingCatalogSchema, craftingMethodSchema } from "~/schemas/crafting";
 import { craftingGraphSchema } from "~/schemas/crafting-graph";
 import { craftingItemQueryTextResultSchema } from "~/schemas/crafting-item-query-text";
@@ -3557,6 +3562,141 @@ it("reads and calculates the Cluster Jewel recipe alike over HTTP and MCP", asyn
         const refusedRpc = RpcSchema.parse(
             await (
                 await mcp("tools/call", { name: "calculate_cluster_recipe", arguments: refused })
+            ).json(),
+        );
+        expect(
+            (refusedRpc.result && CallToolResultSchema.parse(refusedRpc.result).isError) ||
+                refusedRpc.error,
+        ).toBeTruthy();
+    } finally {
+        leagues.mockRestore();
+        listings.mockRestore();
+        divine.mockRestore();
+    }
+});
+
+it("reads and calculates the Forbidden jewel identify value alike over HTTP and MCP", async () => {
+    const leagues = vi
+        .spyOn(marketQueries, "getMarketExchangeLeagues")
+        .mockResolvedValue(["Covens", "Standard"]);
+    const listings = vi
+        .spyOn(craftingRecipeQueries, "findCraftingRecipeListings")
+        .mockResolvedValue(
+            new Map([
+                [
+                    "unid:2DItems/Jewels/PuzzlePieceJewel_CleansingFire|forbidden-jewel-level|ilvl 86-|false|true",
+                    { unitPrice: 4600, listingCount: 30, hour: 1_792_836_000 },
+                ],
+                [
+                    "Forbidden Flame|forbidden-jewel|Deadeye|true|true",
+                    { unitPrice: 25_000, listingCount: 3, hour: 1_792_836_000 },
+                ],
+            ]),
+        );
+    const divine = vi
+        .spyOn(marketQueries, "getMarketExchangePrices")
+        .mockImplementation(async (_, { itemIds }) => ({
+            latestHour: 1_792_836_000,
+            unit: "chaos",
+            prices: new Map(
+                itemIds.map((id) => [id, { hour: 1_792_836_000, price: 250, latestPrice: 250 }]),
+            ),
+        }));
+    try {
+        const response = await api.request(
+            "https://poe.boats/api/v1/arbitrage/forbidden-jewels/market?league=Covens",
+            {},
+            { runtime },
+        );
+        expect(response.status).toBe(200);
+        const market = await response.json();
+        expect(market).toMatchObject({
+            league: "Covens",
+            error: null,
+            snapshot: {
+                divine: 250,
+                jewels: {
+                    "Forbidden Flame": {
+                        // Both reads return the same asks here, so the input is the same price.
+                        unidentified: {
+                            "ilvl 86-": { value: 4600, listingCount: 30, input: 4600 },
+                        },
+                        // biome-ignore lint/style/useNamingConvention: Keyed by notable name.
+                        identified: { Deadeye: { value: 25_000, listingCount: 3 } },
+                    },
+                },
+            },
+        });
+        const rpc = RpcSchema.parse(
+            await (
+                await mcp("tools/call", {
+                    name: "get_forbidden_identify_market",
+                    arguments: { league: "Covens" },
+                })
+            ).json(),
+        );
+        expect(CallToolResultSchema.parse(rpc.result).structuredContent).toEqual(market);
+
+        const invalid = await api.request(
+            `https://poe.boats/api/v1/arbitrage/forbidden-jewels/market?league=${"x".repeat(101)}`,
+            {},
+            { runtime },
+        );
+        expect(invalid.status).toBe(400);
+        const invalidRpc = RpcSchema.parse(
+            await (
+                await mcp("tools/call", {
+                    name: "get_forbidden_identify_market",
+                    arguments: { league: "x".repeat(101) },
+                })
+            ).json(),
+        );
+        expect(CallToolResultSchema.parse(invalidRpc.result).isError).toBe(true);
+        // Each valid request reads lowest and lower-quartile asks; invalid ones read nothing.
+        expect(listings).toHaveBeenCalledTimes(4);
+
+        const { snapshot } = z.object({ snapshot: ForbiddenIdentifySnapshotSchema }).parse(market);
+        const input = { snapshot, options: { buffer: 5 } };
+        const expected = JSON.parse(
+            JSON.stringify(calculateForbiddenIdentify(input.snapshot, input.options)),
+        );
+        const calculated = await api.request(
+            "https://poe.boats/api/v1/arbitrage/forbidden-jewels/calculate",
+            {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(input),
+            },
+            { runtime },
+        );
+        expect(calculated.status).toBe(200);
+        expect(await calculated.json()).toEqual(expected);
+        const calculatedRpc = RpcSchema.parse(
+            await (
+                await mcp("tools/call", { name: "calculate_forbidden_identify", arguments: input })
+            ).json(),
+        );
+        expect(CallToolResultSchema.parse(calculatedRpc.result).structuredContent).toEqual(
+            expected,
+        );
+
+        const refused = { ...input, options: { buffer: 100 } };
+        const refusedResponse = await api.request(
+            "https://poe.boats/api/v1/arbitrage/forbidden-jewels/calculate",
+            {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(refused),
+            },
+            { runtime },
+        );
+        expect(refusedResponse.status).toBe(400);
+        const refusedRpc = RpcSchema.parse(
+            await (
+                await mcp("tools/call", {
+                    name: "calculate_forbidden_identify",
+                    arguments: refused,
+                })
             ).json(),
         );
         expect(

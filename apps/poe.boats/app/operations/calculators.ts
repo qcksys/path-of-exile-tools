@@ -3,6 +3,7 @@ import { MANUAL_VENDOR_RECIPES } from "~/data/manual-vendor-recipes";
 import { getVendorRecipes } from "~/data/vendor-recipes";
 import { buildRecipeTradeUrl, calculateRecipeScenario, findArbitrage } from "~/lib/arbitrage";
 import { calculateClusterRecipe } from "~/lib/cluster-recipe";
+import { calculateForbiddenIdentify } from "~/lib/forbidden-identify";
 import { calculateRecombinatorPlan, matchesTarget, summarizeCounts } from "~/lib/recombinator";
 import { availableCatalogMods, catalogBaseOptions } from "~/lib/recombinator-catalog";
 import {
@@ -16,6 +17,9 @@ import {
     ClusterRecipeOptionsSchema,
     ClusterRecipeSizeResultSchema,
     ClusterRecipeSnapshotSchema,
+    ForbiddenIdentifyOptionsSchema,
+    ForbiddenIdentifyResultSchema,
+    ForbiddenIdentifySnapshotSchema,
     ManualVendorRecipeSchema,
     MarketSnapshotSchema,
     RecipeScenarioSchema,
@@ -123,6 +127,21 @@ export const calculatorOperations = [
         }),
         output: z.object({ sizes: z.array(ClusterRecipeSizeResultSchema) }),
         execute: ({ snapshot, options }) => calculateClusterRecipe(snapshot, options),
+    }),
+    defineOperation({
+        ...calculation,
+        family: "arbitrage",
+        path: "/forbidden-jewels/calculate",
+        name: "calculate_forbidden_identify",
+        ui: "/1/arbitrage",
+        description:
+            "Calculate the expected value of identifying each unidentified Forbidden Flame and Forbidden Flesh market from a `get_forbidden_identify_market` snapshot. Odds are not published: every class is taken as equally likely, then every notable of that class (Reliquarian and Luminary notables never roll; the Scion's jewels allocate the Ascendant's choices named after other ascendancies), and `ilvl 87+` jewels from the Uber bosses allocate one of seven hidden notables 6% of the time, as measured on listed jewels. Unpriced notables count as 0 chaos. Identified jewels sell at their lowest ask less the buffer; the unidentified jewel costs its `input` price, or its lowest ask without one (`inputAsk`), plus the buffer. Returns each market's expected value, cost, profit, ROI, the chance the identified jewel beats the cost, and every notable with its chance, ask and share of the value.",
+        input: z.object({
+            snapshot: ForbiddenIdentifySnapshotSchema,
+            options: ForbiddenIdentifyOptionsSchema,
+        }),
+        output: z.object({ results: z.array(ForbiddenIdentifyResultSchema) }),
+        execute: ({ snapshot, options }) => calculateForbiddenIdentify(snapshot, options),
     }),
     defineOperation({
         ...calculation,

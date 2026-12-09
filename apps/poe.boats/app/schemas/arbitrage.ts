@@ -1,3 +1,4 @@
+import { NORMAL_FORBIDDEN_LEVEL, UBER_FORBIDDEN_LEVEL } from "@poe-tools/market";
 import { z } from "zod";
 
 export const ArbitrageGameSchema = z.enum(["1", "2"]);
@@ -101,7 +102,7 @@ export type ClusterJewelSize = z.infer<typeof ClusterJewelSizeSchema>;
 /** The lowest input item level, which the 5-for-1 recipe's output keeps; coerced from a query. */
 export const ClusterRecipeItemLevelSchema = z.coerce.number().int().min(1).max(100);
 
-const ClusterRecipeQuoteSchema = z.object({
+const StashAskQuoteSchema = z.object({
     /** Lowest merchant-tab ask in chaos. */
     value: z.number().positive(),
     listingCount: z.number().int().positive(),
@@ -121,7 +122,7 @@ export const ClusterRecipeSnapshotSchema = z.object({
     /** Chaos per Divine Orb on the PC exchange, to show asks in divines; absent without a rate. */
     divine: z.number().positive().optional(),
     /** Priced outcomes by `<skill id>:<passive count>`; missing outcomes are unpriced. */
-    quotes: z.record(z.string(), ClusterRecipeQuoteSchema),
+    quotes: z.record(z.string(), StashAskQuoteSchema),
 });
 export type ClusterRecipeSnapshot = z.infer<typeof ClusterRecipeSnapshotSchema>;
 
@@ -163,6 +164,72 @@ export const ClusterRecipeSizeResultSchema = z.object({
     outcomes: z.array(ClusterRecipeOutcomeResultSchema),
 });
 export type ClusterRecipeSizeResult = z.infer<typeof ClusterRecipeSizeResultSchema>;
+
+export const ForbiddenJewelNameSchema = z.enum(["Forbidden Flame", "Forbidden Flesh"]);
+export type ForbiddenJewelName = z.infer<typeof ForbiddenJewelNameSchema>;
+
+/** An unidentified Forbidden jewel's market: dropped by the normal or the Uber boss. */
+export const ForbiddenJewelLevelSchema = z.enum([NORMAL_FORBIDDEN_LEVEL, UBER_FORBIDDEN_LEVEL]);
+export type ForbiddenJewelLevel = z.infer<typeof ForbiddenJewelLevelSchema>;
+
+const ForbiddenJewelQuotesSchema = z.object({
+    /** Unidentified corrupted jewels by item level band. */
+    unidentified: z.partialRecord(ForbiddenJewelLevelSchema, StashAskQuoteSchema),
+    /** Identified corrupted jewels by allocated notable. */
+    identified: z.record(z.string(), StashAskQuoteSchema.omit({ input: true })),
+});
+
+export const ForbiddenIdentifySnapshotSchema = z.object({
+    league: z.string().min(1),
+    /** The newest hour any quote comes from, or null when none is priced. */
+    fetchedAt: z.iso.datetime().nullable(),
+    /** Chaos per Divine Orb on the PC exchange, to show asks in divines; absent without a rate. */
+    divine: z.number().positive().optional(),
+    jewels: z.record(ForbiddenJewelNameSchema, ForbiddenJewelQuotesSchema),
+});
+export type ForbiddenIdentifySnapshot = z.infer<typeof ForbiddenIdentifySnapshotSchema>;
+
+export const ForbiddenIdentifyOptionsSchema = ArbitrageOptionsSchema.pick({ buffer: true });
+export type ForbiddenIdentifyOptions = z.infer<typeof ForbiddenIdentifyOptionsSchema>;
+
+export const ForbiddenIdentifyOutcomeSchema = z.object({
+    notable: z.string(),
+    className: z.string(),
+    ascendancy: z.string(),
+    /** One of the notables only Uber bosses' jewels can roll. */
+    hidden: z.boolean(),
+    /** Chance an identified jewel allocates this notable. */
+    chance: z.number(),
+    /** Lowest chaos ask, or null when unpriced (counted as 0). */
+    value: z.number().nullable(),
+    listingCount: z.number().int(),
+    /** Share of the expected value. */
+    share: z.number(),
+});
+
+export const ForbiddenIdentifyResultSchema = z.object({
+    jewel: ForbiddenJewelNameSchema,
+    level: ForbiddenJewelLevelSchema,
+    outcomeCount: z.number().int(),
+    pricedCount: z.number().int(),
+    /** Chance the notable rolled has an ask. */
+    pricedChance: z.number(),
+    /** Average sale value of the identified jewel after the buffer, unpriced notables as 0. */
+    expectedValue: z.number(),
+    /** The unidentified jewel's price, or null when it has no ask. */
+    inputPrice: z.number().nullable(),
+    /** Which ask `inputPrice` is: the lower quartile, or the lowest ask with too few listings. */
+    inputAsk: z.enum(["lower-quartile", "lowest"]).nullable(),
+    inputListings: z.number().int(),
+    /** The input price after the buffer. */
+    cost: z.number().nullable(),
+    profit: z.number().nullable(),
+    roi: z.number().nullable(),
+    /** Chance the identified jewel is worth at least the cost after the buffer. */
+    chanceAboveCost: z.number().nullable(),
+    outcomes: z.array(ForbiddenIdentifyOutcomeSchema),
+});
+export type ForbiddenIdentifyResult = z.infer<typeof ForbiddenIdentifyResultSchema>;
 
 export const MARKET_CURRENCIES = {
     "1": { id: "chaos", name: "Chaos Orb", short: "chaos" },
