@@ -15,6 +15,8 @@ it("attributes concurrent arbitrage reads to the vendor and Cluster Jewel branch
             return {
                 rows: ["8 passives", "12 passives"].map((passives) => [
                     "Large Cluster Jewel",
+                    1,
+                    0,
                     "base",
                     `Minions deal 10% increased Damage · ${passives} · ilvl 84+`,
                     hour,

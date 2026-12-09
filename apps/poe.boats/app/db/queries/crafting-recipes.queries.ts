@@ -9,11 +9,26 @@ import { findCraftingExchangePrices } from "./crafting-exchange.queries";
 type Currency = "chaos" | "divine" | "exalted";
 const CURRENCIES: Currency[] = ["chaos", "divine", "exalted"];
 
+/** A stash market's exact signature and item state, e.g. a corrupted Forbidden jewel's notable. */
+export type RecipeSignature = {
+    kind: string;
+    value: string;
+    identified: boolean;
+    corrupted: boolean;
+};
+
 /**
- * A captured beast species, a Chronicle of Atzoatl market by its open tier 3 rooms, or a crafting
- * base market by its `base` signature value (e.g. a Cluster Jewel's skill, passives and band).
+ * A captured beast species, a Chronicle of Atzoatl market by its open tier 3 rooms, a crafting
+ * base market by its `base` signature value (e.g. a Cluster Jewel's skill, passives and band), or
+ * any other stash market by its `signature`. All but `signature` markets are identified and
+ * uncorrupted.
  */
-export type RecipeMarket = { itemKey: string; rooms?: string; base?: string };
+export type RecipeMarket = {
+    itemKey: string;
+    rooms?: string;
+    base?: string;
+    signature?: RecipeSignature;
+};
 
 export type RecipeListing = {
     unitPrice: number;
@@ -22,9 +37,17 @@ export type RecipeListing = {
     exchange?: { currency: Currency; unitPrice: number; rate: number };
 };
 
-export function recipeMarketKey({ itemKey, rooms, base }: RecipeMarket) {
-    const signature = rooms ?? base;
-    return signature === undefined ? itemKey : `${itemKey}|${signature}`;
+export function recipeMarketKey({ itemKey, rooms, base, signature }: RecipeMarket) {
+    if (signature)
+        return [
+            itemKey,
+            signature.kind,
+            signature.value,
+            signature.identified,
+            signature.corrupted,
+        ].join("|");
+    const value = rooms ?? base;
+    return value === undefined ? itemKey : `${itemKey}|${value}`;
 }
 
 /**
@@ -52,18 +75,59 @@ export async function findCraftingRecipeListings(
 ) {
     const result = new Map<string, RecipeListing>();
     const beasts = markets.filter(
-        (market) => market.rooms === undefined && market.base === undefined,
+        (market) =>
+            market.rooms === undefined &&
+            market.base === undefined &&
+            market.signature === undefined,
     );
     const temples = markets.filter((market) => market.rooms !== undefined);
     const bases = Map.groupBy(
         markets.filter((market) => market.base !== undefined),
         (market) => market.itemKey,
     );
+    const signatures = Map.groupBy(
+        markets.flatMap(({ itemKey, signature }) => (signature ? [{ itemKey, ...signature }] : [])),
+        ({ itemKey, kind, identified, corrupted }) =>
+            JSON.stringify([itemKey, kind, identified, corrupted]),
+    );
     if (!markets.length) return result;
+    const requested = new Set(markets.map(recipeMarketKey));
+    const clean = or(
+        beasts.length
+            ? and(
+                  inArray(
+                      hourly.itemKey,
+                      beasts.map((market) => market.itemKey),
+                  ),
+                  // Rare beasts carry a `beast` signature; spirit beasts are uniques.
+                  inArray(hourly.signatureKind, ["beast", ""]),
+              )
+            : undefined,
+        ...temples.map((market) =>
+            and(
+                eq(hourly.itemKey, market.itemKey),
+                eq(hourly.signatureKind, "temple"),
+                eq(hourly.signatureValue, market.rooms!),
+            ),
+        ),
+        // Crafting base markets merge identification, stored as identified.
+        ...[...bases].map(([itemKey, entries]) =>
+            and(
+                eq(hourly.itemKey, itemKey),
+                eq(hourly.signatureKind, "base"),
+                inArray(
+                    hourly.signatureValue,
+                    entries.map((market) => market.base!),
+                ),
+            ),
+        ),
+    );
     const range = marketObservationRange(at);
     const hourlyListings = db
         .select({
             itemKey: hourly.itemKey,
+            identified: hourly.identified,
+            corrupted: hourly.corrupted,
             signatureKind: hourly.signatureKind,
             signatureValue: hourly.signatureValue,
             hour: hourly.hour,
@@ -78,37 +142,21 @@ export async function findCraftingRecipeListings(
                 // Like the market's default and commodity prices, asks come from merchant tabs.
                 eq(hourly.tab, "merchant"),
                 or(
-                    beasts.length
-                        ? and(
-                              inArray(
-                                  hourly.itemKey,
-                                  beasts.map((market) => market.itemKey),
-                              ),
-                              // Rare beasts carry a `beast` signature; spirit beasts are uniques.
-                              inArray(hourly.signatureKind, ["beast", ""]),
-                          )
-                        : undefined,
-                    ...temples.map((market) =>
-                        and(
-                            eq(hourly.itemKey, market.itemKey),
-                            eq(hourly.signatureKind, "temple"),
-                            eq(hourly.signatureValue, market.rooms!),
-                        ),
-                    ),
-                    // Crafting base markets merge identification, stored as identified.
-                    ...[...bases].map(([itemKey, entries]) =>
-                        and(
+                    clean && and(eq(hourly.identified, true), eq(hourly.corrupted, false), clean),
+                    ...[...signatures.values()].map((entries) => {
+                        const { itemKey, kind, identified, corrupted } = entries[0]!;
+                        return and(
                             eq(hourly.itemKey, itemKey),
-                            eq(hourly.signatureKind, "base"),
+                            eq(hourly.signatureKind, kind),
                             inArray(
                                 hourly.signatureValue,
-                                entries.map((market) => market.base!),
+                                entries.map((market) => market.value),
                             ),
-                        ),
-                    ),
+                            eq(hourly.identified, identified),
+                            eq(hourly.corrupted, corrupted),
+                        );
+                    }),
                 ),
-                eq(hourly.identified, true),
-                eq(hourly.corrupted, false),
                 gte(hourly.hour, range.earliestHour),
                 lte(hourly.hour, range.latestHour),
             ),
@@ -185,11 +233,22 @@ export async function findCraftingRecipeListings(
     }
     return traceSpan("crafting.recipe_select_quotes", async (span) => {
         for (const row of rows) {
-            const key = recipeMarketKey({
+            const exact = recipeMarketKey({
                 itemKey: row.itemKey,
-                rooms: row.signatureKind === "temple" ? row.signatureValue : undefined,
-                base: row.signatureKind === "base" ? row.signatureValue : undefined,
+                signature: {
+                    kind: row.signatureKind,
+                    value: row.signatureValue,
+                    identified: row.identified,
+                    corrupted: row.corrupted,
+                },
             });
+            const key = requested.has(exact)
+                ? exact
+                : recipeMarketKey({
+                      itemKey: row.itemKey,
+                      rooms: row.signatureKind === "temple" ? row.signatureValue : undefined,
+                      base: row.signatureKind === "base" ? row.signatureValue : undefined,
+                  });
             if (result.has(key) || !(row.listingCount > 0)) continue;
             const price = await quote(row.prices, row.hour);
             if (price)

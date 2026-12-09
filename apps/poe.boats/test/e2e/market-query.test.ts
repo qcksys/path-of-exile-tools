@@ -2823,6 +2823,97 @@ it("reads each beast and temple market's latest merchant ask, converting other c
     });
 });
 
+it("reads corrupted Forbidden jewel markets by exact signature beside clean recipe markets", async () => {
+    const league = "ForbiddenIdentify";
+    const unidentified = "unid:2DItems/Jewels/PuzzlePieceJewel_CleansingFire";
+    const asks = (min: number, p25: number, median: number) => ({
+        chaos: { count: 12, min, p25, median, max: median },
+    });
+    const flame = (overrides: Partial<TStashUniqueHourlyI>) =>
+        observation({
+            league,
+            name: "Forbidden Flame",
+            baseType: "Crimson Jewel",
+            corrupted: true,
+            listingCount: 12,
+            ...overrides,
+        });
+    await insertMarket([
+        flame({
+            itemKey: unidentified,
+            identified: false,
+            signatureKind: "forbidden-jewel-level",
+            signatureValue: "ilvl 86-",
+            prices: asks(4000, 4500, 5000),
+        }),
+        flame({
+            itemKey: "Forbidden Flame",
+            signatureKind: "forbidden-jewel",
+            signatureValue: "Deadeye",
+            prices: asks(20_000, 21_000, 22_000),
+        }),
+        // The uncorrupted market of the same notable is another market.
+        flame({
+            itemKey: "Forbidden Flame",
+            corrupted: false,
+            signatureKind: "forbidden-jewel",
+            signatureValue: "Deadeye",
+            prices: asks(1, 1, 1),
+        }),
+        // A corrupted beast is not the clean beast market read beside them.
+        ...[false, true].map((corrupted) =>
+            observation({
+                league,
+                name: null,
+                itemKey: "Vivid Vulture",
+                baseType: "Vivid Vulture",
+                frameType: 2,
+                signatureKind: "beast",
+                corrupted,
+                listingCount: 5,
+                prices: asks(corrupted ? 1 : 2, 2, 2),
+            }),
+        ),
+    ]);
+    const signature = (value: string, identified: boolean) => ({
+        kind: identified ? "forbidden-jewel" : "forbidden-jewel-level",
+        value,
+        identified,
+        corrupted: true,
+    });
+    const find = (ask: RecipeAsk) =>
+        findCraftingRecipeListings(
+            db as unknown as TDatabase,
+            league,
+            "chaos",
+            [
+                { itemKey: "Vivid Vulture" },
+                { itemKey: unidentified, signature: signature("ilvl 86-", false) },
+                { itemKey: "Forbidden Flame", signature: signature("Deadeye", true) },
+                { itemKey: "Forbidden Flame", signature: signature("Ascendant", true) },
+            ],
+            undefined,
+            ask,
+        ).then(Object.fromEntries);
+    expect(await find("lowest")).toEqual({
+        "Vivid Vulture": { unitPrice: 2, listingCount: 5, hour },
+        [`${unidentified}|forbidden-jewel-level|ilvl 86-|false|true`]: {
+            unitPrice: 4000,
+            listingCount: 12,
+            hour,
+        },
+        "Forbidden Flame|forbidden-jewel|Deadeye|true|true": {
+            unitPrice: 20_000,
+            listingCount: 12,
+            hour,
+        },
+    });
+    const quartile = mergeMarketPrices(asks(4000, 4500, 5000), () => 1)!.p25;
+    expect(
+        (await find("lower-quartile"))[`${unidentified}|forbidden-jewel-level|ilvl 86-|false|true`],
+    ).toEqual({ unitPrice: quartile, listingCount: 12, hour });
+});
+
 it("prices boss drops from the latest eligible merchant hour and exact item state", async () => {
     const league = "BossRota";
     const ask = (name: string, price: number, overrides: Partial<TStashUniqueHourlyI> = {}) =>

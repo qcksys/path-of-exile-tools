@@ -16,6 +16,7 @@ import {
     ArbitrageGameSchema,
     ClusterRecipeItemLevelSchema,
     ClusterRecipeSnapshotSchema,
+    ForbiddenIdentifySnapshotSchema,
     MarketSnapshotSchema,
     VendorRecipeSchema,
 } from "~/schemas/arbitrage";
@@ -38,6 +39,7 @@ import { watchListPricesInputSchema, watchPairRateSchema } from "~/schemas/watch
 import { loadArbitrageMarket } from "~/services/arbitrage.server";
 import { loadBossRota } from "~/services/boss-rota.server";
 import { loadClusterRecipeMarket } from "~/services/cluster-recipe.server";
+import { loadForbiddenIdentifyMarket } from "~/services/forbidden-identify.server";
 import { bossRotaAlertOperations } from "./boss-rota-alerts";
 import { bossRotaLogOperations } from "./boss-rota-logs";
 import { calculatorOperations } from "./calculators";
@@ -395,6 +397,23 @@ export const operations = [
         }),
         execute: ({ league, itemLevel }, context) =>
             loadClusterRecipeMarket(context.db, league ?? null, itemLevel ?? 84),
+    }),
+    defineOperation({
+        ...shared,
+        family: "arbitrage",
+        path: "/forbidden-jewels/market",
+        name: "get_forbidden_identify_market",
+        ui: "/1/arbitrage",
+        description:
+            "Read the PoE 1 PC lowest merchant-tab chaos ask of each unidentified Forbidden Flame and Forbidden Flesh market (`ilvl 86-` from the Searing Exarch and Eater of Worlds, `ilvl 87+` from their Uber versions) and of each identified jewel by allocated notable, all corrupted, from the last 24 completed hours; markets without an ask are left out. An unidentified market's `input` is the lower quartile of its asks across listing currencies, given only with more than 8 listings. Leagues are the PoE 1 exchange's, as on the arbitrage page. `divine` is the exchange's chaos per Divine Orb, for showing asks in divines.",
+        input: z.object({ league: z.string().max(100).optional() }),
+        output: z.object({
+            leagues: z.array(z.string()),
+            league: z.string(),
+            snapshot: ForbiddenIdentifySnapshotSchema.nullable(),
+            error: z.string().nullable(),
+        }),
+        execute: ({ league }, context) => loadForbiddenIdentifyMarket(context.db, league ?? null),
     }),
     defineOperation({
         ...shared,

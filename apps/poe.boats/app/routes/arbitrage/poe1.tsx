@@ -4,6 +4,7 @@ import type { SiteHandle } from "~/routes/layouts/site";
 import { ClusterRecipeItemLevelSchema } from "~/schemas/arbitrage";
 import { loadArbitrageMarket } from "~/services/arbitrage.server";
 import { loadClusterRecipeMarket } from "~/services/cluster-recipe.server";
+import { loadForbiddenIdentifyMarket } from "~/services/forbidden-identify.server";
 import type { Route } from "./+types/poe1";
 
 export { shouldRevalidateArbitrage as shouldRevalidate } from "~/lib/arbitrage-volume-filters";
@@ -19,13 +20,20 @@ export async function loader({ request, context }: Route.LoaderArgs) {
     const db = context.get(dbContext);
     const league = params.get("league");
     const itemLevel = ClusterRecipeItemLevelSchema.catch(84).parse(params.get("clusterIlvl") ?? 84);
-    const [market, clusterRecipe] = await Promise.all([
+    const [market, clusterRecipe, forbiddenIdentify] = await Promise.all([
         loadArbitrageMarket(db, "1", league),
         loadClusterRecipeMarket(db, league, itemLevel),
+        loadForbiddenIdentifyMarket(db, league),
     ]);
-    return { market, clusterRecipe };
+    return { market, clusterRecipe, forbiddenIdentify };
 }
 
 export default function Poe1Arbitrage({ loaderData }: Route.ComponentProps) {
-    return <ArbitragePage data={loaderData.market} clusterRecipe={loaderData.clusterRecipe} />;
+    return (
+        <ArbitragePage
+            data={loaderData.market}
+            clusterRecipe={loaderData.clusterRecipe}
+            forbiddenIdentify={loaderData.forbiddenIdentify}
+        />
+    );
 }
