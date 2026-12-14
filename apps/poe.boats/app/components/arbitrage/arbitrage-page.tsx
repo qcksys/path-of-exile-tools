@@ -274,10 +274,10 @@ export function ArbitragePage({
                 <VolumeQueryFields />
                 {exchange && (
                     <>
-                        <input type="hidden" name="tab" value="exchange" />
+                        <Input type="hidden" name="tab" value="exchange" />
                         {Object.entries(exchange.options).map(([name, value]) =>
                             name === "league" ? null : (
-                                <input key={name} type="hidden" name={name} value={value} />
+                                <Input key={name} type="hidden" name={name} value={value} />
                             ),
                         )}
                     </>

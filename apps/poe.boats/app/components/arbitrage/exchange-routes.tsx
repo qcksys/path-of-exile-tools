@@ -47,8 +47,8 @@ export function ExchangeRoutes({ data }: { data: ExchangeRoutesData }) {
                 preventScrollReset
                 className="grid grid-cols-2 items-end gap-3 rounded-xl border bg-card p-4 text-sm lg:grid-cols-4"
             >
-                <input type="hidden" name="tab" value="exchange" />
-                <input type="hidden" name="league" value={league} />
+                <Input type="hidden" name="tab" value="exchange" />
+                <Input type="hidden" name="league" value={league} />
                 <VolumeQueryFields />
                 <label htmlFor="exchange-mode" className="col-span-2 space-y-1.5 sm:col-span-1">
                     Strategy
