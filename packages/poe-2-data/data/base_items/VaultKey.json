@@ -602,7 +602,7 @@
     "skills_granted": null
   },
   "Metadata/Items/MapFragments/VaultKeyWorldDrop": {
-    "domain": "vault_key",
+    "domain": "undefined",
     "drop_level": 65,
     "implicits": [
       "VaultKeyReliquarySetWorldDrop"
@@ -655,7 +655,7 @@
     "skills_granted": null
   },
   "Metadata/Items/MapFragments/VaultKeyBreach": {
-    "domain": "vault_key",
+    "domain": "undefined",
     "drop_level": 35,
     "implicits": [
       "VaultKeyReliquarySetBreach"
@@ -708,7 +708,7 @@
     "skills_granted": null
   },
   "Metadata/Items/MapFragments/VaultKeyUltimatum": {
-    "domain": "vault_key",
+    "domain": "undefined",
     "drop_level": 35,
     "implicits": [
       "VaultKeyReliquarySetUltimatum"
@@ -761,7 +761,7 @@
     "skills_granted": null
   },
   "Metadata/Items/MapFragments/VaultKeyRitual": {
-    "domain": "vault_key",
+    "domain": "undefined",
     "drop_level": 35,
     "implicits": [
       "VaultKeyReliquarySetRitual"
@@ -814,7 +814,7 @@
     "skills_granted": null
   },
   "Metadata/Items/MapFragments/VaultKeyDelirium": {
-    "domain": "vault_key",
+    "domain": "undefined",
     "drop_level": 35,
     "implicits": [
       "VaultKeyReliquarySetDelirium"
@@ -867,7 +867,7 @@
     "skills_granted": null
   },
   "Metadata/Items/MapFragments/VaultKeyExpedition": {
-    "domain": "vault_key",
+    "domain": "undefined",
     "drop_level": 35,
     "implicits": [
       "VaultKeyReliquarySetExpedition"
@@ -920,7 +920,7 @@
     "skills_granted": null
   },
   "Metadata/Items/MapFragments/VaultKeyPinnacle": {
-    "domain": "vault_key",
+    "domain": "undefined",
     "drop_level": 35,
     "implicits": [
       "VaultKeyReliquarySetPinnacle"
@@ -973,7 +973,7 @@
     "skills_granted": null
   },
   "Metadata/Items/MapFragments/VaultKeySanctumBase": {
-    "domain": "vault_key",
+    "domain": "undefined",
     "drop_level": 35,
     "implicits": [
       "VaultKeyReliquarySetSanctumBase"
@@ -1026,7 +1026,7 @@
     "skills_granted": null
   },
   "Metadata/Items/MapFragments/VaultKeySanctumRelic2": {
-    "domain": "vault_key",
+    "domain": "undefined",
     "drop_level": 35,
     "implicits": [
       "VaultKeyReliquarySetSanctumRelic2"
@@ -1079,7 +1079,7 @@
     "skills_granted": null
   },
   "Metadata/Items/MapFragments/VaultKeySanctumRelic3": {
-    "domain": "vault_key",
+    "domain": "undefined",
     "drop_level": 35,
     "implicits": [
       "VaultKeyReliquarySetSanctumRelic3"
@@ -1132,7 +1132,7 @@
     "skills_granted": null
   },
   "Metadata/Items/MapFragments/VaultKeySanctumRelic4": {
-    "domain": "vault_key",
+    "domain": "undefined",
     "drop_level": 35,
     "implicits": [
       "VaultKeyReliquarySetSanctumRelic4"
@@ -1185,7 +1185,7 @@
     "skills_granted": null
   },
   "Metadata/Items/MapFragments/VaultKeySanctumRelic5": {
-    "domain": "vault_key",
+    "domain": "undefined",
     "drop_level": 35,
     "implicits": [
       "VaultKeyReliquarySetSanctumRelic5"
@@ -1238,7 +1238,7 @@
     "skills_granted": null
   },
   "Metadata/Items/MapFragments/VaultKeySanctumRelic6": {
-    "domain": "vault_key",
+    "domain": "undefined",
     "drop_level": 35,
     "implicits": [
       "VaultKeyReliquarySetSanctumRelic6"
@@ -1291,7 +1291,7 @@
     "skills_granted": null
   },
   "Metadata/Items/MapFragments/VaultKeyAzmeriSpirits": {
-    "domain": "vault_key",
+    "domain": "undefined",
     "drop_level": 35,
     "implicits": [
       "VaultKeyReliquarySetAzmeriSpirit"

@@ -91,18 +91,18 @@ describe("PoE 2 jewel Vaal Orbs", () => {
             const original = structuredClone(item);
             const result = engine.apply(item, vaal, force("values", bound)).item;
             expect(result.mods[0]).toMatchObject({
-                values: [bound === "min" ? 10 : 20],
+                values: [bound === "min" ? 12 : 18],
                 corruptionScale: bound === "min" ? 78 : 122,
             });
             expect(rolledModText(catalog, result.mods[0]!, result)).toBe(
-                `${bound === "min" ? 8 : 24}% increased [Armour]`,
+                `${bound === "min" ? 9 : 22}% increased [Armour]`,
             );
             expect(result.mods[1]).toEqual(item.mods[1]);
             expect(result.implicits).toEqual(item.implicits);
             expect(result.corrupted).toBe(true);
             expect(result.rarity).toBe(item.rarity);
             expect(item).toEqual(original);
-            expect(catalog.mods.JewelArmour!.stats[0]).toMatchObject({ min: 10, max: 20 });
+            expect(catalog.mods.JewelArmour!.stats[0]).toMatchObject({ min: 12, max: 18 });
         },
     );
 
@@ -127,8 +127,8 @@ describe("PoE 2 jewel Vaal Orbs", () => {
         const item = { ...prepared(), catalyst: { id: catalyst.id, quality: 20 } };
         const polished = engine.apply(item, vaal, force("values", "max")).item;
         expect(polished.catalyst).toEqual(item.catalyst);
-        expect(scaledModValues(catalog, polished.mods[0]!, polished)).toEqual([28]);
-        expect(rolledModText(catalog, polished.mods[0]!, polished)).toBe("28% increased [Armour]");
+        expect(scaledModValues(catalog, polished.mods[0]!, polished)).toEqual([26]);
+        expect(rolledModText(catalog, polished.mods[0]!, polished)).toBe("26% increased [Armour]");
     });
 
     it("retains emotion affix-capacity modifiers and all existing jewel affixes", () => {
@@ -217,11 +217,11 @@ describe("PoE 2 jewel Vaal Orbs", () => {
         const item = prepared();
         const target = engine.validateTarget({
             groups: [],
-            stats: [{ id: "physical_damage_reduction_rating_+%", min: 24 }],
+            stats: [{ id: "physical_damage_reduction_rating_+%", min: 22 }],
         });
-        // Only raw 20 with 118–122% reaches 24: five of 11 × 45 value outcomes.
+        // Only a raw roll of 18 scaled by 120–122% rounds to 22.
         for (const method of [vaal, withOmen]) {
-            const probability = 5 / (11 * 45 * (method === vaal ? 4 : 2));
+            const probability = 3 / (7 * 45 * (method === vaal ? 4 : 2));
             expect(calculateExact(engine, item, method, target, 10000).probability).toBeCloseTo(
                 probability,
             );

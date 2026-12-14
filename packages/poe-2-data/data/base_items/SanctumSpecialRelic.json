@@ -1,6 +1,6 @@
 {
   "Metadata/Items/Relics/SanctumSpecialRelic1": {
-    "domain": "sanctified_relic",
+    "domain": "ultimatum_key",
     "drop_level": 75,
     "implicits": [],
     "inventory_height": 2,
@@ -51,7 +51,7 @@
     "skills_granted": null
   },
   "Metadata/Items/Relics/SanctumSpecialRelic2": {
-    "domain": "sanctified_relic",
+    "domain": "ultimatum_key",
     "drop_level": 75,
     "implicits": [],
     "inventory_height": 2,
@@ -102,7 +102,7 @@
     "skills_granted": null
   },
   "Metadata/Items/Relics/SanctumSpecialRelic3": {
-    "domain": "sanctified_relic",
+    "domain": "ultimatum_key",
     "drop_level": 75,
     "implicits": [],
     "inventory_height": 2,

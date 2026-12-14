@@ -33,7 +33,7 @@ import {
 } from "~/lib/crafting-corruption";
 import { supportsSacredOrb } from "~/lib/crafting-defences";
 import { flaskEnchantmentPool } from "~/lib/crafting-enchantments";
-import type { CraftingEngine } from "~/lib/crafting-engine";
+import { type CraftingEngine, isLiquidEmotionAction } from "~/lib/crafting-engine";
 import { resonatorAvailability } from "~/lib/crafting-fossils";
 import { genesisSupported } from "~/lib/crafting-genesis";
 import { graspingMailBase } from "~/lib/crafting-grasping";
@@ -293,7 +293,7 @@ export function MethodPicker({
             )
             .filter(
                 (currency) =>
-                    currency.action !== "use_liquid_emotion" ||
+                    !isLiquidEmotionAction(currency.action) ||
                     (engine.emotionSupported(currency.id) && engine.emotionRule(item, currency.id)),
             )
             .filter(
@@ -1338,7 +1338,11 @@ export function MethodPicker({
             ) : null}
             {value.kind === "currency" && engine.emotionRule(item, value.id) ? (
                 <section className="space-y-1 text-xs" aria-label="Liquid Emotion outcome">
-                    <p>Removes one random modifier and adds one of these crafted modifiers:</p>
+                    <p>
+                        {selectedAction === "use_liquid_emotion_then_fracture"
+                            ? "Removes one random modifier, then adds and fractures one of the following modifiers."
+                            : "Removes one random modifier and adds one of the following crafted modifiers."}
+                    </p>
                     {engine.emotionRule(item, value.id)!.mods.map((id) => (
                         <p key={id}>{modText(engine.mod(id))}</p>
                     ))}

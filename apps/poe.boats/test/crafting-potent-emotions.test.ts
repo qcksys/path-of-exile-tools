@@ -39,6 +39,12 @@ const fillSide = (input: CraftingItem, side: "prefix" | "suffix", count: number)
 };
 
 describe("Potent Liquid Emotion outcomes", () => {
+    it("fractures the guaranteed modifier from Potent Liquid Contempt", () => {
+        const method = currency("use_liquid_emotion_then_fracture");
+        const item = fillSide(rare(), "prefix", 1);
+        const result = engine.apply(item, method, seededRandom(1));
+        expect(result.item.mods).toMatchObject([{ crafted: true, fractured: true }]);
+    });
     it("supports all 26 extracted recipes and both outcomes on every eligible jewel", () => {
         expect(
             catalog.crafting.liquidEmotions.filter((entry) => engine.emotionSupported(entry.id)),

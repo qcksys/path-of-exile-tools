@@ -78,6 +78,7 @@ export const POE2_EXCHANGE_CATEGORIES = {
     "abyssal-bones": { label: "Abyssal bones", group: "Crafting", icon: "Gnawed Jawbone" },
     vaal: { label: "Vaal", group: "Crafting", icon: "Vaal Orb" },
     verisium: { label: "Verisium", group: "Crafting", icon: "Verisium" },
+    forgemarks: { label: "Forgemarks", group: "Crafting", icon: "Crimson Iron" },
     "uncut-gems": { label: "Uncut gems", group: "Gems", icon: "Uncut Skill Gem" },
     "lineage-gems": { label: "Lineage support gems", group: "Gems", icon: "Ailith's Chimes" },
     ritual: { label: "Ritual", group: "League mechanics", icon: "Omen of Light" },
@@ -155,6 +156,8 @@ const CLASS_CATEGORIES: Record<string, MarketCategory> = {
 /** Splinters of Breachstones and Timeless Emblems, by their base item tag. */
 const FRAGMENT_TAGS = ["breachstone_splinter", "legion_splinter"];
 
+export const poe2ShieldClasses = ["TowerShield", "CrestShield", "Targe"];
+
 export function marketBaseCategory(
     id: string,
     { name, item_class: itemClass, tags = [] }: MarketBaseItem,
@@ -172,10 +175,21 @@ export function marketBaseCategory(
         )
     )
         return "weapons";
-    if (itemClass === "Quiver") return "weapons";
-    if (["Body Armour", "Boots", "Gloves", "Helmet", "Shield", "Focus"].includes(itemClass))
+    if (itemClass === "Quiver" || itemClass === "TrapTool") return "weapons";
+    if (
+        [
+            "Body Armour",
+            "Boots",
+            "Gloves",
+            "Helmet",
+            "Shield",
+            "Focus",
+            ...poe2ShieldClasses,
+        ].includes(itemClass)
+    )
         return "armour";
-    if (["Amulet", "Ring", "Belt", "Trinket"].includes(itemClass)) return "accessories";
+    if (["Amulet", "Ring", "Belt", "Trinket", "AssassinCoin"].includes(itemClass))
+        return "accessories";
     if (itemClass.endsWith("Flask")) return "flasks";
     if (itemClass.includes("Jewel")) return "jewels";
     if (itemClass.endsWith("Skill Gem")) return "gems";

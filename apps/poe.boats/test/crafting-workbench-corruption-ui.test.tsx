@@ -474,7 +474,7 @@ describe("crafting workbench", () => {
             patch: data.patch,
             item,
             method: { kind: "currency", id: vaal.id, omens: [omen.id] },
-            target: { groups: [], stats: [{ id: "physical_damage_reduction_rating_+%", min: 24 }] },
+            target: { groups: [], stats: [{ id: "physical_damage_reduction_rating_+%", min: 21 }] },
             steps: [],
             prices: { [vaal.id]: 2, [omen.id]: 3 },
             seed: 729,
@@ -500,7 +500,7 @@ describe("crafting workbench", () => {
         fireEvent.click(button("Apply craft"));
         expect(screen.queryByRole("alert")).toBeNull();
         const card = screen.getByRole("region", { name: "Current item" });
-        expect(card.textContent).toContain("24% increased Armour");
+        expect(card.textContent).toContain("21% increased Armour");
         expect(card.textContent).toContain("Corruption value roll 119%");
         expect(card.textContent).toContain("Corrupted");
         const spending = screen.getByText("Emulator spending").closest("details")!;
@@ -513,13 +513,13 @@ describe("crafting workbench", () => {
         fireEvent.click(button("Save project"));
         expect(
             JSON.parse(localStorage.getItem(key)!)["My crafting project"].item.mods[0],
-        ).toMatchObject({ values: [20], corruptionScale: 119 });
+        ).toMatchObject({ values: [18], corruptionScale: 119 });
         fireEvent.click(button("Undo"));
         changeControl(screen.getByLabelText("Saved project"), {
             target: { value: "My crafting project" },
         });
         fireEvent.click(button("Load project"));
-        expect(card.textContent).toContain("24% increased Armour");
+        expect(card.textContent).toContain("21% increased Armour");
         expect(card.textContent).toContain("Corruption value roll 119%");
         fireEvent.click(button("Calculate odds"));
         expect(

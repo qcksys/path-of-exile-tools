@@ -38,7 +38,8 @@ async function read(url: string) {
     return response.json();
 }
 
-for (const game of ["poe1", "poe2"] as const) {
+const games = z.enum(["poe1", "poe2"]);
+for (const game of process.argv[2] ? [games.parse(process.argv[2])] : games.options) {
     const root = `https://www.pathofexile.com/api/${game === "poe1" ? "trade" : "trade2"}/data`;
     const filters = filtersSchema.parse(await read(`${root}/filters`));
     const stats = statsSchema.parse(await read(`${root}/stats`));

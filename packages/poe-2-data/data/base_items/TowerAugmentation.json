@@ -1,6 +1,6 @@
 {
   "Metadata/Items/TowerAugment/BreachAugment": {
-    "domain": "tablet",
+    "domain": "vault_key",
     "drop_level": 65,
     "implicits": [
       "TowerAddBreachToMapsImplicit"
@@ -55,7 +55,7 @@
     "skills_granted": null
   },
   "Metadata/Items/TowerAugment/ExpeditionAugment": {
-    "domain": "tablet",
+    "domain": "vault_key",
     "drop_level": 65,
     "implicits": [
       "TowerAddExpeditionToMapsImplicit"
@@ -110,7 +110,7 @@
     "skills_granted": null
   },
   "Metadata/Items/TowerAugment/DeliriumAugment": {
-    "domain": "tablet",
+    "domain": "vault_key",
     "drop_level": 65,
     "implicits": [
       "TowerAddDeliriumToMapsImplicit"
@@ -165,7 +165,7 @@
     "skills_granted": null
   },
   "Metadata/Items/TowerAugment/RitualAugment": {
-    "domain": "tablet",
+    "domain": "vault_key",
     "drop_level": 65,
     "implicits": [
       "TowerAddRitualToMapsImplicit"
@@ -220,7 +220,7 @@
     "skills_granted": null
   },
   "Metadata/Items/TowerAugment/GenericAugment": {
-    "domain": "tablet",
+    "domain": "vault_key",
     "drop_level": 65,
     "implicits": [
       "TowerAddIrradiatedToMapsImplicit"
@@ -275,7 +275,7 @@
     "skills_granted": null
   },
   "Metadata/Items/TowerAugment/MapBossAugment": {
-    "domain": "tablet",
+    "domain": "vault_key",
     "drop_level": 65,
     "implicits": [
       "TowerAddMapBossesToMapsImplicit"
@@ -330,7 +330,7 @@
     "skills_granted": null
   },
   "Metadata/Items/TowerAugment/AbyssAugment": {
-    "domain": "tablet",
+    "domain": "vault_key",
     "drop_level": 65,
     "implicits": [
       "TowerAddAbyssToMapsImplicit"
@@ -385,7 +385,7 @@
     "skills_granted": null
   },
   "Metadata/Items/TowerAugment/IncursionAugment": {
-    "domain": "tablet",
+    "domain": "vault_key",
     "drop_level": 65,
     "implicits": [
       "TowerAddIncursionToMapsImplicit"

@@ -111,7 +111,7 @@ describe("crafting workbench", () => {
                 first,
             );
             item = current.addStartingMod(item, "IncreasedLife1", first);
-            const maximum = game === "poe1" ? 94 : 56;
+            const maximum = game === "poe1" ? 94 : 52;
             const annul = data.crafting.currencies.find(
                 (entry) => entry.action === "remove_random_mod",
             )!;

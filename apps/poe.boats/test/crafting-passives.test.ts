@@ -47,7 +47,7 @@ describe("existing PoE 2 allocated passive modifiers", () => {
         expect(item.mods[0]!.grantedPassive).toBe(passive);
         expect(catalog.crafting.anointing.passives.witch_sorceress_notable1).toBeUndefined();
         const passives = extractedGrantedPassives(catalog);
-        expect(Object.keys(passives)).toHaveLength(942);
+        expect(Object.keys(passives)).toHaveLength(1024);
         for (const [id, entry] of Object.entries(catalog.crafting.passiveTree!.notables))
             if (entry.ascendancy || entry.visibleForAscendancy)
                 expect(passives[id]).toBeUndefined();

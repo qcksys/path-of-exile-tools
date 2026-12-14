@@ -1,0 +1,1385 @@
+{
+    "build": "1.0.0.3.3",
+    "beasts": [
+        {
+            "name": "Adorned Beetle",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                27.6
+            ]
+        },
+        {
+            "name": "Adorned Scarab",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                36.6
+            ]
+        },
+        {
+            "name": "Akthi, the Final Sting",
+            "rarity": "Unique",
+            "baseSpiritPercent": [
+                47.4
+            ]
+        },
+        {
+            "name": "Alpha Primate",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                39.6
+            ]
+        },
+        {
+            "name": "Amphibious Prowler",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                42.3
+            ]
+        },
+        {
+            "name": "Ant Roach",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                20.1
+            ]
+        },
+        {
+            "name": "Antlion Charger",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                42.3
+            ]
+        },
+        {
+            "name": "Anundr, the Sandworm",
+            "rarity": "Unique",
+            "baseSpiritPercent": [
+                47.4
+            ]
+        },
+        {
+            "name": "Armoured Parasite",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                26.7
+            ]
+        },
+        {
+            "name": "Armoured Rhex",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                31.2
+            ]
+        },
+        {
+            "name": "Ashar, the Sand Mother",
+            "rarity": "Unique",
+            "baseSpiritPercent": [
+                47.4
+            ]
+        },
+        {
+            "name": "Bahlak, the Sky Seer",
+            "rarity": "Unique",
+            "baseSpiritPercent": [
+                47.4
+            ]
+        },
+        {
+            "name": "Bane Sapling",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                33.3
+            ]
+        },
+        {
+            "name": "Black Strider",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                42.3,
+                51.9
+            ]
+        },
+        {
+            "name": "Bleating Butcher",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                32.1
+            ]
+        },
+        {
+            "name": "Bleating Crusher",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                32.1
+            ]
+        },
+        {
+            "name": "Bleating Gladiator",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                32.1
+            ]
+        },
+        {
+            "name": "Bleating Smasher",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                32.1
+            ]
+        },
+        {
+            "name": "Blighted Corpsepincer",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                44.4
+            ]
+        },
+        {
+            "name": "Blightmother",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                39.6
+            ]
+        },
+        {
+            "name": "Bloated Maw",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                36.6
+            ]
+        },
+        {
+            "name": "Blood-fevered Tuskbeast",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                30
+            ]
+        },
+        {
+            "name": "Bloodgulp",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                42.3
+            ]
+        },
+        {
+            "name": "Bloodthief Queen",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                47.4
+            ]
+        },
+        {
+            "name": "Bloodthief Wasp",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                21
+            ]
+        },
+        {
+            "name": "Bramble Ape",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                24.9
+            ]
+        },
+        {
+            "name": "Bramble Burrower",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                47.4
+            ]
+        },
+        {
+            "name": "Bramble Hulk",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                42.3
+            ]
+        },
+        {
+            "name": "Bramble Rhoa",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                34.2
+            ]
+        },
+        {
+            "name": "Brimstone Crab",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                32.1
+            ]
+        },
+        {
+            "name": "Brine Maiden",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                33.3
+            ]
+        },
+        {
+            "name": "Caedron, the Hyena Lord",
+            "rarity": "Unique",
+            "baseSpiritPercent": [
+                47.4
+            ]
+        },
+        {
+            "name": "Carnivorous Thorns",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                48.6
+            ]
+        },
+        {
+            "name": "Carrion Gull",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                24.9
+            ]
+        },
+        {
+            "name": "Cask Crawler",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                36.6
+            ]
+        },
+        {
+            "name": "Caustic Crab",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                32.1
+            ]
+        },
+        {
+            "name": "Cecaelian Angler",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                32.7
+            ]
+        },
+        {
+            "name": "Cecaelian Crab",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                32.7
+            ]
+        },
+        {
+            "name": "Cecaelian Ravager",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                46.2
+            ]
+        },
+        {
+            "name": "Cerberic Bat",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                42.3
+            ]
+        },
+        {
+            "name": "Chained Chimera",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                50.1
+            ]
+        },
+        {
+            "name": "Chameleon Drake",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                33.3
+            ]
+        },
+        {
+            "name": "Chaw Mongrel",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                30
+            ]
+        },
+        {
+            "name": "Chetza, the Feathered Plague",
+            "rarity": "Unique",
+            "baseSpiritPercent": [
+                47.4
+            ]
+        },
+        {
+            "name": "Chyme Skitterer",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                23.1
+            ]
+        },
+        {
+            "name": "Cinder Spider",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                28.2
+            ]
+        },
+        {
+            "name": "Cinderback Crab",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                42.3
+            ]
+        },
+        {
+            "name": "Coconut Crab",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                24
+            ]
+        },
+        {
+            "name": "Crag Leaper",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                23.1
+            ]
+        },
+        {
+            "name": "Crested Behemoth",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                56.1
+            ]
+        },
+        {
+            "name": "Cultivated Grove",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                35.4
+            ]
+        },
+        {
+            "name": "Dezzic Bombardier",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                34.2
+            ]
+        },
+        {
+            "name": "Dezzic Burstbug",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                26.7
+            ]
+        },
+        {
+            "name": "Dezzic Nettler",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                26.7
+            ]
+        },
+        {
+            "name": "Dezzic Soldier",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                45
+            ]
+        },
+        {
+            "name": "Diretusk Boar",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                39
+            ]
+        },
+        {
+            "name": "Drudge Osseodon",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                47.4,
+                54
+            ]
+        },
+        {
+            "name": "Dune Lurker",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                38.4
+            ]
+        },
+        {
+            "name": "Elephant Tortoise",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                56.1
+            ]
+        },
+        {
+            "name": "Entrailhome Shambler",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                30
+            ]
+        },
+        {
+            "name": "Experimental Boar",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                39
+            ]
+        },
+        {
+            "name": "Experimental Cobra",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                31.2
+            ]
+        },
+        {
+            "name": "Experimental Primate",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                24
+            ]
+        },
+        {
+            "name": "Feral Primate",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                24
+            ]
+        },
+        {
+            "name": "Fettered Spider",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                43.8
+            ]
+        },
+        {
+            "name": "Fettered Writher",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                30
+            ]
+        },
+        {
+            "name": "Flesh Larva",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                23.1,
+                30
+            ]
+        },
+        {
+            "name": "Fleshpierce",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                42.3
+            ]
+        },
+        {
+            "name": "Fungal Artillery",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                32.7
+            ]
+        },
+        {
+            "name": "Fungal Reaver",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                47.4
+            ]
+        },
+        {
+            "name": "Fungal Wolf",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                30
+            ]
+        },
+        {
+            "name": "Gargantuan Wasp",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                42.3
+            ]
+        },
+        {
+            "name": "Giant Maw",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                47.4
+            ]
+        },
+        {
+            "name": "Giant Opossum",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                40.2
+            ]
+        },
+        {
+            "name": "Gilded Beetle",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                40.8
+            ]
+        },
+        {
+            "name": "Goliath Shrike",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                42.3
+            ]
+        },
+        {
+            "name": "Gorian, the Moving Earth",
+            "rarity": "Unique",
+            "baseSpiritPercent": [
+                47.4
+            ]
+        },
+        {
+            "name": "Great White One",
+            "rarity": "Unique",
+            "baseSpiritPercent": [
+                47.4
+            ]
+        },
+        {
+            "name": "Gressor-Kul, the Apex",
+            "rarity": "Unique",
+            "baseSpiritPercent": [
+                47.4
+            ]
+        },
+        {
+            "name": "Guardian Lizard",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                35.4
+            ]
+        },
+        {
+            "name": "Guardian Turtle",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                51.9
+            ]
+        },
+        {
+            "name": "Hungry Wolf",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                30
+            ]
+        },
+        {
+            "name": "Hyena Demon",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                30
+            ]
+        },
+        {
+            "name": "Infested Anglerfish",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                30
+            ]
+        },
+        {
+            "name": "Infested Cadaver",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                37.8
+            ]
+        },
+        {
+            "name": "Infested Manta",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                30
+            ]
+        },
+        {
+            "name": "Infested Octopus",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                36,
+                42.3
+            ]
+        },
+        {
+            "name": "Infested Turtle",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                30
+            ]
+        },
+        {
+            "name": "Karash, The Dune Dweller",
+            "rarity": "Unique",
+            "baseSpiritPercent": [
+                47.4
+            ]
+        },
+        {
+            "name": "Krell Fleshgouger",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                47.4
+            ]
+        },
+        {
+            "name": "Krell Skullcrawler",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                36.6
+            ]
+        },
+        {
+            "name": "Kreth Parasite",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                24.9
+            ]
+        },
+        {
+            "name": "Loyal Jaguar",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                33.3
+            ]
+        },
+        {
+            "name": "Luminous Spinefish",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                33.3
+            ]
+        },
+        {
+            "name": "Mangy Dog",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                30
+            ]
+        },
+        {
+            "name": "Manshrike",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                31.2
+            ]
+        },
+        {
+            "name": "Mantis Rat",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                30
+            ]
+        },
+        {
+            "name": "Maw Demon",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                28.2
+            ]
+        },
+        {
+            "name": "Mighty Silverfist",
+            "rarity": "Unique",
+            "baseSpiritPercent": [
+                47.4
+            ]
+        },
+        {
+            "name": "Moray Clan",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                30
+            ]
+        },
+        {
+            "name": "Morvak, the Infernal",
+            "rarity": "Unique",
+            "baseSpiritPercent": [
+                47.4
+            ]
+        },
+        {
+            "name": "Nameless Burrower",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                47.4
+            ]
+        },
+        {
+            "name": "Nameless Dweller",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                39
+            ]
+        },
+        {
+            "name": "Nameless Horror",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                34.8
+            ]
+        },
+        {
+            "name": "Nameless Hulk",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                42.3
+            ]
+        },
+        {
+            "name": "Nameless Imp",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                24.9
+            ]
+        },
+        {
+            "name": "Nameless Lurker",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                34.2
+            ]
+        },
+        {
+            "name": "Netor, the Gem-Crusted",
+            "rarity": "Unique",
+            "baseSpiritPercent": [
+                47.4
+            ]
+        },
+        {
+            "name": "Ngamahu Ravager",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                47.4
+            ]
+        },
+        {
+            "name": "Nymph Wasp",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                33.3
+            ]
+        },
+        {
+            "name": "Pack Werewolf",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                30.6
+            ]
+        },
+        {
+            "name": "Parasitic Cacti",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                27.6
+            ]
+        },
+        {
+            "name": "Parasitic Monstrosity",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                47.4
+            ]
+        },
+        {
+            "name": "Petulant Stonemaw",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                30
+            ]
+        },
+        {
+            "name": "Pit Hound",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                34.2
+            ]
+        },
+        {
+            "name": "Plague Harvester",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                42.3
+            ]
+        },
+        {
+            "name": "Plague Nymph",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                32.7,
+                33.3
+            ]
+        },
+        {
+            "name": "Plague Swarm",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                24.9
+            ]
+        },
+        {
+            "name": "Porcupine Crab",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                24.9,
+                27.6
+            ]
+        },
+        {
+            "name": "Porcupine Goliath",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                35.4
+            ]
+        },
+        {
+            "name": "Primal Spirit",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                44.4
+            ]
+        },
+        {
+            "name": "Primordial Shrieker",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                34.8
+            ]
+        },
+        {
+            "name": "Prowling Chimeral",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                38.4
+            ]
+        },
+        {
+            "name": "Quadrilla",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                42.3
+            ]
+        },
+        {
+            "name": "Quadrilla Sergeant",
+            "rarity": "Unique",
+            "baseSpiritPercent": [
+                42.3
+            ]
+        },
+        {
+            "name": "Quill Crab",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                24.9,
+                27.6
+            ]
+        },
+        {
+            "name": "Rabid Dog",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                32.1
+            ]
+        },
+        {
+            "name": "Rageful Minotaur",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                42.3
+            ]
+        },
+        {
+            "name": "Rasp Scavenger",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                26.7,
+                30,
+                32.7
+            ]
+        },
+        {
+            "name": "Rathbreaker",
+            "rarity": "Unique",
+            "baseSpiritPercent": [
+                47.4
+            ]
+        },
+        {
+            "name": "Ravenous Cerberus",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                40.2
+            ]
+        },
+        {
+            "name": "Regurgitating Vulture",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                34.8
+            ]
+        },
+        {
+            "name": "Rhex",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                31.2
+            ]
+        },
+        {
+            "name": "River Drake",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                33.3
+            ]
+        },
+        {
+            "name": "Rootmaw Bulb",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                24
+            ]
+        },
+        {
+            "name": "Rootmaw Cutting",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                28.2
+            ]
+        },
+        {
+            "name": "Rootmaw Mangler",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                40.8
+            ]
+        },
+        {
+            "name": "Rotten Wolf",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                30
+            ]
+        },
+        {
+            "name": "Rotting Crow",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                24
+            ]
+        },
+        {
+            "name": "Sanguar Chimera",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                54.9
+            ]
+        },
+        {
+            "name": "Scarecrow Beast",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                45
+            ]
+        },
+        {
+            "name": "Scorpion Monkey",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                26.7
+            ]
+        },
+        {
+            "name": "Scourge of the Skies",
+            "rarity": "Unique",
+            "baseSpiritPercent": [
+                47.4
+            ]
+        },
+        {
+            "name": "Scute Lizard",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                36.6
+            ]
+        },
+        {
+            "name": "Siro, the Tortured Beast",
+            "rarity": "Unique",
+            "baseSpiritPercent": [
+                47.4
+            ]
+        },
+        {
+            "name": "Skeleton Spriggan",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                34.2
+            ]
+        },
+        {
+            "name": "Skittering Jellycrab",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                24.9,
+                36.6
+            ]
+        },
+        {
+            "name": "Skullbearer",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                36.6
+            ]
+        },
+        {
+            "name": "Slitherspitter",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                31.2
+            ]
+        },
+        {
+            "name": "Snakethroat Shambler",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                30
+            ]
+        },
+        {
+            "name": "Soot Weaver",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                28.2
+            ]
+        },
+        {
+            "name": "Spiked Ray",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                37.8
+            ]
+        },
+        {
+            "name": "Spiked Scuttler",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                45
+            ]
+        },
+        {
+            "name": "Spore Hound",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                30.6
+            ]
+        },
+        {
+            "name": "Sporebearer",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                38.4
+            ]
+        },
+        {
+            "name": "Starlit Harvester",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                42.3
+            ]
+        },
+        {
+            "name": "Starlit Nymph",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                33.3
+            ]
+        },
+        {
+            "name": "Stoneback Rhoa",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                34.2
+            ]
+        },
+        {
+            "name": "Stoneclad Gorilla",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                47.4
+            ]
+        },
+        {
+            "name": "Subdued Behemoth",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                51.9
+            ]
+        },
+        {
+            "name": "Sun Clan Scavenger",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                42.3
+            ]
+        },
+        {
+            "name": "Swarming Wasp",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                24.9
+            ]
+        },
+        {
+            "name": "Tarnished Beetle",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                27.6
+            ]
+        },
+        {
+            "name": "Tarnished Scarab",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                36.6
+            ]
+        },
+        {
+            "name": "Tendril Prowler",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                35.4
+            ]
+        },
+        {
+            "name": "The Black Crow",
+            "rarity": "Unique",
+            "baseSpiritPercent": [
+                47.4
+            ]
+        },
+        {
+            "name": "The Blind Beast",
+            "rarity": "Unique",
+            "baseSpiritPercent": [
+                47.4
+            ]
+        },
+        {
+            "name": "The Crowbell",
+            "rarity": "Unique",
+            "baseSpiritPercent": [
+                47.4
+            ]
+        },
+        {
+            "name": "The Devourer",
+            "rarity": "Unique",
+            "baseSpiritPercent": [
+                47.4
+            ]
+        },
+        {
+            "name": "The Frostborn Fiend",
+            "rarity": "Unique",
+            "baseSpiritPercent": [
+                47.4
+            ]
+        },
+        {
+            "name": "The Ninth Treasure of Keth",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                42.3
+            ]
+        },
+        {
+            "name": "The Ravenous Fang",
+            "rarity": "Unique",
+            "baseSpiritPercent": [
+                47.4
+            ]
+        },
+        {
+            "name": "The Sandstrider",
+            "rarity": "Unique",
+            "baseSpiritPercent": [
+                47.4
+            ]
+        },
+        {
+            "name": "The Vermin Lord",
+            "rarity": "Unique",
+            "baseSpiritPercent": []
+        },
+        {
+            "name": "Thraeven, Wing of Winter",
+            "rarity": "Unique",
+            "baseSpiritPercent": [
+                47.4
+            ]
+        },
+        {
+            "name": "Tombshrieker",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                34.8
+            ]
+        },
+        {
+            "name": "Treant Fungalreaver",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                47.4
+            ]
+        },
+        {
+            "name": "Unchained Beast",
+            "rarity": "Unique",
+            "baseSpiritPercent": [
+                42.3
+            ]
+        },
+        {
+            "name": "Uxmal, the Beastlord",
+            "rarity": "Unique",
+            "baseSpiritPercent": [
+                47.4
+            ]
+        },
+        {
+            "name": "Vault Lurker",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                28.2
+            ]
+        },
+        {
+            "name": "Venomous Crab",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                24.9
+            ]
+        },
+        {
+            "name": "Venomous Crab Matriarch",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                27.6
+            ]
+        },
+        {
+            "name": "Vesper Bat",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                32.7
+            ]
+        },
+        {
+            "name": "Vile Vulture",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                45.3
+            ]
+        },
+        {
+            "name": "Vilespit Gull",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                26.7
+            ]
+        },
+        {
+            "name": "Volatile Boar",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                31.2
+            ]
+        },
+        {
+            "name": "Voracious Werewolf",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                30.6
+            ]
+        },
+        {
+            "name": "Werewolf Prowler",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                35.4
+            ]
+        },
+        {
+            "name": "Winged Fiend",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                26.7
+            ]
+        },
+        {
+            "name": "Winged Horror",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                34.8
+            ]
+        },
+        {
+            "name": "Xilozoma, the Maw-Beast",
+            "rarity": "Unique",
+            "baseSpiritPercent": [
+                47.4
+            ]
+        },
+        {
+            "name": "Xyclucian, the Chimera",
+            "rarity": "Unique",
+            "baseSpiritPercent": [
+                47.4
+            ]
+        },
+        {
+            "name": "Ylth Eater",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                34.2
+            ]
+        },
+        {
+            "name": "Ylth Grabber",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                32.7
+            ]
+        },
+        {
+            "name": "Ylth Spewer",
+            "rarity": "Rare",
+            "baseSpiritPercent": [
+                51.9
+            ]
+        },
+        {
+            "name": "Zekoa, the Headcrusher",
+            "rarity": "Unique",
+            "baseSpiritPercent": [
+                47.4
+            ]
+        }
+    ]
+}

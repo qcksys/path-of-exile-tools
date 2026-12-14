@@ -18,8 +18,9 @@ const {
     },
     poe2: {
         repository: "PathOfBuilding-PoE2",
-        revision: "48420bae3f19f3230d15f9f7f0d5002009776203",
+        revision: "3d6df1a6600976d50131baa5698e606f31e51db5",
         files: [
+            "coin",
             "crossbow",
             "flail",
             "focus",

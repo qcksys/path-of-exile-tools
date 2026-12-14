@@ -42,7 +42,11 @@ function prepared(rarity: CraftingItem["rarity"] = "rare", id = baseId) {
         : rarity === "magic"
           ? ["prefix", "suffix"]
           : [])
-        item = engine.addStartingMod(item, engine.pool(item, { side })[0]!.id, seededRandom(1));
+        item = engine.addStartingMod(
+            item,
+            engine.pool(item, { side }).find((entry) => entry.mod.text)!.id,
+            seededRandom(1),
+        );
     return item;
 }
 function force(outcome: string, base?: string) {

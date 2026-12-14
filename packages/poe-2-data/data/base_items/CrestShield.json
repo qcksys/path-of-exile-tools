@@ -1,0 +1,3112 @@
+{
+  "Metadata/Items/Armours/Shields/FourShieldStrInt1": {
+    "domain": "item",
+    "drop_level": 1,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Blazon Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 10,
+        "max": 10
+      },
+      "energy_shield": {
+        "min": 6,
+        "max": 6
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "ezomyte_basetype",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest01.dds",
+      "id": "FourShieldStrInt1_"
+    },
+    "requirements": {
+      "strength": 0,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 1
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt2": {
+    "domain": "item",
+    "drop_level": 7,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Sigil Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 20,
+        "max": 20
+      },
+      "energy_shield": {
+        "min": 9,
+        "max": 9
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "ezomyte_basetype",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest02.dds",
+      "id": "FourShieldStrInt2_"
+    },
+    "requirements": {
+      "strength": 8,
+      "dexterity": 0,
+      "intelligence": 8,
+      "level": 7
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt3": {
+    "domain": "item",
+    "drop_level": 16,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Emblem Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 34,
+        "max": 34
+      },
+      "energy_shield": {
+        "min": 12,
+        "max": 12
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "maraketh_basetype",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest03.dds",
+      "id": "FourShieldStrInt3"
+    },
+    "requirements": {
+      "strength": 15,
+      "dexterity": 0,
+      "intelligence": 15,
+      "level": 16
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt4": {
+    "domain": "item",
+    "drop_level": 28,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Jingling Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 53,
+        "max": 53
+      },
+      "energy_shield": {
+        "min": 17,
+        "max": 17
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "maraketh_basetype",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest04.dds",
+      "id": "FourShieldStrInt4"
+    },
+    "requirements": {
+      "strength": 23,
+      "dexterity": 0,
+      "intelligence": 23,
+      "level": 28
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt5": {
+    "domain": "item",
+    "drop_level": 33,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Sectarian Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 61,
+        "max": 61
+      },
+      "energy_shield": {
+        "min": 19,
+        "max": 19
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "vaal_basetype",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest05.dds",
+      "id": "FourShieldStrInt5"
+    },
+    "requirements": {
+      "strength": 27,
+      "dexterity": 0,
+      "intelligence": 27,
+      "level": 33
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt6": {
+    "domain": "item",
+    "drop_level": 36,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Omen Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 66,
+        "max": 66
+      },
+      "energy_shield": {
+        "min": 20,
+        "max": 20
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "vaal_basetype",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest06.dds",
+      "id": "FourShieldStrInt6"
+    },
+    "requirements": {
+      "strength": 30,
+      "dexterity": 0,
+      "intelligence": 30,
+      "level": 36
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt7": {
+    "domain": "item",
+    "drop_level": 45,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Wayward Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 80,
+        "max": 80
+      },
+      "energy_shield": {
+        "min": 23,
+        "max": 23
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "karui_basetype",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest07.dds",
+      "id": "FourShieldStrInt7"
+    },
+    "requirements": {
+      "strength": 36,
+      "dexterity": 0,
+      "intelligence": 36,
+      "level": 45
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt8": {
+    "domain": "item",
+    "drop_level": 50,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Seer Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 88,
+        "max": 88
+      },
+      "energy_shield": {
+        "min": 25,
+        "max": 25
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "karui_basetype",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest08.dds",
+      "id": "FourShieldStrInt8"
+    },
+    "requirements": {
+      "strength": 39,
+      "dexterity": 0,
+      "intelligence": 39,
+      "level": 50
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt9": {
+    "domain": "item",
+    "drop_level": 54,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Stoic Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 94,
+        "max": 94
+      },
+      "energy_shield": {
+        "min": 27,
+        "max": 27
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "oriath_basetype",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest09.dds",
+      "id": "FourShieldStrInt9"
+    },
+    "requirements": {
+      "strength": 42,
+      "dexterity": 0,
+      "intelligence": 42,
+      "level": 54
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt10": {
+    "domain": "item",
+    "drop_level": 57,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Empyreal Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 99,
+        "max": 99
+      },
+      "energy_shield": {
+        "min": 28,
+        "max": 28
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "oriath_basetype",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest10.dds",
+      "id": "FourShieldStrInt10"
+    },
+    "requirements": {
+      "strength": 45,
+      "dexterity": 0,
+      "intelligence": 45,
+      "level": 57
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt11": {
+    "domain": "item",
+    "drop_level": 61,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Deified Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 105,
+        "max": 105
+      },
+      "energy_shield": {
+        "min": 29,
+        "max": 29
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "thebeast_basetype",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest11.dds",
+      "id": "FourShieldStrInt11"
+    },
+    "requirements": {
+      "strength": 48,
+      "dexterity": 0,
+      "intelligence": 48,
+      "level": 61
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt1Cruel": {
+    "domain": "item",
+    "drop_level": 45,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Painted Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 80,
+        "max": 80
+      },
+      "energy_shield": {
+        "min": 23,
+        "max": 23
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest01.dds",
+      "id": "FourShieldStrInt1_"
+    },
+    "requirements": {
+      "strength": 36,
+      "dexterity": 0,
+      "intelligence": 36,
+      "level": 45
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt2Cruel": {
+    "domain": "item",
+    "drop_level": 48,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Engraved Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 85,
+        "max": 85
+      },
+      "energy_shield": {
+        "min": 24,
+        "max": 24
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest02.dds",
+      "id": "FourShieldStrInt2_"
+    },
+    "requirements": {
+      "strength": 38,
+      "dexterity": 0,
+      "intelligence": 38,
+      "level": 48
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt3Cruel": {
+    "domain": "item",
+    "drop_level": 51,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Descry Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 89,
+        "max": 89
+      },
+      "energy_shield": {
+        "min": 26,
+        "max": 26
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest03.dds",
+      "id": "FourShieldStrInt3"
+    },
+    "requirements": {
+      "strength": 40,
+      "dexterity": 0,
+      "intelligence": 40,
+      "level": 51
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt4Cruel": {
+    "domain": "item",
+    "drop_level": 54,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Dekharan Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 94,
+        "max": 94
+      },
+      "energy_shield": {
+        "min": 27,
+        "max": 27
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest04.dds",
+      "id": "FourShieldStrInt4"
+    },
+    "requirements": {
+      "strength": 42,
+      "dexterity": 0,
+      "intelligence": 42,
+      "level": 54
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt5Cruel": {
+    "domain": "item",
+    "drop_level": 59,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Quartered Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 102,
+        "max": 102
+      },
+      "energy_shield": {
+        "min": 29,
+        "max": 29
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest05.dds",
+      "id": "FourShieldStrInt5"
+    },
+    "requirements": {
+      "strength": 46,
+      "dexterity": 0,
+      "intelligence": 46,
+      "level": 59
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt6Cruel": {
+    "domain": "item",
+    "drop_level": 62,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Glowering Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 107,
+        "max": 107
+      },
+      "energy_shield": {
+        "min": 30,
+        "max": 30
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest06.dds",
+      "id": "FourShieldStrInt6"
+    },
+    "requirements": {
+      "strength": 48,
+      "dexterity": 0,
+      "intelligence": 48,
+      "level": 62
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt2Endgame": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Intricate Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 112,
+        "max": 112
+      },
+      "energy_shield": {
+        "min": 31,
+        "max": 31
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest02.dds",
+      "id": "FourShieldStrInt2_"
+    },
+    "requirements": {
+      "strength": 50,
+      "dexterity": 0,
+      "intelligence": 50,
+      "level": 65
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt4Endgame": {
+    "domain": "item",
+    "drop_level": 70,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Sekheman Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 123,
+        "max": 123
+      },
+      "energy_shield": {
+        "min": 34,
+        "max": 34
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest04.dds",
+      "id": "FourShieldStrInt4"
+    },
+    "requirements": {
+      "strength": 54,
+      "dexterity": 0,
+      "intelligence": 54,
+      "level": 70
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt6Endgame": {
+    "domain": "item",
+    "drop_level": 75,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Vaal Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 134,
+        "max": 134
+      },
+      "energy_shield": {
+        "min": 37,
+        "max": 37
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest06.dds",
+      "id": "FourShieldStrInt6"
+    },
+    "requirements": {
+      "strength": 59,
+      "dexterity": 0,
+      "intelligence": 59,
+      "level": 75
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt7Endgame": {
+    "domain": "item",
+    "drop_level": 80,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Blacksteel Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 145,
+        "max": 145
+      },
+      "energy_shield": {
+        "min": 40,
+        "max": 40
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "karui_basetype",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest07.dds",
+      "id": "FourShieldStrInt7"
+    },
+    "requirements": {
+      "strength": 63,
+      "dexterity": 0,
+      "intelligence": 63,
+      "level": 80
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt1Verisium": {
+    "domain": "item",
+    "drop_level": 1,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Runeforged Blazon Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 10,
+        "max": 10
+      },
+      "energy_shield": {
+        "min": 6,
+        "max": 6
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "ezomyte_basetype",
+      "runeforged",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest01.dds",
+      "id": "FourShieldStrInt1_"
+    },
+    "requirements": {
+      "strength": 0,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 1
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt2Verisium": {
+    "domain": "item",
+    "drop_level": 7,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Runeforged Sigil Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 20,
+        "max": 20
+      },
+      "energy_shield": {
+        "min": 9,
+        "max": 9
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "ezomyte_basetype",
+      "runeforged",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest02.dds",
+      "id": "FourShieldStrInt2_"
+    },
+    "requirements": {
+      "strength": 8,
+      "dexterity": 0,
+      "intelligence": 8,
+      "level": 7
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt3Verisium": {
+    "domain": "item",
+    "drop_level": 16,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Runeforged Emblem Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 34,
+        "max": 34
+      },
+      "energy_shield": {
+        "min": 12,
+        "max": 12
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "maraketh_basetype",
+      "runeforged",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest03.dds",
+      "id": "FourShieldStrInt3"
+    },
+    "requirements": {
+      "strength": 15,
+      "dexterity": 0,
+      "intelligence": 15,
+      "level": 16
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt4Verisium": {
+    "domain": "item",
+    "drop_level": 28,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Runeforged Jingling Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 53,
+        "max": 53
+      },
+      "energy_shield": {
+        "min": 17,
+        "max": 17
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "maraketh_basetype",
+      "runeforged",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest04.dds",
+      "id": "FourShieldStrInt4"
+    },
+    "requirements": {
+      "strength": 23,
+      "dexterity": 0,
+      "intelligence": 23,
+      "level": 28
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt5Verisium": {
+    "domain": "item",
+    "drop_level": 33,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Runeforged Sectarian Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 61,
+        "max": 61
+      },
+      "energy_shield": {
+        "min": 19,
+        "max": 19
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "vaal_basetype",
+      "runeforged",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest05.dds",
+      "id": "FourShieldStrInt5"
+    },
+    "requirements": {
+      "strength": 27,
+      "dexterity": 0,
+      "intelligence": 27,
+      "level": 33
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt6Verisium": {
+    "domain": "item",
+    "drop_level": 36,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Runeforged Omen Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 66,
+        "max": 66
+      },
+      "energy_shield": {
+        "min": 20,
+        "max": 20
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "vaal_basetype",
+      "runeforged",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest06.dds",
+      "id": "FourShieldStrInt6"
+    },
+    "requirements": {
+      "strength": 30,
+      "dexterity": 0,
+      "intelligence": 30,
+      "level": 36
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt7Verisium": {
+    "domain": "item",
+    "drop_level": 45,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Runeforged Wayward Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 80,
+        "max": 80
+      },
+      "energy_shield": {
+        "min": 23,
+        "max": 23
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "karui_basetype",
+      "runeforged",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest07.dds",
+      "id": "FourShieldStrInt7"
+    },
+    "requirements": {
+      "strength": 36,
+      "dexterity": 0,
+      "intelligence": 36,
+      "level": 45
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt8Verisium": {
+    "domain": "item",
+    "drop_level": 50,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Runeforged Seer Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 88,
+        "max": 88
+      },
+      "energy_shield": {
+        "min": 25,
+        "max": 25
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "karui_basetype",
+      "runeforged",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest08.dds",
+      "id": "FourShieldStrInt8"
+    },
+    "requirements": {
+      "strength": 39,
+      "dexterity": 0,
+      "intelligence": 39,
+      "level": 50
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt9Verisium": {
+    "domain": "item",
+    "drop_level": 54,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Runeforged Stoic Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 94,
+        "max": 94
+      },
+      "energy_shield": {
+        "min": 27,
+        "max": 27
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "runeforged",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest09.dds",
+      "id": "FourShieldStrInt9"
+    },
+    "requirements": {
+      "strength": 42,
+      "dexterity": 0,
+      "intelligence": 42,
+      "level": 54
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt10Verisium": {
+    "domain": "item",
+    "drop_level": 57,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Runeforged Empyreal Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 89,
+        "max": 89
+      },
+      "energy_shield": {
+        "min": 25,
+        "max": 25
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "runeforged",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest10.dds",
+      "id": "FourShieldStrInt10"
+    },
+    "requirements": {
+      "strength": 45,
+      "dexterity": 0,
+      "intelligence": 45,
+      "level": 57
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt11Verisium": {
+    "domain": "item",
+    "drop_level": 61,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Runeforged Deified Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 84,
+        "max": 84
+      },
+      "energy_shield": {
+        "min": 24,
+        "max": 24
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "runeforged",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest11.dds",
+      "id": "FourShieldStrInt11"
+    },
+    "requirements": {
+      "strength": 48,
+      "dexterity": 0,
+      "intelligence": 48,
+      "level": 61
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt4CruelVerisium": {
+    "domain": "item",
+    "drop_level": 54,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Runeforged Dekharan Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 79,
+        "max": 79
+      },
+      "energy_shield": {
+        "min": 22,
+        "max": 22
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "runeforged",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest04.dds",
+      "id": "FourShieldStrInt4"
+    },
+    "requirements": {
+      "strength": 42,
+      "dexterity": 0,
+      "intelligence": 42,
+      "level": 54
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt5CruelVerisium": {
+    "domain": "item",
+    "drop_level": 59,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Runeforged Quartered Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 94,
+        "max": 94
+      },
+      "energy_shield": {
+        "min": 26,
+        "max": 26
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "runeforged",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest05.dds",
+      "id": "FourShieldStrInt5"
+    },
+    "requirements": {
+      "strength": 46,
+      "dexterity": 0,
+      "intelligence": 46,
+      "level": 59
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt6CruelVerisium": {
+    "domain": "item",
+    "drop_level": 62,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Runeforged Glowering Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 86,
+        "max": 86
+      },
+      "energy_shield": {
+        "min": 24,
+        "max": 24
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "runeforged",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest06.dds",
+      "id": "FourShieldStrInt6"
+    },
+    "requirements": {
+      "strength": 48,
+      "dexterity": 0,
+      "intelligence": 48,
+      "level": 62
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt2EndgameVerisium": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Runeforged Intricate Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 106,
+        "max": 106
+      },
+      "energy_shield": {
+        "min": 29,
+        "max": 29
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "runeforged",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest02.dds",
+      "id": "FourShieldStrInt2_"
+    },
+    "requirements": {
+      "strength": 50,
+      "dexterity": 0,
+      "intelligence": 50,
+      "level": 65
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt4EndgameVerisium": {
+    "domain": "item",
+    "drop_level": 70,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Runeforged Sekheman Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 86,
+        "max": 86
+      },
+      "energy_shield": {
+        "min": 24,
+        "max": 24
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "runeforged",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest04.dds",
+      "id": "FourShieldStrInt4"
+    },
+    "requirements": {
+      "strength": 54,
+      "dexterity": 0,
+      "intelligence": 54,
+      "level": 70
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt6EndgameVerisium": {
+    "domain": "item",
+    "drop_level": 75,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Runeforged Vaal Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 126,
+        "max": 126
+      },
+      "energy_shield": {
+        "min": 35,
+        "max": 35
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "runeforged",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest06.dds",
+      "id": "FourShieldStrInt6"
+    },
+    "requirements": {
+      "strength": 59,
+      "dexterity": 0,
+      "intelligence": 59,
+      "level": 75
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt7EndgameVerisium": {
+    "domain": "item",
+    "drop_level": 80,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Runeforged Blacksteel Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 52,
+        "max": 52
+      },
+      "energy_shield": {
+        "min": 15,
+        "max": 15
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "karui_basetype",
+      "runeforged",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest07.dds",
+      "id": "FourShieldStrInt7"
+    },
+    "requirements": {
+      "strength": 63,
+      "dexterity": 0,
+      "intelligence": 63,
+      "level": 80
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt1VerisiumUnique1": {
+    "domain": "item",
+    "drop_level": 40,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Runemastered Blazon Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 43,
+        "max": 43
+      },
+      "energy_shield": {
+        "min": 13,
+        "max": 13
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "ezomyte_basetype",
+      "runeforged",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest01.dds",
+      "id": "FourShieldStrInt1_"
+    },
+    "requirements": {
+      "strength": 32,
+      "dexterity": 0,
+      "intelligence": 32,
+      "level": 40
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt2VerisiumUnique1": {
+    "domain": "item",
+    "drop_level": 40,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Runemastered Sigil Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 65,
+        "max": 65
+      },
+      "energy_shield": {
+        "min": 19,
+        "max": 19
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "ezomyte_basetype",
+      "runeforged",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest02.dds",
+      "id": "FourShieldStrInt2_"
+    },
+    "requirements": {
+      "strength": 32,
+      "dexterity": 0,
+      "intelligence": 32,
+      "level": 40
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt3VerisiumUnique1": {
+    "domain": "item",
+    "drop_level": 38,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Runemastered Emblem Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 48,
+        "max": 48
+      },
+      "energy_shield": {
+        "min": 14,
+        "max": 14
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "maraketh_basetype",
+      "runeforged",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest03.dds",
+      "id": "FourShieldStrInt3"
+    },
+    "requirements": {
+      "strength": 31,
+      "dexterity": 0,
+      "intelligence": 31,
+      "level": 38
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt4VerisiumUnique1": {
+    "domain": "item",
+    "drop_level": 38,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Runemastered Jingling Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 41,
+        "max": 41
+      },
+      "energy_shield": {
+        "min": 12,
+        "max": 12
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "maraketh_basetype",
+      "runeforged",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest04.dds",
+      "id": "FourShieldStrInt4"
+    },
+    "requirements": {
+      "strength": 31,
+      "dexterity": 0,
+      "intelligence": 31,
+      "level": 38
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt6VerisiumUnique1": {
+    "domain": "item",
+    "drop_level": 48,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Runemastered Omen Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 42,
+        "max": 42
+      },
+      "energy_shield": {
+        "min": 12,
+        "max": 12
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "vaal_basetype",
+      "runeforged",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest06.dds",
+      "id": "FourShieldStrInt6"
+    },
+    "requirements": {
+      "strength": 38,
+      "dexterity": 0,
+      "intelligence": 38,
+      "level": 48
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt2EndgameVerisiumUnique1": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Runemastered Intricate Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 78,
+        "max": 78
+      },
+      "energy_shield": {
+        "min": 22,
+        "max": 22
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "runeforged",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest02.dds",
+      "id": "FourShieldStrInt2_"
+    },
+    "requirements": {
+      "strength": 50,
+      "dexterity": 0,
+      "intelligence": 50,
+      "level": 65
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  }
+}

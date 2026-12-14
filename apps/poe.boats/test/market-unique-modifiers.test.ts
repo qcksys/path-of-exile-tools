@@ -8,8 +8,8 @@ describe("market unique modifiers", () => {
     it("keeps the two games' Headhunters separate and includes PoE 2 current variant names", () => {
         const belt = uniqueModifierLines(poe2.items.headhunter, "Heavy Belt", undefined, false);
         expect(belt.implicit).toEqual([
-            "(20-30)% increased Stun Threshold",
             "Has (1-3) Charm Slot",
+            "(20-30)% increased Stun Threshold",
         ]);
         expect(belt.explicit).toContain("+(40-60) to maximum Life");
         expect(

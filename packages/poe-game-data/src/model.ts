@@ -181,8 +181,7 @@ export const dataPackageManifestSchema = z
                 path: ["version"],
                 message: "Package version must match the client build",
             });
-        // PoE 2 builds were numbered 4.x until GGG switched to the public 0.x version (0.5.5.8, November 2026).
-        if (!(manifest.game === "poe1" ? /^3\./ : /^[04]\./).test(manifest.client_build))
+        if (!(manifest.game === "poe1" ? /^3\./ : /^[014]\./).test(manifest.client_build))
             ctx.addIssue({
                 code: "custom",
                 path: ["client_build"],

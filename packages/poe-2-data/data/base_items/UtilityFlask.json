@@ -50,7 +50,10 @@
       "id": "FourCharm1"
     },
     "requirements": null,
-    "grants_buff": null,
+    "grants_buff": {
+      "id": "utility_charm_freeze_immunity",
+      "stats": {}
+    },
     "skills_granted": null
   },
   "Metadata/Items/Flasks/FourCharm2": {
@@ -104,7 +107,10 @@
       "id": "FourCharm2__"
     },
     "requirements": null,
-    "grants_buff": null,
+    "grants_buff": {
+      "id": "utility_charm_bleeding_immunity",
+      "stats": {}
+    },
     "skills_granted": null
   },
   "Metadata/Items/Flasks/FourCharm3": {
@@ -158,7 +164,10 @@
       "id": "FourCharm3_"
     },
     "requirements": null,
-    "grants_buff": null,
+    "grants_buff": {
+      "id": "utility_charm_poison_immunity",
+      "stats": {}
+    },
     "skills_granted": null
   },
   "Metadata/Items/Flasks/FourCharm4": {
@@ -212,7 +221,10 @@
       "id": "FourCharm4_"
     },
     "requirements": null,
-    "grants_buff": null,
+    "grants_buff": {
+      "id": "utility_charm_ignite_immunity",
+      "stats": {}
+    },
     "skills_granted": null
   },
   "Metadata/Items/Flasks/FourCharm5": {
@@ -266,7 +278,10 @@
       "id": "FourCharm5"
     },
     "requirements": null,
-    "grants_buff": null,
+    "grants_buff": {
+      "id": "utility_charm_shock_immunity",
+      "stats": {}
+    },
     "skills_granted": null
   },
   "Metadata/Items/Flasks/FourCharm6": {
@@ -320,7 +335,10 @@
       "id": "FourCharm6"
     },
     "requirements": null,
-    "grants_buff": null,
+    "grants_buff": {
+      "id": "utility_charm_stun_immunity",
+      "stats": {}
+    },
     "skills_granted": null
   },
   "Metadata/Items/Flasks/FourCharm7": {
@@ -374,7 +392,10 @@
       "id": "FourCharm7"
     },
     "requirements": null,
-    "grants_buff": null,
+    "grants_buff": {
+      "id": "utility_charm_slow_immunity",
+      "stats": {}
+    },
     "skills_granted": null
   },
   "Metadata/Items/Flasks/FourCharm8": {
@@ -428,7 +449,12 @@
       "id": "FourCharm8"
     },
     "requirements": null,
-    "grants_buff": null,
+    "grants_buff": {
+      "id": "utility_charm_fire_resistance",
+      "stats": {
+        "base_fire_damage_resistance_%": 25
+      }
+    },
     "skills_granted": null
   },
   "Metadata/Items/Flasks/FourCharm9": {
@@ -482,7 +508,12 @@
       "id": "FourCharm9"
     },
     "requirements": null,
-    "grants_buff": null,
+    "grants_buff": {
+      "id": "utility_charm_cold_resistance",
+      "stats": {
+        "base_cold_damage_resistance_%": 25
+      }
+    },
     "skills_granted": null
   },
   "Metadata/Items/Flasks/FourCharm10": {
@@ -536,7 +567,12 @@
       "id": "FourCharm10"
     },
     "requirements": null,
-    "grants_buff": null,
+    "grants_buff": {
+      "id": "utility_charm_lightning_resistance",
+      "stats": {
+        "base_lightning_damage_resistance_%": 25
+      }
+    },
     "skills_granted": null
   },
   "Metadata/Items/Flasks/FourCharm11": {
@@ -590,7 +626,12 @@
       "id": "FourCharm11__"
     },
     "requirements": null,
-    "grants_buff": null,
+    "grants_buff": {
+      "id": "utility_charm_chaos_resistance",
+      "stats": {
+        "base_chaos_damage_resistance_%": 18
+      }
+    },
     "skills_granted": null
   },
   "Metadata/Items/Flasks/FourCharm12": {
@@ -644,7 +685,12 @@
       "id": "FourCharm12"
     },
     "requirements": null,
-    "grants_buff": null,
+    "grants_buff": {
+      "id": "utility_charm_item_rarity",
+      "stats": {
+        "base_item_found_rarity_+%": 15
+      }
+    },
     "skills_granted": null
   },
   "Metadata/Items/Flasks/FourCharm13": {
@@ -698,7 +744,10 @@
       "id": "FourCharm13"
     },
     "requirements": null,
-    "grants_buff": null,
+    "grants_buff": {
+      "id": "utility_charm_curse_immunity",
+      "stats": {}
+    },
     "skills_granted": null
   }
 }

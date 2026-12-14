@@ -17,6 +17,7 @@ test("lists each game's tools under its home page link", async ({ page }) => {
     const second = page.getByRole("navigation", { name: "Path of Exile 2 tools" });
     await expect(second.getByRole("link")).toHaveText([
         "Path of Exile 2",
+        "Game Data",
         "Crafting Calculator",
         "Exchange Prices",
         "Reforging Arbitrage",
@@ -51,6 +52,28 @@ test("keeps the current tool visible on narrow screens and follows nested routes
     await page.goBack();
     await page.goBack();
     await expect(simulator).toHaveAttribute("aria-current", "page");
+});
+
+test("opens the first PoE 2 Game Data entry and finds a companion's reservation", async ({
+    page,
+}) => {
+    await page.goto("/2/");
+    await page.getByRole("main").getByRole("link", { name: "Game Data" }).click();
+    const entry = page
+        .getByRole("navigation", { name: "Game Data", exact: true })
+        .getByRole("link")
+        .first();
+    await expect(entry).toHaveText(/Tamed Beast companions/);
+    await entry.click();
+    const search = page.getByRole("searchbox", { name: "Find a beast" });
+    await search.fill("rasp scavenger");
+    await expect(page.getByRole("row", { name: /Rasp Scavenger/ })).toContainText(
+        "26.7% / 30% / 32.7%",
+    );
+    await search.fill("The Vermin Lord");
+    await expect(page.getByRole("row", { name: /The Vermin Lord/ })).toContainText(
+        "Unavailable in client",
+    );
 });
 
 test("opens the collector gallery and narrows it to a Demigod's artwork", async ({ page }) => {

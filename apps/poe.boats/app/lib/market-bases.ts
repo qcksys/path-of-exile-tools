@@ -1,5 +1,9 @@
 import { z } from "zod";
-import { MARKET_CLUSTER_BASE_CATEGORY, type MarketCategory } from "./market-categories";
+import {
+    MARKET_CLUSTER_BASE_CATEGORY,
+    type MarketCategory,
+    poe2ShieldClasses,
+} from "./market-categories";
 
 /** Crafting base cohorts from this item level up are listed on the market. */
 export const MARKET_BASE_MIN_LEVEL = 74;
@@ -62,6 +66,7 @@ export const MARKET_BASE_CLASS_NAMES = Object.values(MARKET_BASE_CLASSES).flat()
 
 /** A game data item class as the market names it: the data spells flask classes as "LifeFlask". */
 export function marketBaseClass(itemClass: string) {
+    if (poe2ShieldClasses.includes(itemClass)) return "Shield";
     return itemClass.replace(/(?<=\w)Flask$/, " Flask");
 }
 /** Each equipment base type's item class and attribute set ("" for none), by base type name. */

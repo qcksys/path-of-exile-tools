@@ -9,7 +9,7 @@ import { quote } from "./crafting-graph-fixtures";
 import { historyIndex, retainedRevision } from "./crafting-history-fixtures";
 
 const ruleset = historyIndex.revisions.find(
-    (entry) => entry.game === "poe1" && entry.revision === "r20",
+    (entry) => entry.game === "poe1" && entry.revision === "r21",
 )!;
 const scour = "Metadata/Items/Currency/CurrencyConvertToNormal";
 const sources = [

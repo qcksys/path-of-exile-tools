@@ -11,6 +11,7 @@ const GROUPS: Record<string, Poe2ExchangeCategory> = {
     Abyss: "abyssal-bones",
     Vaal: "vaal",
     Verisium: "verisium",
+    Forgemarks: "forgemarks",
     UncutGems: "uncut-gems",
     LineageSupportGems: "lineage-gems",
     Ritual: "ritual",

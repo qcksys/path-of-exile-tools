@@ -6,7 +6,7 @@
   "source_manifest_sha256": "b7ac9432debe0f3a5cb6145e25e112eacf3b36095eca9a979b7245589b09704b",
   "dat_schema_sha256": "5d598f4c57fae1ae3d92be9046fe3f7702ee77180eb6c1e2e518efc79d29c137",
   "extractor_sha256": "b852ab5d2b5f11d65959df055329c1e53dbfb7e8fc19efd79622dd06ba4bd578",
-  "zod_schema_sha256": "a02f8ec2a774de489b1c9990bedea17e8e9a82d9edceff56d3fb68a676d28a60",
+  "zod_schema_sha256": "cde47ccdd4124d2af6eed075a5ccdf737a0e49d7a05c885c814c851938de4451",
   "crafting_data_sha256": "dde9c5bce0b8b347487f56964e03af48b27fc1fb5d43ef196b96fa778719e325",
   "weight_provenance": "client-extracted; PoE 2 values are not Craft of Exile empirical weights",
   "files": {

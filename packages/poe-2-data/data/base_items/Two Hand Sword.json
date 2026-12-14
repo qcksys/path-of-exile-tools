@@ -150,7 +150,7 @@
       "attack_time": 769,
       "reload_time": 0,
       "critical_strike_chance": 500,
-      "physical_damage_max": 16,
+      "physical_damage_max": 14,
       "physical_damage_min": 9,
       "range": 16,
       "mana_burn_ms": null,
@@ -183,13 +183,13 @@
   },
   "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword2": {
     "domain": "item",
-    "drop_level": 6,
+    "drop_level": 5,
     "implicits": [],
     "inventory_height": 4,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/AbstractTwoHandSword",
     "item_class": "Two Hand Sword",
-    "name": "Iron Greatsword",
+    "name": "Bastard Sword",
     "properties": {
       "armour": null,
       "energy_shield": null,
@@ -207,11 +207,11 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 741,
+      "attack_time": 800,
       "reload_time": 0,
       "critical_strike_chance": 500,
-      "physical_damage_max": 23,
-      "physical_damage_min": 13,
+      "physical_damage_max": 22,
+      "physical_damage_min": 12,
       "range": 16,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -234,22 +234,24 @@
     },
     "requirements": {
       "strength": 9,
-      "dexterity": 9,
+      "dexterity": 8,
       "intelligence": 0,
-      "level": 6
+      "level": 5
     },
     "grants_buff": null,
     "skills_granted": null
   },
   "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword3": {
     "domain": "item",
-    "drop_level": 11,
-    "implicits": [],
+    "drop_level": 9,
+    "implicits": [
+      "SwordImplicitLocalLifeLeech1"
+    ],
     "inventory_height": 4,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/AbstractTwoHandSword",
     "item_class": "Two Hand Sword",
-    "name": "Blessed Claymore",
+    "name": "Vampiric Longsword",
     "properties": {
       "armour": null,
       "energy_shield": null,
@@ -267,11 +269,11 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 769,
+      "attack_time": 800,
       "reload_time": 0,
       "critical_strike_chance": 500,
-      "physical_damage_max": 32,
-      "physical_damage_min": 19,
+      "physical_damage_max": 25,
+      "physical_damage_min": 15,
       "range": 16,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -294,9 +296,9 @@
     },
     "requirements": {
       "strength": 14,
-      "dexterity": 14,
+      "dexterity": 11,
       "intelligence": 0,
-      "level": 11
+      "level": 9
     },
     "grants_buff": null,
     "skills_granted": null
@@ -304,12 +306,14 @@
   "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword4": {
     "domain": "item",
     "drop_level": 16,
-    "implicits": [],
+    "implicits": [
+      "SwordImplcitRefreshBleedOnHitChance1"
+    ],
     "inventory_height": 4,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/AbstractTwoHandSword",
     "item_class": "Two Hand Sword",
-    "name": "Broad Greatsword",
+    "name": "Rippled Longsword",
     "properties": {
       "armour": null,
       "energy_shield": null,
@@ -329,9 +333,9 @@
       "mana_per_use": null,
       "attack_time": 800,
       "reload_time": 0,
-      "critical_strike_chance": 500,
-      "physical_damage_max": 42,
-      "physical_damage_min": 25,
+      "critical_strike_chance": 800,
+      "physical_damage_max": 38,
+      "physical_damage_min": 18,
       "range": 16,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -353,8 +357,8 @@
       "id": "FourTwoHandSword4_"
     },
     "requirements": {
-      "strength": 19,
-      "dexterity": 19,
+      "strength": 21,
+      "dexterity": 16,
       "intelligence": 0,
       "level": 16
     },
@@ -363,13 +367,15 @@
   },
   "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword5": {
     "domain": "item",
-    "drop_level": 22,
-    "implicits": [],
+    "drop_level": 23,
+    "implicits": [
+      "SwordImplicitLocalArmourBreakOnHit1"
+    ],
     "inventory_height": 4,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/AbstractTwoHandSword",
     "item_class": "Two Hand Sword",
-    "name": "Rippled Greatsword",
+    "name": "Ritual Sword",
     "properties": {
       "armour": null,
       "energy_shield": null,
@@ -387,11 +393,11 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 769,
+      "attack_time": 833,
       "reload_time": 0,
       "critical_strike_chance": 500,
-      "physical_damage_max": 52,
-      "physical_damage_min": 28,
+      "physical_damage_max": 49,
+      "physical_damage_min": 26,
       "range": 16,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -413,23 +419,23 @@
       "id": "FourTwoHandSword5"
     },
     "requirements": {
-      "strength": 24,
-      "dexterity": 24,
+      "strength": 29,
+      "dexterity": 21,
       "intelligence": 0,
-      "level": 22
+      "level": 23
     },
     "grants_buff": null,
     "skills_granted": null
   },
   "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword6": {
     "domain": "item",
-    "drop_level": 28,
+    "drop_level": 27,
     "implicits": [],
     "inventory_height": 4,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/AbstractTwoHandSword",
     "item_class": "Two Hand Sword",
-    "name": "Arced Longsword",
+    "name": "Arced Blade",
     "properties": {
       "armour": null,
       "energy_shield": null,
@@ -447,11 +453,11 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 741,
+      "attack_time": 769,
       "reload_time": 0,
       "critical_strike_chance": 500,
-      "physical_damage_max": 58,
-      "physical_damage_min": 31,
+      "physical_damage_max": 55,
+      "physical_damage_min": 30,
       "range": 16,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -473,10 +479,10 @@
       "id": "FourTwoHandSword6"
     },
     "requirements": {
-      "strength": 29,
-      "dexterity": 29,
+      "strength": 33,
+      "dexterity": 24,
       "intelligence": 0,
-      "level": 28
+      "level": 27
     },
     "grants_buff": null,
     "skills_granted": null
@@ -484,12 +490,14 @@
   "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword7": {
     "domain": "item",
     "drop_level": 33,
-    "implicits": [],
+    "implicits": [
+      "SwordImplicitGrantsTwoHandParry1"
+    ],
     "inventory_height": 4,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/AbstractTwoHandSword",
     "item_class": "Two Hand Sword",
-    "name": "Stone Greatsword",
+    "name": "Flourished Longsword",
     "properties": {
       "armour": null,
       "energy_shield": null,
@@ -507,11 +515,11 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 769,
+      "attack_time": 833,
       "reload_time": 0,
       "critical_strike_chance": 500,
-      "physical_damage_max": 67,
-      "physical_damage_min": 40,
+      "physical_damage_max": 60,
+      "physical_damage_min": 45,
       "range": 16,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -533,8 +541,8 @@
       "id": "FourTwoHandSword7"
     },
     "requirements": {
-      "strength": 34,
-      "dexterity": 34,
+      "strength": 39,
+      "dexterity": 29,
       "intelligence": 0,
       "level": 33
     },
@@ -543,13 +551,15 @@
   },
   "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword8": {
     "domain": "item",
-    "drop_level": 36,
-    "implicits": [],
+    "drop_level": 37,
+    "implicits": [
+      "SwordImplicitReadiedAreaOfEffect1"
+    ],
     "inventory_height": 4,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/AbstractTwoHandSword",
     "item_class": "Two Hand Sword",
-    "name": "Obsidian Greatsword",
+    "name": "Saw Blade",
     "properties": {
       "armour": null,
       "energy_shield": null,
@@ -567,7 +577,7 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 800,
+      "attack_time": 870,
       "reload_time": 0,
       "critical_strike_chance": 500,
       "physical_damage_max": 73,
@@ -593,10 +603,10 @@
       "id": "FourTwoHandSword8_"
     },
     "requirements": {
-      "strength": 37,
-      "dexterity": 37,
+      "strength": 44,
+      "dexterity": 32,
       "intelligence": 0,
-      "level": 36
+      "level": 37
     },
     "grants_buff": null,
     "skills_granted": null
@@ -609,7 +619,7 @@
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/AbstractTwoHandSword",
     "item_class": "Two Hand Sword",
-    "name": "Keen Greatsword",
+    "name": "Arming Longsword",
     "properties": {
       "armour": null,
       "energy_shield": null,
@@ -627,11 +637,11 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 769,
+      "attack_time": 833,
       "reload_time": 0,
       "critical_strike_chance": 500,
-      "physical_damage_max": 94,
-      "physical_damage_min": 45,
+      "physical_damage_max": 96,
+      "physical_damage_min": 46,
       "range": 16,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -641,6 +651,7 @@
     },
     "release_state": "released",
     "tags": [
+      "karui_basetype",
       "sword",
       "two_hand_weapon",
       "twohand",
@@ -652,8 +663,8 @@
       "id": "FourTwoHandSword9"
     },
     "requirements": {
-      "strength": 45,
-      "dexterity": 45,
+      "strength": 52,
+      "dexterity": 37,
       "intelligence": 0,
       "level": 45
     },
@@ -662,13 +673,15 @@
   },
   "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword10": {
     "domain": "item",
-    "drop_level": 49,
-    "implicits": [],
+    "drop_level": 47,
+    "implicits": [
+      "SwordImplicitAncestralBoostedBuriedBlades1"
+    ],
     "inventory_height": 4,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/AbstractTwoHandSword",
     "item_class": "Two Hand Sword",
-    "name": "Ancient Greatblade",
+    "name": "Chieftain Sword",
     "properties": {
       "armour": null,
       "energy_shield": null,
@@ -689,8 +702,8 @@
       "attack_time": 800,
       "reload_time": 0,
       "critical_strike_chance": 500,
-      "physical_damage_max": 103,
-      "physical_damage_min": 55,
+      "physical_damage_max": 72,
+      "physical_damage_min": 39,
       "range": 16,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -700,6 +713,7 @@
     },
     "release_state": "released",
     "tags": [
+      "karui_basetype",
       "sword",
       "two_hand_weapon",
       "twohand",
@@ -711,23 +725,25 @@
       "id": "FourTwoHandSword10"
     },
     "requirements": {
-      "strength": 49,
-      "dexterity": 49,
+      "strength": 54,
+      "dexterity": 39,
       "intelligence": 0,
-      "level": 49
+      "level": 47
     },
     "grants_buff": null,
     "skills_granted": null
   },
   "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword11": {
     "domain": "item",
-    "drop_level": 52,
-    "implicits": [],
+    "drop_level": 51,
+    "implicits": [
+      "SwordImplicitCullingStrikeAgainstUnique1"
+    ],
     "inventory_height": 4,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/AbstractTwoHandSword",
     "item_class": "Two Hand Sword",
-    "name": "Flanged Greatblade",
+    "name": "Claymore",
     "properties": {
       "armour": null,
       "energy_shield": null,
@@ -745,11 +761,135 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 769,
+      "attack_time": 833,
       "reload_time": 0,
       "critical_strike_chance": 500,
-      "physical_damage_max": 106,
-      "physical_damage_min": 51,
+      "physical_damage_max": 91,
+      "physical_damage_min": 67,
+      "range": 16,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "karui_basetype",
+      "sword",
+      "two_hand_weapon",
+      "twohand",
+      "weapon",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword11.dds",
+      "id": "FourTwoHandSword11__"
+    },
+    "requirements": {
+      "strength": 59,
+      "dexterity": 42,
+      "intelligence": 0,
+      "level": 51
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword12": {
+    "domain": "item",
+    "drop_level": 54,
+    "implicits": [
+      "SwordImplicitBejewelledDummyStat1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/AbstractTwoHandSword",
+    "item_class": "Two Hand Sword",
+    "name": "Twilight Longsword",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": 800,
+      "reload_time": 0,
+      "critical_strike_chance": 500,
+      "physical_damage_max": 101,
+      "physical_damage_min": 48,
+      "range": 16,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "oriath_basetype",
+      "sword",
+      "two_hand_weapon",
+      "twohand",
+      "weapon",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword12.dds",
+      "id": "FourTwoHandSword12"
+    },
+    "requirements": {
+      "strength": 62,
+      "dexterity": 44,
+      "intelligence": 0,
+      "level": 54
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword13": {
+    "domain": "item",
+    "drop_level": 56,
+    "implicits": [
+      "SwordImplicitAttackAreaOfEffect1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/AbstractTwoHandSword",
+    "item_class": "Two Hand Sword",
+    "name": "Montante",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": 870,
+      "reload_time": 0,
+      "critical_strike_chance": 650,
+      "physical_damage_max": 100,
+      "physical_damage_min": 67,
       "range": 16,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -766,22 +906,24 @@
       "default"
     ],
     "visual_identity": {
-      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword11.dds",
-      "id": "FourTwoHandSword11__"
+      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword13.dds",
+      "id": "FourTwoHandSword13"
     },
     "requirements": {
-      "strength": 51,
-      "dexterity": 51,
+      "strength": 64,
+      "dexterity": 46,
       "intelligence": 0,
-      "level": 52
+      "level": 56
     },
     "grants_buff": null,
     "skills_granted": null
   },
-  "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword12": {
+  "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword14": {
     "domain": "item",
-    "drop_level": 54,
-    "implicits": [],
+    "drop_level": 58,
+    "implicits": [
+      "SwordImplicitPurifyEnemyCorpses1"
+    ],
     "inventory_height": 4,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/AbstractTwoHandSword",
@@ -804,11 +946,11 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 741,
+      "attack_time": 800,
       "reload_time": 0,
       "critical_strike_chance": 500,
-      "physical_damage_max": 92,
-      "physical_damage_min": 61,
+      "physical_damage_max": 104,
+      "physical_damage_min": 63,
       "range": 16,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -818,6 +960,7 @@
     },
     "release_state": "released",
     "tags": [
+      "oriath_basetype",
       "sword",
       "two_hand_weapon",
       "twohand",
@@ -825,27 +968,29 @@
       "default"
     ],
     "visual_identity": {
-      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword12.dds",
-      "id": "FourTwoHandSword12"
+      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword14.dds",
+      "id": "FourTwoHandSword14"
     },
     "requirements": {
-      "strength": 53,
-      "dexterity": 53,
+      "strength": 68,
+      "dexterity": 48,
       "intelligence": 0,
-      "level": 54
+      "level": 58
     },
     "grants_buff": null,
     "skills_granted": null
   },
-  "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword13": {
+  "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword15": {
     "domain": "item",
-    "drop_level": 65,
-    "implicits": [],
+    "drop_level": 61,
+    "implicits": [
+      "SwordImplicitIntimidateOnKill1"
+    ],
     "inventory_height": 4,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/AbstractTwoHandSword",
     "item_class": "Two Hand Sword",
-    "name": "Ultra Greatsword",
+    "name": "Dread Longsword",
     "properties": {
       "armour": null,
       "energy_shield": null,
@@ -863,11 +1008,135 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 769,
+      "attack_time": 833,
       "reload_time": 0,
       "critical_strike_chance": 500,
-      "physical_damage_max": 119,
-      "physical_damage_min": 72,
+      "physical_damage_max": 112,
+      "physical_damage_min": 54,
+      "range": 16,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "thebeast_basetype",
+      "sword",
+      "two_hand_weapon",
+      "twohand",
+      "weapon",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword15.dds",
+      "id": "FourTwoHandSword15_"
+    },
+    "requirements": {
+      "strength": 75,
+      "dexterity": 53,
+      "intelligence": 0,
+      "level": 61
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword16": {
+    "domain": "item",
+    "drop_level": 73,
+    "implicits": [
+      "SwordImplicitWeaponRange2"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/AbstractTwoHandSword",
+    "item_class": "Two Hand Sword",
+    "name": "Greatsword",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": 1000,
+      "reload_time": 0,
+      "critical_strike_chance": 750,
+      "physical_damage_max": 190,
+      "physical_damage_min": 81,
+      "range": 16,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "thebeast_basetype",
+      "sword",
+      "two_hand_weapon",
+      "twohand",
+      "weapon",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HGreatSword12.dds",
+      "id": "FourTwoHandSword16"
+    },
+    "requirements": {
+      "strength": 114,
+      "dexterity": 41,
+      "intelligence": 0,
+      "level": 73
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword17": {
+    "domain": "item",
+    "drop_level": 56,
+    "implicits": [
+      "SwordImplicitBejewelledDummyStat1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/AbstractTwoHandSword",
+    "item_class": "Two Hand Sword",
+    "name": "Montante",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": 870,
+      "reload_time": 0,
+      "critical_strike_chance": 650,
+      "physical_damage_max": 100,
+      "physical_damage_min": 67,
       "range": 16,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -888,259 +1157,25 @@
       "id": "FourTwoHandSword13"
     },
     "requirements": {
-      "strength": 63,
-      "dexterity": 63,
+      "strength": 64,
+      "dexterity": 46,
       "intelligence": 0,
-      "level": 65
-    },
-    "grants_buff": null,
-    "skills_granted": null
-  },
-  "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword1Endgame": {
-    "domain": "item",
-    "drop_level": 67,
-    "implicits": [],
-    "inventory_height": 4,
-    "inventory_width": 2,
-    "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/AbstractTwoHandSword",
-    "item_class": "Two Hand Sword",
-    "name": "[DNT] Ancient Longsword",
-    "properties": {
-      "armour": null,
-      "energy_shield": null,
-      "evasion": null,
-      "ward": null,
-      "movement_speed": null,
-      "block": null,
-      "description": null,
-      "directions": null,
-      "stack_size": null,
-      "stack_size_currency_tab": null,
-      "full_stack_turns_into": null,
-      "charges_max": null,
-      "charges_per_use": null,
-      "duration": null,
-      "life_per_use": null,
-      "mana_per_use": null,
-      "attack_time": 769,
-      "reload_time": 0,
-      "critical_strike_chance": 500,
-      "physical_damage_max": 123,
-      "physical_damage_min": 74,
-      "range": 16,
-      "mana_burn_ms": null,
-      "cooldown_ms": null,
-      "monster_id": null,
-      "monster_ability_text": null,
-      "monster_category": null
-    },
-    "release_state": "released",
-    "tags": [
-      "sword",
-      "two_hand_weapon",
-      "twohand",
-      "weapon",
-      "default"
-    ],
-    "visual_identity": {
-      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword01.dds",
-      "id": "FourTwoHandSword1"
-    },
-    "requirements": {
-      "strength": 63,
-      "dexterity": 63,
-      "intelligence": 0,
-      "level": 67
-    },
-    "grants_buff": null,
-    "skills_granted": null
-  },
-  "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword2Endgame": {
-    "domain": "item",
-    "drop_level": 72,
-    "implicits": [],
-    "inventory_height": 4,
-    "inventory_width": 2,
-    "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/AbstractTwoHandSword",
-    "item_class": "Two Hand Sword",
-    "name": "[DNT] Ferric Greatsword",
-    "properties": {
-      "armour": null,
-      "energy_shield": null,
-      "evasion": null,
-      "ward": null,
-      "movement_speed": null,
-      "block": null,
-      "description": null,
-      "directions": null,
-      "stack_size": null,
-      "stack_size_currency_tab": null,
-      "full_stack_turns_into": null,
-      "charges_max": null,
-      "charges_per_use": null,
-      "duration": null,
-      "life_per_use": null,
-      "mana_per_use": null,
-      "attack_time": 769,
-      "reload_time": 0,
-      "critical_strike_chance": 500,
-      "physical_damage_max": 131,
-      "physical_damage_min": 78,
-      "range": 16,
-      "mana_burn_ms": null,
-      "cooldown_ms": null,
-      "monster_id": null,
-      "monster_ability_text": null,
-      "monster_category": null
-    },
-    "release_state": "released",
-    "tags": [
-      "sword",
-      "two_hand_weapon",
-      "twohand",
-      "weapon",
-      "default"
-    ],
-    "visual_identity": {
-      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword02.dds",
-      "id": "FourTwoHandSword2_"
-    },
-    "requirements": {
-      "strength": 63,
-      "dexterity": 63,
-      "intelligence": 0,
-      "level": 72
-    },
-    "grants_buff": null,
-    "skills_granted": null
-  },
-  "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword3Endgame": {
-    "domain": "item",
-    "drop_level": 77,
-    "implicits": [],
-    "inventory_height": 4,
-    "inventory_width": 2,
-    "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/AbstractTwoHandSword",
-    "item_class": "Two Hand Sword",
-    "name": "[DNT] Holy Greatblade",
-    "properties": {
-      "armour": null,
-      "energy_shield": null,
-      "evasion": null,
-      "ward": null,
-      "movement_speed": null,
-      "block": null,
-      "description": null,
-      "directions": null,
-      "stack_size": null,
-      "stack_size_currency_tab": null,
-      "full_stack_turns_into": null,
-      "charges_max": null,
-      "charges_per_use": null,
-      "duration": null,
-      "life_per_use": null,
-      "mana_per_use": null,
-      "attack_time": 769,
-      "reload_time": 0,
-      "critical_strike_chance": 500,
-      "physical_damage_max": 139,
-      "physical_damage_min": 83,
-      "range": 16,
-      "mana_burn_ms": null,
-      "cooldown_ms": null,
-      "monster_id": null,
-      "monster_ability_text": null,
-      "monster_category": null
-    },
-    "release_state": "released",
-    "tags": [
-      "sword",
-      "two_hand_weapon",
-      "twohand",
-      "weapon",
-      "default"
-    ],
-    "visual_identity": {
-      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword03.dds",
-      "id": "FourTwoHandSword3_"
-    },
-    "requirements": {
-      "strength": 63,
-      "dexterity": 63,
-      "intelligence": 0,
-      "level": 77
-    },
-    "grants_buff": null,
-    "skills_granted": null
-  },
-  "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword4Endgame": {
-    "domain": "item",
-    "drop_level": 78,
-    "implicits": [],
-    "inventory_height": 4,
-    "inventory_width": 2,
-    "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/AbstractTwoHandSword",
-    "item_class": "Two Hand Sword",
-    "name": "[DNT] Wide Greatsword",
-    "properties": {
-      "armour": null,
-      "energy_shield": null,
-      "evasion": null,
-      "ward": null,
-      "movement_speed": null,
-      "block": null,
-      "description": null,
-      "directions": null,
-      "stack_size": null,
-      "stack_size_currency_tab": null,
-      "full_stack_turns_into": null,
-      "charges_max": null,
-      "charges_per_use": null,
-      "duration": null,
-      "life_per_use": null,
-      "mana_per_use": null,
-      "attack_time": 769,
-      "reload_time": 0,
-      "critical_strike_chance": 500,
-      "physical_damage_max": 139,
-      "physical_damage_min": 83,
-      "range": 16,
-      "mana_burn_ms": null,
-      "cooldown_ms": null,
-      "monster_id": null,
-      "monster_ability_text": null,
-      "monster_category": null
-    },
-    "release_state": "released",
-    "tags": [
-      "sword",
-      "two_hand_weapon",
-      "twohand",
-      "weapon",
-      "default"
-    ],
-    "visual_identity": {
-      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword04.dds",
-      "id": "FourTwoHandSword4_"
-    },
-    "requirements": {
-      "strength": 63,
-      "dexterity": 63,
-      "intelligence": 0,
-      "level": 78
+      "level": 56
     },
     "grants_buff": null,
     "skills_granted": null
   },
   "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword5Endgame": {
     "domain": "item",
-    "drop_level": 79,
-    "implicits": [],
+    "drop_level": 77,
+    "implicits": [
+      "SwordImplicitLocalArmourBreakOnHit2"
+    ],
     "inventory_height": 4,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/AbstractTwoHandSword",
     "item_class": "Two Hand Sword",
-    "name": "[DNT] Crested Greatsword",
+    "name": "Khanda",
     "properties": {
       "armour": null,
       "energy_shield": null,
@@ -1158,11 +1193,11 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 769,
+      "attack_time": 833,
       "reload_time": 0,
       "critical_strike_chance": 500,
-      "physical_damage_max": 139,
-      "physical_damage_min": 83,
+      "physical_damage_max": 133,
+      "physical_damage_min": 72,
       "range": 16,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -1183,23 +1218,145 @@
       "id": "FourTwoHandSword5"
     },
     "requirements": {
-      "strength": 63,
-      "dexterity": 63,
+      "strength": 100,
+      "dexterity": 71,
       "intelligence": 0,
-      "level": 79
+      "level": 77
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword4Endgame": {
+    "domain": "item",
+    "drop_level": 71,
+    "implicits": [
+      "SwordImplcitRefreshBleedOnHitChance1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/AbstractTwoHandSword",
+    "item_class": "Two Hand Sword",
+    "name": "Flamberge",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": 800,
+      "reload_time": 0,
+      "critical_strike_chance": 800,
+      "physical_damage_max": 118,
+      "physical_damage_min": 57,
+      "range": 16,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "sword",
+      "two_hand_weapon",
+      "twohand",
+      "weapon",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword04.dds",
+      "id": "FourTwoHandSword4_"
+    },
+    "requirements": {
+      "strength": 87,
+      "dexterity": 62,
+      "intelligence": 0,
+      "level": 71
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword3Endgame": {
+    "domain": "item",
+    "drop_level": 67,
+    "implicits": [
+      "SwordImplicitLocalLifeLeech2"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/AbstractTwoHandSword",
+    "item_class": "Two Hand Sword",
+    "name": "Hungering Longsword",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": 800,
+      "reload_time": 0,
+      "critical_strike_chance": 500,
+      "physical_damage_max": 107,
+      "physical_damage_min": 64,
+      "range": 16,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "sword",
+      "two_hand_weapon",
+      "twohand",
+      "weapon",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword03.dds",
+      "id": "FourTwoHandSword3_"
+    },
+    "requirements": {
+      "strength": 78,
+      "dexterity": 56,
+      "intelligence": 0,
+      "level": 67
     },
     "grants_buff": null,
     "skills_granted": null
   },
   "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword6Endgame": {
     "domain": "item",
-    "drop_level": 77,
+    "drop_level": 72,
     "implicits": [],
     "inventory_height": 4,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/AbstractTwoHandSword",
     "item_class": "Two Hand Sword",
-    "name": "[DNT] Jagged Greatsword",
+    "name": "Lithe Blade",
     "properties": {
       "armour": null,
       "energy_shield": null,
@@ -1220,8 +1377,8 @@
       "attack_time": 769,
       "reload_time": 0,
       "critical_strike_chance": 500,
-      "physical_damage_max": 139,
-      "physical_damage_min": 83,
+      "physical_damage_max": 118,
+      "physical_damage_min": 64,
       "range": 16,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -1242,23 +1399,25 @@
       "id": "FourTwoHandSword6"
     },
     "requirements": {
-      "strength": 63,
+      "strength": 89,
       "dexterity": 63,
       "intelligence": 0,
-      "level": 77
+      "level": 72
     },
     "grants_buff": null,
     "skills_granted": null
   },
   "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword7Endgame": {
     "domain": "item",
-    "drop_level": 75,
-    "implicits": [],
+    "drop_level": 79,
+    "implicits": [
+      "SwordImplicitGrantsTwoHandParry1"
+    ],
     "inventory_height": 4,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/AbstractTwoHandSword",
     "item_class": "Two Hand Sword",
-    "name": "[DNT] Carved Greatsword",
+    "name": "Balanced Longsword",
     "properties": {
       "armour": null,
       "energy_shield": null,
@@ -1276,11 +1435,11 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 769,
+      "attack_time": 833,
       "reload_time": 0,
       "critical_strike_chance": 500,
-      "physical_damage_max": 135,
-      "physical_damage_min": 81,
+      "physical_damage_max": 124,
+      "physical_damage_min": 92,
       "range": 16,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -1301,23 +1460,25 @@
       "id": "FourTwoHandSword7"
     },
     "requirements": {
-      "strength": 63,
-      "dexterity": 63,
+      "strength": 104,
+      "dexterity": 74,
       "intelligence": 0,
-      "level": 75
+      "level": 79
     },
     "grants_buff": null,
     "skills_granted": null
   },
-  "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword8Endgame": {
+  "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword10Endgame": {
     "domain": "item",
-    "drop_level": 78,
-    "implicits": [],
+    "drop_level": 76,
+    "implicits": [
+      "SwordImplicitAncestralBoostedBuriedBlades1"
+    ],
     "inventory_height": 4,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/AbstractTwoHandSword",
     "item_class": "Two Hand Sword",
-    "name": "[DNT] Midnight Greatsword",
+    "name": "Ancestral Sword",
     "properties": {
       "armour": null,
       "energy_shield": null,
@@ -1335,11 +1496,259 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 769,
+      "attack_time": 800,
       "reload_time": 0,
       "critical_strike_chance": 500,
-      "physical_damage_max": 139,
-      "physical_damage_min": 83,
+      "physical_damage_max": 110,
+      "physical_damage_min": 59,
+      "range": 16,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "karui_basetype",
+      "sword",
+      "two_hand_weapon",
+      "twohand",
+      "weapon",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword10.dds",
+      "id": "FourTwoHandSword10"
+    },
+    "requirements": {
+      "strength": 98,
+      "dexterity": 70,
+      "intelligence": 0,
+      "level": 76
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword12Endgame": {
+    "domain": "item",
+    "drop_level": 74,
+    "implicits": [
+      "SwordImplicitBejewelledDummyStat1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/AbstractTwoHandSword",
+    "item_class": "Two Hand Sword",
+    "name": "Ornate Longsword",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": 800,
+      "reload_time": 0,
+      "critical_strike_chance": 500,
+      "physical_damage_max": 133,
+      "physical_damage_min": 64,
+      "range": 16,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "oriath_basetype",
+      "sword",
+      "two_hand_weapon",
+      "twohand",
+      "weapon",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword12.dds",
+      "id": "FourTwoHandSword12"
+    },
+    "requirements": {
+      "strength": 93,
+      "dexterity": 66,
+      "intelligence": 0,
+      "level": 74
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword14Endgame": {
+    "domain": "item",
+    "drop_level": 75,
+    "implicits": [
+      "SwordImplicitPurifyEnemyCorpses1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/AbstractTwoHandSword",
+    "item_class": "Two Hand Sword",
+    "name": "Holy Longsword",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": 800,
+      "reload_time": 0,
+      "critical_strike_chance": 500,
+      "physical_damage_max": 131,
+      "physical_damage_min": 79,
+      "range": 16,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "oriath_basetype",
+      "sword",
+      "two_hand_weapon",
+      "twohand",
+      "weapon",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword14.dds",
+      "id": "FourTwoHandSword14"
+    },
+    "requirements": {
+      "strength": 95,
+      "dexterity": 67,
+      "intelligence": 0,
+      "level": 75
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSword15Endgame": {
+    "domain": "item",
+    "drop_level": 78,
+    "implicits": [
+      "SwordImplicitIntimidateOnKill1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/AbstractTwoHandSword",
+    "item_class": "Two Hand Sword",
+    "name": "Tyrant Blade",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": 833,
+      "reload_time": 0,
+      "critical_strike_chance": 500,
+      "physical_damage_max": 138,
+      "physical_damage_min": 66,
+      "range": 16,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "thebeast_basetype",
+      "sword",
+      "two_hand_weapon",
+      "twohand",
+      "weapon",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword15.dds",
+      "id": "FourTwoHandSword15_"
+    },
+    "requirements": {
+      "strength": 102,
+      "dexterity": 73,
+      "intelligence": 0,
+      "level": 78
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSwordUnique1": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [
+      "UniqueSwordImplicitLocalLifeLeech1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/AbstractTwoHandSword",
+    "item_class": "Two Hand Sword",
+    "name": "Covetous Blade",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": 800,
+      "reload_time": 0,
+      "critical_strike_chance": 500,
+      "physical_damage_max": 104,
+      "physical_damage_min": 62,
       "range": 16,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -1356,14 +1765,513 @@
       "default"
     ],
     "visual_identity": {
-      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword08.dds",
-      "id": "FourTwoHandSword8_"
+      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword15.dds",
+      "id": "FourTwoHandSword15_"
     },
     "requirements": {
-      "strength": 63,
-      "dexterity": 63,
+      "strength": 84,
+      "dexterity": 59,
       "intelligence": 0,
-      "level": 78
+      "level": 65
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSwordUnique2": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [
+      "UniqueSwordImplicitParryDebuffMagnitude1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/AbstractTwoHandSword",
+    "item_class": "Two Hand Sword",
+    "name": "Cursed Blade",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": 800,
+      "reload_time": 0,
+      "critical_strike_chance": 500,
+      "physical_damage_max": 104,
+      "physical_damage_min": 62,
+      "range": 16,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "sword",
+      "two_hand_weapon",
+      "twohand",
+      "weapon",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword15.dds",
+      "id": "FourTwoHandSword15_"
+    },
+    "requirements": {
+      "strength": 79,
+      "dexterity": 57,
+      "intelligence": 0,
+      "level": 65
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSwordUnique3": {
+    "domain": "item",
+    "drop_level": 90,
+    "implicits": [
+      "SwordImplicitBejewelledDummyStat1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/AbstractTwoHandSword",
+    "item_class": "Two Hand Sword",
+    "name": "Primordial Blade",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": 800,
+      "reload_time": 0,
+      "critical_strike_chance": 700,
+      "physical_damage_max": 119,
+      "physical_damage_min": 64,
+      "range": 16,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "sword",
+      "two_hand_weapon",
+      "twohand",
+      "weapon",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword15.dds",
+      "id": "FourTwoHandSword15_"
+    },
+    "requirements": {
+      "strength": 84,
+      "dexterity": 84,
+      "intelligence": 0,
+      "level": 90
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSwordVerisium2": {
+    "domain": "item",
+    "drop_level": 46,
+    "implicits": [],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/AbstractTwoHandSword",
+    "item_class": "Two Hand Sword",
+    "name": "Runeforged Bastard Sword",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": 741,
+      "reload_time": 0,
+      "critical_strike_chance": 500,
+      "physical_damage_max": 96,
+      "physical_damage_min": 52,
+      "range": 16,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "ezomyte_basetype",
+      "runeforged",
+      "sword",
+      "two_hand_weapon",
+      "twohand",
+      "weapon",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword02.dds",
+      "id": "FourTwoHandSword2_"
+    },
+    "requirements": {
+      "strength": 53,
+      "dexterity": 38,
+      "intelligence": 0,
+      "level": 46
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSwordVerisium3a": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [
+      "SwordImplicitLocalLifeLeech1",
+      "AgnarVerisiumImplicitLocalColdConvert1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/AbstractTwoHandSword",
+    "item_class": "Two Hand Sword",
+    "name": "Runemastered Vampiric Longsword",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": 800,
+      "reload_time": 0,
+      "critical_strike_chance": 750,
+      "physical_damage_max": 152,
+      "physical_damage_min": 91,
+      "range": 16,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "ezomyte_basetype",
+      "runeforged",
+      "sword",
+      "two_hand_weapon",
+      "twohand",
+      "weapon",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword03.dds",
+      "id": "FourTwoHandSword3_"
+    },
+    "requirements": {
+      "strength": 94,
+      "dexterity": 52,
+      "intelligence": 0,
+      "level": 65
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSwordVerisium3b": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [
+      "SwordImplicitLocalLifeLeech1",
+      "AgnarVerisiumImplicitColdBleed1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/AbstractTwoHandSword",
+    "item_class": "Two Hand Sword",
+    "name": "Runemastered Vampiric Longsword",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": 800,
+      "reload_time": 0,
+      "critical_strike_chance": 500,
+      "physical_damage_max": 75,
+      "physical_damage_min": 45,
+      "range": 16,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "ezomyte_basetype",
+      "runeforged",
+      "sword",
+      "two_hand_weapon",
+      "twohand",
+      "weapon",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword03.dds",
+      "id": "FourTwoHandSword3_"
+    },
+    "requirements": {
+      "strength": 94,
+      "dexterity": 52,
+      "intelligence": 0,
+      "level": 65
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSwordVerisium3c": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [
+      "SwordImplicitLocalLifeLeech1",
+      "AgnarVerisiumImplicitSandDiskAgainstFrozen1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/AbstractTwoHandSword",
+    "item_class": "Two Hand Sword",
+    "name": "Runemastered Vampiric Longsword",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": 800,
+      "reload_time": 0,
+      "critical_strike_chance": 500,
+      "physical_damage_max": 92,
+      "physical_damage_min": 55,
+      "range": 16,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "ezomyte_basetype",
+      "runeforged",
+      "sword",
+      "two_hand_weapon",
+      "twohand",
+      "weapon",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword03.dds",
+      "id": "FourTwoHandSword3_"
+    },
+    "requirements": {
+      "strength": 94,
+      "dexterity": 52,
+      "intelligence": 0,
+      "level": 65
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSwordVerisium3d": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [
+      "SwordImplicitLocalLifeLeech1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/AbstractTwoHandSword",
+    "item_class": "Two Hand Sword",
+    "name": "Runemastered Vampiric Longsword",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": 690,
+      "reload_time": 0,
+      "critical_strike_chance": 500,
+      "physical_damage_max": 47,
+      "physical_damage_min": 28,
+      "range": 16,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "ezomyte_basetype",
+      "runeforged",
+      "sword",
+      "two_hand_weapon",
+      "twohand",
+      "weapon",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword03.dds",
+      "id": "FourTwoHandSword3_"
+    },
+    "requirements": {
+      "strength": 94,
+      "dexterity": 52,
+      "intelligence": 0,
+      "level": 65
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSwordVerisium6": {
+    "domain": "item",
+    "drop_level": 48,
+    "implicits": [],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/AbstractTwoHandSword",
+    "item_class": "Two Hand Sword",
+    "name": "Runeforged Arced Blade",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": 714,
+      "reload_time": 0,
+      "critical_strike_chance": 500,
+      "physical_damage_max": 86,
+      "physical_damage_min": 46,
+      "range": 16,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "maraketh_basetype",
+      "runeforged",
+      "sword",
+      "two_hand_weapon",
+      "twohand",
+      "weapon",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword06.dds",
+      "id": "FourTwoHandSword6"
+    },
+    "requirements": {
+      "strength": 55,
+      "dexterity": 40,
+      "intelligence": 0,
+      "level": 48
     },
     "grants_buff": null,
     "skills_granted": null

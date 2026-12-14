@@ -14,6 +14,11 @@ const SPLINTER_TAGS: Record<string, string[]> = {
 };
 
 it.each([
+    ["Hardwood Targe", "Armours/Shields/FourShieldStrDex1", "Targe", "armour"],
+    ["Blazon Crest Shield", "Armours/Shields/FourShieldStrInt1", "CrestShield", "armour"],
+    ["Golden Flame", "Armours/Shields/ShieldDemigods", "TowerShield", "armour"],
+    ["Basket Trap", "Weapons/TwoHandWeapons/Traps/FourTrap1", "TrapTool", "weapons"],
+    ["Prospero's Coin", "AssassinCoins/AssassinCoin1", "AssassinCoin", "accessories"],
     ["Goathide Boots", "Armours/Boots/BootsDex2", "Boots", "armour"],
     ["Leather Belt", "Belts/Belt3", "Belt", "accessories"],
     ["Spine Bow", "Weapons/TwoHandWeapons/Bows/Bow20", "Bow", "weapons"],
@@ -252,10 +257,19 @@ it("names no base item after a captured beast", () => {
 });
 
 it("identifies exchange skill gems without treating equipment as exchange items", () => {
-    // PoE 2 categories follow the trade site's exchange groups, which list only lineage gems.
+    expect(
+        marketExchangeItem("poe2", "Metadata/Items/Currency/ConquerorsReforgeWeaponLow"),
+    ).toEqual({
+        name: "Crimson Iron",
+        category: "forgemarks",
+    });
+    expect(marketExchangeItem("poe2", "Metadata/Items/Gems/SupportGemUncut1")).toEqual({
+        name: "Uncut Support Gem (Level 1)",
+        category: "uncut-gems",
+    });
     expect(marketExchangeItem("poe2", "Metadata/Items/Gems/SupportGemAilithLineage")).toEqual({
         name: "Ailith's Chimes",
-        category: "lineage-gems",
+        category: "other",
     });
     expect(marketExchangeItem("poe2", "Metadata/Items/Gems/SkillGemIceNova")).toEqual({
         name: "Ice Nova",

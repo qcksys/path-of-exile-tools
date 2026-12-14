@@ -34,7 +34,7 @@ describe.each(["poe1", "poe2"] as const)("%s local attribute requirements", (gam
     const expected =
         game === "poe1"
             ? { strengthRequirement: 94, dexterityRequirement: 77, intelligenceRequirement: 0 }
-            : { strengthRequirement: 56, dexterityRequirement: 56, intelligenceRequirement: 0 };
+            : { strengthRequirement: 52, dexterityRequirement: 52, intelligenceRequirement: 0 };
     const annul = {
         kind: "currency" as const,
         id: catalog.crafting.currencies.find((entry) => entry.action === "remove_random_mod")!.id,
@@ -141,21 +141,21 @@ describe("PoE 2 requirement socket effects", () => {
     it("converts original base requirements simultaneously before local reductions", () => {
         let item = engine.apply(armour(), socket("Intelligence"), first).item;
         expect(itemProperties(engine, item)).toMatchObject({
-            strengthRequirement: 40,
-            dexterityRequirement: 40,
-            intelligenceRequirement: 53,
+            strengthRequirement: 37,
+            dexterityRequirement: 37,
+            intelligenceRequirement: 49,
         });
         item = engine.apply(item, socket("Strength"), first).item;
         expect(itemProperties(engine, item)).toMatchObject({
-            strengthRequirement: 67,
-            dexterityRequirement: 13,
-            intelligenceRequirement: 53,
+            strengthRequirement: 62,
+            dexterityRequirement: 12,
+            intelligenceRequirement: 49,
         });
         item = engine.addStartingMod(item, "ReducedLocalAttributeRequirements1", first);
         expect(itemProperties(engine, item)).toMatchObject({
-            strengthRequirement: 56,
-            dexterityRequirement: 11,
-            intelligenceRequirement: 45,
+            strengthRequirement: 52,
+            dexterityRequirement: 10,
+            intelligenceRequirement: 42,
         });
         const imported = importCraftingItemText(engine, exportCraftingItemText(engine, item))[0]!
             .item;
@@ -170,13 +170,13 @@ describe("PoE 2 requirement socket effects", () => {
         expect(itemProperties(engine, item)).toMatchObject({
             strengthRequirement: 0,
             dexterityRequirement: 0,
-            intelligenceRequirement: 134,
+            intelligenceRequirement: 124,
         });
         const mixed = engine.apply(item, { ...socket("Dexterity"), replace: 2 }, first).item;
         expect(itemProperties(engine, mixed)).toMatchObject({
             strengthRequirement: 0,
-            dexterityRequirement: 35,
-            intelligenceRequirement: 98,
+            dexterityRequirement: 33,
+            intelligenceRequirement: 90,
         });
     });
 
@@ -206,8 +206,8 @@ describe("PoE 2 requirement socket effects", () => {
         const target = engine.validateTarget({
             groups: [],
             properties: {
-                intelligenceRequirement: { min: 53, max: 53 },
-                strengthRequirement: { max: 40 },
+                intelligenceRequirement: { min: 49, max: 49 },
+                strengthRequirement: { max: 37 },
             },
         });
         const method = socket("Intelligence");
@@ -269,8 +269,8 @@ describe("PoE 2 requirement socket effects", () => {
         ).item;
         expect(item.mods[0]!.sanctification).toBe(78);
         expect(itemProperties(engine, item)).toMatchObject({
-            strengthRequirement: 58,
-            dexterityRequirement: 58,
+            strengthRequirement: 54,
+            dexterityRequirement: 54,
             intelligenceRequirement: 0,
         });
     });

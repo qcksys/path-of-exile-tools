@@ -4319,6 +4319,14 @@
     "name": "",
     "used_in_crafting": false
   },
+  "karui_city": {
+    "name": "",
+    "used_in_crafting": false
+  },
+  "maraketh_city": {
+    "name": "",
+    "used_in_crafting": false
+  },
   "ocean_biome": {
     "name": "",
     "used_in_crafting": false
@@ -4559,6 +4567,10 @@
     "name": "",
     "used_in_crafting": false
   },
+  "azmeri_blood_dusted_monster": {
+    "name": "",
+    "used_in_crafting": false
+  },
   "drop": {
     "name": "",
     "used_in_crafting": false
@@ -4659,6 +4671,10 @@
     "name": "",
     "used_in_crafting": false
   },
+  "beast_shrine": {
+    "name": "",
+    "used_in_crafting": false
+  },
   "rune": {
     "name": "",
     "used_in_crafting": false
@@ -4724,6 +4740,14 @@
     "used_in_crafting": false
   },
   "karui_basetype": {
+    "name": "",
+    "used_in_crafting": false
+  },
+  "oriath_basetype": {
+    "name": "",
+    "used_in_crafting": false
+  },
+  "thebeast_basetype": {
     "name": "",
     "used_in_crafting": false
   },
@@ -5019,6 +5043,14 @@
     "name": "",
     "used_in_crafting": false
   },
+  "targe": {
+    "name": "",
+    "used_in_crafting": false
+  },
+  "crest": {
+    "name": "",
+    "used_in_crafting": false
+  },
   "has_water_biome_monsters": {
     "name": "",
     "used_in_crafting": false
@@ -5307,11 +5339,11 @@
     "name": "",
     "used_in_crafting": false
   },
-  "expedition_monster_mod_rune": {
+  "logbook_digsite_shrine": {
     "name": "",
     "used_in_crafting": false
   },
-  "brequel_encounter_skill_daemon": {
+  "logbook_wastes_shrine": {
     "name": "",
     "used_in_crafting": false
   },
@@ -5347,11 +5379,79 @@
     "name": "",
     "used_in_crafting": false
   },
+  "expedition_monster_mod_rune": {
+    "name": "",
+    "used_in_crafting": false
+  },
+  "ritual_daemon": {
+    "name": "",
+    "used_in_crafting": false
+  },
+  "brequel_encounter_skill_daemon": {
+    "name": "",
+    "used_in_crafting": false
+  },
   "Axe1HStone_onhit_audio": {
     "name": "",
     "used_in_crafting": false
   },
   "Axe2HStone_onhit_audio": {
+    "name": "",
+    "used_in_crafting": false
+  },
+  "aldurs_legacy_str": {
+    "name": "",
+    "used_in_crafting": false
+  },
+  "aldurs_legacy_dex": {
+    "name": "",
+    "used_in_crafting": false
+  },
+  "aldurs_legacy_int": {
+    "name": "",
+    "used_in_crafting": false
+  },
+  "TwilightOrderStrongbox": {
+    "name": "",
+    "used_in_crafting": false
+  },
+  "conquerors_karui_mod": {
+    "name": "",
+    "used_in_crafting": false
+  },
+  "conquerors_ezomyte_mod": {
+    "name": "",
+    "used_in_crafting": false
+  },
+  "conquerors_maraketh_mod": {
+    "name": "",
+    "used_in_crafting": false
+  },
+  "conquerors_vampire_mod": {
+    "name": "",
+    "used_in_crafting": false
+  },
+  "conquerors_vampire_jewel_mod": {
+    "name": "",
+    "used_in_crafting": false
+  },
+  "OriathanStrongbox": {
+    "name": "",
+    "used_in_crafting": false
+  },
+  "shapeshifting_monster": {
+    "name": "",
+    "used_in_crafting": false
+  },
+  "BeastStrongbox": {
+    "name": "",
+    "used_in_crafting": false
+  },
+  "beast_culture_area": {
+    "name": "",
+    "used_in_crafting": false
+  },
+  "soul_entrapment_soul": {
     "name": "",
     "used_in_crafting": false
   }

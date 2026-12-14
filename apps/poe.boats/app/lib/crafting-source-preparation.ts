@@ -49,6 +49,7 @@ export function validateSourcePreparationRevision(
                 "crafting-graph-18",
                 "crafting-graph-19",
                 "crafting-graph-20",
+                "crafting-graph-21",
             ].includes(engine) ||
             !influenceReadyBases.has(baseId) ||
             (baseId === "Metadata/Items/Armours/Shields/ShieldStrE3" &&
@@ -58,6 +59,7 @@ export function validateSourcePreparationRevision(
                     "crafting-graph-18",
                     "crafting-graph-19",
                     "crafting-graph-20",
+                    "crafting-graph-21",
                 ].includes(engine))
         )
             throw new Error(
@@ -74,6 +76,7 @@ export function validateSourcePreparationRevision(
                 "crafting-graph-18",
                 "crafting-graph-19",
                 "crafting-graph-20",
+                "crafting-graph-21",
             ].includes(engine)
         )
             throw new Error("Scouring Vaal Regalia sources requires crafting engine 16 or 17.");
@@ -88,6 +91,7 @@ export function validateSourcePreparationRevision(
                 "crafting-graph-18",
                 "crafting-graph-19",
                 "crafting-graph-20",
+                "crafting-graph-21",
             ].includes(engine)
         )
             throw new Error(
@@ -104,6 +108,7 @@ export function validateSourcePreparationRevision(
                 "crafting-graph-18",
                 "crafting-graph-19",
                 "crafting-graph-20",
+                "crafting-graph-21",
             ].includes(engine)
         )
             throw new Error(
@@ -121,6 +126,7 @@ export function validateSourcePreparationRevision(
             "crafting-graph-18",
             "crafting-graph-19",
             "crafting-graph-20",
+            "crafting-graph-21",
         ].includes(engine)
     )
         throw new Error(

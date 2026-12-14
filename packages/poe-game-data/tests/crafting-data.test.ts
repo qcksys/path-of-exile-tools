@@ -468,7 +468,7 @@ describe.each(["poe1", "poe2"] as const)("%s crafting extraction", (game) => {
 
     it("extracts Strongboxes independently of inventory bases and validates their provenance and references", () => {
         const result = validateCraftingData(input, expected, data);
-        expect(result.strongboxes).toHaveLength(game === "poe1" ? 52 : 50);
+        expect(result.strongboxes).toHaveLength(52);
         expect(result.strongboxes.every((entry) => entry.baseItem === null)).toBe(true);
         const chest = result.strongboxes.find((entry) =>
             entry.id.endsWith(game === "poe1" ? "/StrongboxScarab" : "/ResearchStrongboxHigh"),
@@ -649,7 +649,7 @@ describe.each(["poe1", "poe2"] as const)("%s crafting extraction", (game) => {
 
     it("extracts elemental conversion families including non-rollable chaos outcomes", () => {
         const result = validateCraftingData(input, expected, data);
-        expect(result.elementalConversions).toHaveLength(game === "poe2" ? 93 : 0);
+        expect(result.elementalConversions).toHaveLength(game === "poe2" ? 102 : 0);
         if (game !== "poe2") return;
         expect(result.elementalConversions.filter((entry) => entry.resistance)).toHaveLength(15);
         expect(result.elementalConversions).toContainEqual({
@@ -730,7 +730,7 @@ describe.each(["poe1", "poe2"] as const)("%s crafting extraction", (game) => {
 
     it("extracts augment effects, bonded stats, limits and socket restrictions with raw-table provenance", () => {
         const result = validateCraftingData(input, expected, data);
-        expect(result.augments).toHaveLength(game === "poe2" ? 313 : 0);
+        expect(result.augments).toHaveLength(game === "poe2" ? 318 : 0);
         if (game !== "poe2") return;
         const rune = result.augments.find((entry) => entry.name === "Desert Rune")!;
         expect(rune.requiredLevel).toBe(15);
@@ -1620,12 +1620,12 @@ describe.each(["poe1", "poe2"] as const)("%s crafting extraction", (game) => {
         const tree = result.passiveTree!;
         expect(tree.asset).toBe("Metadata/PassiveSkillGraph.psg");
         expect(result.source.tables[tree.asset]).toMatch(/^[a-f0-9]{64}$/);
-        expect(Object.keys(tree.notables)).toHaveLength(1297);
+        expect(Object.keys(tree.notables)).toHaveLength(1399);
         expect(
             Object.values(tree.notables).filter(
                 (entry) => !entry.ascendancy && !entry.visibleForAscendancy,
             ),
-        ).toHaveLength(942);
+        ).toHaveLength(1024);
         expect(tree.notables.witch_sorceress_notable1).toMatchObject({
             name: "Raw Power",
             hash: 51184,
@@ -1832,7 +1832,7 @@ describe.each(["poe1", "poe2"] as const)("%s crafting extraction", (game) => {
         const result = validateCraftingData(input, expected, data);
         expect(digest(read("crafting-data.json"))).toBe(manifest.crafting_data_sha256);
         expect(result.currencies.length).toBeGreaterThan(1000);
-        expect(result.recombinableClasses).toHaveLength(game === "poe1" ? 26 : 30);
+        expect(result.recombinableClasses).toHaveLength(game === "poe1" ? 26 : 32);
         expect(result.recombinableClasses).toContain("FishingRod");
         expect(
             result.source.tables[
@@ -2010,9 +2010,9 @@ describe.each(["poe1", "poe2"] as const)("%s crafting extraction", (game) => {
     it("preserves anointing ingredient order, resolved passive effects and unresolved outcomes", () => {
         const result = validateCraftingData(input, expected, data);
         const recipes = result.anointing.recipes;
-        expect(recipes).toHaveLength(game === "poe1" ? 576 : 1017);
+        expect(recipes).toHaveLength(game === "poe1" ? 576 : 1018);
         expect(result.anointing.items).toHaveLength(game === "poe1" ? 16 : 13);
-        expect(recipes.filter((entry) => entry.passive)).toHaveLength(game === "poe1" ? 472 : 875);
+        expect(recipes.filter((entry) => entry.passive)).toHaveLength(game === "poe1" ? 472 : 960);
         expect(recipes.filter((entry) => entry.mod)).toHaveLength(game === "poe1" ? 104 : 0);
         for (const table of [
             "BlightCraftingRecipes",
@@ -2029,12 +2029,14 @@ describe.each(["poe1", "poe2"] as const)("%s crafting extraction", (game) => {
         );
         if (game === "poe2") {
             expect(result.anointing.passives.dexterity102!.text).toBe("+25 to [Dexterity]");
-            expect(result.anointing.passives.shield34!.text).toContain("[Daze]");
-            expect(recipes.filter((entry) => !entry.mod && !entry.passive)).toHaveLength(142);
+            expect(result.anointing.passives.shield34!.text).toContain(
+                "Chance to Block [Attack] Damage",
+            );
+            expect(recipes.filter((entry) => !entry.mod && !entry.passive)).toHaveLength(58);
             expect(recipes[1]!.items).not.toEqual(recipes[2]!.items);
             expect([...recipes[1]!.items].sort()).toEqual([...recipes[2]!.items].sort());
-            expect(recipes[1]!.passive).toBeNull();
-            expect(result.anointing.passives[recipes[2]!.passive!]!.name).toBe("Blinding Flash");
+            expect(result.anointing.passives[recipes[1]!.passive!]!.name).toBe("Deep Chalice");
+            expect(result.anointing.passives[recipes[2]!.passive!]!.name).toBe("Quick Sand");
         }
         const changed = structuredClone(input);
         changed.anointing.recipes[0].items[0] = "missing";

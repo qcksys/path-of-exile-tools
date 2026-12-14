@@ -434,7 +434,7 @@
   },
   "Metadata/Items/Armours/Gloves/FourGlovesStr7": {
     "domain": "item",
-    "drop_level": 52,
+    "drop_level": 54,
     "implicits": [],
     "inventory_height": 2,
     "inventory_width": 2,
@@ -443,8 +443,8 @@
     "name": "Titan Mitts",
     "properties": {
       "armour": {
-        "min": 132,
-        "max": 132
+        "min": 137,
+        "max": 137
       },
       "energy_shield": null,
       "evasion": null,
@@ -476,6 +476,7 @@
     "release_state": "released",
     "tags": [
       "str_armour",
+      "oriath_basetype",
       "gloves",
       "armour",
       "default"
@@ -485,27 +486,27 @@
       "id": "FourGlovesStr7"
     },
     "requirements": {
-      "strength": 64,
+      "strength": 67,
       "dexterity": 0,
       "intelligence": 0,
-      "level": 52
+      "level": 54
     },
     "grants_buff": null,
     "skills_granted": null
   },
   "Metadata/Items/Armours/Gloves/FourGlovesStr8": {
     "domain": "item",
-    "drop_level": 65,
+    "drop_level": 61,
     "implicits": [],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Gloves/AbstractGloves",
     "item_class": "Gloves",
-    "name": "Grand Mitts",
+    "name": "Destroyer Mitts",
     "properties": {
       "armour": {
-        "min": 162,
-        "max": 162
+        "min": 153,
+        "max": 153
       },
       "energy_shield": null,
       "evasion": null,
@@ -537,19 +538,20 @@
     "release_state": "released",
     "tags": [
       "str_armour",
+      "thebeast_basetype",
       "gloves",
       "armour",
       "default"
     ],
     "visual_identity": {
-      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesStr01.dds",
+      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesStr08.dds",
       "id": "FourGlovesStr8_"
     },
     "requirements": {
-      "strength": 80,
+      "strength": 76,
       "dexterity": 0,
       "intelligence": 0,
-      "level": 65
+      "level": 61
     },
     "grants_buff": null,
     "skills_granted": null
@@ -928,7 +930,7 @@
   },
   "Metadata/Items/Armours/Gloves/FourGlovesDex7": {
     "domain": "item",
-    "drop_level": 52,
+    "drop_level": 54,
     "implicits": [],
     "inventory_height": 2,
     "inventory_width": 2,
@@ -939,8 +941,8 @@
       "armour": null,
       "energy_shield": null,
       "evasion": {
-        "min": 120,
-        "max": 120
+        "min": 124,
+        "max": 124
       },
       "ward": null,
       "movement_speed": null,
@@ -970,6 +972,7 @@
     "release_state": "released",
     "tags": [
       "dex_armour",
+      "oriath_basetype",
       "gloves",
       "armour",
       "default"
@@ -980,16 +983,16 @@
     },
     "requirements": {
       "strength": 0,
-      "dexterity": 64,
+      "dexterity": 67,
       "intelligence": 0,
-      "level": 52
+      "level": 54
     },
     "grants_buff": null,
     "skills_granted": null
   },
   "Metadata/Items/Armours/Gloves/FourGlovesDex8": {
     "domain": "item",
-    "drop_level": 65,
+    "drop_level": 61,
     "implicits": [],
     "inventory_height": 2,
     "inventory_width": 2,
@@ -1000,8 +1003,8 @@
       "armour": null,
       "energy_shield": null,
       "evasion": {
-        "min": 148,
-        "max": 148
+        "min": 139,
+        "max": 139
       },
       "ward": null,
       "movement_speed": null,
@@ -1031,19 +1034,20 @@
     "release_state": "released",
     "tags": [
       "dex_armour",
+      "thebeast_basetype",
       "gloves",
       "armour",
       "default"
     ],
     "visual_identity": {
-      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesDex01.dds",
+      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesDex08.dds",
       "id": "FourGlovesDex8"
     },
     "requirements": {
       "strength": 0,
-      "dexterity": 80,
+      "dexterity": 76,
       "intelligence": 0,
-      "level": 65
+      "level": 61
     },
     "grants_buff": null,
     "skills_granted": null
@@ -1422,7 +1426,7 @@
   },
   "Metadata/Items/Armours/Gloves/FourGlovesInt7": {
     "domain": "item",
-    "drop_level": 52,
+    "drop_level": 54,
     "implicits": [],
     "inventory_height": 2,
     "inventory_width": 2,
@@ -1432,8 +1436,8 @@
     "properties": {
       "armour": null,
       "energy_shield": {
-        "min": 38,
-        "max": 38
+        "min": 39,
+        "max": 39
       },
       "evasion": null,
       "ward": null,
@@ -1464,6 +1468,7 @@
     "release_state": "released",
     "tags": [
       "int_armour",
+      "oriath_basetype",
       "gloves",
       "armour",
       "default"
@@ -1475,15 +1480,15 @@
     "requirements": {
       "strength": 0,
       "dexterity": 0,
-      "intelligence": 64,
-      "level": 52
+      "intelligence": 67,
+      "level": 54
     },
     "grants_buff": null,
     "skills_granted": null
   },
   "Metadata/Items/Armours/Gloves/FourGlovesInt8": {
     "domain": "item",
-    "drop_level": 65,
+    "drop_level": 61,
     "implicits": [],
     "inventory_height": 2,
     "inventory_width": 2,
@@ -1493,8 +1498,8 @@
     "properties": {
       "armour": null,
       "energy_shield": {
-        "min": 45,
-        "max": 45
+        "min": 43,
+        "max": 43
       },
       "evasion": null,
       "ward": null,
@@ -1525,19 +1530,20 @@
     "release_state": "released",
     "tags": [
       "int_armour",
+      "thebeast_basetype",
       "gloves",
       "armour",
       "default"
     ],
     "visual_identity": {
-      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesInt01.dds",
+      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesInt08.dds",
       "id": "FourGlovesInt8"
     },
     "requirements": {
       "strength": 0,
       "dexterity": 0,
-      "intelligence": 80,
-      "level": 65
+      "intelligence": 76,
+      "level": 61
     },
     "grants_buff": null,
     "skills_granted": null
@@ -1804,7 +1810,7 @@
   },
   "Metadata/Items/Armours/Gloves/FourGlovesStrDex5": {
     "domain": "item",
-    "drop_level": 52,
+    "drop_level": 54,
     "implicits": [],
     "inventory_height": 2,
     "inventory_width": 2,
@@ -1813,13 +1819,13 @@
     "name": "Burnished Gauntlets",
     "properties": {
       "armour": {
-        "min": 73,
-        "max": 73
+        "min": 75,
+        "max": 75
       },
       "energy_shield": null,
       "evasion": {
-        "min": 66,
-        "max": 66
+        "min": 68,
+        "max": 68
       },
       "ward": null,
       "movement_speed": null,
@@ -1849,26 +1855,27 @@
     "release_state": "released",
     "tags": [
       "str_dex_armour",
+      "oriath_basetype",
       "gloves",
       "armour",
       "default"
     ],
     "visual_identity": {
-      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesStrDex01.dds",
+      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesStrDex05.dds",
       "id": "FourGlovesStrDex5"
     },
     "requirements": {
-      "strength": 36,
-      "dexterity": 36,
+      "strength": 37,
+      "dexterity": 37,
       "intelligence": 0,
-      "level": 52
+      "level": 54
     },
     "grants_buff": null,
     "skills_granted": null
   },
   "Metadata/Items/Armours/Gloves/FourGlovesStrDex6": {
     "domain": "item",
-    "drop_level": 65,
+    "drop_level": 61,
     "implicits": [],
     "inventory_height": 2,
     "inventory_width": 2,
@@ -1877,13 +1884,13 @@
     "name": "Ornate Gauntlets",
     "properties": {
       "armour": {
-        "min": 89,
-        "max": 89
+        "min": 84,
+        "max": 84
       },
       "energy_shield": null,
       "evasion": {
-        "min": 81,
-        "max": 81
+        "min": 77,
+        "max": 77
       },
       "ward": null,
       "movement_speed": null,
@@ -1913,19 +1920,20 @@
     "release_state": "released",
     "tags": [
       "str_dex_armour",
+      "thebeast_basetype",
       "gloves",
       "armour",
       "default"
     ],
     "visual_identity": {
-      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesStrDex01.dds",
+      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesStrDex06.dds",
       "id": "FourGlovesStrDex6"
     },
     "requirements": {
-      "strength": 44,
-      "dexterity": 44,
+      "strength": 42,
+      "dexterity": 42,
       "intelligence": 0,
-      "level": 65
+      "level": 61
     },
     "grants_buff": null,
     "skills_granted": null
@@ -1982,7 +1990,7 @@
       "default"
     ],
     "visual_identity": {
-      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesStrDex01.dds",
+      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesStrDex06.dds",
       "id": "FourGlovesStrDex6"
     },
     "requirements": {
@@ -2256,7 +2264,7 @@
   },
   "Metadata/Items/Armours/Gloves/FourGlovesStrInt5": {
     "domain": "item",
-    "drop_level": 52,
+    "drop_level": 54,
     "implicits": [],
     "inventory_height": 2,
     "inventory_width": 2,
@@ -2265,8 +2273,8 @@
     "name": "Righteous Cuffs",
     "properties": {
       "armour": {
-        "min": 73,
-        "max": 73
+        "min": 75,
+        "max": 75
       },
       "energy_shield": {
         "min": 21,
@@ -2301,26 +2309,27 @@
     "release_state": "released",
     "tags": [
       "str_int_armour",
+      "oriath_basetype",
       "gloves",
       "armour",
       "default"
     ],
     "visual_identity": {
-      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesIntStr05png.dds",
+      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesIntStr05.dds",
       "id": "FourGlovesStrInt5_"
     },
     "requirements": {
-      "strength": 36,
+      "strength": 37,
       "dexterity": 0,
-      "intelligence": 36,
-      "level": 52
+      "intelligence": 37,
+      "level": 54
     },
     "grants_buff": null,
     "skills_granted": null
   },
   "Metadata/Items/Armours/Gloves/FourGlovesStrInt6": {
     "domain": "item",
-    "drop_level": 65,
+    "drop_level": 61,
     "implicits": [],
     "inventory_height": 2,
     "inventory_width": 2,
@@ -2329,12 +2338,12 @@
     "name": "Signet Cuffs",
     "properties": {
       "armour": {
-        "min": 89,
-        "max": 89
+        "min": 84,
+        "max": 84
       },
       "energy_shield": {
-        "min": 25,
-        "max": 25
+        "min": 24,
+        "max": 24
       },
       "evasion": null,
       "ward": null,
@@ -2365,19 +2374,20 @@
     "release_state": "released",
     "tags": [
       "str_int_armour",
+      "thebeast_basetype",
       "gloves",
       "armour",
       "default"
     ],
     "visual_identity": {
-      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesIntStr01.dds",
+      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesIntStr06.dds",
       "id": "FourGlovesStrInt6"
     },
     "requirements": {
-      "strength": 44,
+      "strength": 42,
       "dexterity": 0,
-      "intelligence": 44,
-      "level": 65
+      "intelligence": 42,
+      "level": 61
     },
     "grants_buff": null,
     "skills_granted": null
@@ -2644,7 +2654,7 @@
   },
   "Metadata/Items/Armours/Gloves/FourGlovesDexInt5": {
     "domain": "item",
-    "drop_level": 52,
+    "drop_level": 54,
     "implicits": [],
     "inventory_height": 2,
     "inventory_width": 2,
@@ -2658,8 +2668,8 @@
         "max": 21
       },
       "evasion": {
-        "min": 66,
-        "max": 66
+        "min": 68,
+        "max": 68
       },
       "ward": null,
       "movement_speed": null,
@@ -2689,26 +2699,27 @@
     "release_state": "released",
     "tags": [
       "dex_int_armour",
+      "oriath_basetype",
       "gloves",
       "armour",
       "default"
     ],
     "visual_identity": {
-      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesDexInt01.dds",
+      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesDexInt05.dds",
       "id": "FourGlovesDexInt5"
     },
     "requirements": {
       "strength": 0,
-      "dexterity": 36,
-      "intelligence": 36,
-      "level": 52
+      "dexterity": 37,
+      "intelligence": 37,
+      "level": 54
     },
     "grants_buff": null,
     "skills_granted": null
   },
   "Metadata/Items/Armours/Gloves/FourGlovesDexInt6": {
     "domain": "item",
-    "drop_level": 65,
+    "drop_level": 61,
     "implicits": [],
     "inventory_height": 2,
     "inventory_width": 2,
@@ -2718,12 +2729,12 @@
     "properties": {
       "armour": null,
       "energy_shield": {
-        "min": 25,
-        "max": 25
+        "min": 24,
+        "max": 24
       },
       "evasion": {
-        "min": 81,
-        "max": 81
+        "min": 77,
+        "max": 77
       },
       "ward": null,
       "movement_speed": null,
@@ -2753,19 +2764,20 @@
     "release_state": "released",
     "tags": [
       "dex_int_armour",
+      "thebeast_basetype",
       "gloves",
       "armour",
       "default"
     ],
     "visual_identity": {
-      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesDexInt01.dds",
+      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesDexInt06.dds",
       "id": "FourGlovesDexInt6"
     },
     "requirements": {
       "strength": 0,
-      "dexterity": 44,
-      "intelligence": 44,
-      "level": 65
+      "dexterity": 42,
+      "intelligence": 42,
+      "level": 61
     },
     "grants_buff": null,
     "skills_granted": null
@@ -6278,7 +6290,7 @@
   },
   "Metadata/Items/Armours/Gloves/FourGlovesStr7Verisium": {
     "domain": "item",
-    "drop_level": 52,
+    "drop_level": 54,
     "implicits": [],
     "inventory_height": 2,
     "inventory_width": 2,
@@ -6286,7 +6298,10 @@
     "item_class": "Gloves",
     "name": "Runeforged Titan Mitts",
     "properties": {
-      "armour": null,
+      "armour": {
+        "min": 137,
+        "max": 137
+      },
       "energy_shield": null,
       "evasion": null,
       "ward": null,
@@ -6327,25 +6342,28 @@
       "id": "FourGlovesStr7"
     },
     "requirements": {
-      "strength": 64,
+      "strength": 67,
       "dexterity": 0,
       "intelligence": 0,
-      "level": 52
+      "level": 54
     },
     "grants_buff": null,
     "skills_granted": null
   },
   "Metadata/Items/Armours/Gloves/FourGlovesStr8Verisium": {
     "domain": "item",
-    "drop_level": 65,
+    "drop_level": 61,
     "implicits": [],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Gloves/AbstractGloves",
     "item_class": "Gloves",
-    "name": "Runeforged Grand Mitts",
+    "name": "Runeforged Destroyer Mitts",
     "properties": {
-      "armour": null,
+      "armour": {
+        "min": 141,
+        "max": 141
+      },
       "energy_shield": null,
       "evasion": null,
       "ward": null,
@@ -6382,14 +6400,14 @@
       "default"
     ],
     "visual_identity": {
-      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesStr01.dds",
+      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesStr08.dds",
       "id": "FourGlovesStr8_"
     },
     "requirements": {
-      "strength": 80,
+      "strength": 76,
       "dexterity": 0,
       "intelligence": 0,
-      "level": 65
+      "level": 61
     },
     "grants_buff": null,
     "skills_granted": null
@@ -6774,7 +6792,7 @@
   },
   "Metadata/Items/Armours/Gloves/FourGlovesDex7Verisium": {
     "domain": "item",
-    "drop_level": 52,
+    "drop_level": 54,
     "implicits": [],
     "inventory_height": 2,
     "inventory_width": 2,
@@ -6784,7 +6802,10 @@
     "properties": {
       "armour": null,
       "energy_shield": null,
-      "evasion": null,
+      "evasion": {
+        "min": 124,
+        "max": 124
+      },
       "ward": null,
       "movement_speed": null,
       "block": null,
@@ -6824,16 +6845,16 @@
     },
     "requirements": {
       "strength": 0,
-      "dexterity": 64,
+      "dexterity": 67,
       "intelligence": 0,
-      "level": 52
+      "level": 54
     },
     "grants_buff": null,
     "skills_granted": null
   },
   "Metadata/Items/Armours/Gloves/FourGlovesDex8Verisium": {
     "domain": "item",
-    "drop_level": 65,
+    "drop_level": 61,
     "implicits": [],
     "inventory_height": 2,
     "inventory_width": 2,
@@ -6844,8 +6865,8 @@
       "armour": null,
       "energy_shield": null,
       "evasion": {
-        "min": 133,
-        "max": 133
+        "min": 128,
+        "max": 128
       },
       "ward": null,
       "movement_speed": null,
@@ -6881,14 +6902,14 @@
       "default"
     ],
     "visual_identity": {
-      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesDex01.dds",
+      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesDex08.dds",
       "id": "FourGlovesDex8"
     },
     "requirements": {
       "strength": 0,
-      "dexterity": 80,
+      "dexterity": 76,
       "intelligence": 0,
-      "level": 65
+      "level": 61
     },
     "grants_buff": null,
     "skills_granted": null
@@ -7273,7 +7294,7 @@
   },
   "Metadata/Items/Armours/Gloves/FourGlovesInt7Verisium": {
     "domain": "item",
-    "drop_level": 52,
+    "drop_level": 54,
     "implicits": [],
     "inventory_height": 2,
     "inventory_width": 2,
@@ -7282,7 +7303,10 @@
     "name": "Runeforged Embroidered Gloves",
     "properties": {
       "armour": null,
-      "energy_shield": null,
+      "energy_shield": {
+        "min": 39,
+        "max": 39
+      },
       "evasion": null,
       "ward": null,
       "movement_speed": null,
@@ -7324,15 +7348,15 @@
     "requirements": {
       "strength": 0,
       "dexterity": 0,
-      "intelligence": 64,
-      "level": 52
+      "intelligence": 67,
+      "level": 54
     },
     "grants_buff": null,
     "skills_granted": null
   },
   "Metadata/Items/Armours/Gloves/FourGlovesInt8Verisium": {
     "domain": "item",
-    "drop_level": 65,
+    "drop_level": 61,
     "implicits": [],
     "inventory_height": 2,
     "inventory_width": 2,
@@ -7341,7 +7365,10 @@
     "name": "Runeforged Adorned Gloves",
     "properties": {
       "armour": null,
-      "energy_shield": null,
+      "energy_shield": {
+        "min": 39,
+        "max": 39
+      },
       "evasion": null,
       "ward": null,
       "movement_speed": null,
@@ -7377,14 +7404,14 @@
       "default"
     ],
     "visual_identity": {
-      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesInt01.dds",
+      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesInt08.dds",
       "id": "FourGlovesInt8"
     },
     "requirements": {
       "strength": 0,
       "dexterity": 0,
-      "intelligence": 80,
-      "level": 65
+      "intelligence": 76,
+      "level": 61
     },
     "grants_buff": null,
     "skills_granted": null
@@ -7655,7 +7682,7 @@
   },
   "Metadata/Items/Armours/Gloves/FourGlovesStrDex5Verisium": {
     "domain": "item",
-    "drop_level": 52,
+    "drop_level": 54,
     "implicits": [],
     "inventory_height": 2,
     "inventory_width": 2,
@@ -7663,9 +7690,15 @@
     "item_class": "Gloves",
     "name": "Runeforged Burnished Gauntlets",
     "properties": {
-      "armour": null,
+      "armour": {
+        "min": 75,
+        "max": 75
+      },
       "energy_shield": null,
-      "evasion": null,
+      "evasion": {
+        "min": 68,
+        "max": 68
+      },
       "ward": null,
       "movement_speed": null,
       "block": null,
@@ -7700,21 +7733,21 @@
       "default"
     ],
     "visual_identity": {
-      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesStrDex01.dds",
+      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesStrDex05.dds",
       "id": "FourGlovesStrDex5"
     },
     "requirements": {
-      "strength": 36,
-      "dexterity": 36,
+      "strength": 37,
+      "dexterity": 37,
       "intelligence": 0,
-      "level": 52
+      "level": 54
     },
     "grants_buff": null,
     "skills_granted": null
   },
   "Metadata/Items/Armours/Gloves/FourGlovesStrDex6Verisium": {
     "domain": "item",
-    "drop_level": 65,
+    "drop_level": 61,
     "implicits": [],
     "inventory_height": 2,
     "inventory_width": 2,
@@ -7722,9 +7755,15 @@
     "item_class": "Gloves",
     "name": "Runeforged Ornate Gauntlets",
     "properties": {
-      "armour": null,
+      "armour": {
+        "min": 78,
+        "max": 78
+      },
       "energy_shield": null,
-      "evasion": null,
+      "evasion": {
+        "min": 70,
+        "max": 70
+      },
       "ward": null,
       "movement_speed": null,
       "block": null,
@@ -7759,14 +7798,14 @@
       "default"
     ],
     "visual_identity": {
-      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesStrDex01.dds",
+      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesStrDex06.dds",
       "id": "FourGlovesStrDex6"
     },
     "requirements": {
-      "strength": 44,
-      "dexterity": 44,
+      "strength": 42,
+      "dexterity": 42,
       "intelligence": 0,
-      "level": 65
+      "level": 61
     },
     "grants_buff": null,
     "skills_granted": null
@@ -8037,7 +8076,7 @@
   },
   "Metadata/Items/Armours/Gloves/FourGlovesStrInt5Verisium": {
     "domain": "item",
-    "drop_level": 52,
+    "drop_level": 54,
     "implicits": [],
     "inventory_height": 2,
     "inventory_width": 2,
@@ -8045,8 +8084,14 @@
     "item_class": "Gloves",
     "name": "Runeforged Righteous Cuffs",
     "properties": {
-      "armour": null,
-      "energy_shield": null,
+      "armour": {
+        "min": 75,
+        "max": 75
+      },
+      "energy_shield": {
+        "min": 21,
+        "max": 21
+      },
       "evasion": null,
       "ward": null,
       "movement_speed": null,
@@ -8082,21 +8127,21 @@
       "default"
     ],
     "visual_identity": {
-      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesIntStr05png.dds",
+      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesIntStr05.dds",
       "id": "FourGlovesStrInt5_"
     },
     "requirements": {
-      "strength": 36,
+      "strength": 37,
       "dexterity": 0,
-      "intelligence": 36,
-      "level": 52
+      "intelligence": 37,
+      "level": 54
     },
     "grants_buff": null,
     "skills_granted": null
   },
   "Metadata/Items/Armours/Gloves/FourGlovesStrInt6Verisium": {
     "domain": "item",
-    "drop_level": 65,
+    "drop_level": 61,
     "implicits": [],
     "inventory_height": 2,
     "inventory_width": 2,
@@ -8104,8 +8149,14 @@
     "item_class": "Gloves",
     "name": "Runeforged Signet Cuffs",
     "properties": {
-      "armour": null,
-      "energy_shield": null,
+      "armour": {
+        "min": 78,
+        "max": 78
+      },
+      "energy_shield": {
+        "min": 22,
+        "max": 22
+      },
       "evasion": null,
       "ward": null,
       "movement_speed": null,
@@ -8141,14 +8192,14 @@
       "default"
     ],
     "visual_identity": {
-      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesIntStr01.dds",
+      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesIntStr06.dds",
       "id": "FourGlovesStrInt6"
     },
     "requirements": {
-      "strength": 44,
+      "strength": 42,
       "dexterity": 0,
-      "intelligence": 44,
-      "level": 65
+      "intelligence": 42,
+      "level": 61
     },
     "grants_buff": null,
     "skills_granted": null
@@ -8419,7 +8470,7 @@
   },
   "Metadata/Items/Armours/Gloves/FourGlovesDexInt5Verisium": {
     "domain": "item",
-    "drop_level": 52,
+    "drop_level": 54,
     "implicits": [],
     "inventory_height": 2,
     "inventory_width": 2,
@@ -8428,8 +8479,14 @@
     "name": "Runeforged Furtive Wraps",
     "properties": {
       "armour": null,
-      "energy_shield": null,
-      "evasion": null,
+      "energy_shield": {
+        "min": 21,
+        "max": 21
+      },
+      "evasion": {
+        "min": 68,
+        "max": 68
+      },
       "ward": null,
       "movement_speed": null,
       "block": null,
@@ -8464,21 +8521,21 @@
       "default"
     ],
     "visual_identity": {
-      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesDexInt01.dds",
+      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesDexInt05.dds",
       "id": "FourGlovesDexInt5"
     },
     "requirements": {
       "strength": 0,
-      "dexterity": 36,
-      "intelligence": 36,
-      "level": 52
+      "dexterity": 37,
+      "intelligence": 37,
+      "level": 54
     },
     "grants_buff": null,
     "skills_granted": null
   },
   "Metadata/Items/Armours/Gloves/FourGlovesDexInt6Verisium": {
     "domain": "item",
-    "drop_level": 65,
+    "drop_level": 61,
     "implicits": [],
     "inventory_height": 2,
     "inventory_width": 2,
@@ -8487,8 +8544,14 @@
     "name": "Runeforged Utility Wraps",
     "properties": {
       "armour": null,
-      "energy_shield": null,
-      "evasion": null,
+      "energy_shield": {
+        "min": 22,
+        "max": 22
+      },
+      "evasion": {
+        "min": 70,
+        "max": 70
+      },
       "ward": null,
       "movement_speed": null,
       "block": null,
@@ -8523,14 +8586,14 @@
       "default"
     ],
     "visual_identity": {
-      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesDexInt01.dds",
+      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesDexInt06.dds",
       "id": "FourGlovesDexInt6"
     },
     "requirements": {
       "strength": 0,
-      "dexterity": 44,
-      "intelligence": 44,
-      "level": 65
+      "dexterity": 42,
+      "intelligence": 42,
+      "level": 61
     },
     "grants_buff": null,
     "skills_granted": null
@@ -12149,7 +12212,7 @@
       "default"
     ],
     "visual_identity": {
-      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesStrDex01.dds",
+      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesStrDex05.dds",
       "id": "FourGlovesStrDex5"
     },
     "requirements": {
@@ -12599,6 +12662,7 @@
     "tags": [
       "dex_int_armour",
       "vaal_basetype",
+      "runeforged",
       "gloves",
       "armour",
       "default"
@@ -12612,6 +12676,72 @@
       "dexterity": 38,
       "intelligence": 38,
       "level": 55
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Gloves/FourGlovesDexInt4VerisiumUnique1": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [],
+    "inventory_height": 2,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Gloves/AbstractGloves",
+    "item_class": "Gloves",
+    "name": "Runemastered Buckled Wraps",
+    "properties": {
+      "armour": null,
+      "energy_shield": {
+        "min": 19,
+        "max": 19
+      },
+      "evasion": {
+        "min": 61,
+        "max": 61
+      },
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "dex_int_armour",
+      "karui_basetype",
+      "runeforged",
+      "gloves",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesDexInt04.dds",
+      "id": "FourGlovesDexInt4"
+    },
+    "requirements": {
+      "strength": 0,
+      "dexterity": 44,
+      "intelligence": 44,
+      "level": 65
     },
     "grants_buff": null,
     "skills_granted": null
@@ -12669,7 +12799,7 @@
       "default"
     ],
     "visual_identity": {
-      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesDexInt01.dds",
+      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesDexInt05.dds",
       "id": "FourGlovesDexInt5"
     },
     "requirements": {
@@ -12734,7 +12864,7 @@
       "default"
     ],
     "visual_identity": {
-      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesDexInt01.dds",
+      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesDexInt06.dds",
       "id": "FourGlovesDexInt6"
     },
     "requirements": {

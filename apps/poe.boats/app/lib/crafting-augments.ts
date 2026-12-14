@@ -153,7 +153,11 @@ export function augmentBonded(catalog: CraftingCatalog, item: CraftingItem, entr
         entry.type.socketedStat === "num_socketed_idols" &&
         (item.augments ?? []).some((id) =>
             augmentRule(catalog, item, augment(catalog, id))?.stats.some(
-                (stat) => stat.id === "local_idols_gain_additional_socketable_mods" && stat.min > 0,
+                (stat) =>
+                    stat.min > 0 &&
+                    (stat.id === "local_idols_gain_additional_socketable_mods" ||
+                        (stat.id === "local_non_fox_idols_gain_additional_socketable_mods" &&
+                            entry.id !== id)),
             ),
         )
     );

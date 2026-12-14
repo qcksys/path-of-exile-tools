@@ -40,7 +40,7 @@ describe.each(["poe1", "poe2"] as const)("%s final item properties", (game) => {
             game === "poe1" ? "LocalAddedPhysicalDamageTwoHand1" : "LocalAddedPhysicalDamage1",
             "LocalIncreasedPhysicalDamagePercent1",
             "LocalIncreasedAttackSpeed1",
-            "LocalCriticalStrikeChance1",
+            game === "poe1" ? "LocalCriticalStrikeChance1" : "LocalIncreasedCriticalStrikeChance1",
             game === "poe1" ? "LocalAddedFireDamageTwoHand1" : "LocalAddedFireDamage1",
         ])
             item = engine.addStartingMod(item, id, minimum);
@@ -102,7 +102,7 @@ describe.each(["poe1", "poe2"] as const)("%s final item properties", (game) => {
                       strengthRequirement: 0,
                       dexterityRequirement: 0,
                       intelligenceRequirement: 0,
-                      criticalStrikeChance: 6.01,
+                      criticalStrikeChance: 5.5,
                       physicalDps: 21.42,
                       elementalDps: 2.52,
                       chaosDps: 0,
@@ -303,7 +303,9 @@ describe.each(["poe1", "poe2"] as const)("%s final item properties", (game) => {
 
     it("uses local shield block modifiers without applying armour quality to block", () => {
         const [id, base] = Object.entries(catalog.bases).find(
-            ([, entry]) => (entry.combat.block ?? 0) > 0 && entry.item_class === "Shield",
+            ([, entry]) =>
+                (entry.combat.block ?? 0) > 0 &&
+                entry.item_class === (game === "poe1" ? "Shield" : "TowerShield"),
         )!;
         const empty = { ...engine.createItem(id), rarity: "rare" as const };
         const candidate = engine

@@ -155,9 +155,9 @@
     "category_id": "Helmet",
     "influence_tags": null
   },
-  "Shield": {
-    "name": "Shields",
-    "category": "[Shield]",
+  "TowerShield": {
+    "name": "Tower Shields",
+    "category": "[TowerShield|Tower Shield]",
     "category_id": "Shield",
     "influence_tags": null
   },
@@ -551,7 +551,7 @@
     "category_id": "MiscMapItem",
     "influence_tags": null
   },
-  "DONOTUSE12": {
+  "Any": {
     "name": "",
     "category": null,
     "category_id": null,
@@ -695,6 +695,18 @@
     "category_id": "IncursionLimb",
     "influence_tags": null
   },
+  "Targe": {
+    "name": "Targes",
+    "category": "[Targe]",
+    "category_id": "Targe",
+    "influence_tags": null
+  },
+  "CrestShield": {
+    "name": "Crest Shields",
+    "category": "[CrestShield|Crest Shield]",
+    "category_id": "CrestShield",
+    "influence_tags": null
+  },
   "BrequelFruit": {
     "name": "Wombgifts",
     "category": "Wombgift",
@@ -705,6 +717,30 @@
     "name": "Pinnacle Keys",
     "category": "Pinnacle Key",
     "category_id": "PinnacleKey",
+    "influence_tags": null
+  },
+  "VisualBowArrow": {
+    "name": "",
+    "category": null,
+    "category_id": null,
+    "influence_tags": null
+  },
+  "VisualCrossbowBolt": {
+    "name": "",
+    "category": null,
+    "category_id": null,
+    "influence_tags": null
+  },
+  "AssassinCoin": {
+    "name": "Coin",
+    "category": "[AssassinCoin|Coin]",
+    "category_id": "AssassinCoin",
+    "influence_tags": null
+  },
+  "VisualTrapDetonator": {
+    "name": "",
+    "category": null,
+    "category_id": null,
     "influence_tags": null
   }
 }

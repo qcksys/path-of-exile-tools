@@ -11,6 +11,6 @@
     "description_text": "ItemDescriptionSupportSkillGem"
   },
   "Quality": {
-    "max_quality": 20
+    "max_quality": 0
   }
 }

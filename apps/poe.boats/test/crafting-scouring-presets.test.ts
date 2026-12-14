@@ -12,7 +12,7 @@ const prior = historyIndex.revisions.find(
 )!;
 const ruleset = { ...prior, revision: "r14", engine: "crafting-graph-14" };
 const current = historyIndex.revisions.find(
-    (entry) => entry.game === "poe1" && entry.revision === "r20",
+    (entry) => entry.game === "poe1" && entry.revision === "r21",
 )!;
 const sources: [CraftingPresetId, string, string][] = [
     ["life-block-shield", "block-make-base", "Heat-attuned Tower Shield"],

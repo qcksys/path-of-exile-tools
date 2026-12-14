@@ -1,6 +1,6 @@
 {
   "Metadata/Items/MemoryLines/MemoryLineKirac": {
-    "domain": "memory_line",
+    "domain": "tablet",
     "drop_level": 81,
     "implicits": [],
     "inventory_height": 1,
@@ -52,7 +52,7 @@
     "skills_granted": null
   },
   "Metadata/Items/MemoryLines/MemoryLineAlva": {
-    "domain": "memory_line",
+    "domain": "tablet",
     "drop_level": 81,
     "implicits": [],
     "inventory_height": 1,
@@ -104,7 +104,7 @@
     "skills_granted": null
   },
   "Metadata/Items/MemoryLines/MemoryLineNiko": {
-    "domain": "memory_line",
+    "domain": "tablet",
     "drop_level": 81,
     "implicits": [],
     "inventory_height": 1,
@@ -156,7 +156,7 @@
     "skills_granted": null
   },
   "Metadata/Items/MemoryLines/MemoryLineEinhar": {
-    "domain": "memory_line",
+    "domain": "tablet",
     "drop_level": 81,
     "implicits": [],
     "inventory_height": 1,

@@ -102,7 +102,10 @@ it("handles fragmented discovery data and rejects another game's CDN", () => {
     expect(() => parseVersion("poe2", bytes)).toThrow("CDN");
 });
 
-it("accepts PoE 2's 0.x and 4.x builds and rejects builds numbered for the other game", () => {
+it("accepts release and early access PoE 2 builds and rejects builds numbered for the other game", () => {
+    expect(parseVersion("poe2", handshake("https://patch-poe2.poecdn.com/1.0.0.3.3/"))).toBe(
+        "1.0.0.3.3",
+    );
     const url = "https://patch-poe2.poecdn.com/0.5.5.8/";
     expect(parseVersion("poe2", handshake(url, url))).toBe("0.5.5.8");
     expect(parseVersion("poe2", handshake("https://patch-poe2.poecdn.com/4.5.5.4/"))).toBe(
@@ -116,7 +119,7 @@ it("accepts PoE 2's 0.x and 4.x builds and rejects builds numbered for the other
     );
 });
 
-it("packages PoE 2's 0.x and 4.x builds and rejects builds numbered for the other game", () => {
+it("packages release and early access PoE 2 builds and rejects builds numbered for the other game", () => {
     const hash = "0".repeat(64);
     const packages = (game: "poe1" | "poe2", build: string) =>
         dataPackageManifestSchema.safeParse({
@@ -139,6 +142,8 @@ it("packages PoE 2's 0.x and 4.x builds and rejects builds numbered for the othe
             },
         }).success;
     expect(packages("poe2", "0.5.5.8")).toBe(true);
+    expect(packages("poe2", "1.0.0.3.3")).toBe(true);
+    expect(packages("poe1", "1.0.0.3.3")).toBe(false);
     expect(packages("poe2", "4.5.5.4")).toBe(true);
     expect(packages("poe1", "3.29.3.6")).toBe(true);
     expect(packages("poe2", "3.29.3.6")).toBe(false);

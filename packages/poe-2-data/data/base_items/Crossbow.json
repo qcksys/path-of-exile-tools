@@ -28,8 +28,8 @@
       "attack_time": 625,
       "reload_time": 800,
       "critical_strike_chance": 500,
-      "physical_damage_max": 12,
-      "physical_damage_min": 7,
+      "physical_damage_max": 11,
+      "physical_damage_min": 6,
       "range": 120,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -62,7 +62,7 @@
   },
   "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow2": {
     "domain": "item",
-    "drop_level": 4,
+    "drop_level": 5,
     "implicits": [
       "CrossbowImplicitBoltSpeed1"
     ],
@@ -91,8 +91,8 @@
       "attack_time": 625,
       "reload_time": 850,
       "critical_strike_chance": 500,
-      "physical_damage_max": 15,
-      "physical_damage_min": 8,
+      "physical_damage_max": 16,
+      "physical_damage_min": 9,
       "range": 120,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -115,10 +115,10 @@
       "id": "FourCrossbow2"
     },
     "requirements": {
-      "strength": 8,
-      "dexterity": 8,
+      "strength": 9,
+      "dexterity": 9,
       "intelligence": 0,
-      "level": 4
+      "level": 5
     },
     "grants_buff": null,
     "skills_granted": null
@@ -149,10 +149,10 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 645,
+      "attack_time": 690,
       "reload_time": 750,
       "critical_strike_chance": 500,
-      "physical_damage_max": 26,
+      "physical_damage_max": 25,
       "physical_damage_min": 11,
       "range": 120,
       "mana_burn_ms": null,
@@ -187,7 +187,9 @@
   "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow4": {
     "domain": "item",
     "drop_level": 16,
-    "implicits": [],
+    "implicits": [
+      "CrossbowImplicitAdditionalAmmo1"
+    ],
     "inventory_height": 4,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/AbstractCrossbow",
@@ -211,10 +213,10 @@
       "life_per_use": null,
       "mana_per_use": null,
       "attack_time": 625,
-      "reload_time": 800,
+      "reload_time": 600,
       "critical_strike_chance": 500,
-      "physical_damage_max": 36,
-      "physical_damage_min": 12,
+      "physical_damage_max": 28,
+      "physical_damage_min": 9,
       "range": 120,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -249,7 +251,7 @@
     "domain": "item",
     "drop_level": 20,
     "implicits": [
-      "CrossbowImplicitAdditionalAmmo1"
+      "CrossbowImplicitRainSkillAdditionalProjectile1"
     ],
     "inventory_height": 4,
     "inventory_width": 2,
@@ -273,11 +275,11 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 625,
-      "reload_time": 1100,
+      "attack_time": 645,
+      "reload_time": 800,
       "critical_strike_chance": 500,
-      "physical_damage_max": 37,
-      "physical_damage_min": 9,
+      "physical_damage_max": 39,
+      "physical_damage_min": 10,
       "range": 120,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -311,7 +313,9 @@
   "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow6": {
     "domain": "item",
     "drop_level": 26,
-    "implicits": [],
+    "implicits": [
+      "CrossbowImplicitMovementSpeedPenalty1"
+    ],
     "inventory_height": 4,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/AbstractCrossbow",
@@ -334,11 +338,11 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 588,
+      "attack_time": 606,
       "reload_time": 700,
       "critical_strike_chance": 500,
-      "physical_damage_max": 50,
-      "physical_damage_min": 12,
+      "physical_damage_max": 45,
+      "physical_damage_min": 13,
       "range": 120,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -397,11 +401,11 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 606,
+      "attack_time": 645,
       "reload_time": 750,
       "critical_strike_chance": 500,
-      "physical_damage_max": 56,
-      "physical_damage_min": 14,
+      "physical_damage_max": 55,
+      "physical_damage_min": 12,
       "range": 120,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -435,7 +439,9 @@
   "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow8": {
     "domain": "item",
     "drop_level": 38,
-    "implicits": [],
+    "implicits": [
+      "CrossbowImplicitCooldownRecovery1"
+    ],
     "inventory_height": 4,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/AbstractCrossbow",
@@ -458,11 +464,11 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 625,
-      "reload_time": 800,
+      "attack_time": 645,
+      "reload_time": 1000,
       "critical_strike_chance": 500,
-      "physical_damage_max": 72,
-      "physical_damage_min": 18,
+      "physical_damage_max": 63,
+      "physical_damage_min": 16,
       "range": 120,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -496,7 +502,9 @@
   "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow9": {
     "domain": "item",
     "drop_level": 45,
-    "implicits": [],
+    "implicits": [
+      "CrossbowImplicitFireDamageAndIgniteDuration1"
+    ],
     "inventory_height": 4,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/AbstractCrossbow",
@@ -519,11 +527,11 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 625,
+      "attack_time": 667,
       "reload_time": 850,
-      "critical_strike_chance": 700,
-      "physical_damage_max": 80,
-      "physical_damage_min": 20,
+      "critical_strike_chance": 500,
+      "physical_damage_max": 103,
+      "physical_damage_min": 18,
       "range": 120,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -558,7 +566,7 @@
     "domain": "item",
     "drop_level": 50,
     "implicits": [
-      "CrossbowImplicitChanceToPierce1"
+      "CrossbowImplicitAdditionalPierce1"
     ],
     "inventory_height": 4,
     "inventory_width": 2,
@@ -582,11 +590,11 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 606,
+      "attack_time": 645,
       "reload_time": 850,
-      "critical_strike_chance": 500,
-      "physical_damage_max": 84,
-      "physical_damage_min": 21,
+      "critical_strike_chance": 850,
+      "physical_damage_max": 78,
+      "physical_damage_min": 17,
       "range": 120,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -619,7 +627,7 @@
   },
   "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow11": {
     "domain": "item",
-    "drop_level": 52,
+    "drop_level": 54,
     "implicits": [
       "CrossbowImplicitAdditionalBallistaTotem1"
     ],
@@ -645,11 +653,11 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 625,
+      "attack_time": 667,
       "reload_time": 900,
       "critical_strike_chance": 500,
-      "physical_damage_max": 76,
-      "physical_damage_min": 19,
+      "physical_damage_max": 90,
+      "physical_damage_min": 23,
       "range": 120,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -659,6 +667,7 @@
     },
     "release_state": "released",
     "tags": [
+      "oriath_basetype",
       "crossbow",
       "ranged",
       "two_hand_weapon",
@@ -667,22 +676,24 @@
       "default"
     ],
     "visual_identity": {
-      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/Crossbows/2HCrossbow04.dds",
+      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/Crossbows/2HCrossbow11.dds",
       "id": "FourCrossbow11"
     },
     "requirements": {
-      "strength": 51,
-      "dexterity": 51,
+      "strength": 53,
+      "dexterity": 53,
       "intelligence": 0,
-      "level": 52
+      "level": 54
     },
     "grants_buff": null,
     "skills_granted": null
   },
   "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow12": {
     "domain": "item",
-    "drop_level": 56,
-    "implicits": [],
+    "drop_level": 57,
+    "implicits": [
+      "CrossbowImplicitAimedShot1"
+    ],
     "inventory_height": 4,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/AbstractCrossbow",
@@ -705,11 +716,11 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 645,
+      "attack_time": 769,
       "reload_time": 850,
       "critical_strike_chance": 700,
-      "physical_damage_max": 99,
-      "physical_damage_min": 25,
+      "physical_damage_max": 93,
+      "physical_damage_min": 23,
       "range": 120,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -719,6 +730,7 @@
     },
     "release_state": "released",
     "tags": [
+      "oriath_basetype",
       "crossbow",
       "ranged",
       "two_hand_weapon",
@@ -727,22 +739,24 @@
       "default"
     ],
     "visual_identity": {
-      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/Crossbows/2HCrossbow04.dds",
+      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/Crossbows/2HCrossbow12.dds",
       "id": "FourCrossbow12"
     },
     "requirements": {
-      "strength": 55,
-      "dexterity": 55,
+      "strength": 56,
+      "dexterity": 56,
       "intelligence": 0,
-      "level": 56
+      "level": 57
     },
     "grants_buff": null,
     "skills_granted": null
   },
   "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow13": {
     "domain": "item",
-    "drop_level": 65,
-    "implicits": [],
+    "drop_level": 61,
+    "implicits": [
+      "CrossbowImplicitMergingDoubleProjectiles1"
+    ],
     "inventory_height": 4,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/AbstractCrossbow",
@@ -765,11 +779,11 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 625,
-      "reload_time": 800,
+      "attack_time": 690,
+      "reload_time": 950,
       "critical_strike_chance": 500,
-      "physical_damage_max": 113,
-      "physical_damage_min": 28,
+      "physical_damage_max": 87,
+      "physical_damage_min": 29,
       "range": 120,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -779,6 +793,7 @@
     },
     "release_state": "released",
     "tags": [
+      "thebeast_basetype",
       "crossbow",
       "ranged",
       "two_hand_weapon",
@@ -787,14 +802,14 @@
       "default"
     ],
     "visual_identity": {
-      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/Crossbows/2HCrossbow04.dds",
+      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/Crossbows/2HCrossbow13.dds",
       "id": "FourCrossbow13"
     },
     "requirements": {
-      "strength": 63,
-      "dexterity": 63,
+      "strength": 60,
+      "dexterity": 60,
       "intelligence": 0,
-      "level": 65
+      "level": 61
     },
     "grants_buff": null,
     "skills_granted": null
@@ -830,8 +845,8 @@
       "attack_time": 625,
       "reload_time": 850,
       "critical_strike_chance": 500,
-      "physical_damage_max": 79,
-      "physical_damage_min": 20,
+      "physical_damage_max": 75,
+      "physical_damage_min": 16,
       "range": 120,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -887,10 +902,10 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 645,
+      "attack_time": 690,
       "reload_time": 750,
       "critical_strike_chance": 500,
-      "physical_damage_max": 89,
+      "physical_damage_max": 86,
       "physical_damage_min": 22,
       "range": 120,
       "mana_burn_ms": null,
@@ -948,10 +963,10 @@
       "life_per_use": null,
       "mana_per_use": null,
       "attack_time": 625,
-      "reload_time": 800,
+      "reload_time": 600,
       "critical_strike_chance": 500,
-      "physical_damage_max": 92,
-      "physical_damage_min": 23,
+      "physical_damage_max": 73,
+      "physical_damage_min": 28,
       "range": 120,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -985,7 +1000,7 @@
     "domain": "item",
     "drop_level": 54,
     "implicits": [
-      "CrossbowImplicitAdditionalAmmo1"
+      "CrossbowImplicitRainSkillAdditionalProjectile1"
     ],
     "inventory_height": 4,
     "inventory_width": 2,
@@ -1009,11 +1024,11 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 625,
-      "reload_time": 1100,
+      "attack_time": 645,
+      "reload_time": 800,
       "critical_strike_chance": 500,
-      "physical_damage_max": 82,
-      "physical_damage_min": 20,
+      "physical_damage_max": 86,
+      "physical_damage_min": 22,
       "range": 120,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -1071,11 +1086,11 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 606,
+      "attack_time": 645,
       "reload_time": 750,
       "critical_strike_chance": 500,
       "physical_damage_max": 90,
-      "physical_damage_min": 23,
+      "physical_damage_min": 19,
       "range": 120,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -1108,7 +1123,9 @@
   "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow8Cruel": {
     "domain": "item",
     "drop_level": 62,
-    "implicits": [],
+    "implicits": [
+      "CrossbowImplicitAdditionalAmmo1"
+    ],
     "inventory_height": 4,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/AbstractCrossbow",
@@ -1131,11 +1148,11 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 625,
-      "reload_time": 800,
+      "attack_time": 645,
+      "reload_time": 1000,
       "critical_strike_chance": 500,
-      "physical_damage_max": 109,
-      "physical_damage_min": 27,
+      "physical_damage_max": 95,
+      "physical_damage_min": 24,
       "range": 120,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -1196,8 +1213,8 @@
       "attack_time": 625,
       "reload_time": 800,
       "critical_strike_chance": 500,
-      "physical_damage_max": 140,
-      "physical_damage_min": 75,
+      "physical_damage_max": 128,
+      "physical_damage_min": 69,
       "range": 120,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -1232,7 +1249,9 @@
   "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbowVerisium2a": {
     "domain": "item",
     "drop_level": 38,
-    "implicits": [],
+    "implicits": [
+      "CrossbowImplicitBoltSpeed1"
+    ],
     "inventory_height": 4,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/AbstractCrossbow",
@@ -1258,8 +1277,8 @@
       "attack_time": 625,
       "reload_time": 850,
       "critical_strike_chance": 500,
-      "physical_damage_max": 83,
-      "physical_damage_min": 44,
+      "physical_damage_max": 75,
+      "physical_damage_min": 41,
       "range": 120,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -1294,7 +1313,9 @@
   "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbowVerisium2b": {
     "domain": "item",
     "drop_level": 55,
-    "implicits": [],
+    "implicits": [
+      "CrossbowImplicitBoltSpeed1"
+    ],
     "inventory_height": 4,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/AbstractCrossbow",
@@ -1320,8 +1341,8 @@
       "attack_time": 625,
       "reload_time": 600,
       "critical_strike_chance": 500,
-      "physical_damage_max": 115,
-      "physical_damage_min": 62,
+      "physical_damage_max": 105,
+      "physical_damage_min": 57,
       "range": 120,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -1382,11 +1403,11 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 625,
-      "reload_time": 850,
-      "critical_strike_chance": 700,
-      "physical_damage_max": 276,
-      "physical_damage_min": 31,
+      "attack_time": 667,
+      "reload_time": 750,
+      "critical_strike_chance": 500,
+      "physical_damage_max": 271,
+      "physical_damage_min": 30,
       "range": 120,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -1421,7 +1442,9 @@
   "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbowVerisium5a": {
     "domain": "item",
     "drop_level": 40,
-    "implicits": [],
+    "implicits": [
+      "CrossbowImplicitRainSkillAdditionalProjectile1"
+    ],
     "inventory_height": 4,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/AbstractCrossbow",
@@ -1444,11 +1467,11 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 625,
-      "reload_time": 1100,
-      "critical_strike_chance": 500,
-      "physical_damage_max": 127,
-      "physical_damage_min": 32,
+      "attack_time": 645,
+      "reload_time": 800,
+      "critical_strike_chance": 700,
+      "physical_damage_max": 109,
+      "physical_damage_min": 27,
       "range": 120,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -1483,7 +1506,9 @@
   "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbowVerisium5b": {
     "domain": "item",
     "drop_level": 65,
-    "implicits": [],
+    "implicits": [
+      "CrossbowImplicitRainSkillAdditionalProjectile1"
+    ],
     "inventory_height": 4,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/AbstractCrossbow",
@@ -1506,11 +1531,11 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 625,
-      "reload_time": 750,
-      "critical_strike_chance": 700,
-      "physical_damage_max": 171,
-      "physical_damage_min": 43,
+      "attack_time": 645,
+      "reload_time": 500,
+      "critical_strike_chance": 1000,
+      "physical_damage_max": 142,
+      "physical_damage_min": 35,
       "range": 120,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -1545,7 +1570,9 @@
   "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbowVerisium7": {
     "domain": "item",
     "drop_level": 55,
-    "implicits": [],
+    "implicits": [
+      "CrossbowImplicitGrenadeProjectiles1"
+    ],
     "inventory_height": 4,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/AbstractCrossbow",
@@ -1568,11 +1595,11 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 606,
+      "attack_time": 645,
       "reload_time": 750,
       "critical_strike_chance": 500,
-      "physical_damage_max": 85,
-      "physical_damage_min": 21,
+      "physical_damage_max": 94,
+      "physical_damage_min": 20,
       "range": 120,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -1630,10 +1657,10 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 645,
+      "attack_time": 690,
       "reload_time": 750,
       "critical_strike_chance": 500,
-      "physical_damage_max": 119,
+      "physical_damage_max": 121,
       "physical_damage_min": 30,
       "range": 120,
       "mana_burn_ms": null,
@@ -1666,8 +1693,10 @@
   },
   "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow4Endgame": {
     "domain": "item",
-    "drop_level": 72,
-    "implicits": [],
+    "drop_level": 70,
+    "implicits": [
+      "CrossbowImplicitAdditionalAmmo1"
+    ],
     "inventory_height": 4,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/AbstractCrossbow",
@@ -1691,10 +1720,10 @@
       "life_per_use": null,
       "mana_per_use": null,
       "attack_time": 625,
-      "reload_time": 800,
+      "reload_time": 600,
       "critical_strike_chance": 500,
-      "physical_damage_max": 124,
-      "physical_damage_min": 31,
+      "physical_damage_max": 90,
+      "physical_damage_min": 30,
       "range": 120,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -1716,17 +1745,17 @@
       "id": "FourCrossbow4"
     },
     "requirements": {
-      "strength": 82,
-      "dexterity": 82,
+      "strength": 79,
+      "dexterity": 79,
       "intelligence": 0,
-      "level": 72
+      "level": 70
     },
     "grants_buff": null,
     "skills_granted": null
   },
   "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow2Endgame": {
     "domain": "item",
-    "drop_level": 77,
+    "drop_level": 67,
     "implicits": [
       "CrossbowImplicitBoltSpeed1"
     ],
@@ -1755,8 +1784,8 @@
       "attack_time": 625,
       "reload_time": 850,
       "critical_strike_chance": 500,
-      "physical_damage_max": 127,
-      "physical_damage_min": 32,
+      "physical_damage_max": 111,
+      "physical_damage_min": 24,
       "range": 120,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -1778,10 +1807,10 @@
       "id": "FourCrossbow2"
     },
     "requirements": {
-      "strength": 89,
-      "dexterity": 89,
+      "strength": 74,
+      "dexterity": 74,
       "intelligence": 0,
-      "level": 77
+      "level": 67
     },
     "grants_buff": null,
     "skills_granted": null
@@ -1790,7 +1819,7 @@
     "domain": "item",
     "drop_level": 78,
     "implicits": [
-      "CrossbowImplicitAdditionalAmmo1"
+      "CrossbowImplicitRainSkillAdditionalProjectile1"
     ],
     "inventory_height": 4,
     "inventory_width": 2,
@@ -1814,11 +1843,11 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 625,
-      "reload_time": 1100,
+      "attack_time": 645,
+      "reload_time": 800,
       "critical_strike_chance": 500,
-      "physical_damage_max": 112,
-      "physical_damage_min": 28,
+      "physical_damage_max": 118,
+      "physical_damage_min": 29,
       "range": 120,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -1844,6 +1873,69 @@
       "dexterity": 89,
       "intelligence": 0,
       "level": 78
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow6Endgame": {
+    "domain": "item",
+    "drop_level": 73,
+    "implicits": [
+      "CrossbowImplicitMovementSpeedPenalty1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/AbstractCrossbow",
+    "item_class": "Crossbow",
+    "name": "Intricate Crossbow",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": 606,
+      "reload_time": 700,
+      "critical_strike_chance": 500,
+      "physical_damage_max": 101,
+      "physical_damage_min": 29,
+      "range": 120,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "maraketh_basetype",
+      "crossbow",
+      "ranged",
+      "two_hand_weapon",
+      "twohand",
+      "weapon",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/Crossbows/2HCrossbow06.dds",
+      "id": "FourCrossbow6_"
+    },
+    "requirements": {
+      "strength": 84,
+      "dexterity": 84,
+      "intelligence": 0,
+      "level": 73
     },
     "grants_buff": null,
     "skills_granted": null
@@ -1876,11 +1968,11 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 606,
+      "attack_time": 645,
       "reload_time": 750,
       "critical_strike_chance": 500,
-      "physical_damage_max": 115,
-      "physical_damage_min": 29,
+      "physical_damage_max": 114,
+      "physical_damage_min": 24,
       "range": 120,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -1912,8 +2004,10 @@
   },
   "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow8Endgame": {
     "domain": "item",
-    "drop_level": 77,
-    "implicits": [],
+    "drop_level": 75,
+    "implicits": [
+      "CrossbowImplicitCooldownRecovery1"
+    ],
     "inventory_height": 4,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/AbstractCrossbow",
@@ -1936,11 +2030,11 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 625,
-      "reload_time": 800,
+      "attack_time": 645,
+      "reload_time": 1000,
       "critical_strike_chance": 500,
-      "physical_damage_max": 132,
-      "physical_damage_min": 33,
+      "physical_damage_max": 113,
+      "physical_damage_min": 28,
       "range": 120,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -1965,6 +2059,69 @@
       "strength": 89,
       "dexterity": 89,
       "intelligence": 0,
+      "level": 75
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow9Endgame": {
+    "domain": "item",
+    "drop_level": 77,
+    "implicits": [
+      "CrossbowImplicitFireDamageAndIgniteDuration1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/AbstractCrossbow",
+    "item_class": "Crossbow",
+    "name": "Infernal Crossbow",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": 667,
+      "reload_time": 850,
+      "critical_strike_chance": 500,
+      "physical_damage_max": 164,
+      "physical_damage_min": 29,
+      "range": 120,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "karui_basetype",
+      "crossbow",
+      "ranged",
+      "two_hand_weapon",
+      "twohand",
+      "weapon",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/Crossbows/2HCrossbow09.dds",
+      "id": "FourCrossbow9"
+    },
+    "requirements": {
+      "strength": 89,
+      "dexterity": 89,
+      "intelligence": 0,
       "level": 77
     },
     "grants_buff": null,
@@ -1974,7 +2131,7 @@
     "domain": "item",
     "drop_level": 78,
     "implicits": [
-      "CrossbowImplicitChanceToPierce1"
+      "CrossbowImplicitAdditionalPierce1"
     ],
     "inventory_height": 4,
     "inventory_width": 2,
@@ -1998,11 +2155,11 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 606,
+      "attack_time": 645,
       "reload_time": 850,
-      "critical_strike_chance": 500,
-      "physical_damage_max": 123,
-      "physical_damage_min": 31,
+      "critical_strike_chance": 850,
+      "physical_damage_max": 111,
+      "physical_damage_min": 24,
       "range": 120,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -2033,11 +2190,75 @@
     "grants_buff": null,
     "skills_granted": null
   },
+  "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow13Endgame": {
+    "domain": "item",
+    "drop_level": 79,
+    "implicits": [
+      "CrossbowImplicitMergingDoubleProjectiles1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/AbstractCrossbow",
+    "item_class": "Crossbow",
+    "name": "Extravagant Crossbow",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": 714,
+      "reload_time": 950,
+      "critical_strike_chance": 500,
+      "physical_damage_max": 111,
+      "physical_damage_min": 37,
+      "range": 120,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "thebeast_basetype",
+      "crossbow",
+      "ranged",
+      "two_hand_weapon",
+      "twohand",
+      "weapon",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/Crossbows/2HCrossbow13.dds",
+      "id": "FourCrossbow13"
+    },
+    "requirements": {
+      "strength": 79,
+      "dexterity": 89,
+      "intelligence": 41,
+      "level": 79
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
   "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbow14Endgame": {
     "domain": "item",
     "drop_level": 65,
     "implicits": [
-      "CannonBowImplicitCannotUseAmmoSkills1"
+      "CannonBowImplicitCannotUseAmmoSkills1",
+      "CannonBowImplicitGrenadeCooldownRecovery1"
     ],
     "inventory_height": 4,
     "inventory_width": 2,
@@ -2064,8 +2285,8 @@
       "attack_time": 714,
       "reload_time": 0,
       "critical_strike_chance": 500,
-      "physical_damage_max": 134,
-      "physical_damage_min": 58,
+      "physical_damage_max": 123,
+      "physical_damage_min": 53,
       "range": 120,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -2088,8 +2309,69 @@
       "id": "FourCrossbow14_"
     },
     "requirements": {
-      "strength": 114,
-      "dexterity": 63,
+      "strength": 104,
+      "dexterity": 52,
+      "intelligence": 0,
+      "level": 65
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbowUnique1": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/AbstractCrossbow",
+    "item_class": "Crossbow",
+    "name": "Conscripted Instrument",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": 606,
+      "reload_time": 700,
+      "critical_strike_chance": 500,
+      "physical_damage_max": 96,
+      "physical_damage_min": 28,
+      "range": 120,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "maraketh_basetype",
+      "crossbow",
+      "ranged",
+      "two_hand_weapon",
+      "twohand",
+      "weapon",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/Crossbows/2HCrossbow06.dds",
+      "id": "FourCrossbow6_"
+    },
+    "requirements": {
+      "strength": 89,
+      "dexterity": 89,
       "intelligence": 0,
       "level": 65
     },
