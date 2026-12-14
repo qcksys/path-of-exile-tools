@@ -2,7 +2,9 @@
   "Metadata/Items/Armours/Shields/FourShieldDex1": {
     "domain": "item",
     "drop_level": 1,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -61,14 +63,14 @@
       "level": 1
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex2": {
     "domain": "item",
     "drop_level": 5,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -127,14 +129,14 @@
       "level": 5
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex3": {
     "domain": "item",
     "drop_level": 11,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -193,14 +195,14 @@
       "level": 11
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex4": {
     "domain": "item",
     "drop_level": 16,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -259,14 +261,14 @@
       "level": 16
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex5": {
     "domain": "item",
     "drop_level": 22,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -325,14 +327,14 @@
       "level": 22
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex6": {
     "domain": "item",
     "drop_level": 26,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -391,14 +393,14 @@
       "level": 26
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex7": {
     "domain": "item",
     "drop_level": 33,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -457,14 +459,14 @@
       "level": 33
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex8": {
     "domain": "item",
     "drop_level": 39,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -523,14 +525,14 @@
       "level": 39
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex9": {
     "domain": "item",
     "drop_level": 45,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -589,14 +591,14 @@
       "level": 45
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex10": {
     "domain": "item",
     "drop_level": 50,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -655,14 +657,14 @@
       "level": 50
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex11": {
     "domain": "item",
-    "drop_level": 52,
-    "implicits": [],
+    "drop_level": 54,
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -672,8 +674,8 @@
       "armour": null,
       "energy_shield": null,
       "evasion": {
-        "min": 120,
-        "max": 120
+        "min": 124,
+        "max": 124
       },
       "ward": null,
       "movement_speed": null,
@@ -704,6 +706,7 @@
     "tags": [
       "dex_armour",
       "dex_shield",
+      "oriath_basetype",
       "buckler",
       "shield",
       "armour",
@@ -715,19 +718,19 @@
     },
     "requirements": {
       "strength": 0,
-      "dexterity": 74,
+      "dexterity": 77,
       "intelligence": 0,
-      "level": 52
+      "level": 54
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex12": {
     "domain": "item",
-    "drop_level": 55,
-    "implicits": [],
+    "drop_level": 59,
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -737,8 +740,8 @@
       "armour": null,
       "energy_shield": null,
       "evasion": {
-        "min": 126,
-        "max": 126
+        "min": 135,
+        "max": 135
       },
       "ward": null,
       "movement_speed": null,
@@ -769,6 +772,7 @@
     "tags": [
       "dex_armour",
       "dex_shield",
+      "oriath_basetype",
       "buckler",
       "shield",
       "armour",
@@ -780,19 +784,19 @@
     },
     "requirements": {
       "strength": 0,
-      "dexterity": 78,
+      "dexterity": 83,
       "intelligence": 0,
-      "level": 55
+      "level": 59
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex13": {
     "domain": "item",
-    "drop_level": 65,
-    "implicits": [],
+    "drop_level": 61,
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -802,8 +806,8 @@
       "armour": null,
       "energy_shield": null,
       "evasion": {
-        "min": 148,
-        "max": 148
+        "min": 139,
+        "max": 139
       },
       "ward": null,
       "movement_speed": null,
@@ -834,6 +838,7 @@
     "tags": [
       "dex_armour",
       "dex_shield",
+      "thebeast_basetype",
       "buckler",
       "shield",
       "armour",
@@ -845,19 +850,19 @@
     },
     "requirements": {
       "strength": 0,
-      "dexterity": 91,
+      "dexterity": 86,
       "intelligence": 0,
-      "level": 65
+      "level": 61
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex2Cruel": {
     "domain": "item",
     "drop_level": 45,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -915,14 +920,14 @@
       "level": 45
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex3Cruel": {
     "domain": "item",
     "drop_level": 48,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -980,14 +985,14 @@
       "level": 48
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex5Cruel": {
     "domain": "item",
     "drop_level": 51,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -1045,14 +1050,14 @@
       "level": 51
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex6Cruel": {
     "domain": "item",
     "drop_level": 54,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -1110,14 +1115,14 @@
       "level": 54
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex7Cruel": {
     "domain": "item",
     "drop_level": 59,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -1175,14 +1180,14 @@
       "level": 59
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex8Cruel": {
     "domain": "item",
     "drop_level": 61,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -1240,14 +1245,14 @@
       "level": 61
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex3Endgame": {
     "domain": "item",
     "drop_level": 65,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -1305,14 +1310,14 @@
       "level": 65
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex6Endgame": {
     "domain": "item",
     "drop_level": 70,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -1370,14 +1375,14 @@
       "level": 70
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex8Endgame": {
     "domain": "item",
     "drop_level": 75,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -1435,14 +1440,14 @@
       "level": 75
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex9Endgame": {
     "domain": "item",
     "drop_level": 80,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -1501,14 +1506,14 @@
       "level": 80
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex1Verisium": {
     "domain": "item",
     "drop_level": 1,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -1568,14 +1573,14 @@
       "level": 1
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex2Verisium": {
     "domain": "item",
     "drop_level": 5,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -1635,14 +1640,14 @@
       "level": 5
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex3Verisium": {
     "domain": "item",
     "drop_level": 11,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -1702,14 +1707,14 @@
       "level": 11
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex4Verisium": {
     "domain": "item",
     "drop_level": 16,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -1769,14 +1774,14 @@
       "level": 16
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex5Verisium": {
     "domain": "item",
     "drop_level": 22,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -1836,14 +1841,14 @@
       "level": 22
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex6Verisium": {
     "domain": "item",
     "drop_level": 26,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -1903,14 +1908,14 @@
       "level": 26
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex7Verisium": {
     "domain": "item",
     "drop_level": 33,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -1970,14 +1975,14 @@
       "level": 33
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex8Verisium": {
     "domain": "item",
     "drop_level": 39,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -2037,14 +2042,14 @@
       "level": 39
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex9Verisium": {
     "domain": "item",
     "drop_level": 45,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -2104,14 +2109,14 @@
       "level": 45
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex10Verisium": {
     "domain": "item",
     "drop_level": 50,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -2171,14 +2176,14 @@
       "level": 50
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex11Verisium": {
     "domain": "item",
-    "drop_level": 52,
-    "implicits": [],
+    "drop_level": 54,
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -2187,7 +2192,10 @@
     "properties": {
       "armour": null,
       "energy_shield": null,
-      "evasion": null,
+      "evasion": {
+        "min": 124,
+        "max": 124
+      },
       "ward": null,
       "movement_speed": null,
       "block": 20,
@@ -2229,19 +2237,19 @@
     },
     "requirements": {
       "strength": 0,
-      "dexterity": 74,
+      "dexterity": 77,
       "intelligence": 0,
-      "level": 52
+      "level": 54
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex12Verisium": {
     "domain": "item",
-    "drop_level": 55,
-    "implicits": [],
+    "drop_level": 59,
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -2250,7 +2258,10 @@
     "properties": {
       "armour": null,
       "energy_shield": null,
-      "evasion": null,
+      "evasion": {
+        "min": 122,
+        "max": 122
+      },
       "ward": null,
       "movement_speed": null,
       "block": 20,
@@ -2292,19 +2303,19 @@
     },
     "requirements": {
       "strength": 0,
-      "dexterity": 78,
+      "dexterity": 83,
       "intelligence": 0,
-      "level": 55
+      "level": 59
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex13Verisium": {
     "domain": "item",
-    "drop_level": 65,
-    "implicits": [],
+    "drop_level": 61,
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -2313,7 +2324,10 @@
     "properties": {
       "armour": null,
       "energy_shield": null,
-      "evasion": null,
+      "evasion": {
+        "min": 111,
+        "max": 111
+      },
       "ward": null,
       "movement_speed": null,
       "block": 20,
@@ -2355,19 +2369,19 @@
     },
     "requirements": {
       "strength": 0,
-      "dexterity": 91,
+      "dexterity": 86,
       "intelligence": 0,
-      "level": 65
+      "level": 61
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex6CruelVerisium": {
     "domain": "item",
     "drop_level": 54,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -2426,14 +2440,14 @@
       "level": 54
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex7CruelVerisium": {
     "domain": "item",
     "drop_level": 59,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -2492,14 +2506,14 @@
       "level": 59
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex8CruelVerisium": {
     "domain": "item",
     "drop_level": 61,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -2558,14 +2572,14 @@
       "level": 61
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex3EndgameVerisium": {
     "domain": "item",
     "drop_level": 65,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -2624,14 +2638,14 @@
       "level": 65
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex6EndgameVerisium": {
     "domain": "item",
     "drop_level": 70,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -2690,14 +2704,14 @@
       "level": 70
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex8EndgameVerisium": {
     "domain": "item",
     "drop_level": 75,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -2756,14 +2770,14 @@
       "level": 75
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex9EndgameVerisium": {
     "domain": "item",
     "drop_level": 80,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -2823,14 +2837,14 @@
       "level": 80
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex1VerisiumUnique1": {
     "domain": "item",
     "drop_level": 38,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -2890,14 +2904,14 @@
       "level": 38
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex2VerisiumUnique1": {
     "domain": "item",
     "drop_level": 38,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -2957,14 +2971,14 @@
       "level": 38
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex3VerisiumUnique1": {
     "domain": "item",
     "drop_level": 38,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -3024,14 +3038,14 @@
       "level": 38
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex4VerisiumUnique1": {
     "domain": "item",
     "drop_level": 38,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -3091,14 +3105,14 @@
       "level": 38
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex5VerisiumUnique1": {
     "domain": "item",
     "drop_level": 40,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -3158,14 +3172,14 @@
       "level": 40
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex6VerisiumUnique1": {
     "domain": "item",
     "drop_level": 40,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -3225,14 +3239,14 @@
       "level": 40
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex11VerisiumUnique1": {
     "domain": "item",
     "drop_level": 55,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -3291,14 +3305,14 @@
       "level": 55
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
+    "skills_granted": null
   },
   "Metadata/Items/Armours/Shields/FourShieldDex12VerisiumUnique1": {
     "domain": "item",
     "drop_level": 60,
-    "implicits": [],
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
     "inventory_height": 2,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
@@ -3357,75 +3371,6 @@
       "level": 60
     },
     "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemParry"
-    ]
-  },
-  "Metadata/Items/Armours/Shields/FourShieldStrDexUnique1VerisiumUnique3": {
-    "domain": "item",
-    "drop_level": 65,
-    "implicits": [],
-    "inventory_height": 3,
-    "inventory_width": 2,
-    "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
-    "item_class": "Buckler",
-    "name": "Runemastered Venerable Defender",
-    "properties": {
-      "armour": null,
-      "energy_shield": null,
-      "evasion": {
-        "min": 148,
-        "max": 148
-      },
-      "ward": null,
-      "movement_speed": null,
-      "block": 20,
-      "description": null,
-      "directions": null,
-      "stack_size": null,
-      "stack_size_currency_tab": null,
-      "full_stack_turns_into": null,
-      "charges_max": null,
-      "charges_per_use": null,
-      "duration": null,
-      "life_per_use": null,
-      "mana_per_use": null,
-      "attack_time": null,
-      "reload_time": null,
-      "critical_strike_chance": null,
-      "physical_damage_max": null,
-      "physical_damage_min": null,
-      "range": null,
-      "mana_burn_ms": null,
-      "cooldown_ms": null,
-      "monster_id": null,
-      "monster_ability_text": null,
-      "monster_category": null
-    },
-    "release_state": "released",
-    "tags": [
-      "str_dex_armour",
-      "str_dex_shield",
-      "karui_basetype",
-      "runeforged",
-      "buckler",
-      "shield",
-      "armour",
-      "default"
-    ],
-    "visual_identity": {
-      "dds_file": "Art/2DItems/Offhand/Shields/Shield10.dds",
-      "id": "FourShieldStrDex10"
-    },
-    "requirements": {
-      "strength": 0,
-      "dexterity": 107,
-      "intelligence": 0,
-      "level": 65
-    },
-    "grants_buff": null,
-    "skills_granted": [
-      "Metadata/Items/Gem/SkillGemShieldBlock"
-    ]
+    "skills_granted": null
   }
 }

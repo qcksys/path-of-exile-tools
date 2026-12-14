@@ -621,18 +621,18 @@
   },
   "Metadata/Items/Armours/Focii/FourFocus11": {
     "domain": "item",
-    "drop_level": 52,
+    "drop_level": 54,
     "implicits": [],
     "inventory_height": 3,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Focus/AbstractFocus",
     "item_class": "Focus",
-    "name": "Elegant Focus",
+    "name": "Attuned Focus",
     "properties": {
       "armour": null,
       "energy_shield": {
-        "min": 47,
-        "max": 47
+        "min": 49,
+        "max": 49
       },
       "evasion": null,
       "ward": null,
@@ -663,19 +663,20 @@
     "release_state": "released",
     "tags": [
       "int_armour",
+      "oriath_basetype",
       "focus",
       "armour",
       "default"
     ],
     "visual_identity": {
-      "dds_file": "Art/2DItems/Offhand/Foci/Basetypes/Focus01.dds",
+      "dds_file": "Art/2DItems/Offhand/Foci/Basetypes/Focus11.dds",
       "id": "FourFocus11"
     },
     "requirements": {
       "strength": 0,
       "dexterity": 0,
-      "intelligence": 74,
-      "level": 52
+      "intelligence": 77,
+      "level": 54
     },
     "grants_buff": null,
     "skills_granted": null
@@ -688,7 +689,7 @@
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Focus/AbstractFocus",
     "item_class": "Focus",
-    "name": "Attuned Focus",
+    "name": "Radiant Focus",
     "properties": {
       "armour": null,
       "energy_shield": {
@@ -724,12 +725,13 @@
     "release_state": "released",
     "tags": [
       "int_armour",
+      "oriath_basetype",
       "focus",
       "armour",
       "default"
     ],
     "visual_identity": {
-      "dds_file": "Art/2DItems/Offhand/Foci/Basetypes/Focus01.dds",
+      "dds_file": "Art/2DItems/Offhand/Foci/Basetypes/Focus12.dds",
       "id": "FourFocus12"
     },
     "requirements": {
@@ -743,18 +745,18 @@
   },
   "Metadata/Items/Armours/Focii/FourFocus13": {
     "domain": "item",
-    "drop_level": 65,
+    "drop_level": 61,
     "implicits": [],
     "inventory_height": 3,
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/Focus/AbstractFocus",
     "item_class": "Focus",
-    "name": "Magus Focus",
+    "name": "Oracular Focus",
     "properties": {
       "armour": null,
       "energy_shield": {
-        "min": 56,
-        "max": 56
+        "min": 54,
+        "max": 54
       },
       "evasion": null,
       "ward": null,
@@ -785,19 +787,20 @@
     "release_state": "released",
     "tags": [
       "int_armour",
+      "thebeast_basetype",
       "focus",
       "armour",
       "default"
     ],
     "visual_identity": {
-      "dds_file": "Art/2DItems/Offhand/Foci/Basetypes/Focus01.dds",
+      "dds_file": "Art/2DItems/Offhand/Foci/Basetypes/Focus13.dds",
       "id": "FourFocus13"
     },
     "requirements": {
       "strength": 0,
       "dexterity": 0,
-      "intelligence": 91,
-      "level": 65
+      "intelligence": 86,
+      "level": 61
     },
     "grants_buff": null,
     "skills_granted": null
@@ -2045,7 +2048,7 @@
   },
   "Metadata/Items/Armours/Focii/FourFocus11Verisium": {
     "domain": "item",
-    "drop_level": 52,
+    "drop_level": 54,
     "implicits": [],
     "inventory_height": 3,
     "inventory_width": 2,
@@ -2054,7 +2057,10 @@
     "name": "Runeforged Elegant Focus",
     "properties": {
       "armour": null,
-      "energy_shield": null,
+      "energy_shield": {
+        "min": 49,
+        "max": 49
+      },
       "evasion": null,
       "ward": null,
       "movement_speed": null,
@@ -2090,14 +2096,14 @@
       "default"
     ],
     "visual_identity": {
-      "dds_file": "Art/2DItems/Offhand/Foci/Basetypes/Focus01.dds",
+      "dds_file": "Art/2DItems/Offhand/Foci/Basetypes/Focus11.dds",
       "id": "FourFocus11"
     },
     "requirements": {
       "strength": 0,
       "dexterity": 0,
-      "intelligence": 74,
-      "level": 52
+      "intelligence": 77,
+      "level": 54
     },
     "grants_buff": null,
     "skills_granted": null
@@ -2113,7 +2119,10 @@
     "name": "Runeforged Attuned Focus",
     "properties": {
       "armour": null,
-      "energy_shield": null,
+      "energy_shield": {
+        "min": 46,
+        "max": 46
+      },
       "evasion": null,
       "ward": null,
       "movement_speed": null,
@@ -2149,7 +2158,7 @@
       "default"
     ],
     "visual_identity": {
-      "dds_file": "Art/2DItems/Offhand/Foci/Basetypes/Focus01.dds",
+      "dds_file": "Art/2DItems/Offhand/Foci/Basetypes/Focus12.dds",
       "id": "FourFocus12"
     },
     "requirements": {
@@ -2163,7 +2172,7 @@
   },
   "Metadata/Items/Armours/Focii/FourFocus13Verisium": {
     "domain": "item",
-    "drop_level": 65,
+    "drop_level": 61,
     "implicits": [],
     "inventory_height": 3,
     "inventory_width": 2,
@@ -2172,7 +2181,10 @@
     "name": "Runeforged Magus Focus",
     "properties": {
       "armour": null,
-      "energy_shield": null,
+      "energy_shield": {
+        "min": 43,
+        "max": 43
+      },
       "evasion": null,
       "ward": null,
       "movement_speed": null,
@@ -2208,14 +2220,14 @@
       "default"
     ],
     "visual_identity": {
-      "dds_file": "Art/2DItems/Offhand/Foci/Basetypes/Focus01.dds",
+      "dds_file": "Art/2DItems/Offhand/Foci/Basetypes/Focus13.dds",
       "id": "FourFocus13"
     },
     "requirements": {
       "strength": 0,
       "dexterity": 0,
-      "intelligence": 91,
-      "level": 65
+      "intelligence": 86,
+      "level": 61
     },
     "grants_buff": null,
     "skills_granted": null

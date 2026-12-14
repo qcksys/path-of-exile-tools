@@ -43,6 +43,7 @@ import { parseCraftingWorkspace } from "~/lib/crafting-workspace";
 import { calculateForbiddenIdentify } from "~/lib/forbidden-identify";
 import { calculateRecombinatorPlan } from "~/lib/recombinator";
 import { exampleRecombinatorDraft, parseRecombinatorDraft } from "~/lib/recombinator-plan";
+import { listTamedBeasts } from "~/lib/tamed-beasts";
 import { handleMcpRequest } from "~/mcp/server.server";
 import { importPlannerShare } from "~/operations/import-share";
 import type { OperationContext } from "~/operations/operation";
@@ -503,7 +504,7 @@ describe("transport parity", () => {
     it("preserves r16 extended shield base sources over HTTP and MCP", async () => {
         const presetId = "life-block-shield";
         const ruleset = historyIndex.revisions.find(
-            (entry) => entry.game === "poe1" && entry.revision === "r20",
+            (entry) => entry.game === "poe1" && entry.revision === "r21",
         )!;
         const input = { game: "poe1", ruleset: rulesetReference(ruleset), presetId };
         const expected = projectFromPreset(fixtureEngine, ruleset, presetId);
@@ -3339,6 +3340,19 @@ it("prices solo boss runs alike over HTTP and MCP and rejects invalid runs", asy
         stash.mockRestore();
         exchange.mockRestore();
     }
+});
+
+it("serves the static companion reference to anonymous HTTP and MCP readers", async () => {
+    const response = await api.request(
+        "https://poe.boats/api/v1/game-data/poe2/tamed-beasts",
+        {},
+        { runtime },
+    );
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual(listTamedBeasts());
+    const reply = await mcp("tools/call", { name: "list_poe2_tamed_beasts", arguments: {} });
+    const tool = CallToolResultSchema.parse(RpcSchema.parse(await reply.json()).result);
+    expect(tool.structuredContent).toEqual(listTamedBeasts());
 });
 
 it("serves the collector gallery and validates its filters over HTTP and MCP", async () => {

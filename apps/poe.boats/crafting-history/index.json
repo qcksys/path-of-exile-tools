@@ -1500,6 +1500,81 @@
                 "disabled": [],
                 "allflame": false
             }
+        },
+        {
+            "era": "3.30",
+            "revision": "r21",
+            "engine": "crafting-graph-21",
+            "patch": "3.30.0.4.3",
+            "manifestSha256": "1c8165ac5cbaf0c938372c92f2fda19b54cf00cf15ab344beece5c14faad6d9d",
+            "craftingSha256": "dde9c5bce0b8b347487f56964e03af48b27fc1fb5d43ef196b96fa778719e325",
+            "format": 1,
+            "game": "poe1",
+            "label": "PoE 1 3.30",
+            "notes": "Client 3.30.0.4.3 with the shared package schema and crafting engine released for PoE 2 1.0.",
+            "publishedAt": "2026-12-14T10:56:24.878Z",
+            "catalog": {
+                "sha256": "45bfa919d54303709168ae6e5fd06d2cae60d66b76cde5e57403385b37afab19",
+                "bytes": 17095332
+            },
+            "implementation": {
+                "sha256": "6cfd79744eef0d6435e088d5b81a4adfc5f6302935aaed0f3cbf89e4ddb87dd4",
+                "bytes": 581543
+            },
+            "availability": {
+                "kinds": [
+                    "generate",
+                    "recombine",
+                    "currency",
+                    "essence",
+                    "bench",
+                    "locus",
+                    "anoint",
+                    "fossils",
+                    "harvest",
+                    "beast",
+                    "reveal"
+                ],
+                "disabled": [],
+                "allflame": true
+            }
+        },
+        {
+            "era": "1.0",
+            "revision": "r21",
+            "engine": "crafting-graph-21",
+            "patch": "1.0.0.3.3",
+            "manifestSha256": "4abf73247578c6c182147c6943114f6b3993fe302b903fd104ea23f2a629e1eb",
+            "craftingSha256": "403b054974b1fb44f16994dc0a205e151a5240ccdd6052e873530bd12dc6fc10",
+            "format": 1,
+            "game": "poe2",
+            "label": "PoE 2 1.0",
+            "notes": "Items, modifiers, crafting recipes and passive allocations come from the 1.0.0.3.3 release client. Potent Liquid Contempt and its Ancient variant fracture the modifier they add.",
+            "publishedAt": "2026-12-14T10:56:25.544Z",
+            "catalog": {
+                "sha256": "04992ccff0fad0060f6ef2e1eae3c95bf2e2afce0fac5c05540760a3bafe3a17",
+                "bytes": 8675161
+            },
+            "implementation": {
+                "sha256": "6cfd79744eef0d6435e088d5b81a4adfc5f6302935aaed0f3cbf89e4ddb87dd4",
+                "bytes": 581543
+            },
+            "availability": {
+                "kinds": [
+                    "genesis",
+                    "generate",
+                    "socket_jewel",
+                    "remove_jewel",
+                    "currency",
+                    "essence",
+                    "augment",
+                    "upgrade_augment",
+                    "anoint",
+                    "reveal"
+                ],
+                "disabled": [],
+                "allflame": false
+            }
         }
     ],
     "latest": [
@@ -1509,14 +1584,19 @@
             "revision": "r17"
         },
         {
-            "game": "poe1",
-            "era": "3.30",
-            "revision": "r20"
-        },
-        {
             "game": "poe2",
             "era": "client-4.5",
             "revision": "r20"
+        },
+        {
+            "game": "poe1",
+            "era": "3.30",
+            "revision": "r21"
+        },
+        {
+            "game": "poe2",
+            "era": "1.0",
+            "revision": "r21"
         }
     ]
 }

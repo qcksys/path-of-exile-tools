@@ -24,6 +24,10 @@ export default [
         ]),
         ...prefix("2", [
             index("routes/poe2-home.tsx"),
+            ...prefix("game-data", [
+                index("routes/game-data/index.tsx"),
+                route("tamed-beasts", "routes/game-data/tamed-beasts.tsx"),
+            ]),
             route("arbitrage", "routes/arbitrage/poe2.tsx"),
             route("market", "routes/market-poe2.tsx", [
                 route("lists", "routes/market/poe2-lists.tsx"),

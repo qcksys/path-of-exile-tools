@@ -231,7 +231,7 @@ describe("PoE 2 socketed augments", () => {
         );
     });
 
-    it("adds a second essence craft with Astrid's Creativity and retains both after replacing the rune", () => {
+    it("adds a second essence craft with the socket-bound Astrid's Creativity", () => {
         const astrid = { kind: "augment" as const, id: id("RuneWarpingAdditionalCraftedMod") };
         let item = engine.apply(
             { ...blank(), rarity: "magic", level: 86 },
@@ -262,25 +262,23 @@ describe("PoE 2 socketed augments", () => {
         expect(calculateExact(engine, item, secondMethod, target).probability).toBe(1);
         const result = engine.apply(item, secondMethod, seededRandom(1));
         expect(result.item.mods.filter((entry) => entry.crafted)).toHaveLength(2);
-        const replaced = engine.apply(
-            result.item,
-            { kind: "augment", id: id("RuneFire"), replace: 0 },
-            seededRandom(1),
-        ).item;
-        expect(replaced.mods).toEqual(result.item.mods);
-        expect(engine.craftedLimit(replaced)).toBe(1);
-        expect(engine.validateItem(replaced)).toEqual(replaced);
+        expect(() =>
+            engine.apply(
+                result.item,
+                { kind: "augment", id: id("RuneFire"), replace: 0 },
+                seededRandom(1),
+            ),
+        ).toThrow("socket-bound");
         expect(
-            importCraftingItemText(engine, exportCraftingItemText(engine, replaced)).map(
+            importCraftingItemText(engine, exportCraftingItemText(engine, result.item)).map(
                 (match) => match.item,
             ),
-        ).toContainEqual(replaced);
+        ).toContainEqual(result.item);
         const random = seededRandom(1);
         const pick = vi.spyOn(random, "pick");
-        for (const input of [result.item, replaced])
-            expect(() => engine.apply(input, secondMethod, random)).toThrow("existing crafted");
+        expect(() => engine.apply(result.item, secondMethod, random)).toThrow("existing crafted");
         expect(pick).not.toHaveBeenCalled();
-        expect(() => engine.validateItem({ ...replaced, sockets: 0, augments: [] })).toThrow(
+        expect(() => engine.validateItem({ ...result.item, sockets: 0, augments: [] })).toThrow(
             "too many crafted",
         );
     });
@@ -288,7 +286,7 @@ describe("PoE 2 socketed augments", () => {
         for (const [itemClass, stat, amount] of [
             ["Body Armour", "base_fire_damage_resistance_%", 14],
             ["One Hand Mace", "local_minimum_added_fire_damage", 7],
-            ["Wand", "non_skill_base_all_damage_%_to_gain_as_fire", 8],
+            ["Wand", "non_skill_base_all_damage_%_to_gain_as_fire", 14],
         ] as const) {
             const input = blank(itemClass);
             const result = engine.apply(input, method, seededRandom(1));

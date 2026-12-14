@@ -214,10 +214,10 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 588,
+      "attack_time": 625,
       "reload_time": 0,
       "critical_strike_chance": 500,
-      "physical_damage_max": 22,
+      "physical_damage_max": 23,
       "physical_damage_min": 12,
       "range": 15,
       "mana_burn_ms": null,
@@ -277,7 +277,7 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 625,
+      "attack_time": 645,
       "reload_time": 0,
       "critical_strike_chance": 500,
       "physical_damage_max": 27,
@@ -315,7 +315,8 @@
     "domain": "item",
     "drop_level": 26,
     "implicits": [
-      "SpearImplicitDisplaySpearThrow1"
+      "SpearImplicitDisplaySpearThrow1",
+      "SpearImplicitFinalStrikesRepeat1"
     ],
     "inventory_height": 4,
     "inventory_width": 1,
@@ -342,8 +343,8 @@
       "attack_time": 645,
       "reload_time": 0,
       "critical_strike_chance": 500,
-      "physical_damage_max": 38,
-      "physical_damage_min": 13,
+      "physical_damage_max": 35,
+      "physical_damage_min": 12,
       "range": 15,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -528,11 +529,11 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 625,
+      "attack_time": 645,
       "reload_time": 0,
       "critical_strike_chance": 500,
-      "physical_damage_max": 52,
-      "physical_damage_min": 25,
+      "physical_damage_max": 53,
+      "physical_damage_min": 26,
       "range": 15,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -566,7 +567,8 @@
     "domain": "item",
     "drop_level": 51,
     "implicits": [
-      "SpearImplicitDisplaySpearThrow1"
+      "SpearImplicitDisplaySpearThrow1",
+      "SpearImplicitAncestralBoost1"
     ],
     "inventory_height": 4,
     "inventory_width": 1,
@@ -590,11 +592,11 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 625,
+      "attack_time": 645,
       "reload_time": 0,
-      "critical_strike_chance": 700,
-      "physical_damage_max": 53,
-      "physical_damage_min": 29,
+      "critical_strike_chance": 750,
+      "physical_damage_max": 49,
+      "physical_damage_min": 26,
       "range": 15,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -626,15 +628,16 @@
   },
   "Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpear11": {
     "domain": "item",
-    "drop_level": 52,
+    "drop_level": 54,
     "implicits": [
-      "SpearImplicitDisplaySpearThrow1"
+      "SpearImplicitDisplaySpearThrow1",
+      "SpearImplicitLeechBloodLoss1"
     ],
     "inventory_height": 4,
     "inventory_width": 1,
     "inherits_from": "Metadata/Items/Weapons/OneHandWeapons/Spears/AbstractSpear",
     "item_class": "Spear",
-    "name": "Sword Spear",
+    "name": "Bladed Spear",
     "properties": {
       "armour": null,
       "energy_shield": null,
@@ -652,11 +655,11 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 625,
+      "attack_time": 667,
       "reload_time": 0,
       "critical_strike_chance": 500,
-      "physical_damage_max": 56,
-      "physical_damage_min": 30,
+      "physical_damage_max": 62,
+      "physical_damage_min": 33,
       "range": 15,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -666,6 +669,7 @@
     },
     "release_state": "released",
     "tags": [
+      "oriath_basetype",
       "spear",
       "one_hand_weapon",
       "onehand",
@@ -677,20 +681,21 @@
       "id": "FourSpear11"
     },
     "requirements": {
-      "strength": 29,
-      "dexterity": 72,
+      "strength": 30,
+      "dexterity": 75,
       "intelligence": 0,
-      "level": 52
+      "level": 54
     },
     "grants_buff": null,
     "skills_granted": null
   },
   "Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpear12": {
     "domain": "item",
-    "drop_level": 55,
+    "drop_level": 58,
     "implicits": [
       "SpearImplicitDisplaySpearThrow1",
-      "SpearImplicitLightningDamage1"
+      "SpearImplicitLightningDamage1",
+      "SpearImplicitBaseSpirit1"
     ],
     "inventory_height": 4,
     "inventory_width": 1,
@@ -714,11 +719,11 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 625,
+      "attack_time": 645,
       "reload_time": 0,
       "critical_strike_chance": 500,
-      "physical_damage_max": 91,
-      "physical_damage_min": 23,
+      "physical_damage_max": 106,
+      "physical_damage_min": 27,
       "range": 15,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -728,6 +733,7 @@
     },
     "release_state": "released",
     "tags": [
+      "oriath_basetype",
       "spear",
       "one_hand_weapon",
       "onehand",
@@ -739,19 +745,20 @@
       "id": "FourSpear12"
     },
     "requirements": {
-      "strength": 31,
-      "dexterity": 76,
+      "strength": 32,
+      "dexterity": 80,
       "intelligence": 0,
-      "level": 55
+      "level": 58
     },
     "grants_buff": null,
     "skills_granted": null
   },
   "Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpear13": {
     "domain": "item",
-    "drop_level": 65,
+    "drop_level": 61,
     "implicits": [
-      "SpearImplicitDisplaySpearThrow1"
+      "SpearImplicitDisplaySpearThrow1",
+      "SpearImplicitPhysicalDamageLucky1"
     ],
     "inventory_height": 4,
     "inventory_width": 1,
@@ -775,11 +782,11 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 625,
+      "attack_time": 690,
       "reload_time": 0,
       "critical_strike_chance": 500,
-      "physical_damage_max": 68,
-      "physical_damage_min": 37,
+      "physical_damage_max": 71,
+      "physical_damage_min": 38,
       "range": 15,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -789,6 +796,7 @@
     },
     "release_state": "released",
     "tags": [
+      "thebeast_basetype",
       "spear",
       "one_hand_weapon",
       "onehand",
@@ -800,10 +808,10 @@
       "id": "FourSpear13"
     },
     "requirements": {
-      "strength": 36,
-      "dexterity": 89,
+      "strength": 34,
+      "dexterity": 84,
       "intelligence": 0,
-      "level": 65
+      "level": 61
     },
     "grants_buff": null,
     "skills_granted": null
@@ -960,11 +968,11 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 625,
+      "attack_time": 645,
       "reload_time": 0,
       "critical_strike_chance": 500,
-      "physical_damage_max": 53,
-      "physical_damage_min": 32,
+      "physical_damage_max": 55,
+      "physical_damage_min": 33,
       "range": 15,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -1460,10 +1468,10 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 588,
+      "attack_time": 625,
       "reload_time": 0,
       "critical_strike_chance": 500,
-      "physical_damage_max": 125,
+      "physical_damage_max": 133,
       "physical_damage_min": 0,
       "range": 15,
       "mana_burn_ms": null,
@@ -1524,11 +1532,11 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 625,
+      "attack_time": 645,
       "reload_time": 0,
       "critical_strike_chance": 500,
-      "physical_damage_max": 98,
-      "physical_damage_min": 59,
+      "physical_damage_max": 101,
+      "physical_damage_min": 61,
       "range": 15,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -1729,6 +1737,7 @@
     },
     "release_state": "released",
     "tags": [
+      "ezomyte_basetype",
       "spear",
       "one_hand_weapon",
       "onehand",
@@ -1776,11 +1785,11 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 588,
+      "attack_time": 625,
       "reload_time": 0,
       "critical_strike_chance": 500,
-      "physical_damage_max": 65,
-      "physical_damage_min": 35,
+      "physical_damage_max": 69,
+      "physical_damage_min": 37,
       "range": 15,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -1814,7 +1823,8 @@
     "domain": "item",
     "drop_level": 72,
     "implicits": [
-      "SpearImplicitDisplaySpearThrow1"
+      "SpearImplicitDisplaySpearThrow1",
+      "SpearImplicitFinalStrikesRepeat1"
     ],
     "inventory_height": 4,
     "inventory_width": 1,
@@ -1841,8 +1851,8 @@
       "attack_time": 645,
       "reload_time": 0,
       "critical_strike_chance": 500,
-      "physical_damage_max": 89,
-      "physical_damage_min": 30,
+      "physical_damage_max": 71,
+      "physical_damage_min": 24,
       "range": 15,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -1852,6 +1862,7 @@
     },
     "release_state": "released",
     "tags": [
+      "maraketh_basetype",
       "spear",
       "one_hand_weapon",
       "onehand",
@@ -1914,6 +1925,7 @@
     },
     "release_state": "released",
     "tags": [
+      "ezomyte_basetype",
       "spear",
       "one_hand_weapon",
       "onehand",
@@ -1962,11 +1974,11 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 625,
+      "attack_time": 645,
       "reload_time": 0,
       "critical_strike_chance": 500,
-      "physical_damage_max": 77,
-      "physical_damage_min": 46,
+      "physical_damage_max": 79,
+      "physical_damage_min": 47,
       "range": 15,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -1976,6 +1988,7 @@
     },
     "release_state": "released",
     "tags": [
+      "maraketh_basetype",
       "spear",
       "one_hand_weapon",
       "onehand",
@@ -2038,6 +2051,7 @@
     },
     "release_state": "released",
     "tags": [
+      "vaal_basetype",
       "spear",
       "one_hand_weapon",
       "onehand",
@@ -2089,7 +2103,7 @@
       "attack_time": 667,
       "reload_time": 0,
       "critical_strike_chance": 600,
-      "physical_damage_max": 76,
+      "physical_damage_max": 77,
       "physical_damage_min": 41,
       "range": 15,
       "mana_burn_ms": null,
@@ -2100,6 +2114,7 @@
     },
     "release_state": "released",
     "tags": [
+      "vaal_basetype",
       "spear",
       "one_hand_weapon",
       "onehand",
@@ -2186,7 +2201,8 @@
     "domain": "item",
     "drop_level": 78,
     "implicits": [
-      "SpearImplicitDisplaySpearThrow1"
+      "SpearImplicitDisplaySpearThrow1",
+      "SpearImplicitAncestralBoost1"
     ],
     "inventory_height": 4,
     "inventory_width": 1,
@@ -2210,11 +2226,11 @@
       "duration": null,
       "life_per_use": null,
       "mana_per_use": null,
-      "attack_time": 625,
+      "attack_time": 645,
       "reload_time": 0,
-      "critical_strike_chance": 700,
-      "physical_damage_max": 72,
-      "physical_damage_min": 39,
+      "critical_strike_chance": 750,
+      "physical_damage_max": 69,
+      "physical_damage_min": 37,
       "range": 15,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -2240,6 +2256,70 @@
       "dexterity": 127,
       "intelligence": 90,
       "level": 78
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Weapons/OneHandWeapons/OneHandSpears/FourSpear12Endgame": {
+    "domain": "item",
+    "drop_level": 76,
+    "implicits": [
+      "SpearImplicitDisplaySpearThrow1",
+      "SpearImplicitLightningDamage1",
+      "SpearImplicitBaseSpirit1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 1,
+    "inherits_from": "Metadata/Items/Weapons/OneHandWeapons/Spears/AbstractSpear",
+    "item_class": "Spear",
+    "name": "Temple Spear",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": 645,
+      "reload_time": 0,
+      "critical_strike_chance": 500,
+      "physical_damage_max": 135,
+      "physical_damage_min": 34,
+      "range": 15,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "oriath_basetype",
+      "spear",
+      "one_hand_weapon",
+      "onehand",
+      "weapon",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Weapons/OneHandWeapons/OneHandSpears/1HSpear12.dds",
+      "id": "FourSpear12"
+    },
+    "requirements": {
+      "strength": 44,
+      "dexterity": 124,
+      "intelligence": 50,
+      "level": 76
     },
     "grants_buff": null,
     "skills_granted": null

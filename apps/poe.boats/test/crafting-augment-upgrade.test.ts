@@ -178,10 +178,10 @@ describe("Masterwork Rune upgrades", () => {
         };
         const target = engine.validateTarget({
             groups: [],
-            stats: [{ id: "non_skill_base_all_damage_%_to_gain_as_fire", min: 21 }],
+            stats: [{ id: "non_skill_base_all_damage_%_to_gain_as_fire", min: 29 }],
         });
         const greater = apply(item).item;
-        expect(augmentText(catalog, greater, greater.augments![0]!)).toContain("17%");
+        expect(augmentText(catalog, greater, greater.augments![0]!)).toContain("26%");
         expect(calculateExact(engine, item, method, target).probability).toBe(0);
         expect(calculateExact(engine, greater, method, target).probability).toBe(1);
         const project = craftingProjectSchema.parse({
@@ -226,7 +226,7 @@ describe("Masterwork Rune upgrades", () => {
             id("RuneOlrothsLegacyRuneseekersCall"),
         ]);
         expect(engine.statTotals(result).get("non_skill_base_all_damage_%_to_gain_as_fire")).toBe(
-            21,
+            29,
         );
         expect(
             importCraftingItemText(engine, exportCraftingItemText(engine, result)).map(

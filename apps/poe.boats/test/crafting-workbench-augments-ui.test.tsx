@@ -192,8 +192,8 @@ describe("crafting workbench", () => {
             itemClass: "Wand",
             existing: "RuneFire",
             stat: "non_skill_base_all_damage_%_to_gain_as_fire",
-            min: 14,
-            text: "14% of Damage as Extra Fire Damage",
+            min: 23,
+            text: "23% of Damage as Extra Fire Damage",
             corrupted: true,
         },
     ])(

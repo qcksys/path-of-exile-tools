@@ -525,6 +525,7 @@
     },
     "release_state": "released",
     "tags": [
+      "karui_basetype",
       "axe",
       "one_hand_weapon",
       "onehand",
@@ -586,6 +587,7 @@
     },
     "release_state": "released",
     "tags": [
+      "karui_basetype",
       "axe",
       "one_hand_weapon",
       "onehand",
@@ -607,7 +609,7 @@
   },
   "Metadata/Items/Weapons/OneHandWeapons/OneHandAxes/FourOneHandAxe11": {
     "domain": "item",
-    "drop_level": 52,
+    "drop_level": 54,
     "implicits": [],
     "inventory_height": 3,
     "inventory_width": 2,
@@ -634,8 +636,8 @@
       "attack_time": 667,
       "reload_time": 0,
       "critical_strike_chance": 500,
-      "physical_damage_max": 65,
-      "physical_damage_min": 28,
+      "physical_damage_max": 67,
+      "physical_damage_min": 29,
       "range": 13,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -645,6 +647,7 @@
     },
     "release_state": "released",
     "tags": [
+      "oriath_basetype",
       "axe",
       "one_hand_weapon",
       "onehand",
@@ -656,17 +659,17 @@
       "id": "FourOneHandAxe11"
     },
     "requirements": {
-      "strength": 72,
-      "dexterity": 29,
+      "strength": 75,
+      "dexterity": 30,
       "intelligence": 0,
-      "level": 52
+      "level": 54
     },
     "grants_buff": null,
     "skills_granted": null
   },
   "Metadata/Items/Weapons/OneHandWeapons/OneHandAxes/FourOneHandAxe12": {
     "domain": "item",
-    "drop_level": 54,
+    "drop_level": 57,
     "implicits": [],
     "inventory_height": 3,
     "inventory_width": 2,
@@ -693,8 +696,8 @@
       "attack_time": 667,
       "reload_time": 0,
       "critical_strike_chance": 500,
-      "physical_damage_max": 69,
-      "physical_damage_min": 26,
+      "physical_damage_max": 73,
+      "physical_damage_min": 28,
       "range": 13,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -704,6 +707,7 @@
     },
     "release_state": "released",
     "tags": [
+      "oriath_basetype",
       "axe",
       "one_hand_weapon",
       "onehand",
@@ -715,17 +719,17 @@
       "id": "FourOneHandAxe12"
     },
     "requirements": {
-      "strength": 75,
-      "dexterity": 30,
+      "strength": 79,
+      "dexterity": 32,
       "intelligence": 0,
-      "level": 54
+      "level": 57
     },
     "grants_buff": null,
     "skills_granted": null
   },
   "Metadata/Items/Weapons/OneHandWeapons/OneHandAxes/FourOneHandAxe13": {
     "domain": "item",
-    "drop_level": 65,
+    "drop_level": 61,
     "implicits": [],
     "inventory_height": 3,
     "inventory_width": 2,
@@ -752,8 +756,8 @@
       "attack_time": 667,
       "reload_time": 0,
       "critical_strike_chance": 500,
-      "physical_damage_max": 79,
-      "physical_damage_min": 34,
+      "physical_damage_max": 74,
+      "physical_damage_min": 32,
       "range": 13,
       "mana_burn_ms": null,
       "cooldown_ms": null,
@@ -763,6 +767,7 @@
     },
     "release_state": "released",
     "tags": [
+      "thebeast_basetype",
       "axe",
       "one_hand_weapon",
       "onehand",
@@ -774,10 +779,10 @@
       "id": "FourOneHandAxe13_"
     },
     "requirements": {
-      "strength": 89,
-      "dexterity": 36,
+      "strength": 84,
+      "dexterity": 34,
       "intelligence": 0,
-      "level": 65
+      "level": 61
     },
     "grants_buff": null,
     "skills_granted": null

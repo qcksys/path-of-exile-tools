@@ -28,7 +28,7 @@ describe.each(["poe1", "poe2"] as const)("%s anointing", (game) => {
     const method = (id = recipes[0]!.id): CraftingMethod => ({ kind: "anoint", id });
 
     it("uses every resolved passive recipe without rolling or consuming an affix slot", () => {
-        expect(recipes).toHaveLength(game === "poe1" ? 472 : 875);
+        expect(recipes).toHaveLength(game === "poe1" ? 472 : 960);
         const random = seededRandom(42);
         const pick = vi.spyOn(random, "pick");
         const integer = vi.spyOn(random, "integer");

@@ -131,19 +131,19 @@ describe("PoE 2 augment effect interactions", () => {
         expect(simulation.result().probability).toBeLessThan(0.38);
     });
 
-    it("activates Fox Idol's own and other idols' bonded stats in either socketing order", () => {
+    it("activates only other idols' bonded stats in either socketing order", () => {
         for (const order of [
             [fox, rabbit],
             [rabbit, fox],
         ]) {
             const item = order.reduce(apply, blank());
             const totals = engine.statTotals(item);
-            expect(totals.get("all_skill_gem_quality_+")).toBe(5);
+            expect(totals.get("all_skill_gem_quality_+")).toBeUndefined();
             expect(totals.get("base_item_found_rarity_+%")).toBe(12);
             expect(totals.get("gold_+%_from_enemies")).toBe(10);
             expect(totals.get("num_socketed_idols")).toBe(2);
             expect(engine.statTotals(item, "explicit").size).toBe(0);
-            expect(augmentText(catalog, item, fox.id)).toContain("Bonded: +5%");
+            expect(augmentText(catalog, item, fox.id)).not.toContain("Bonded:");
             expect(augmentText(catalog, item, rabbit.id)).toContain("Bonded: 10%");
             expect(
                 importCraftingItemText(engine, exportCraftingItemText(engine, item)).map(
@@ -177,10 +177,7 @@ describe("PoE 2 augment effect interactions", () => {
     it("calculates and simulates a process targeting a bonded stat and retains projects", () => {
         const target = engine.validateTarget({
             groups: [],
-            stats: [
-                { id: "gold_+%_from_enemies", min: 10 },
-                { id: "all_skill_gem_quality_+", min: 5 },
-            ],
+            stats: [{ id: "gold_+%_from_enemies", min: 10 }],
         });
         expect(calculateExact(engine, apply(blank(), rabbit), fox, target).probability).toBe(1);
         expect(calculateExact(engine, blank(), rabbit, target).probability).toBe(0);
@@ -237,13 +234,13 @@ describe("PoE 2 augment effect interactions", () => {
             runeseeker,
         );
         expect(catalog.crafting.scalableStats).not.toContain("local_rune_effect_+%");
-        expect(engine.statTotals(item).get("local_rune_effect_+%")).toBe(75);
-        expect(engine.statTotals(item).get("non_skill_base_all_damage_%_to_gain_as_fire")).toBe(14);
-        expect(augmentText(catalog, item, fire.id)).toContain("14%");
-        expect(augmentText(catalog, item, runeseeker.id)).toContain("75%");
+        expect(engine.statTotals(item).get("local_rune_effect_+%")).toBe(65);
+        expect(engine.statTotals(item).get("non_skill_base_all_damage_%_to_gain_as_fire")).toBe(23);
+        expect(augmentText(catalog, item, fire.id)).toContain("23%");
+        expect(augmentText(catalog, item, runeseeker.id)).toContain("65%");
         const target = engine.validateTarget({
             groups: [],
-            stats: [{ id: "non_skill_base_all_damage_%_to_gain_as_fire", min: 14 }],
+            stats: [{ id: "non_skill_base_all_damage_%_to_gain_as_fire", min: 23 }],
         });
         expect(
             calculateExact(engine, { ...item, augments: [fire.id] }, runeseeker, target)
@@ -255,11 +252,9 @@ describe("PoE 2 augment effect interactions", () => {
             ),
         ).toContainEqual(item);
         item = apply(item, { ...soul, replace: 0 });
-        expect(engine.statTotals(item).get("spell_critical_strike_chance_+%")).toBe(30);
+        expect(engine.statTotals(item).get("spell_critical_strike_chance_+%")).toBe(20);
         item = apply(item, { ...cold, replace: 0 });
-        expect(engine.statTotals(item).get("non_skill_base_all_damage_%_to_gain_as_cold")).toBe(14);
-        item = apply(item, { ...soul, replace: 1 });
-        expect(engine.statTotals(item).get("non_skill_base_all_damage_%_to_gain_as_cold")).toBe(8);
-        expect(engine.statTotals(item).get("local_rune_effect_+%")).toBeUndefined();
+        expect(engine.statTotals(item).get("non_skill_base_all_damage_%_to_gain_as_cold")).toBe(23);
+        expect(() => apply(item, { ...soul, replace: 1 })).toThrow("socket-bound");
     });
 });

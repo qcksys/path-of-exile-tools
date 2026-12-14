@@ -85,7 +85,7 @@ describe("maximum-quality Runes", () => {
         ).toBe(20);
     });
 
-    it("scales the maximum with the extracted Alloy modifier and retains quality after both effects are removed", () => {
+    it("scales the socket-bound Rune maximum with Alloy and retains quality after annulling Alloy", () => {
         const item = engine.addStartingMod(
             equipped(),
             "AlloyEffectOfSocketedAugments1",
@@ -101,22 +101,19 @@ describe("maximum-quality Runes", () => {
         const rune = availableAugments(catalog, item).find((entry) =>
             entry.id.endsWith("RuneFire"),
         )!;
-        const replaced = engine.apply(
-            result,
-            { kind: "augment", id: rune.id, replace: 0 },
-            seededRandom(42),
-        ).item;
-        expect(replaced.quality).toBe(52);
-        expect(baseQualityLimit(catalog, replaced)).toBe(20);
+        expect(() =>
+            engine.apply(result, { kind: "augment", id: rune.id, replace: 0 }, seededRandom(42)),
+        ).toThrow("socket-bound");
         const annul = catalog.crafting.currencies.find(
             (entry) => entry.action === "remove_random_mod",
         )!;
         const removed = engine.apply(
-            replaced,
+            result,
             { kind: "currency", id: annul.id },
             seededRandom(42),
         ).item;
         expect(removed.mods).toEqual([]);
+        expect(baseQualityLimit(catalog, removed)).toBe(40);
         expect(removed.quality).toBe(52);
         expect(() => engine.apply(removed, method, seededRandom(42))).toThrow("maximum quality");
         expect(

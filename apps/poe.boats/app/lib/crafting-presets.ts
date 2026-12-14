@@ -240,6 +240,7 @@ export function projectFromPreset(
             "crafting-graph-18",
             "crafting-graph-19",
             "crafting-graph-20",
+            "crafting-graph-21",
         ].includes(ruleset.engine);
         ({ entry, target } = spicySushiPreset(
             { engine, base, buy, craft, currency },
@@ -255,6 +256,7 @@ export function projectFromPreset(
                 "crafting-graph-18",
                 "crafting-graph-19",
                 "crafting-graph-20",
+                "crafting-graph-21",
             ].includes(ruleset.engine) &&
             presetId === "sushi-rf-helmet"
         ) {
@@ -524,6 +526,7 @@ export function projectFromPreset(
                 "crafting-graph-18",
                 "crafting-graph-19",
                 "crafting-graph-20",
+                "crafting-graph-21",
             ].includes(ruleset.engine)
         ) {
             const donor = nodes.find((node) => node.id === "donor-0-0");
@@ -770,6 +773,7 @@ export function projectFromPreset(
             "crafting-graph-18",
             "crafting-graph-19",
             "crafting-graph-20",
+            "crafting-graph-21",
         ].includes(ruleset.engine) &&
         presetId === "life-block-shield"
     ) {
@@ -782,6 +786,7 @@ export function projectFromPreset(
                 "crafting-graph-18",
                 "crafting-graph-19",
                 "crafting-graph-20",
+                "crafting-graph-21",
             ].includes(ruleset.engine)
                 ? [{ id: "shield-make-heat", targets: ["block-make-base", "max-res-make-base"] }]
                 : []),
@@ -848,6 +853,7 @@ export function projectFromPreset(
             "crafting-graph-18",
             "crafting-graph-19",
             "crafting-graph-20",
+            "crafting-graph-21",
         ].includes(ruleset.engine)
     ) {
         const sourceIds = [
@@ -861,6 +867,7 @@ export function projectFromPreset(
                 "crafting-graph-18",
                 "crafting-graph-19",
                 "crafting-graph-20",
+                "crafting-graph-21",
             ].includes(ruleset.engine)
                 ? (extendedScouringSources[presetId] ?? [])
                 : []),
@@ -872,6 +879,7 @@ export function projectFromPreset(
                 "crafting-graph-18",
                 "crafting-graph-19",
                 "crafting-graph-20",
+                "crafting-graph-21",
             ].includes(ruleset.engine)
                 ? (rfScouringSources[presetId] ?? [])
                 : []),
@@ -930,6 +938,7 @@ export function projectFromPreset(
                     "crafting-graph-18",
                     "crafting-graph-19",
                     "crafting-graph-20",
+                    "crafting-graph-21",
                 ].includes(ruleset.engine) &&
                 rfScouringSources[presetId]?.includes(id)
             ) {

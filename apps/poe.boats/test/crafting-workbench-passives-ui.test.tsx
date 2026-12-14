@@ -2,6 +2,7 @@
 import { fireEvent, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vite-plus/test";
 import { CraftingEngine, seededRandom } from "~/lib/crafting-engine";
+import { cleanModText } from "~/lib/crafting-text";
 import type { CraftingItem } from "~/schemas/crafting";
 import { craftingProjectSchema } from "~/schemas/crafting";
 import { changeControl, expectControlValue } from "./control-helpers";
@@ -52,8 +53,10 @@ describe("crafting workbench", () => {
             fireEvent.keyDown(picker, { key: "ArrowDown" });
             fireEvent.click(await screen.findByRole("option", { name }));
             const description = screen.getByRole("region", { name: "Liquid Emotion outcome" });
+            if (selected.action === "use_liquid_emotion_then_fracture")
+                expect(description.textContent).toContain("adds and fractures");
             for (const id of outcomes)
-                expect(description.textContent).toContain(crafting.mod(id).text);
+                expect(description.textContent).toContain(cleanModText(crafting.mod(id).text!));
             expect(description.textContent).toContain("equal weights as a model assumption");
             fireEvent.click(button("Calculate odds"));
             const sent = CraftingWorker.instances[0]!.postMessage.mock.calls[0]![0].project;

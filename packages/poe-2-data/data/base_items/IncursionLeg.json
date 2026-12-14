@@ -1,6 +1,6 @@
 {
   "Metadata/Items/Incursion/Leg1": {
-    "domain": "incursion_limb",
+    "domain": "undefined",
     "drop_level": 1,
     "implicits": [
       "IncursionLimb",
@@ -53,7 +53,7 @@
     "skills_granted": null
   },
   "Metadata/Items/Incursion/Leg2": {
-    "domain": "incursion_limb",
+    "domain": "undefined",
     "drop_level": 1,
     "implicits": [
       "IncursionLimb",
@@ -106,7 +106,7 @@
     "skills_granted": null
   },
   "Metadata/Items/Incursion/Leg3": {
-    "domain": "incursion_limb",
+    "domain": "undefined",
     "drop_level": 1,
     "implicits": [
       "IncursionLimb",
@@ -159,7 +159,7 @@
     "skills_granted": null
   },
   "Metadata/Items/Incursion/Leg4": {
-    "domain": "incursion_limb",
+    "domain": "undefined",
     "drop_level": 1,
     "implicits": [
       "IncursionLimb",
@@ -212,7 +212,7 @@
     "skills_granted": null
   },
   "Metadata/Items/Incursion/Leg5": {
-    "domain": "incursion_limb",
+    "domain": "undefined",
     "drop_level": 1,
     "implicits": [
       "IncursionLimb",
@@ -265,7 +265,7 @@
     "skills_granted": null
   },
   "Metadata/Items/Incursion/Leg6": {
-    "domain": "incursion_limb",
+    "domain": "undefined",
     "drop_level": 1,
     "implicits": [
       "IncursionLimb",

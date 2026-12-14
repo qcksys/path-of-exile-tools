@@ -199,6 +199,9 @@ const countedMetaStats = new Set([
     "item_generation_cannot_change_x_suffixes",
 ]);
 const directionalDesecrationOmen = /\/OmenOnAbyssAdd(?:Prefixes|Suffixes)$/;
+export const isLiquidEmotionAction = (action: string) =>
+    action === "use_liquid_emotion" || action === "use_liquid_emotion_then_fracture";
+
 export const supportedCurrencyActions = new Set([
     "identify",
     "transmute_to_magic",
@@ -502,7 +505,7 @@ export class CraftingEngine {
         if (action === "incursion_corrupt_tablet") return this.catalog.game === "poe2";
         if (action === "incursion_corrupt_equipment") return this.catalog.game === "poe2";
         if (action === "add_equipment_socket") return this.catalog.game === "poe2";
-        if (action === "use_liquid_emotion") return this.catalog.game === "poe2";
+        if (isLiquidEmotionAction(action)) return this.catalog.game === "poe2";
         if (this.catalog.game === "poe2" && action.startsWith("abyssal_bench_ticket_")) return true;
         if (!supportedCurrencyActions.has(action)) return false;
         return (
@@ -4273,7 +4276,7 @@ export class CraftingEngine {
                     (entry) => entry.id === method.id,
                 )?.minimumModLevel,
             };
-            if (currency.action === "use_liquid_emotion") {
+            if (isLiquidEmotionAction(currency.action)) {
                 requireRarity("rare");
                 const rule = this.emotionRule(item, method.id);
                 if (!rule)
@@ -4288,6 +4291,8 @@ export class CraftingEngine {
                     random,
                     true,
                 );
+                if (currency.action === "use_liquid_emotion_then_fracture")
+                    item.mods.at(-1)!.fractured = true;
             }
             if (currency.action.startsWith("abyssal_bench_ticket_")) {
                 requireRarity("rare");

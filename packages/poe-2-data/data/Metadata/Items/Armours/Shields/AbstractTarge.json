@@ -2,10 +2,13 @@
   "Base": {
     "base_level": 1,
     "tag": [
-      "trap",
-      "twohand",
+      "targe",
+      "shield",
+      "armour",
       "default"
-    ]
+    ],
+    "x_size": 2,
+    "y_size": 3
   },
   "Mods": {
     "stat_description_list": "Data/StatDescriptions/stat_descriptions.csd",
@@ -16,12 +19,15 @@
       "rare",
       "unique"
     ],
-    "inventory_type": "Weapon"
+    "inventory_type": "Offhand"
   },
   "Quality": {
     "max_quality": 20
   },
   "Sockets": {
-    "socket_info": "0:1:1 1:9999:100 2:9999:90 3:9999:80"
+    "socket_info": "1:5:100"
+  },
+  "Shield": {
+    "block_percentage": 0
   }
 }

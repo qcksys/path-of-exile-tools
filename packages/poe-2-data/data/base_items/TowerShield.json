@@ -1,0 +1,3898 @@
+{
+  "Metadata/Items/Armours/Shields/ShieldDemigods": {
+    "domain": "item",
+    "drop_level": 15,
+    "implicits": [
+      "ChaosResistDemigodsTorchImplicit"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Golden Flame",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "unique_only",
+    "tags": [
+      "not_for_sale",
+      "demigods",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Armours/Shields/DemigodsShield.dds",
+      "id": "DemigodsTorch"
+    },
+    "requirements": {
+      "strength": 0,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 15
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr1": {
+    "domain": "item",
+    "drop_level": 1,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Splintered Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 18,
+        "max": 18
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "ezomyte_basetype",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower01.dds",
+      "id": "FourShieldStr1"
+    },
+    "requirements": {
+      "strength": 0,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 1
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr2": {
+    "domain": "item",
+    "drop_level": 6,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Painted Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 33,
+        "max": 33
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "ezomyte_basetype",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower02.dds",
+      "id": "FourShieldStr2"
+    },
+    "requirements": {
+      "strength": 11,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 6
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr3": {
+    "domain": "item",
+    "drop_level": 12,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Braced Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 50,
+        "max": 50
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "ezomyte_basetype",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower03.dds",
+      "id": "FourShieldStr3"
+    },
+    "requirements": {
+      "strength": 19,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 12
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr4": {
+    "domain": "item",
+    "drop_level": 16,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Barricade Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 62,
+        "max": 62
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "maraketh_basetype",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower04.dds",
+      "id": "FourShieldStr4"
+    },
+    "requirements": {
+      "strength": 25,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 16
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr5": {
+    "domain": "item",
+    "drop_level": 21,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Effigial Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 76,
+        "max": 76
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "maraketh_basetype",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower05.dds",
+      "id": "FourShieldStr5_"
+    },
+    "requirements": {
+      "strength": 32,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 21
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr6": {
+    "domain": "item",
+    "drop_level": 28,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Rampart Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 96,
+        "max": 96
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "maraketh_basetype",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower06.dds",
+      "id": "FourShieldStr6"
+    },
+    "requirements": {
+      "strength": 42,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 28
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr7": {
+    "domain": "item",
+    "drop_level": 33,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Heraldric Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 111,
+        "max": 111
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "vaal_basetype",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower07.dds",
+      "id": "FourShieldStr7_"
+    },
+    "requirements": {
+      "strength": 48,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 33
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr8": {
+    "domain": "item",
+    "drop_level": 36,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Stone Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 119,
+        "max": 119
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "vaal_basetype",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower08.dds",
+      "id": "FourShieldStr8"
+    },
+    "requirements": {
+      "strength": 52,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 36
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr9": {
+    "domain": "item",
+    "drop_level": 45,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Crucible Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 145,
+        "max": 145
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "karui_basetype",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower09.dds",
+      "id": "FourShieldStr9_"
+    },
+    "requirements": {
+      "strength": 64,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 45
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr10": {
+    "domain": "item",
+    "drop_level": 50,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Ancestor Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 160,
+        "max": 160
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "karui_basetype",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower10.dds",
+      "id": "FourShieldStr10"
+    },
+    "requirements": {
+      "strength": 71,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 50
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr11": {
+    "domain": "item",
+    "drop_level": 54,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Phalanx Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 171,
+        "max": 171
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "oriath_basetype",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower11.dds",
+      "id": "FourShieldStr11"
+    },
+    "requirements": {
+      "strength": 77,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 54
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr12": {
+    "domain": "item",
+    "drop_level": 58,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Defiant Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 183,
+        "max": 183
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "oriath_basetype",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower12.dds",
+      "id": "FourShieldStr12"
+    },
+    "requirements": {
+      "strength": 82,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 58
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr13": {
+    "domain": "item",
+    "drop_level": 61,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Blacksteel Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 192,
+        "max": 192
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "thebeast_basetype",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower13.dds",
+      "id": "FourShieldStr13"
+    },
+    "requirements": {
+      "strength": 86,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 61
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldDemigod": {
+    "domain": "item",
+    "drop_level": 1,
+    "implicits": [],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Golden Shield",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 25,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower01.dds",
+      "id": "FourShieldDemigod"
+    },
+    "requirements": {
+      "strength": 0,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 1
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr2Cruel": {
+    "domain": "item",
+    "drop_level": 45,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Aged Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 145,
+        "max": 145
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower02.dds",
+      "id": "FourShieldStr2"
+    },
+    "requirements": {
+      "strength": 64,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 45
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr3Cruel": {
+    "domain": "item",
+    "drop_level": 48,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Metalworked Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 154,
+        "max": 154
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower03.dds",
+      "id": "FourShieldStr3"
+    },
+    "requirements": {
+      "strength": 69,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 48
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr5Cruel": {
+    "domain": "item",
+    "drop_level": 51,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Cultist Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 163,
+        "max": 163
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower05.dds",
+      "id": "FourShieldStr5_"
+    },
+    "requirements": {
+      "strength": 73,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 51
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr6Cruel": {
+    "domain": "item",
+    "drop_level": 54,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Bulwark Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 171,
+        "max": 171
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower06.dds",
+      "id": "FourShieldStr6"
+    },
+    "requirements": {
+      "strength": 77,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 54
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr7Cruel": {
+    "domain": "item",
+    "drop_level": 59,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Noble Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 186,
+        "max": 186
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower07.dds",
+      "id": "FourShieldStr7_"
+    },
+    "requirements": {
+      "strength": 83,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 59
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr8Cruel": {
+    "domain": "item",
+    "drop_level": 61,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Goldworked Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 192,
+        "max": 192
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower08.dds",
+      "id": "FourShieldStr8"
+    },
+    "requirements": {
+      "strength": 86,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 61
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr3Endgame": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Royal Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 203,
+        "max": 203
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower03.dds",
+      "id": "FourShieldStr3"
+    },
+    "requirements": {
+      "strength": 91,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 65
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr6Endgame": {
+    "domain": "item",
+    "drop_level": 70,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Fortress Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 223,
+        "max": 223
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower06.dds",
+      "id": "FourShieldStr6"
+    },
+    "requirements": {
+      "strength": 99,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 70
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr8Endgame": {
+    "domain": "item",
+    "drop_level": 75,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Vaal Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 244,
+        "max": 244
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower08.dds",
+      "id": "FourShieldStr8"
+    },
+    "requirements": {
+      "strength": 107,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 75
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr10Endgame": {
+    "domain": "item",
+    "drop_level": 80,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Tawhoan Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 264,
+        "max": 264
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "karui_basetype",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower10.dds",
+      "id": "FourShieldStr10"
+    },
+    "requirements": {
+      "strength": 115,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 80
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrUnique1": {
+    "domain": "item",
+    "drop_level": 70,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Glacial Fortress",
+    "properties": {
+      "armour": {
+        "min": 223,
+        "max": 223
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower06.dds",
+      "id": "FourShieldStr6"
+    },
+    "requirements": {
+      "strength": 99,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 70
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr1Verisium": {
+    "domain": "item",
+    "drop_level": 1,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Runeforged Splintered Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 18,
+        "max": 18
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "ezomyte_basetype",
+      "runeforged",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower01.dds",
+      "id": "FourShieldStr1"
+    },
+    "requirements": {
+      "strength": 0,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 1
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr2Verisium": {
+    "domain": "item",
+    "drop_level": 6,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Runeforged Painted Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 33,
+        "max": 33
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "ezomyte_basetype",
+      "runeforged",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower02.dds",
+      "id": "FourShieldStr2"
+    },
+    "requirements": {
+      "strength": 11,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 6
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr3Verisium": {
+    "domain": "item",
+    "drop_level": 12,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Runeforged Braced Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 50,
+        "max": 50
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "ezomyte_basetype",
+      "runeforged",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower03.dds",
+      "id": "FourShieldStr3"
+    },
+    "requirements": {
+      "strength": 19,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 12
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr4Verisium": {
+    "domain": "item",
+    "drop_level": 16,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Runeforged Barricade Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 62,
+        "max": 62
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "maraketh_basetype",
+      "runeforged",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower04.dds",
+      "id": "FourShieldStr4"
+    },
+    "requirements": {
+      "strength": 25,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 16
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr5Verisium": {
+    "domain": "item",
+    "drop_level": 21,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Runeforged Effigial Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 76,
+        "max": 76
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "maraketh_basetype",
+      "runeforged",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower05.dds",
+      "id": "FourShieldStr5_"
+    },
+    "requirements": {
+      "strength": 32,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 21
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr6Verisium": {
+    "domain": "item",
+    "drop_level": 28,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Runeforged Rampart Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 96,
+        "max": 96
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "maraketh_basetype",
+      "runeforged",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower06.dds",
+      "id": "FourShieldStr6"
+    },
+    "requirements": {
+      "strength": 42,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 28
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr7Verisium": {
+    "domain": "item",
+    "drop_level": 33,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Runeforged Heraldric Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 111,
+        "max": 111
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "vaal_basetype",
+      "runeforged",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower07.dds",
+      "id": "FourShieldStr7_"
+    },
+    "requirements": {
+      "strength": 48,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 33
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr8Verisium": {
+    "domain": "item",
+    "drop_level": 36,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Runeforged Stone Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 119,
+        "max": 119
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "vaal_basetype",
+      "runeforged",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower08.dds",
+      "id": "FourShieldStr8"
+    },
+    "requirements": {
+      "strength": 52,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 36
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr9Verisium": {
+    "domain": "item",
+    "drop_level": 45,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Runeforged Crucible Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 145,
+        "max": 145
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "karui_basetype",
+      "runeforged",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower09.dds",
+      "id": "FourShieldStr9_"
+    },
+    "requirements": {
+      "strength": 64,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 45
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr10Verisium": {
+    "domain": "item",
+    "drop_level": 50,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Runeforged Ancestor Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 160,
+        "max": 160
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "karui_basetype",
+      "runeforged",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower10.dds",
+      "id": "FourShieldStr10"
+    },
+    "requirements": {
+      "strength": 71,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 50
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr11Verisium": {
+    "domain": "item",
+    "drop_level": 54,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Runeforged Phalanx Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 171,
+        "max": 171
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "runeforged",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower11.dds",
+      "id": "FourShieldStr11"
+    },
+    "requirements": {
+      "strength": 77,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 54
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr12Verisium": {
+    "domain": "item",
+    "drop_level": 58,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Runeforged Defiant Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 165,
+        "max": 165
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "runeforged",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower12.dds",
+      "id": "FourShieldStr12"
+    },
+    "requirements": {
+      "strength": 82,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 58
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr13Verisium": {
+    "domain": "item",
+    "drop_level": 61,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Runeforged Blacksteel Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 153,
+        "max": 153
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "runeforged",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower13.dds",
+      "id": "FourShieldStr13"
+    },
+    "requirements": {
+      "strength": 86,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 61
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr6CruelVerisium": {
+    "domain": "item",
+    "drop_level": 54,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Runeforged Bulwark Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 144,
+        "max": 144
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "runeforged",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower06.dds",
+      "id": "FourShieldStr6"
+    },
+    "requirements": {
+      "strength": 77,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 54
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr7CruelVerisium": {
+    "domain": "item",
+    "drop_level": 59,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Runeforged Noble Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 171,
+        "max": 171
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "runeforged",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower07.dds",
+      "id": "FourShieldStr7_"
+    },
+    "requirements": {
+      "strength": 83,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 59
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr8CruelVerisium": {
+    "domain": "item",
+    "drop_level": 61,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Runeforged Goldworked Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 153,
+        "max": 153
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "runeforged",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower08.dds",
+      "id": "FourShieldStr8"
+    },
+    "requirements": {
+      "strength": 86,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 61
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr3EndgameVerisium": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Runeforged Royal Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 193,
+        "max": 193
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "runeforged",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower03.dds",
+      "id": "FourShieldStr3"
+    },
+    "requirements": {
+      "strength": 91,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 65
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr6EndgameVerisium": {
+    "domain": "item",
+    "drop_level": 70,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Runeforged Fortress Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 156,
+        "max": 156
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "runeforged",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower06.dds",
+      "id": "FourShieldStr6"
+    },
+    "requirements": {
+      "strength": 99,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 70
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr8EndgameVerisium": {
+    "domain": "item",
+    "drop_level": 75,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Runeforged Vaal Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 221,
+        "max": 221
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "runeforged",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower08.dds",
+      "id": "FourShieldStr8"
+    },
+    "requirements": {
+      "strength": 107,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 75
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr10EndgameVerisium": {
+    "domain": "item",
+    "drop_level": 80,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Runeforged Tawhoan Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 112,
+        "max": 112
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "karui_basetype",
+      "runeforged",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower10.dds",
+      "id": "FourShieldStr10"
+    },
+    "requirements": {
+      "strength": 115,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 80
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr1VerisiumUnique1": {
+    "domain": "item",
+    "drop_level": 38,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Runemastered Splintered Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 100,
+        "max": 100
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "ezomyte_basetype",
+      "runeforged",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower01.dds",
+      "id": "FourShieldStr1"
+    },
+    "requirements": {
+      "strength": 54,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 38
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr2VerisiumUnique1": {
+    "domain": "item",
+    "drop_level": 38,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Runemastered Painted Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 63,
+        "max": 63
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "ezomyte_basetype",
+      "runeforged",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower02.dds",
+      "id": "FourShieldStr2"
+    },
+    "requirements": {
+      "strength": 54,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 38
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr3VerisiumUnique1": {
+    "domain": "item",
+    "drop_level": 38,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Runemastered Braced Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 88,
+        "max": 88
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "ezomyte_basetype",
+      "runeforged",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower03.dds",
+      "id": "FourShieldStr3"
+    },
+    "requirements": {
+      "strength": 54,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 38
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr4VerisiumUnique1": {
+    "domain": "item",
+    "drop_level": 38,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Runemastered Barricade Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 94,
+        "max": 94
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "maraketh_basetype",
+      "runeforged",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower04.dds",
+      "id": "FourShieldStr4"
+    },
+    "requirements": {
+      "strength": 54,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 38
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr5VerisiumUnique1": {
+    "domain": "item",
+    "drop_level": 38,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Runemastered Effigial Tower Shield",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "maraketh_basetype",
+      "runeforged",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower05.dds",
+      "id": "FourShieldStr5_"
+    },
+    "requirements": {
+      "strength": 54,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 38
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr6VerisiumUnique1": {
+    "domain": "item",
+    "drop_level": 40,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Runemastered Rampart Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 98,
+        "max": 98
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "maraketh_basetype",
+      "runeforged",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower06.dds",
+      "id": "FourShieldStr6"
+    },
+    "requirements": {
+      "strength": 58,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 40
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr7VerisiumUnique1": {
+    "domain": "item",
+    "drop_level": 50,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Runemastered Heraldric Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 200,
+        "max": 200
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "vaal_basetype",
+      "runeforged",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower07.dds",
+      "id": "FourShieldStr7_"
+    },
+    "requirements": {
+      "strength": 71,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 50
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr9VerisiumUnique1": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Runemastered Crucible Tower Shield",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "karui_basetype",
+      "runeforged",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower09.dds",
+      "id": "FourShieldStr9_"
+    },
+    "requirements": {
+      "strength": 91,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 65
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr9VerisiumUnique2": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1",
+      "SvalinnVerisiumImplicitRunicWardOnBlock1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Runemastered Crucible Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 100,
+        "max": 100
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "karui_basetype",
+      "runeforged",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower09.dds",
+      "id": "FourShieldStr9_"
+    },
+    "requirements": {
+      "strength": 91,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 65
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr9VerisiumUnique3": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Runemastered Crucible Tower Shield",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": {
+        "min": 148,
+        "max": 148
+      },
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "karui_basetype",
+      "runeforged",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower09.dds",
+      "id": "FourShieldStr9_"
+    },
+    "requirements": {
+      "strength": 0,
+      "dexterity": 91,
+      "intelligence": 0,
+      "level": 65
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr9VerisiumUnique4": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1",
+      "SvalinnVerisiumImplicitManaBeforeLife1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Runemastered Crucible Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 162,
+        "max": 162
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "karui_basetype",
+      "runeforged",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower09.dds",
+      "id": "FourShieldStr9_"
+    },
+    "requirements": {
+      "strength": 91,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 65
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr13VerisiumUnique1": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Runemastered Blacksteel Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 102,
+        "max": 102
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "runeforged",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower13.dds",
+      "id": "FourShieldStr13"
+    },
+    "requirements": {
+      "strength": 91,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 65
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStr8EndgameVerisiumUnique1": {
+    "domain": "item",
+    "drop_level": 75,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Runemastered Vaal Tower Shield",
+    "properties": {
+      "armour": {
+        "min": 203,
+        "max": 203
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "runeforged",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower08.dds",
+      "id": "FourShieldStr8"
+    },
+    "requirements": {
+      "strength": 107,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 75
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrUnique1VerisiumUnique1": {
+    "domain": "item",
+    "drop_level": 70,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractShield",
+    "item_class": "TowerShield",
+    "name": "Runemastered Glacial Fortress",
+    "properties": {
+      "armour": {
+        "min": 203,
+        "max": 203
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": 26,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "str_shield",
+      "runeforged",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Tower06.dds",
+      "id": "FourShieldStr6"
+    },
+    "requirements": {
+      "strength": 99,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 70
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  }
+}

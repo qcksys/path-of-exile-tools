@@ -153,7 +153,7 @@
     "skills_granted": null
   },
   "Metadata/Items/Ultimatum/UltimatumKeySpecial": {
-    "domain": "ultimatum_key",
+    "domain": "incursion_limb",
     "drop_level": 39,
     "implicits": [],
     "inventory_height": 1,
@@ -204,7 +204,7 @@
     "skills_granted": null
   },
   "Metadata/Items/Ultimatum/UltimatumKeySpecialNew": {
-    "domain": "ultimatum_key",
+    "domain": "incursion_limb",
     "drop_level": 39,
     "implicits": [],
     "inventory_height": 1,

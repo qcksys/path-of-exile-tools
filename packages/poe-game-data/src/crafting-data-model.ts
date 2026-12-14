@@ -1010,7 +1010,11 @@ export function validateCraftingData(
         base(emotion.id);
         if (
             !crafting.currencies.some(
-                (entry) => entry.id === emotion.id && entry.action === "use_liquid_emotion",
+                (entry) =>
+                    entry.id === emotion.id &&
+                    ["use_liquid_emotion", "use_liquid_emotion_then_fracture"].includes(
+                        entry.action,
+                    ),
             )
         )
             throw new Error(`Unresolved liquid emotion currency: ${emotion.id}`);

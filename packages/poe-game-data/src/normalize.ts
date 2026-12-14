@@ -134,6 +134,15 @@ export async function normalize(tables: Tables, metadata: Metadata, translate: T
             if (mod && !prices.has(mod.index)) prices.set(mod.index, row.number("Value"));
         }
     const granted = game === "poe1" ? grantedEffects(tables) : () => [];
+    const essenceMods = new Set<string>();
+    if (game === "poe2" && !tables.get("Mods").columns.has("IsEssenceOnlyModifier")) {
+        await tables.load(["EssenceMods"]);
+        for (const rule of tables.rows("EssenceMods")) {
+            const mod = rule.ref("Mod");
+            if (mod) essenceMods.add(mod.id());
+            for (const outcome of rule.refs("OutcomeMods")) essenceMods.add(outcome.id());
+        }
+    }
     for (const row of tables.rows("Mods")) {
         if (Object.hasOwn(data.mods, row.id())) continue;
         const stats: StatValue[] = [];
@@ -150,6 +159,11 @@ export async function normalize(tables: Tables, metadata: Metadata, translate: T
             stats.push({ id: stat.id(), min, max });
         }
         const domain = domainName(game, row.number("Domain"));
+        const spawnWeights = weights(
+            row,
+            field("SpawnWeight_TagsKeys", "SpawnWeight_Tags"),
+            "SpawnWeight_Values",
+        );
         const text = [
             await translate(domain, stats, row.id()),
             ...granted(row).map((effect) => effect.text),
@@ -166,11 +180,7 @@ export async function normalize(tables: Tables, metadata: Metadata, translate: T
             type: row.ref(field("ModTypeKey", "ModType"))?.string("Name"),
             generation_type: generationName(game, row.number("GenerationType")),
             groups: ids(row.refs("Families")),
-            spawn_weights: weights(
-                row,
-                field("SpawnWeight_TagsKeys", "SpawnWeight_Tags"),
-                "SpawnWeight_Values",
-            ),
+            spawn_weights: spawnWeights,
             generation_weights: weights(
                 row,
                 field("GenerationWeight_TagsKeys", "GenerationWeight_Tags"),
@@ -182,7 +192,10 @@ export async function normalize(tables: Tables, metadata: Metadata, translate: T
                     granted_effect_id: effect.ref("GrantedEffect")?.id(),
                     level: effect.number("Level"),
                 })),
-            is_essence_only: row.boolean("IsEssenceOnlyModifier"),
+            is_essence_only: row.has("IsEssenceOnlyModifier")
+                ? row.boolean("IsEssenceOnlyModifier")
+                : essenceMods.has(row.id()) &&
+                  !spawnWeights.some(({ weight }) => (weight ?? 0) > 0),
             adds_tags: ids(row.refs(field("TagsKeys", "Tags"))),
             implicit_tags: ids(row.refs(field("ImplicitTagsKeys", "ImplicitTags"))),
             gold_value: prices.get(row.index) ?? null,
@@ -218,6 +231,8 @@ export async function normalize(tables: Tables, metadata: Metadata, translate: T
     const armour = component("ArmourTypes");
     const shields = component("ShieldTypes");
     const flasks = component("Flasks");
+    const utilityBuffs = tables.get("Flasks").columns.has("UtilityBuff");
+    if (utilityBuffs) await tables.load(["UtilityFlaskBuffs"]);
     const charges = component("ComponentCharges");
     const weapons = component("WeaponTypes");
     const currency = component("CurrencyItems");
@@ -294,11 +309,15 @@ export async function normalize(tables: Tables, metadata: Metadata, translate: T
         const path = row.string("InheritsFrom");
         const domain = domainName(game, row.number("ModDomain"));
         const flask = flasks.get(id);
-        const buff = flask?.ref(field("BuffDefinitionsKey", "BuffDefinition"));
+        const buffs = utilityBuffs ? flask?.refs("UtilityBuff") : undefined;
+        if (buffs && buffs.length > 1)
+            throw new Error(`${id}: expected at most one utility flask buff`);
+        const buffRow = utilityBuffs ? buffs?.[0] : flask;
+        const buff = buffRow?.ref(field("BuffDefinitionsKey", "BuffDefinition"));
         let grantsBuff = null;
-        if (buff && flask) {
+        if (buff && buffRow) {
             const stats = ids(buff.refs(field("StatsKeys", "Stats")));
-            const values = flask.numbers("BuffStatValues");
+            const values = buffRow.numbers(utilityBuffs ? "StatValues" : "BuffStatValues");
             if (stats.length !== values.length)
                 throw new Error(`${id}: buff stats and values differ in length`);
             grantsBuff = {

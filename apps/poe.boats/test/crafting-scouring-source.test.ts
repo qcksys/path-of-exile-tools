@@ -37,7 +37,7 @@ const prior = historyIndex.revisions.find(
     (entry) => entry.game === "poe1" && entry.revision === "r11",
 )!;
 const ruleset = historyIndex.revisions.find(
-    (entry) => entry.game === "poe1" && entry.revision === "r20",
+    (entry) => entry.game === "poe1" && entry.revision === "r21",
 )!;
 const scopes = [
     "Heat-attuned Tower Shield",

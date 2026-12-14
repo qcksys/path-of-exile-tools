@@ -12,6 +12,7 @@ import {
     collectorResult,
     loadCollectorGallery,
 } from "~/lib/collector-items.server";
+import { listTamedBeasts, tamedBeastsSchema } from "~/lib/tamed-beasts";
 import {
     ArbitrageGameSchema,
     ClusterRecipeItemLevelSchema,
@@ -177,6 +178,20 @@ const watchersEyeModValues = z
 
 export const operations = [
     serverStatusOperation,
+    defineOperation({
+        family: "game-data",
+        path: "/poe2/tamed-beasts",
+        name: "list_poe2_tamed_beasts",
+        description:
+            "List PoE 2 Tamed Beast companions and base Spirit reservation percentages by variant. An empty percentage list denotes unavailable client data.",
+        ui: "/2/game-data/tamed-beasts",
+        method: "get",
+        access: "public",
+        readOnly: true,
+        input: EmptySchema,
+        output: tamedBeastsSchema,
+        execute: listTamedBeasts,
+    }),
     defineOperation({
         family: "collectors",
         path: "/items",
