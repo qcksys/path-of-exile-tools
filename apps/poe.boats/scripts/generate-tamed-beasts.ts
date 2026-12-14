@@ -8,21 +8,27 @@ import { type Row, Tables } from "../../../packages/poe-game-data/src/tables";
 
 // MonsterBox image files from the PoE 2 Wiki. The client supplies one HUD icon per category.
 const portraits = new Map([
-    ["Ashar, the Sand Mother", "Ashar, the Sand Mother.png"],
-    ["Anundr, the Sandworm", "AnundrTheSandworm.png"],
-    ["Akthi, the Final Sting", "AkthiFinalSting.png"],
-    ["Mighty Silverfist", "Mighty Silverfist.jpg"],
-    ["Great White One", "Great White One.jpg"],
-    ["Quadrilla", "QuadrillaCropped.jpg"],
-    ["Rathbreaker", "Rathbreaker.jpg"],
-    ["The Devourer", "The Devourer.jpg"],
-    ["The Crowbell", "The Crowbell.jpg"],
-    ["The Ninth Treasure of Keth", "NinthTreasure.png"],
-    ["Scourge of the Skies", "Scourge of the Skies.jpg"],
-    ["The Blind Beast", "The Blind Beast.jpg"],
-    ["Thraeven, Wing of Winter", "RakkarFrozenTalon.png"],
-    ["Xyclucian, the Chimera", "Xyclucian, the Chimera.jpg"],
+    ["Ashar, the Sand Mother", "7/76/Ashar%2C_the_Sand_Mother.png"],
+    ["Anundr, the Sandworm", "1/17/AnundrTheSandworm.png"],
+    ["Akthi, the Final Sting", "f/f0/AkthiFinalSting.png"],
+    ["Mighty Silverfist", "2/2e/Mighty_Silverfist.jpg"],
+    ["Great White One", "3/35/Great_White_One.jpg"],
+    ["Quadrilla", "1/17/QuadrillaCropped.jpg"],
+    ["Rathbreaker", "0/00/Rathbreaker.jpg"],
+    ["The Devourer", "2/25/The_Devourer.jpg"],
+    ["The Crowbell", "1/1d/The_Crowbell.jpg"],
+    ["The Ninth Treasure of Keth", "0/02/NinthTreasure.png"],
+    ["Scourge of the Skies", "5/5b/Scourge_of_the_Skies.jpg"],
+    ["The Blind Beast", "c/c0/The_Blind_Beast.jpg"],
+    ["Thraeven, Wing of Winter", "d/d3/RakkarFrozenTalon.png"],
+    ["Xyclucian, the Chimera", "7/7f/Xyclucian%2C_the_Chimera.jpg"],
 ]);
+
+function portraitUrl(name: string) {
+    const path = portraits.get(name);
+    if (!path) return null;
+    return `https://www.poe2wiki.net/images/thumb/${path}/128px-${path.split("/").at(-1)}`;
+}
 
 function encounterAreas(tables: Tables) {
     const encounters = new Map<string, string>();
@@ -245,9 +251,7 @@ try {
             name,
             rarity: roster.get(name),
             ...areas(name),
-            portrait: portraits.has(name)
-                ? `https://www.poe2wiki.net/wiki/Special:FilePath/${encodeURIComponent(portraits.get(name)!)}?width=128`
-                : null,
+            portrait: portraitUrl(name),
             baseSpiritPercent: [...values].sort((a, b) => a - b),
         }));
     await writeFile(

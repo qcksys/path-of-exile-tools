@@ -137,8 +137,8 @@ export function ExchangeRoutes({ data }: { data: ExchangeRoutesData }) {
                     No completed pairs in this hour. Check back after the exchange updates.
                 </p>
             ) : routes.length ? (
-                <Table aria-label="Currency exchange routes">
-                    <TableHeader className="bg-muted/40">
+                <Table aria-label="Currency exchange routes" className="max-sm:block">
+                    <TableHeader className="bg-muted/40 max-sm:sr-only">
                         <TableRow>
                             <TableHead>Trades in order</TableHead>
                             <TableHead className="text-right">
@@ -149,7 +149,7 @@ export function ExchangeRoutes({ data }: { data: ExchangeRoutesData }) {
                             <TableHead className="text-right">Wins / 6h</TableHead>
                         </TableRow>
                     </TableHeader>
-                    <TableBody>
+                    <TableBody className="max-sm:block">
                         {routes.map(
                             ({
                                 legs,
@@ -163,8 +163,11 @@ export function ExchangeRoutes({ data }: { data: ExchangeRoutesData }) {
                             }) => {
                                 const last = legs.at(-1)!;
                                 return (
-                                    <TableRow key={legs.map((l) => l.itemId).join("|")}>
-                                        <TableCell className="min-w-52 space-y-2 py-3 whitespace-normal">
+                                    <TableRow
+                                        key={legs.map((l) => l.itemId).join("|")}
+                                        className="max-sm:grid max-sm:grid-cols-4"
+                                    >
+                                        <TableCell className="min-w-52 space-y-2 py-3 whitespace-normal max-sm:col-span-4">
                                             <div className="flex flex-wrap items-center gap-2">
                                                 {legs.map((leg, i) => (
                                                     <span
@@ -238,19 +241,31 @@ export function ExchangeRoutes({ data }: { data: ExchangeRoutesData }) {
                                             </details>
                                         </TableCell>
                                         <TableCell className="text-right tabular-nums">
+                                            <span className="block text-xs text-muted-foreground sm:hidden">
+                                                {compare ? "Direct" : "Return"}
+                                            </span>
                                             {quantity.format((direct ?? last).amount)}
                                         </TableCell>
                                         <TableCell
                                             className={`text-right font-semibold tabular-nums ${gain > 0 ? "text-emerald-600 dark:text-emerald-400" : "text-muted-foreground"}`}
                                         >
+                                            <span className="block text-xs font-normal text-muted-foreground sm:hidden">
+                                                Gain
+                                            </span>
                                             {gain > 0 ? "+" : ""}
                                             {quantity.format(gain)}
                                             <div className="text-xs">{percent.format(change)}%</div>
                                         </TableCell>
                                         <TableCell className="text-right tabular-nums">
+                                            <span className="block text-xs text-muted-foreground sm:hidden">
+                                                Max share
+                                            </span>
                                             {share < 0.01 ? "<0.01" : percent.format(share)}%
                                         </TableCell>
                                         <TableCell className="text-right tabular-nums">
+                                            <span className="block text-xs text-muted-foreground sm:hidden">
+                                                Wins / 6h
+                                            </span>
                                             {wins} / 6
                                         </TableCell>
                                     </TableRow>

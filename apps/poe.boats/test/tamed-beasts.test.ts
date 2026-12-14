@@ -11,7 +11,7 @@ describe("PoE 2 companion reservations", () => {
         expect(listTamedBeasts({ ...input, maxSpirit: 26.6 }).beasts).not.toContain(rasp);
         expect(listTamedBeasts({ ...input, act: "1" }).beasts).toEqual([]);
         expect(listTamedBeasts({ q: "Rathbreaker" }).beasts[0]?.portrait).toContain(
-            "Rathbreaker.jpg",
+            "/images/thumb/0/00/Rathbreaker.jpg/128px-Rathbreaker.jpg",
         );
         expect(
             beasts.flatMap((b) => b.areas).every((a) => !/^(NULL|Design |\[DNT)/.test(a.name)),

@@ -140,9 +140,9 @@ export default function TamedBeasts() {
                     {beasts.length} of {total} beast types · Spirit filters and sorting use the
                     lowest variant cost.
                 </p>
-                <Table aria-label="Tamed Beast base Spirit reservations">
-                    <TableHeader className="bg-muted/40">
-                        <TableRow>
+                <Table aria-label="Tamed Beast base Spirit reservations" className="max-md:block">
+                    <TableHeader className="bg-muted/40 max-md:block">
+                        <TableRow className="max-md:flex max-md:flex-wrap max-md:items-center max-md:justify-between max-md:[&_th]:h-auto max-md:[&_th]:px-0 max-md:py-1">
                             {headings.map(([key, label]) => {
                                 const active = (filters.sort ?? "name") === key;
                                 const desc = active && filters.order === "desc";
@@ -157,6 +157,7 @@ export default function TamedBeasts() {
                                         }
                                     >
                                         <Button
+                                            aria-label={label}
                                             variant="ghost"
                                             size="xs"
                                             onClick={() =>
@@ -166,7 +167,16 @@ export default function TamedBeasts() {
                                                 })
                                             }
                                         >
-                                            {label}
+                                            {key === "spirit" ? (
+                                                <>
+                                                    <span className="md:hidden">Spirit</span>
+                                                    <span className="hidden md:inline">
+                                                        {label}
+                                                    </span>
+                                                </>
+                                            ) : (
+                                                label
+                                            )}
                                             <Icon
                                                 aria-hidden="true"
                                                 className={
@@ -181,7 +191,7 @@ export default function TamedBeasts() {
                             })}
                         </TableRow>
                     </TableHeader>
-                    <TableBody>
+                    <TableBody className="max-md:block">
                         {beasts.map((beast) => {
                             const locations = beast.areas.map((area) => (
                                 <div key={`${area.act}:${area.name}`}>
@@ -201,9 +211,12 @@ export default function TamedBeasts() {
                                 </div>
                             ));
                             return (
-                                <TableRow key={beast.name}>
+                                <TableRow
+                                    key={beast.name}
+                                    className="max-md:grid max-md:grid-cols-[minmax(0,1fr)_auto] max-md:items-center max-md:[&>td:nth-child(2)]:text-right"
+                                >
                                     <th scope="row" className="p-2 text-left font-medium">
-                                        <div className="flex min-w-44 items-center gap-3">
+                                        <div className="flex items-center gap-3 md:min-w-44">
                                             <img
                                                 loading="lazy"
                                                 alt=""
@@ -228,12 +241,12 @@ export default function TamedBeasts() {
                                     >
                                         {beast.rarity}
                                     </TableCell>
-                                    <TableCell className="min-w-48 whitespace-normal">
+                                    <TableCell className="whitespace-normal max-md:pt-0 md:min-w-48">
                                         {locations.length
                                             ? locations
                                             : (beast.encounter ?? "Area unknown")}
                                     </TableCell>
-                                    <TableCell className="text-right font-medium tabular-nums">
+                                    <TableCell className="text-right font-medium tabular-nums max-md:max-w-28 max-md:pt-0 max-md:whitespace-normal">
                                         {beast.baseSpiritPercent.length
                                             ? beast.baseSpiritPercent
                                                   .map((value) => `${value}%`)

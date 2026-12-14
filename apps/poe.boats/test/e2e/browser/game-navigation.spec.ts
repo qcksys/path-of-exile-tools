@@ -37,7 +37,11 @@ test("lists each game's tools under its home page link", async ({ page }) => {
 test("filters the companion catalog, sorts by Spirit and preserves the selection", async ({
     page,
 }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/2/game-data/tamed-beasts");
+    await expect(page.getByRole("columnheader", { name: "Base Spirit reserved" })).toBeInViewport({
+        ratio: 0.99,
+    });
     await page.getByRole("searchbox", { name: "Find a beast" }).fill("Deshar");
     await page.getByLabel("Region").selectOption("2");
     await page.getByLabel("Max Spirit %").fill("26.7");
