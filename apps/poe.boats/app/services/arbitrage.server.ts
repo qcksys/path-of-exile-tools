@@ -1,7 +1,14 @@
+import { marketObservationRange } from "@poe-tools/market";
 import { getVendorRecipes } from "~/data/vendor-recipes";
 import type { TDatabase } from "~/db/client";
+import {
+    exchangeSnapshotGroups,
+    expandExchangeHours,
+} from "~/db/queries/exchange-snapshots.queries";
 import { getMarketExchangeLeagues, getMarketExchangePrices } from "~/db/queries/market.queries";
+import { type ExchangeRouteOptions, findExchangeRoutes } from "~/lib/exchange-routes";
 import { marketExchangeItem, marketExchangeItemId } from "~/lib/market-exchange.server";
+import { orbMarketIds, poe2OrbRates } from "~/lib/poe2-orb-rates";
 import type { ArbitrageGame, MarketSnapshot, RecipeCategory } from "~/schemas/arbitrage";
 import {
     marketExchangeLink,
@@ -116,3 +123,46 @@ async function readArbitrageMarket(
 }
 
 export type ArbitrageMarketData = Awaited<ReturnType<typeof loadArbitrageMarket>>;
+
+export async function loadExchangeRoutes(
+    db: TDatabase,
+    options: ExchangeRouteOptions,
+    available?: string[],
+) {
+    const leagues = available ?? (await getMarketExchangeLeagues(db, "poe2"));
+    const league = options.league || leagues[0] || "";
+    const { latestHour } = marketObservationRange();
+    if (!league || !leagues.includes(league))
+        return {
+            league: "",
+            latestHour,
+            orbRates: { hour: latestHour, rates: [] },
+            pairCount: 0,
+            total: 0,
+            routes: [],
+        };
+    const scope = { realm: "poe2", league };
+    const pairs = await exchangeSnapshotGroups(
+        db,
+        scope,
+        [latestHour - 5 * 3600, latestHour],
+        undefined,
+        "arbitrage.exchange_routes",
+    );
+    return {
+        league,
+        orbRates: poe2OrbRates(
+            league,
+            latestHour,
+            pairs
+                .filter(({ marketId }) => orbMarketIds.has(marketId))
+                .flatMap(({ marketId, hours }) => expandExchangeHours(scope, marketId, hours)),
+        ),
+        ...findExchangeRoutes(
+            pairs,
+            latestHour,
+            options,
+            (id) => marketExchangeItem("poe2", id)?.name,
+        ),
+    };
+}

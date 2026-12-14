@@ -41,6 +41,31 @@ test("market item cards show game text on hover and focus while links still open
     await expect(card).toBeHidden();
 });
 
+test("the currency market and exchange scanner show the same direct rates on mobile", async ({
+    page,
+}) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const path of ["/2/market/currency?", "/2/arbitrage?tab=exchange&"]) {
+        await page.goto(`${path}league=Exchange+Two`);
+        const rates = page.getByRole("table", { name: "Orb exchange rates" });
+        await expect(
+            rates
+                .getByRole("row")
+                .filter({ hasText: "Chaos" })
+                .getByRole("cell", { name: "2", exact: true }),
+        ).toBeVisible();
+        await expect(
+            rates
+                .getByRole("row")
+                .filter({ hasText: "Exalt" })
+                .getByRole("cell", { name: "1/2", exact: true }),
+        ).toBeVisible();
+        expect(await rates.evaluate((t) => t.scrollWidth <= t.parentElement!.clientWidth)).toBe(
+            true,
+        );
+    }
+});
+
 test("PoE 2 market item cards show the PoE 2 effect on a narrow screen", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/2/market/currency?league=Exchange+Two");

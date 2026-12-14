@@ -2294,6 +2294,14 @@ it("lists exchange-only PoE 2 leagues in exalted, from the latest completed hour
     expect(rites).toMatchObject({ unit: "exalted", divine: 400 });
     // The value display's rates come from the same rows; annul is untraded, so it is absent.
     expect(rites.priceRates).toEqual({ exalted: 1, chaos: 2, divine: 1 / 400 });
+    expect(rites.orbRates).toEqual({
+        hour,
+        rates: [
+            { from: "exalted", to: "divine", rate: 1 / 400 },
+            { from: "divine", to: "exalted", rate: 400 },
+        ],
+    });
+    expect(privateLeague.orbRates.rates).toEqual([]);
     // Dearest first.
     expect(rites.rows).toEqual([
         expect.objectContaining({ name: "Divine Orb", category: "currency", price: 400, hour }),

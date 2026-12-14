@@ -5,6 +5,7 @@ import { LocalTime } from "~/components/local-time";
 import { ExchangeDisplayPicker } from "~/components/market-exchange";
 import { MarketExchangeTable } from "~/components/market-exchange-table";
 import { MarketListForm } from "~/components/market-form";
+import { Poe2OrbRates } from "~/components/poe2-orb-rates";
 import { RouteError } from "~/components/route-error";
 import { Button } from "~/components/ui/button";
 import { dbContext } from "~/context";
@@ -94,6 +95,9 @@ export default function Poe2MarketIndex({ loaderData }: Pick<Route.ComponentProp
                 placeholder="Search exchange items or unique equipment…"
             />
             <UniqueSearchResults matches={loaderData.uniqueItems} />
+            {filters.category === "currency" && season && (
+                <Poe2OrbRates data={loaderData.orbRates} />
+            )}
             <section
                 aria-label={category?.label ?? "All items"}
                 className="overflow-hidden rounded-xl border border-border bg-card"

@@ -67,8 +67,7 @@ export const MARKET_CATEGORIES = {
 export type MarketCategory = keyof typeof MARKET_CATEGORIES;
 
 /**
- * PoE 2 exchange categories, one per bulk exchange group of the trade site. Items outside every
- * group are listed under `other`.
+ * PoE 2 trade groups supplemented with client data for items missing from the bulk trade feed.
  */
 export const POE2_EXCHANGE_CATEGORIES = {
     currency: { label: "Currency", group: "General", icon: "Exalted Orb" },
@@ -78,7 +77,16 @@ export const POE2_EXCHANGE_CATEGORIES = {
     "abyssal-bones": { label: "Abyssal bones", group: "Crafting", icon: "Gnawed Jawbone" },
     vaal: { label: "Vaal", group: "Crafting", icon: "Vaal Orb" },
     verisium: { label: "Verisium", group: "Crafting", icon: "Verisium" },
-    forgemarks: { label: "Forgemarks", group: "Crafting", icon: "Crimson Iron" },
+    forgemarks: {
+        label: "Forgemarks & Bloodmarks",
+        group: "Conquerors of Wraeclast",
+        icon: "Crimson Iron",
+    },
+    conquerors: {
+        label: "Signets & Marks",
+        group: "Conquerors of Wraeclast",
+        icon: "Mark of Silas",
+    },
     "uncut-gems": { label: "Uncut gems", group: "Gems", icon: "Uncut Skill Gem" },
     "lineage-gems": { label: "Lineage support gems", group: "Gems", icon: "Ailith's Chimes" },
     ritual: { label: "Ritual", group: "League mechanics", icon: "Omen of Light" },

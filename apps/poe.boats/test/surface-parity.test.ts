@@ -18,6 +18,7 @@ import * as craftingExchangeQueries from "~/db/queries/crafting-exchange.queries
 import * as exchangeMembership from "~/db/queries/crafting-exchange-membership.queries";
 import * as craftingMarketQueries from "~/db/queries/crafting-market.queries";
 import * as craftingRecipeQueries from "~/db/queries/crafting-recipes.queries";
+import * as exchangeQueries from "~/db/queries/exchange-snapshots.queries";
 import * as marketQueries from "~/db/queries/market.queries";
 import * as rateQueries from "~/db/queries/market-rates.queries";
 import { calculateRecipeScenario } from "~/lib/arbitrage";
@@ -3105,6 +3106,10 @@ it("reads the PoE 2 exchange market alike over HTTP and MCP", async () => {
         unit: "exalted" as const,
         divine: 400,
         priceRates: { exalted: 1, divine: 1 / 400 },
+        orbRates: {
+            hour: season.latestHour,
+            rates: [{ from: "divine" as const, to: "exalted" as const, rate: 400 }],
+        },
         uniqueItems: [{ name: "Eyes of the Runefather", base: "Venerable Defender" }],
         rows: [
             {
@@ -3353,6 +3358,82 @@ it("serves the static companion reference to anonymous HTTP and MCP readers", as
     const reply = await mcp("tools/call", { name: "list_poe2_tamed_beasts", arguments: {} });
     const tool = CallToolResultSchema.parse(RpcSchema.parse(await reply.json()).result);
     expect(tool.structuredContent).toEqual(listTamedBeasts());
+    for (const act of ["2", "9"]) {
+        const args = { act, q: "Deshar" };
+        const filtered = await api.request(
+            `https://poe.boats/api/v1/game-data/poe2/tamed-beasts?${new URLSearchParams(args)}`,
+            {},
+            { runtime },
+        );
+        const reply = await mcp("tools/call", { name: "list_poe2_tamed_beasts", arguments: args });
+        const result = CallToolResultSchema.parse(RpcSchema.parse(await reply.json()).result);
+        if (act === "2") {
+            expect(result.structuredContent).toEqual(await filtered.json());
+            expect(result.structuredContent).toEqual(listTamedBeasts({ act, q: "Deshar" }));
+        } else {
+            expect(filtered.status).toBe(400);
+            expect(result.isError).toBe(true);
+        }
+    }
+});
+
+it("serves the same PoE 2 route scan over HTTP and MCP and rejects impossible budgets", async () => {
+    const leagues = vi
+        .spyOn(marketQueries, "getMarketExchangeLeagues")
+        .mockResolvedValue(["Standard"]);
+    const ex = exchangeCurrencyId("exalted")!;
+    const chaos = exchangeCurrencyId("chaos")!;
+    const divine = exchangeCurrencyId("divine")!;
+    const groups = vi
+        .spyOn(exchangeQueries, "exchangeSnapshotGroups")
+        .mockImplementation(async (_db, scope, [from, to]) => {
+            expect(scope).toEqual({ realm: "poe2", league: "Standard" });
+            expect(to - from).toBe(5 * 3600);
+            return [
+                { marketId: `${ex}|${chaos}`, hours: [[to, 1000, 2000, null, null, null, null]] },
+                {
+                    marketId: `${divine}|${chaos}`,
+                    hours: [[to, 100, 2000, null, null, null, null]],
+                },
+                { marketId: `${divine}|${ex}`, hours: [[to, 100, 1500, null, null, null, null]] },
+            ];
+        });
+    try {
+        for (const amount of [100, -1]) {
+            const response = await api.request(
+                `https://poe.boats/api/v1/arbitrage/poe2/exchange?amount=${amount}&minWins=1&buffer=0`,
+                {},
+                { runtime },
+            );
+            const reply = await mcp("tools/call", {
+                name: "get_poe2_exchange_routes",
+                arguments: { amount, minWins: 1, buffer: 0 },
+            });
+            const result = CallToolResultSchema.parse(RpcSchema.parse(await reply.json()).result);
+            if (amount > 0) {
+                expect(response.status).toBe(200);
+                expect(result.structuredContent).toEqual(await response.json());
+                expect(result.structuredContent).toMatchObject({
+                    league: "Standard",
+                    total: 1,
+                    routes: [{ gain: 50, wins: 1 }],
+                    orbRates: {
+                        rates: expect.arrayContaining([
+                            { from: "divine", to: "chaos", rate: 20 },
+                            { from: "chaos", to: "divine", rate: 0.05 },
+                        ]),
+                    },
+                });
+            } else {
+                expect(response.status).toBe(400);
+                expect(result.isError).toBe(true);
+            }
+        }
+        expect(groups).toHaveBeenCalledTimes(2);
+    } finally {
+        groups.mockRestore();
+        leagues.mockRestore();
+    }
 });
 
 it("serves the collector gallery and validates its filters over HTTP and MCP", async () => {

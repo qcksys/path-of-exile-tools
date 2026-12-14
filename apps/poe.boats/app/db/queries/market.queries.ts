@@ -81,6 +81,7 @@ import {
     mergePriceSummaries,
 } from "~/lib/market-price-merge";
 import { isModPool, MOD_POOL_KINDS, modPoolMod, modPoolValues } from "~/lib/mod-pools";
+import { poe2OrbRates } from "~/lib/poe2-orb-rates";
 import {
     type MarketExchangeItemInput,
     type MarketFilters,
@@ -866,7 +867,7 @@ async function readMarketData(
                           : (item) =>
                                 exchangeListed(filters) &&
                                 exchangeMatch(item, filters.category, filters.q),
-                  ),
+                  ).then(({ rows }) => rows),
               )
             : { value: [], status: "bypass" },
         modRowsPromise,
@@ -1362,7 +1363,7 @@ async function marketExchange(
             const item = describe(id);
             if (item && (currencies.has(id) || shown(item, id))) output.push(id);
         }
-        return marketExchangeRows(
+        const rows = marketExchangeRows(
             snapshots,
             past,
             latestHour,
@@ -1375,6 +1376,7 @@ async function marketExchange(
             ...row,
             recentVolume: volumes.get(row.itemId) ?? marketExchangeNoRecentVolume(),
         }));
+        return { rows, latest };
     });
 }
 
@@ -1745,11 +1747,11 @@ export function getPoe2MarketExchange(db: TDatabase, input: Poe2MarketFilters) {
         const season = seasons.find((entry) => entry.league === filters.league);
         const scope = { realm, league: filters.league };
         const markets = season ? await marketExchangeMarkets(db, scope, latestHour) : [];
-        const rows = markets.length
+        const { rows, latest } = markets.length
             ? await marketExchange(db, scope, latestHour, markets, (item) =>
                   exchangeMatch(item, filters.category, filters.q),
               )
-            : [];
+            : { rows: [], latest: [] };
         const matches = exchangeSearch(rows, filters.category, filters.q);
         span.setAttributes({
             "market.league": filters.league,
@@ -1764,6 +1766,7 @@ export function getPoe2MarketExchange(db: TDatabase, input: Poe2MarketFilters) {
             unit: marketExchangeUnit(realm),
             divine: rows.find((row) => row.itemId === DIVINE)?.price ?? null,
             priceRates: marketExchangePriceRates(rows, realm),
+            orbRates: poe2OrbRates(filters.league, latestHour, latest),
             rows: matches,
             uniqueItems: searchPoe2Uniques(filters.q),
         };
@@ -1861,7 +1864,7 @@ export function getWatchListMarkets(db: TDatabase, input: WatchListPricesInput) 
                 markets.length && exchangeIds.length
                     ? marketExchange(db, scope, latestHour, markets, (_, itemId) =>
                           exchangeIds.includes(itemId),
-                      )
+                      ).then(({ rows }) => rows)
                     : [],
                 watchPairRates(db, scope, latestHour, markets, pairs),
             ]);

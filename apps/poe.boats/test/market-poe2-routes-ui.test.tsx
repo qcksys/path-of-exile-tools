@@ -15,6 +15,10 @@ import { changeControl } from "./control-helpers";
 
 vi.mock("~/components/app-header", () => ({ AppHeader: () => null }));
 vi.mock("~/components/app-footer", () => ({ AppFooter: () => null }));
+vi.mock("~/components/echart", () => ({ EChart: () => null }));
+vi.mock("~/lib/auth.client", () => ({
+    authClient: { useSession: () => ({ data: null, isPending: false }) },
+}));
 vi.mock("~/db/queries/market.queries", () => ({
     getMarketExchangeItem: vi.fn(),
     getPoe2MarketExchange: vi.fn(),
@@ -54,6 +58,15 @@ function exchangeFixture(filters: Poe2MarketFilters) {
         unit: "exalted" as const,
         divine: 400,
         priceRates: { exalted: 1, chaos: 4, annul: 1 / 20, divine: 1 / 400 },
+        orbRates: {
+            hour,
+            rates: [
+                { from: "annul" as const, to: "divine" as const, rate: 1 / 4000 },
+                { from: "divine" as const, to: "annul" as const, rate: 4000 },
+                { from: "exalted" as const, to: "divine" as const, rate: 1 / 160.579 },
+                { from: "divine" as const, to: "exalted" as const, rate: 160.579 },
+            ],
+        },
         rows: filters.category === "runes" ? [runeRow] : [],
         uniqueItems: [],
     };
@@ -148,9 +161,23 @@ function showMarket(path: string) {
     return render(<Routes initialEntries={[path]} />);
 }
 
+it("shows inverse ratios below one and keeps missing pairs separate from filtered items", async () => {
+    showMarket("/2/market/currency?league=Rites&q=unlisted");
+    const table = await screen.findByRole("table", { name: "Orb exchange rates" });
+    const row = (label: string) =>
+        within(table).getByRole("rowheader", { name: label }).closest("tr")!;
+    expect(row("Annul").cells[3]?.textContent).toBe("1/4,000");
+    expect(row("Divine").cells[4]?.textContent).toBe("4,000");
+    expect(row("Exalt").cells[3]?.textContent).toBe("1/160.6");
+    expect(row("Divine").cells[2]?.textContent).toBe("160.6");
+    expect(row("Chaos").cells[1]?.textContent).toBe("1");
+    expect(row("Chaos").cells[2]?.textContent).toBe("—");
+});
+
 it("lists a category's exchange items valued in exalted, in every PoE 2 price currency", async () => {
     showMarket("/2/market/runes?league=Rites");
     const table = await screen.findByRole("table", { name: "Runes exchange" });
+    expect(screen.queryByRole("table", { name: "Orb exchange rates" })).toBeNull();
     const row = within(table).getByRole("link", { name: "Desert Rune" }).closest("tr")!;
     const value = () => row.cells[1]!.querySelector("p")!.textContent;
     expect(value()).toBe("2 divine≈ 800 exalted");
@@ -197,13 +224,14 @@ it("opens a PoE 2 exchange item's page and returns to its category", async () =>
     expect(screen.getByRole("combobox", { name: "Season" })).toBeTruthy();
     changeControl(screen.getByRole("combobox", { name: "Period" }), { target: { value: "90" } });
     await waitFor(() =>
-        expect(getMarketExchangeItem).toHaveBeenLastCalledWith(expect.anything(), {
-            realm: "poe2",
-            league: "Rites",
-            days: "90",
-            itemId: rune,
-        }),
+        expect(screen.getByLabelText("Current URL").textContent).toContain("days=90"),
     );
+    expect(getMarketExchangeItem).toHaveBeenLastCalledWith(expect.anything(), {
+        realm: "poe2",
+        league: "Rites",
+        days: "90",
+        itemId: rune,
+    });
     expect(screen.getByLabelText("Current URL").textContent).toContain("category=runes");
     expect(within(page).getByRole("button", { name: "Exalted value" })).toBeTruthy();
     fireEvent.click(within(page).getByRole("link", { name: /Back to markets/ }));

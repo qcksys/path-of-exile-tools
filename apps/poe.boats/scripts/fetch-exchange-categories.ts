@@ -61,8 +61,23 @@ for (const group of groups) {
         if (!ids.length) unresolved.push(entry.text);
     }
 }
+// The trade site's LineageSupportGems group can be empty. Ordinary supports use different art.
+for (const [id, base] of bases) {
+    const path = id.slice("Metadata/Items/".length);
+    if (/^Currency\/Conquerors(?:\/|Bloodmoon)/.test(path)) items[id] = "conquerors";
+    else if (!items[id]) {
+        if (base.visual_identity?.dds_file.includes("/NewSupport/Lineage/"))
+            items[id] = "lineage-gems";
+        else if (/^(SoulCores\/Idol|Currency\/Omen)/.test(path)) items[id] = "ritual";
+        else if (path.startsWith("Currency/Delirium/")) items[id] = "delirium";
+        else if (
+            /^(Expedition\/|Currency\/(Expedition\/|CurrencySetKalguuranSkillGemLevel))/.test(path)
+        )
+            items[id] = "expedition";
+    }
+}
 console.log(
-    `poe2: ${Object.keys(items).length} exchange items in ${Object.keys(GROUPS).length} categories`,
+    `poe2: ${Object.keys(items).length} exchange items in ${new Set(Object.values(items)).size} categories`,
 );
 if (unresolved.length) console.log(`poe2: no single base item for ${unresolved.join(", ")}`);
 await writeFile(
