@@ -13,6 +13,7 @@ import {
     loadCollectorGallery,
 } from "~/lib/collector-items.server";
 import { exchangeRouteOptions, exchangeRouteResult } from "~/lib/exchange-routes";
+import { orbRatesSchema } from "~/lib/poe2-orb-rates";
 import { beastFilters, listTamedBeasts, tamedBeastsSchema } from "~/lib/tamed-beasts";
 import {
     ArbitrageGameSchema,
@@ -625,6 +626,7 @@ export const operations = [
             unit: marketExchangeUnitSchema,
             divine: z.number().nullable().describe("Exalted per Divine Orb, for display"),
             priceRates: priceRates("as the rows price them"),
+            orbRates: orbRatesSchema,
             rows: z.array(marketExchangeListRowSchema),
             uniqueItems: z
                 .array(z.object({ name: z.string(), base: z.string() }))

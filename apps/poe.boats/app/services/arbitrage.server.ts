@@ -1,10 +1,14 @@
 import { marketObservationRange } from "@poe-tools/market";
 import { getVendorRecipes } from "~/data/vendor-recipes";
 import type { TDatabase } from "~/db/client";
-import { exchangeSnapshotGroups } from "~/db/queries/exchange-snapshots.queries";
+import {
+    exchangeSnapshotGroups,
+    expandExchangeHours,
+} from "~/db/queries/exchange-snapshots.queries";
 import { getMarketExchangeLeagues, getMarketExchangePrices } from "~/db/queries/market.queries";
 import { type ExchangeRouteOptions, findExchangeRoutes } from "~/lib/exchange-routes";
 import { marketExchangeItem, marketExchangeItemId } from "~/lib/market-exchange.server";
+import { orbMarketIds, poe2OrbRates } from "~/lib/poe2-orb-rates";
 import type { ArbitrageGame, MarketSnapshot, RecipeCategory } from "~/schemas/arbitrage";
 import {
     marketExchangeLink,
@@ -129,16 +133,31 @@ export async function loadExchangeRoutes(
     const league = options.league || leagues[0] || "";
     const { latestHour } = marketObservationRange();
     if (!league || !leagues.includes(league))
-        return { league: "", latestHour, pairCount: 0, total: 0, routes: [] };
+        return {
+            league: "",
+            latestHour,
+            orbRates: { hour: latestHour, rates: [] },
+            pairCount: 0,
+            total: 0,
+            routes: [],
+        };
+    const scope = { realm: "poe2", league };
     const pairs = await exchangeSnapshotGroups(
         db,
-        { realm: "poe2", league },
+        scope,
         [latestHour - 5 * 3600, latestHour],
         undefined,
         "arbitrage.exchange_routes",
     );
     return {
         league,
+        orbRates: poe2OrbRates(
+            league,
+            latestHour,
+            pairs
+                .filter(({ marketId }) => orbMarketIds.has(marketId))
+                .flatMap(({ marketId, hours }) => expandExchangeHours(scope, marketId, hours)),
+        ),
         ...findExchangeRoutes(
             pairs,
             latestHour,

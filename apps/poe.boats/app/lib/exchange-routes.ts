@@ -1,6 +1,7 @@
 import { exchangeCurrencyId } from "@poe-tools/market";
 import { z } from "zod";
 import type { ExchangeHour } from "~/db/queries/exchange-snapshots.queries";
+import { orbRatesSchema } from "~/lib/poe2-orb-rates";
 
 export const exchangeRouteOptions = z.object({
     league: z.string().max(100).optional(),
@@ -23,6 +24,7 @@ const legSchema = z.object({
 });
 export const exchangeRouteResult = z.object({
     league: z.string(),
+    orbRates: orbRatesSchema,
     latestHour: z.number(),
     pairCount: z.number(),
     total: z.number(),

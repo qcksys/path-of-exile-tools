@@ -159,6 +159,11 @@ same hours' snapshots. The list and exchange item pages still price from the lat
 List filters stay in
 the query for the way back. Exchange rows and history give amounts as `price` in the currency
 named by `unit` (`exchangeUnit` on `get_season_market`).
+The Currency market and Arbitrage exchange tab share an orb exchange table.
+`get_poe2_season_exchange` and `get_poe2_exchange_routes` return `orbRates` for the same
+league and completed hour. Each rate is units of `to` per one `from`, before rounding or
+buffers. Missing direct pairs stay empty even when an indirect or older price exists.
+
 The PoE 2 market at `/2/market/:category` (`get_poe2_season_exchange`) lists only the currency
 exchange, since PoE 2 has no public stash data. It prices the same rows in exalted (direct, or
 through divine, chaos or another traded item) and shows values adaptively or in exalted, chaos,

@@ -3106,6 +3106,10 @@ it("reads the PoE 2 exchange market alike over HTTP and MCP", async () => {
         unit: "exalted" as const,
         divine: 400,
         priceRates: { exalted: 1, divine: 1 / 400 },
+        orbRates: {
+            hour: season.latestHour,
+            rates: [{ from: "divine" as const, to: "exalted" as const, rate: 400 }],
+        },
         uniqueItems: [{ name: "Eyes of the Runefather", base: "Venerable Defender" }],
         rows: [
             {
@@ -3413,6 +3417,12 @@ it("serves the same PoE 2 route scan over HTTP and MCP and rejects impossible bu
                     league: "Standard",
                     total: 1,
                     routes: [{ gain: 50, wins: 1 }],
+                    orbRates: {
+                        rates: expect.arrayContaining([
+                            { from: "divine", to: "chaos", rate: 20 },
+                            { from: "chaos", to: "divine", rate: 0.05 },
+                        ]),
+                    },
                 });
             } else {
                 expect(response.status).toBe(400);

@@ -3,6 +3,7 @@ import { Form, Link, useNavigation } from "react-router";
 import { VolumeQueryFields } from "~/components/arbitrage/volume-query-fields";
 import { ItemName } from "~/components/item-art";
 import { LocalTime } from "~/components/local-time";
+import { Poe2OrbRates } from "~/components/poe2-orb-rates";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
 import { NativeSelect } from "~/components/ui/native-select";
@@ -41,6 +42,7 @@ export function ExchangeRoutes({ data }: { data: ExchangeRoutesData }) {
     const start = MARKET_PRICE_CURRENCY_NAMES[options.currency];
     return (
         <section className="space-y-4">
+            {league && <Poe2OrbRates data={result.orbRates} />}
             <Form
                 key={JSON.stringify(options)}
                 method="get"

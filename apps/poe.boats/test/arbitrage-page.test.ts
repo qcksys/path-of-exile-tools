@@ -77,7 +77,18 @@ describe("arbitrage page", () => {
                 data: market,
                 exchange:
                     params.get("tab") === "exchange"
-                        ? { options, invalid: false, result: { league: "Standard", ...result } }
+                        ? {
+                              options,
+                              invalid: false,
+                              result: {
+                                  league: "Standard",
+                                  ...result,
+                                  orbRates: {
+                                      hour: 3600,
+                                      rates: [{ from: "exalted", to: "chaos", rate: 2 }],
+                                  },
+                              },
+                          }
                         : null,
             });
         };
@@ -85,6 +96,8 @@ describe("arbitrage page", () => {
         render(createElement(Routes, { initialEntries: ["/2/arbitrage?minWins=1&buffer=0"] }));
         fireEvent.click(screen.getByRole("tab", { name: /Currency exchange/ }));
         expect(await screen.findByText("+50")).toBeTruthy();
+        const rates = screen.getByRole("table", { name: "Orb exchange rates" });
+        expect(within(rates).getByRole("cell", { name: "2" })).toBeTruthy();
         expect(screen.getByRole("link", { name: /Crimson Iron/ }).getAttribute("href")).toContain(
             "league=Standard",
         );
@@ -94,6 +107,7 @@ describe("arbitrage page", () => {
         expect(screen.getByRole("columnheader", { name: "Direct" })).toBeTruthy();
         fireEvent.click(screen.getByRole("tab", { name: /Upgrades/ }));
         expect(await screen.findByText("Market filters")).toBeTruthy();
+        expect(screen.queryByRole("table", { name: "Orb exchange rates" })).toBeNull();
     });
     it("reuses loaded prices for volume edits and reloads on a league change or refresh", () => {
         const currentUrl = new URL("https://example.invalid/2/arbitrage?league=Standard");

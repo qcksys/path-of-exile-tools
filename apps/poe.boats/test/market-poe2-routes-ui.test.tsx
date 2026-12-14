@@ -54,6 +54,13 @@ function exchangeFixture(filters: Poe2MarketFilters) {
         unit: "exalted" as const,
         divine: 400,
         priceRates: { exalted: 1, chaos: 4, annul: 1 / 20, divine: 1 / 400 },
+        orbRates: {
+            hour,
+            rates: [
+                { from: "annul" as const, to: "divine" as const, rate: 1 / 4000 },
+                { from: "divine" as const, to: "annul" as const, rate: 4000 },
+            ],
+        },
         rows: filters.category === "runes" ? [runeRow] : [],
         uniqueItems: [],
     };
@@ -148,9 +155,20 @@ function showMarket(path: string) {
     return render(<Routes initialEntries={[path]} />);
 }
 
+it("shows small direct orb rates and missing pairs independently of the currency list search", async () => {
+    showMarket("/2/market/currency?league=Rites&q=unlisted");
+    const table = await screen.findByRole("table", { name: "Orb exchange rates" });
+    const row = (label: string) =>
+        within(table).getByRole("rowheader", { name: label }).closest("tr")!;
+    expect(row("Annul").cells[3]?.textContent).toBe("0.00025");
+    expect(row("Divine").cells[4]?.textContent).toBe("4,000");
+    expect(row("Chaos").cells[2]?.textContent).toBe("—");
+});
+
 it("lists a category's exchange items valued in exalted, in every PoE 2 price currency", async () => {
     showMarket("/2/market/runes?league=Rites");
     const table = await screen.findByRole("table", { name: "Runes exchange" });
+    expect(screen.queryByRole("table", { name: "Orb exchange rates" })).toBeNull();
     const row = within(table).getByRole("link", { name: "Desert Rune" }).closest("tr")!;
     const value = () => row.cells[1]!.querySelector("p")!.textContent;
     expect(value()).toBe("2 divine≈ 800 exalted");

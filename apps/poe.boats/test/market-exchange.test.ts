@@ -8,6 +8,7 @@ import {
     marketExchangeRecentVolume,
     marketExchangeRows,
 } from "~/lib/market-exchange";
+import { poe2OrbRates } from "~/lib/poe2-orb-rates";
 
 const hour = 1_792_836_000;
 const DAY = 86400;
@@ -37,6 +38,34 @@ function snapshot(
         highestRatio: null,
     };
 }
+
+it("quotes all six PoE 2 orb pairs directly in both directions for the selected league and hour", () => {
+    const annul = listingCurrencyId("annul", "poe2")!;
+    const trades = [
+        snapshot(divine, 1, chaos, 500),
+        snapshot(chaos, 1, exalted, 2),
+        snapshot(exalted, 1100, divine, 1),
+        snapshot(annul, 2, chaos, 3),
+        snapshot(annul, 1, exalted, 4),
+        snapshot(divine, 1, annul, 300),
+    ].map((s) => ({ ...s, realm: "poe2" as const }));
+    const { rates } = poe2OrbRates("Season", hour, trades);
+    expect(rates).toHaveLength(12);
+    expect(rates).toContainEqual({ from: "divine", to: "exalted", rate: 1100 });
+    expect(rates).toContainEqual({ from: "annul", to: "divine", rate: 1 / 300 });
+    expect(rates).toContainEqual({ from: "chaos", to: "annul", rate: 2 / 3 });
+    for (const { from, to, rate } of rates)
+        expect(rates.find((r) => r.from === to && r.to === from)?.rate).toBeCloseTo(1 / rate, 10);
+    expect(
+        poe2OrbRates("Season", hour, [
+            { ...trades[0]!, league: "Other" },
+            { ...trades[1]!, hour: hour - 3600 },
+            { ...trades[2]!, volumeTraded: { [exalted]: 0, [divine]: 1 } },
+            { ...trades[3]!, volumeTraded: { [annul]: 10 } },
+            snapshot(divine, 1, chaos, 500),
+        ]).rates,
+    ).toEqual([]);
+});
 
 function daily(
     item: string,
