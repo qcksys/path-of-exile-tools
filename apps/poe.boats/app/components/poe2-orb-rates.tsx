@@ -19,13 +19,17 @@ const orbs = [
 ] as const;
 const format = new Intl.NumberFormat("en", { maximumSignificantDigits: 4 });
 
+function formatRate(rate: number) {
+    return rate < 1 ? `1/${format.format(1 / rate)}` : format.format(rate);
+}
+
 export function Poe2OrbRates({ data }: { data: OrbRates }) {
     const { hour, rates } = data;
     return (
         <section className="grid overflow-hidden rounded-xl border bg-card lg:grid-cols-[16rem_minmax(0,1fr)]">
             <header className="flex flex-col justify-center gap-1 border-b bg-muted/30 px-4 py-3 lg:border-r lg:border-b-0">
                 <h2 className="font-heading text-lg font-semibold">Orb exchange rates</h2>
-                <p className="text-sm">Each row shows what one orb buys.</p>
+                <p className="text-sm">Read across. 1/6 means give 6 to get 1.</p>
                 <p className="text-xs text-muted-foreground lg:mt-2">
                     Direct trade averages for the hour starting <LocalTime at={hour * 1000} />
                 </p>
@@ -74,7 +78,7 @@ export function Poe2OrbRates({ data }: { data: OrbRates }) {
                                             {from === to ? (
                                                 <span className="text-muted-foreground">1</span>
                                             ) : rate ? (
-                                                format.format(rate)
+                                                formatRate(rate)
                                             ) : (
                                                 <span
                                                     className="text-muted-foreground"

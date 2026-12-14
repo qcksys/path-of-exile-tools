@@ -58,7 +58,7 @@ test("the currency market and exchange scanner show the same direct rates on mob
             rates
                 .getByRole("row")
                 .filter({ hasText: "Exalt" })
-                .getByRole("cell", { name: "0.5", exact: true }),
+                .getByRole("cell", { name: "1/2", exact: true }),
         ).toBeVisible();
         expect(await rates.evaluate((t) => t.scrollWidth <= t.parentElement!.clientWidth)).toBe(
             true,

@@ -59,6 +59,8 @@ function exchangeFixture(filters: Poe2MarketFilters) {
             rates: [
                 { from: "annul" as const, to: "divine" as const, rate: 1 / 4000 },
                 { from: "divine" as const, to: "annul" as const, rate: 4000 },
+                { from: "exalted" as const, to: "divine" as const, rate: 1 / 160.579 },
+                { from: "divine" as const, to: "exalted" as const, rate: 160.579 },
             ],
         },
         rows: filters.category === "runes" ? [runeRow] : [],
@@ -155,13 +157,16 @@ function showMarket(path: string) {
     return render(<Routes initialEntries={[path]} />);
 }
 
-it("shows small direct orb rates and missing pairs independently of the currency list search", async () => {
+it("shows inverse ratios below one and keeps missing pairs separate from filtered items", async () => {
     showMarket("/2/market/currency?league=Rites&q=unlisted");
     const table = await screen.findByRole("table", { name: "Orb exchange rates" });
     const row = (label: string) =>
         within(table).getByRole("rowheader", { name: label }).closest("tr")!;
-    expect(row("Annul").cells[3]?.textContent).toBe("0.00025");
+    expect(row("Annul").cells[3]?.textContent).toBe("1/4,000");
     expect(row("Divine").cells[4]?.textContent).toBe("4,000");
+    expect(row("Exalt").cells[3]?.textContent).toBe("1/160.6");
+    expect(row("Divine").cells[2]?.textContent).toBe("160.6");
+    expect(row("Chaos").cells[1]?.textContent).toBe("1");
     expect(row("Chaos").cells[2]?.textContent).toBe("—");
 });
 
