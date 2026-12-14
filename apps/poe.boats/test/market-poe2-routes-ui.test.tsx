@@ -15,6 +15,9 @@ import { changeControl } from "./control-helpers";
 
 vi.mock("~/components/app-header", () => ({ AppHeader: () => null }));
 vi.mock("~/components/app-footer", () => ({ AppFooter: () => null }));
+vi.mock("~/lib/auth.client", () => ({
+    authClient: { useSession: () => ({ data: null, isPending: false }) },
+}));
 vi.mock("~/db/queries/market.queries", () => ({
     getMarketExchangeItem: vi.fn(),
     getPoe2MarketExchange: vi.fn(),
@@ -220,13 +223,14 @@ it("opens a PoE 2 exchange item's page and returns to its category", async () =>
     expect(screen.getByRole("combobox", { name: "Season" })).toBeTruthy();
     changeControl(screen.getByRole("combobox", { name: "Period" }), { target: { value: "90" } });
     await waitFor(() =>
-        expect(getMarketExchangeItem).toHaveBeenLastCalledWith(expect.anything(), {
-            realm: "poe2",
-            league: "Rites",
-            days: "90",
-            itemId: rune,
-        }),
+        expect(screen.getByLabelText("Current URL").textContent).toContain("days=90"),
     );
+    expect(getMarketExchangeItem).toHaveBeenLastCalledWith(expect.anything(), {
+        realm: "poe2",
+        league: "Rites",
+        days: "90",
+        itemId: rune,
+    });
     expect(screen.getByLabelText("Current URL").textContent).toContain("category=runes");
     expect(within(page).getByRole("button", { name: "Exalted value" })).toBeTruthy();
     fireEvent.click(within(page).getByRole("link", { name: /Back to markets/ }));
