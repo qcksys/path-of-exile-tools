@@ -1299,7 +1299,7 @@
         {
             "name": "Fettered Spider",
             "rarity": "Rare",
-            "encounter": null,
+            "encounter": "Cleansed maps",
             "areas": [],
             "portrait": null,
             "baseSpiritPercent": [
@@ -1309,7 +1309,7 @@
         {
             "name": "Fettered Writher",
             "rarity": "Rare",
-            "encounter": null,
+            "encounter": "Cleansed maps",
             "areas": [],
             "portrait": null,
             "baseSpiritPercent": [
@@ -4202,7 +4202,7 @@
         {
             "name": "Xilozoma, the Maw-Beast",
             "rarity": "Unique",
-            "encounter": null,
+            "encounter": "Domain of the Chimera",
             "areas": [],
             "portrait": null,
             "baseSpiritPercent": [

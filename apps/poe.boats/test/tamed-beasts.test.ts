@@ -17,6 +17,15 @@ describe("PoE 2 companion reservations", () => {
             beasts.flatMap((b) => b.areas).every((a) => !/^(NULL|Design |\[DNT)/.test(a.name)),
         ).toBe(true);
     });
+    it("finds map encounters when the client supplies no fixed world area", () => {
+        expect(listTamedBeasts({ q: "Cleansed maps" }).beasts.map((b) => b.name)).toEqual([
+            "Fettered Spider",
+            "Fettered Writher",
+        ]);
+        expect(listTamedBeasts({ q: "Domain of the Chimera" }).beasts[0]?.name).toBe(
+            "Xilozoma, the Maw-Beast",
+        );
+    });
     it("keeps unknown costs last in both directions and leaves the catalog order intact", () => {
         const ascending = listTamedBeasts({ sort: "spirit" }).beasts;
         const descending = listTamedBeasts({ sort: "spirit", order: "desc" }).beasts;

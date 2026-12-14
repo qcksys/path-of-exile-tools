@@ -72,6 +72,8 @@ function encounterAreas(tables: Tables) {
         ["ultimatum-", "The Trial of Chaos"],
         ["incursion-", "Incursion"],
         ["ritual-", "Ritual"],
+        ["sanctified-", "Cleansed maps"],
+        ["standalone_boss-chimerawetlands", "Domain of the Chimera"],
         ["conq-karui-", "Karui castle"],
         ["beyond-vampire-", "Conquerors of Wraeclast"],
         ["P2-plagueswarm", "Interlude 2 (legacy)"],
