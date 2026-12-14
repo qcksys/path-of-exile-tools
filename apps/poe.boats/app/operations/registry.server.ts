@@ -12,7 +12,8 @@ import {
     collectorResult,
     loadCollectorGallery,
 } from "~/lib/collector-items.server";
-import { listTamedBeasts, tamedBeastsSchema } from "~/lib/tamed-beasts";
+import { exchangeRouteOptions, exchangeRouteResult } from "~/lib/exchange-routes";
+import { beastFilters, listTamedBeasts, tamedBeastsSchema } from "~/lib/tamed-beasts";
 import {
     ArbitrageGameSchema,
     ClusterRecipeItemLevelSchema,
@@ -37,7 +38,7 @@ import { recombinatorCatalogSchema } from "~/schemas/recombinator-catalog";
 import { ScarabPricesDataSchema } from "~/schemas/scarab";
 import { SharedSetSchema } from "~/schemas/share";
 import { watchListPricesInputSchema, watchPairRateSchema } from "~/schemas/watch-lists";
-import { loadArbitrageMarket } from "~/services/arbitrage.server";
+import { loadArbitrageMarket, loadExchangeRoutes } from "~/services/arbitrage.server";
 import { loadBossRota } from "~/services/boss-rota.server";
 import { loadClusterRecipeMarket } from "~/services/cluster-recipe.server";
 import { loadForbiddenIdentifyMarket } from "~/services/forbidden-identify.server";
@@ -183,12 +184,12 @@ export const operations = [
         path: "/poe2/tamed-beasts",
         name: "list_poe2_tamed_beasts",
         description:
-            "List PoE 2 Tamed Beast companions and base Spirit reservation percentages by variant. An empty percentage list denotes unavailable client data.",
+            "Search companions by name or area, rarity, act and maximum base Spirit percentage. Sort by name, rarity, first area or lowest variant cost. Includes encounter areas and art. Empty percentages mean unavailable client data.",
         ui: "/2/game-data/tamed-beasts",
         method: "get",
         access: "public",
         readOnly: true,
-        input: EmptySchema,
+        input: beastFilters,
         output: tamedBeastsSchema,
         execute: listTamedBeasts,
     }),
@@ -370,6 +371,18 @@ export const operations = [
             }),
         }),
         execute: (_, context) => ({ user: context.caller! }),
+    }),
+    defineOperation({
+        ...shared,
+        family: "arbitrage",
+        path: "/poe2/exchange",
+        name: "get_poe2_exchange_routes",
+        ui: "/2/arbitrage?tab=exchange",
+        description:
+            "Rank up to 100 PoE 2 exchange loops or two-step purchases against direct trades by percentage gain. Uses completed hourly trades, whole quantities and a per-leg buffer (%). maxShare limits the percentage of latest hourly volume needed on each pair. minWins requires positive hours out of six and a positive latest hour. Set it to zero to include losses. Excludes gold and cannot predict fills.",
+        input: exchangeRouteOptions,
+        output: exchangeRouteResult,
+        execute: (input, context) => loadExchangeRoutes(context.db, input),
     }),
     defineOperation({
         ...shared,
@@ -603,7 +616,7 @@ export const operations = [
         name: "get_poe2_season_exchange",
         ui: "/2/market/currency",
         description:
-            "Read the PoE 2 season market: every item on the currency exchange in a category (the trade site's bulk exchange groups), priced in exalted, dearest first. Each row has its 7-day trend, volume and most traded pair; read one with get_season_exchange_item and realm `poe2`. An empty league reads the season whose exchange traded most recently.",
+            "Read the PoE 2 season market by category, including Conquerors, Forgemarks and lineage gems, priced in exalted, dearest first. Each row has its 7-day trend, volume and most traded pair. Read one with get_season_exchange_item and realm `poe2`. An empty league reads the season whose exchange traded most recently.",
         input: poe2MarketFiltersSchema,
         output: z.object({
             filters: poe2MarketFiltersSchema,

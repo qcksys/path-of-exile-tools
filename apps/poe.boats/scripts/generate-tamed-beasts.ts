@@ -4,7 +4,111 @@ import { parseHTML } from "linkedom";
 import { digest } from "../../../packages/poe-game-data/src/io";
 import { packageDirectory, schemaUrl } from "../../../packages/poe-game-data/src/pipeline";
 import { Source } from "../../../packages/poe-game-data/src/source";
-import { Tables } from "../../../packages/poe-game-data/src/tables";
+import { type Row, Tables } from "../../../packages/poe-game-data/src/tables";
+
+// MonsterBox image files from the PoE 2 Wiki. The client supplies one HUD icon per category.
+const portraits = new Map([
+    ["Ashar, the Sand Mother", "Ashar, the Sand Mother.png"],
+    ["Anundr, the Sandworm", "AnundrTheSandworm.png"],
+    ["Akthi, the Final Sting", "AkthiFinalSting.png"],
+    ["Mighty Silverfist", "Mighty Silverfist.jpg"],
+    ["Great White One", "Great White One.jpg"],
+    ["Quadrilla", "QuadrillaCropped.jpg"],
+    ["Rathbreaker", "Rathbreaker.jpg"],
+    ["The Devourer", "The Devourer.jpg"],
+    ["The Crowbell", "The Crowbell.jpg"],
+    ["The Ninth Treasure of Keth", "NinthTreasure.png"],
+    ["Scourge of the Skies", "Scourge of the Skies.jpg"],
+    ["The Blind Beast", "The Blind Beast.jpg"],
+    ["Thraeven, Wing of Winter", "RakkarFrozenTalon.png"],
+    ["Xyclucian, the Chimera", "Xyclucian, the Chimera.jpg"],
+]);
+
+function encounterAreas(tables: Tables) {
+    const encounters = new Map<string, string>();
+    const areas = new Map<
+        string,
+        Map<string, { name: string; act: number | null; level: number; wiki: boolean }>
+    >();
+    const add = (monster: string, area: Row, wiki = false) => {
+        const name = area.string("Name");
+        const level = area.number("AreaLevel");
+        if (
+            !name ||
+            !level ||
+            area.boolean("IsTown") ||
+            area.boolean("IsHideout") ||
+            /^(NULL$|Design |\[DNT)| Hideout$/.test(name)
+        )
+            return;
+        const act =
+            area.boolean("IsMapArea") || area.number("Act") === 10 ? null : area.number("Act");
+        const key = `${act}:${name}`;
+        const locations = areas.get(monster) ?? new Map();
+        if ((locations.get(key)?.level ?? Infinity) > level)
+            locations.set(key, { name, act, level, wiki });
+        areas.set(monster, locations);
+    };
+    const world = tables.rows("WorldAreas");
+    for (const area of world)
+        for (const column of ["Monsters_MonsterVarietiesKeys", "Bosses_MonsterVarietiesKeys"])
+            for (const monster of area.refs(column)) add(monster.string("Name"), area);
+
+    const maps = new Map<number, Row[]>();
+    for (const map of tables.rows("EndgameMaps")) {
+        const area = map.ref("WorldArea");
+        if (area)
+            for (const pack of map.refs("MonsterPacks"))
+                maps.set(pack.index, [...(maps.get(pack.index) ?? []), area]);
+    }
+    const encountersByPack = [
+        ["expedition2-", "Expedition"],
+        ["ultimatum-", "The Trial of Chaos"],
+        ["incursion-", "Incursion"],
+        ["ritual-", "Ritual"],
+        ["conq-karui-", "Karui castle"],
+        ["beyond-vampire-", "Conquerors of Wraeclast"],
+        ["P2-plagueswarm", "Interlude 2 (legacy)"],
+    ] as const;
+    const fromPack = (pack: Row, monster: Row) => {
+        const name = monster.string("Name");
+        const encounter = encountersByPack.find(([prefix]) => pack.id().startsWith(prefix));
+        if (encounter && !encounters.has(name)) encounters.set(name, encounter[1]);
+        for (const area of maps.get(pack.index) ?? []) add(name, area);
+        for (const column of ["WorldAreas", "WorldAreas2"])
+            for (const area of pack.refs(column)) add(monster.string("Name"), area);
+    };
+    for (const pack of tables.rows("MonsterPacks"))
+        for (const column of ["BossMonsters", "AdditionalMonsters"])
+            for (const monster of pack.refs(column)) fromPack(pack, monster);
+    for (const entry of tables.rows("MonsterPackEntries")) {
+        const pack = entry.ref("MonsterPacksKey");
+        const monster = entry.ref("MonsterVarietiesKey");
+        if (pack && monster) fromPack(pack, monster);
+    }
+    // Some packs have only placeholder or town references. Use the wiki's specific campaign locations.
+    for (const [monster, location] of [
+        ["Rabid Dog", "Ogham Farmlands"],
+        ["The Ninth Treasure of Keth", "The Lost City"],
+        ["Volatile Boar", "Ogham Village"],
+        ...[
+            "Cerberic Bat",
+            "Crested Behemoth",
+            "Petulant Stonemaw",
+            "Scute Lizard",
+            "Stoneclad Gorilla",
+        ].map((name) => [name, "The Trial of Chaos"] as const),
+    ] as const) {
+        const area = world.find((row) => row.string("Name") === location);
+        if (!areas.has(monster) && area) add(monster, area, true);
+    }
+    return (name: string) => ({
+        encounter: areas.has(name) ? null : (encounters.get(name) ?? null),
+        areas: [...(areas.get(name)?.values() ?? [])].sort(
+            (a, b) => a.level - b.level || a.name.localeCompare(b.name, "en"),
+        ),
+    });
+}
 
 const manifest = JSON.parse(
     await readFile(new URL("../../../packages/poe-2-data/manifest.json", import.meta.url), "utf8"),
@@ -57,6 +161,7 @@ try {
         "MonsterPackEntries",
         "MonsterPacks",
         "WorldAreas",
+        "EndgameMaps",
     ]);
     const forms = new Map(
         tables.rows("SpectreOverrides").flatMap((row) => {
@@ -129,16 +234,25 @@ try {
     if (!costs.has(announcedBoss)) costs.set(announcedBoss, new Set());
     for (const name of roster.keys())
         if (!costs.has(name)) throw new Error(`No client reservation for ${name}`);
+    const areas = encounterAreas(tables);
+    const icon = tables
+        .rows("MonsterCategories")
+        .find((row) => row.string("Name") === "Beast")!
+        .string("Icon");
     const beasts = [...costs]
         .sort(([a], [b]) => a.localeCompare(b, "en"))
         .map(([name, values]) => ({
             name,
             rarity: roster.get(name),
+            ...areas(name),
+            portrait: portraits.has(name)
+                ? `https://www.poe2wiki.net/wiki/Special:FilePath/${encodeURIComponent(portraits.get(name)!)}?width=128`
+                : null,
             baseSpiritPercent: [...values].sort((a, b) => a - b),
         }));
     await writeFile(
         new URL("../app/data/tamed-beasts-poe2.json", import.meta.url),
-        `${JSON.stringify({ build, beasts }, null, 4)}\n`,
+        `${JSON.stringify({ build, icon: `https://cdn.poe2db.tw/image/${icon}.webp`, beasts }, null, 4)}\n`,
     );
     console.log(`PoE2 ${build}: ${beasts.length} companion types`);
 } finally {

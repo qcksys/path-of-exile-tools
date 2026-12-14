@@ -20,7 +20,7 @@ test("lists each game's tools under its home page link", async ({ page }) => {
         "Game Data",
         "Crafting Calculator",
         "Exchange Prices",
-        "Reforging Arbitrage",
+        "Exchange & Reforging Arbitrage",
     ]);
     await second.getByRole("link", { name: "Crafting Calculator" }).click();
     await expect(page).toHaveURL(/\/2\/crafting/);
@@ -28,11 +28,29 @@ test("lists each game's tools under its home page link", async ({ page }) => {
         "aria-current",
         "page",
     );
-    await expect(second.getByRole("link", { name: "Reforging Arbitrage" })).toHaveAttribute(
-        "href",
-        "/2/arbitrage",
-    );
+    await expect(
+        second.getByRole("link", { name: "Exchange & Reforging Arbitrage" }),
+    ).toHaveAttribute("href", "/2/arbitrage");
     await expect(first).toHaveCount(0);
+});
+
+test("filters the companion catalog, sorts by Spirit and preserves the selection", async ({
+    page,
+}) => {
+    await page.goto("/2/game-data/tamed-beasts");
+    await page.getByRole("searchbox", { name: "Find a beast" }).fill("Deshar");
+    await page.getByLabel("Region").selectOption("2");
+    await page.getByLabel("Max Spirit %").fill("26.7");
+    await page.getByRole("button", { name: "Base Spirit reserved" }).click();
+    await expect(page.getByRole("columnheader", { name: "Base Spirit reserved" })).toHaveAttribute(
+        "aria-sort",
+        "ascending",
+    );
+    await page.reload();
+    await expect(page.getByRole("rowheader", { name: "Rasp Scavenger" })).toBeVisible();
+    await expect(page.getByLabel("Max Spirit %")).toHaveValue("26.7");
+    await page.getByRole("button", { name: "Reset", exact: true }).click();
+    await expect(page.getByRole("rowheader", { name: "Rathbreaker" })).toBeAttached();
 });
 
 test("keeps the current tool visible on narrow screens and follows nested routes", async ({

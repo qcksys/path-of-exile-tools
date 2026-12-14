@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Form, Link, useNavigation, useSearchParams } from "react-router";
 import { ClusterRecipeCalculator } from "~/components/arbitrage/cluster-recipe-calculator";
+import { ExchangeRoutes, type ExchangeRoutesData } from "~/components/arbitrage/exchange-routes";
 import { ForbiddenIdentifyCalculator } from "~/components/arbitrage/forbidden-identify-calculator";
 import { ManualRecipeCalculator } from "~/components/arbitrage/manual-recipe-calculator";
 import { OpportunityRow } from "~/components/arbitrage/opportunity-row";
@@ -64,10 +65,12 @@ function roiLabel(roi: number | null | undefined, label = "Best ROI") {
 
 export function ArbitragePage({
     data,
+    exchange,
     clusterRecipe,
     forbiddenIdentify,
 }: {
     data: ArbitrageMarketData;
+    exchange?: ExchangeRoutesData | null;
     clusterRecipe?: ClusterRecipeMarketData;
     forbiddenIdentify?: ForbiddenIdentifyMarketData;
 }) {
@@ -94,7 +97,15 @@ export function ArbitragePage({
     const [buffer, setBuffer] = useState("0");
     const [minimumProfit, setMinimumProfit] = useState("0");
     const [filtersOpen, setFiltersOpen] = useState(false);
-    const [tab, setTab] = useState("upgrades");
+    const [recipeTab, setRecipeTab] = useState("upgrades");
+    const tab = exchange ? "exchange" : recipeTab;
+    function setTab(next: string) {
+        if (game === "1") return setRecipeTab(next);
+        const params = new URLSearchParams(searchParams);
+        if (next === "exchange") params.set("tab", next);
+        else params.delete("tab");
+        setSearchParams(params, { preventScrollReset: true });
+    }
     const [manualRoi, setManualRoi] = useState<number | null>(null);
     const [clusterBuffer, setClusterBuffer] = useState("0");
     const clusterOptions = ClusterRecipeOptionsSchema.safeParse({
@@ -159,6 +170,12 @@ export function ArbitragePage({
                 : upgradeResults;
     const automatic = tab === "upgrades" || tab === "currency" || tab === "cards";
     const tabs = [{ id: "upgrades", label: "Upgrades", detail: roiLabel(upgradeResults?.bestRoi) }];
+    if (game === "2")
+        tabs.push({
+            id: "exchange",
+            label: "Currency exchange",
+            detail: "Round trips & better rates",
+        });
     if (exchanges.length)
         tabs.push({
             id: "currency",
@@ -235,12 +252,14 @@ export function ArbitragePage({
             <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="flex flex-col gap-2">
                     <h1 className="font-heading text-3xl font-bold tracking-tight">
-                        Vendor recipe arbitrage
+                        {game === "2"
+                            ? "Exchange & reforging arbitrage"
+                            : "Vendor recipe arbitrage"}
                     </h1>
                     <p className="text-muted-foreground">
                         {game === "1"
                             ? "Compare vendor recipes and NPC purchases with player trade prices."
-                            : "Buy ingredients, combine them at the Reforging Bench, then trade the result."}
+                            : "Compare Reforging Bench upgrades and currency exchange routes using completed trades."}
                     </p>
                 </div>
                 <Link
@@ -253,6 +272,16 @@ export function ArbitragePage({
 
             <Form method="get" className="flex flex-wrap items-end gap-3">
                 <VolumeQueryFields />
+                {exchange && (
+                    <>
+                        <input type="hidden" name="tab" value="exchange" />
+                        {Object.entries(exchange.options).map(([name, value]) =>
+                            name === "league" ? null : (
+                                <input key={name} type="hidden" name={name} value={value} />
+                            ),
+                        )}
+                    </>
+                )}
                 {clusterRecipe ? (
                     <Input
                         type="hidden"
@@ -303,6 +332,11 @@ export function ArbitragePage({
                         </TabsTrigger>
                     ))}
                 </TabsList>
+                {exchange && (
+                    <TabsContent value="exchange">
+                        <ExchangeRoutes data={exchange} />
+                    </TabsContent>
+                )}
                 {automatic ? (
                     <TabsContent value={tab} className="space-y-5">
                         <Card>

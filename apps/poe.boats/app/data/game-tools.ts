@@ -23,6 +23,6 @@ export const GAME_TOOLS: Record<ToolGame, readonly GameTool[]> = {
         { to: "/2/game-data", label: "Game Data", icon: BookOpen },
         { to: "/2/crafting", label: "Crafting Calculator", icon: Anvil },
         { to: "/2/market/currency", sectionPath: "/2/market", label: "Exchange Prices", icon: ChartNoAxesCombined },
-        { to: "/2/arbitrage", label: "Reforging Arbitrage", icon: ArrowRightLeft },
+        { to: "/2/arbitrage", label: "Exchange & Reforging Arbitrage", icon: ArrowRightLeft },
     ],
 };

@@ -2,11 +2,12 @@
 // biome-ignore-all lint/style/useNamingConvention: React component exports and route configuration use PascalCase.
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { createElement } from "react";
-import { createRoutesStub, type ShouldRevalidateFunctionArgs } from "react-router";
+import { createRoutesStub, type ShouldRevalidateFunctionArgs, useSearchParams } from "react-router";
 import { afterEach, describe, expect, it } from "vite-plus/test";
 import { ArbitragePage } from "~/components/arbitrage/arbitrage-page";
 import { getVendorRecipes } from "~/data/vendor-recipes";
 import { shouldRevalidateArbitrage } from "~/lib/arbitrage-volume-filters";
+import { exchangeRouteOptions, findExchangeRoutes } from "~/lib/exchange-routes";
 import type { ArbitrageMarketData } from "~/services/arbitrage.server";
 import type { ClusterRecipeMarketData } from "~/services/cluster-recipe.server";
 import type { ForbiddenIdentifyMarketData } from "~/services/forbidden-identify.server";
@@ -40,6 +41,60 @@ function showPage(market = data, search = "") {
 }
 
 describe("arbitrage page", () => {
+    it("switches between PoE 2 recipes, round trips and direct comparisons", async () => {
+        const market: ArbitrageMarketData = {
+            ...data,
+            game: "2",
+            recipes: getVendorRecipes("2"),
+            snapshot: { ...data.snapshot!, game: "2", quotes: {} },
+        };
+        const Component = () => {
+            const [params] = useSearchParams();
+            const options = exchangeRouteOptions.parse(Object.fromEntries(params));
+            const ex = "Metadata/Items/Currency/CurrencyAddModToRare";
+            const chaos = "Metadata/Items/Currency/CurrencyRerollRare";
+            const iron = "Metadata/Items/Currency/ConquerorsReforgeWeaponLow";
+            const result = findExchangeRoutes(
+                [
+                    {
+                        marketId: `${ex}|${chaos}`,
+                        hours: [[3600, 1000, 2000, null, null, null, null]],
+                    },
+                    {
+                        marketId: `${chaos}|${iron}`,
+                        hours: [[3600, 2000, 1000, null, null, null, null]],
+                    },
+                    {
+                        marketId: `${iron}|${ex}`,
+                        hours: [[3600, 1000, 1500, null, null, null, null]],
+                    },
+                ],
+                3600,
+                options,
+                (id) => (id === ex ? "Exalted Orb" : id === chaos ? "Chaos Orb" : "Crimson Iron"),
+            );
+            return createElement(ArbitragePage, {
+                data: market,
+                exchange:
+                    params.get("tab") === "exchange"
+                        ? { options, invalid: false, result: { league: "Standard", ...result } }
+                        : null,
+            });
+        };
+        const Routes = createRoutesStub([{ path: "/2/arbitrage", Component }]);
+        render(createElement(Routes, { initialEntries: ["/2/arbitrage?minWins=1&buffer=0"] }));
+        fireEvent.click(screen.getByRole("tab", { name: /Currency exchange/ }));
+        expect(await screen.findByText("+50")).toBeTruthy();
+        expect(screen.getByRole("link", { name: /Crimson Iron/ }).getAttribute("href")).toContain(
+            "league=Standard",
+        );
+        fireEvent.change(screen.getByLabelText("Strategy"), { target: { value: "compare" } });
+        fireEvent.click(screen.getByRole("button", { name: "Find routes" }));
+        expect(await screen.findByText("+34")).toBeTruthy();
+        expect(screen.getByRole("columnheader", { name: "Direct" })).toBeTruthy();
+        fireEvent.click(screen.getByRole("tab", { name: /Upgrades/ }));
+        expect(await screen.findByText("Market filters")).toBeTruthy();
+    });
     it("reuses loaded prices for volume edits and reloads on a league change or refresh", () => {
         const currentUrl = new URL("https://example.invalid/2/arbitrage?league=Standard");
         const check = (search: string) =>

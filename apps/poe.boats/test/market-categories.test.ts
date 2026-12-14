@@ -269,7 +269,7 @@ it("identifies exchange skill gems without treating equipment as exchange items"
     });
     expect(marketExchangeItem("poe2", "Metadata/Items/Gems/SupportGemAilithLineage")).toEqual({
         name: "Ailith's Chimes",
-        category: "other",
+        category: "lineage-gems",
     });
     expect(marketExchangeItem("poe2", "Metadata/Items/Gems/SkillGemIceNova")).toEqual({
         name: "Ice Nova",
@@ -282,4 +282,17 @@ it("identifies exchange skill gems without treating equipment as exchange items"
     expect(
         marketExchangeItem("poe2", "Metadata/Items/Armours/BodyArmours/FourBodyStr1"),
     ).toBeUndefined();
+});
+
+it.each([
+    ["Currency/ConquerorsBloodmoon", "conquerors"],
+    ["Currency/Conquerors/KaruiKey", "conquerors"],
+    ["Gem/SupportGemUulNetolsEmbrace", "lineage-gems"],
+    ["SoulCores/IdolHawk", "ritual"],
+    ["Currency/Delirium/DeliriumPinnacleKey", "delirium"],
+    ["Currency/Expedition/ExpeditionPinnacleKeyShard", "expedition"],
+    ["Currency/CurrencySetKalguuranSkillGemLevel5", "expedition"],
+    ["Currency/OmenOnRegalSuffix", "ritual"],
+])("categorizes PoE 2 exchange item %s", (path, category) => {
+    expect(marketExchangeItem("poe2", `Metadata/Items/${path}`)?.category).toBe(category);
 });
