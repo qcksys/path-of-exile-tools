@@ -15,6 +15,7 @@ import { changeControl } from "./control-helpers";
 
 vi.mock("~/components/app-header", () => ({ AppHeader: () => null }));
 vi.mock("~/components/app-footer", () => ({ AppFooter: () => null }));
+vi.mock("~/components/echart", () => ({ EChart: () => null }));
 vi.mock("~/lib/auth.client", () => ({
     authClient: { useSession: () => ({ data: null, isPending: false }) },
 }));
