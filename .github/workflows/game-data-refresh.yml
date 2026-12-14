@@ -43,9 +43,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          current=$(vp exec tsx src/cli.ts versions)
           updates='[]'
+          status=0
           for game in poe1 poe2; do
+            if ! current=$(vp exec tsx src/cli.ts versions --game "$game"); then
+              echo "::error::Could not determine the current $game build"
+              status=1
+              continue
+            fi
             patch=$(jq -r --arg game "$game" '.[$game].patch' <<<"$current")
             committed=$(jq -r .client_build "../poe-${game#poe}-data/manifest.json")
             branch="game-data/${game}-${patch}"
@@ -62,10 +67,11 @@ jobs:
             fi
           done
           echo "updates=$updates" >> "$GITHUB_OUTPUT"
+          exit "$status"
 
   refresh:
     needs: check
-    if: needs.check.outputs.updates != '[]'
+    if: ${{ !cancelled() && needs.check.outputs.updates != '' && needs.check.outputs.updates != '[]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:

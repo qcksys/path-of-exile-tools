@@ -25,7 +25,7 @@ function weights(row: Row, tagColumn: string, valueColumn: string) {
 }
 
 // From 3.30 the PoE 1 client writes a mod's granted skill and support lines from client strings
-// instead of stat descriptions. The unnamed Mods boolean at column 80 marks the mods that show them.
+// instead of stat descriptions. Older schemas leave DisplayGrantedEffects unnamed at column 80.
 export function grantedEffects(tables: Tables) {
     const strings = new Map(tables.rows("ClientStrings").map((row) => [row.id(), row]));
     const template = (id: string) => {
@@ -37,7 +37,10 @@ export function grantedEffects(tables: Tables) {
     const skill = template("ModGrantsEffectWithLevel");
     const support = template("ModGrantsSupportEffectWithLevel");
     return (mod: Row) => {
-        if (!mod.unnamedBoolean(80)) return [];
+        const shown = mod.has("DisplayGrantedEffects")
+            ? mod.boolean("DisplayGrantedEffects")
+            : mod.unnamedBoolean(80);
+        if (!shown) return [];
         return mod.refs("GrantedEffectsPerLevelKeys").flatMap((level) => {
             const effect = level.ref("GrantedEffect");
             const isSupport = effect?.boolean("IsSupport");

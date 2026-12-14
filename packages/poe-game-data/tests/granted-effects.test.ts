@@ -18,12 +18,23 @@ const skill = (name: string) => ({
 const support = (name: string) => ({ boolean: () => true, string: () => name });
 const mod = (shown: boolean, effects: [ReturnType<typeof skill | typeof support>, number][]) =>
     ({
+        has: () => false,
         unnamedBoolean: (index: number) => {
             if (index !== 80) throw new Error(`Unexpected column ${index}`);
             return shown;
         },
         refs: () => effects.map(([effect, level]) => ({ ref: () => effect, number: () => level })),
     }) as unknown as Row;
+
+it("uses DisplayGrantedEffects when the schema names the display flag", () => {
+    const lines = grantedEffects(tables());
+    const effect = mod(false, [[skill("Aspect of the Cat"), 20]]);
+    effect.has = (name) => name === "DisplayGrantedEffects";
+    effect.boolean = (name) => name === "DisplayGrantedEffects";
+    expect(lines(effect)).toEqual([{ text: "Grants Level 20 Aspect of the Cat", level: 20 }]);
+    effect.boolean = () => false;
+    expect(lines(effect)).toEqual([]);
+});
 
 it("writes PoE 1 3.30 granted skill and support lines from the client's strings", () => {
     const lines = grantedEffects(tables());
