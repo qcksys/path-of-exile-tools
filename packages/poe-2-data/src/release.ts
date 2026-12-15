@@ -2,8 +2,8 @@ import { z } from "zod";
 import { dataPackageManifestSchema } from "./schemas.js";
 
 export const game = "poe2";
-export const version = "1.0.0-build.3.3";
-export const clientBuild = "1.0.0.3.3";
+export const version = "1.0.0-build.4.3";
+export const clientBuild = "1.0.0.4.3";
 export const manifestSchema = dataPackageManifestSchema.safeExtend({
     game: z.literal(game),
     version: z.literal(version),

@@ -1,6 +1,6 @@
 {
-  "build": "1.0.0.3.3",
-  "schemaSha256": "d01ae5ec57be65d3358132a2af4d8fb8e2c2ae6cf67e4d6706a7f069aa7533a0",
+  "build": "1.0.0.4.3",
+  "schemaSha256": "dcb5091a2ce1b23fd54658c2ae78b588c7cb502151581e567002657edbe18643",
   "skills": {
     "Ice Nova": "Conjure a wave of ice in all directions, Knocking Back enemies based on how close they are to you. Casting Ice Nova targeting near a Frostbolt Projectile will cause it to originate from the Frostbolt instead of you. Consumes a Cold Infusion if possible to leave a patch of Chilled Ground.",
     "Leap Slam": "Jump into the air, damaging and Knocking Back enemies with your mace where you land. Enemies you would land on are\npushed out of the way.",

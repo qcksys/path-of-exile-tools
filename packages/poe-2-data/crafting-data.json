@@ -1,50 +1,18 @@
 {
   "format": 1,
   "game": "poe2",
-  "patch": "1.0.0.3.3",
+  "patch": "1.0.0.4.3",
   "source": {
     "basesSha256": "489f91a24f9d1508bc14b8b23cf61605f30bf61f429a21f6349310247475b36a",
-    "modsSha256": "56eb7583704c58beb0aca001be1dcb26bf27aff56fcdb8de75bfb833e9c38282",
-    "schemaSha256": "d01ae5ec57be65d3358132a2af4d8fb8e2c2ae6cf67e4d6706a7f069aa7533a0",
+    "modsSha256": "2e19e18ed87c37344127b2c5c9d427c0cebfd9ea13d5340afd5070dc61875ed1",
+    "schemaSha256": "dcb5091a2ce1b23fd54658c2ae78b588c7cb502151581e567002657edbe18643",
     "tables": {
-      "Data/Balance/Tags.datc64": "b3a457d99b81f9a170823166010d94a0716c1c6ad87096d1f5648a9129b99f4e",
-      "Data/Balance/Stats.datc64": "6081a3933d128b9f87033231096690cd598701c89b2527a250fae111c7f3975d",
-      "Data/Balance/Mods.datc64": "49386a9f3129337a35799679e6e4943b0d75468fbaa419d736c40b9e96a8c13e",
-      "Data/Balance/ModType.datc64": "e368b287b50042fe439fb44ded7fa5d7680bc8bb2c9182b731d93e0bea514f8c",
-      "Data/Balance/ModFamily.datc64": "6a2d6da2f4ea497fabbadae036767021c950900b312ba26750c0ff7a59d82db6",
-      "Data/Balance/GrantedEffectsPerLevel.datc64": "634f9750b603ab2db5a4966cc87f44df57962ee68953208f7bd135064fd1b6cd",
-      "Data/Balance/GrantedEffects.datc64": "16ee731c55e1234b457a8256565d191a50c7bd06921b297a2b853278b47e41b8",
       "Data/Balance/BaseItemTypes.datc64": "97c20ec978a1ae67864b4cfa4755a0e60de1d043f2dad906b5f06e966874dee0",
+      "Data/Balance/Mods.datc64": "fc4c9abf2df2ba5b9ae8e5d152a58af4987c7d74a492091463febbdcae5d2744",
+      "Data/Balance/Stats.datc64": "6081a3933d128b9f87033231096690cd598701c89b2527a250fae111c7f3975d",
       "Data/Balance/ItemClasses.datc64": "87cd719f63272ac07c4924da93a3f1a39aec791f015f301277ad50c9be8d6f05",
-      "Data/Balance/ItemClassCategories.datc64": "b9edc2806f6e5fe5b54ef76f7c18849a4068839ee6703e6a12102a77407bfb10",
-      "Data/Balance/ItemVisualIdentity.datc64": "94cddbf9fb739bb1aa9e8e8bc23247e1719a6aec8ee19cb4be46fff87687ea52",
-      "Data/Balance/ArmourTypes.datc64": "80d24e312321a31eaa147f372891e410955ef6e69334268b1dc5e4bc3f45d731",
-      "Data/Balance/ShieldTypes.datc64": "723a07ea8983e3f8de8e1c13e3839d777b54b32d55800e85b9d860b8f6fadcc4",
-      "Data/Balance/Flasks.datc64": "c4070370340b4963aff79f8821a698dd3cf1fb357e41c3c5529f1188ef280db1",
-      "Data/Balance/ComponentCharges.datc64": "97a3db535b9b768a8b754e84a0cfcce00b62bb4cb67a217c317ed807001809b1",
-      "Data/Balance/WeaponTypes.datc64": "1d348783047a24b26c1264c3c7abc19ec9af543ddf3e5714da153e3dcb9e6a5b",
+      "Data/Balance/Tags.datc64": "b3a457d99b81f9a170823166010d94a0716c1c6ad87096d1f5648a9129b99f4e",
       "Data/Balance/CurrencyItems.datc64": "19bf169e881be6c626d0e6ba91e3788e02cbf26fd01f9d7e69b73ca2bed0b55a",
-      "Data/Balance/BuffDefinitions.datc64": "3b75ef4b83a77c08b2ab94724a355cf015d6c8784a9fb30270122e9e86e81c1f",
-      "Data/Balance/AttributeRequirements.datc64": "279cf312f7b072ae06c2fd4870287362bf96deecc5f727c71a4c4b29cc142871",
-      "Data/Balance/ItemInherentSkills.datc64": "44899cb7aa517d48373836f8170801235295e6169537d4d68127ebe483a7389f",
-      "Data/Balance/SkillGems.datc64": "8a46b76719886ffc5ad0cdc3a3ef2d441e47530abca0bededf43728f70dbe7c0",
-      "Data/Balance/GoldModPrices.datc64": "d2a4a86a765bdfd699adde4b08683f3a93a819d678c4c487c0148e289b5c4284",
-      "Data/Balance/EssenceMods.datc64": "a85fb3bbb5e738fcdf43b970227528bf0628b7c42d9f2f58b5038bdd150fd431",
-      "Data/StatDescriptions/stat_descriptions.csd": "281224b2d0404192545660995f2413b09ba69ca7d31ecf87f147be46251fb76d",
-      "Data/Balance/PassiveKeystoneList.datc64": "5acf5d0168e37319a624143c466a3454d0baf970c0a4ebe31a8fefe447dfbea2",
-      "Data/StatDescriptions/monster_stat_descriptions.csd": "155931caaf5366c607796e79edf353f9926ac544027594f9f0388ab6cc88560c",
-      "Data/StatDescriptions/map_stat_descriptions.csd": "9baf4e4229e01cf9766ce2cae6b29371e0d75e8c028630c6d342c3ebd4efd4d2",
-      "Data/StatDescriptions/chest_stat_descriptions.csd": "d9f9d8fad6fcd6ead6e417be8be387d5cead80c53e091214cfde3bc338e84c34",
-      "Data/StatDescriptions/sentinel_stat_descriptions.csd": "7bcfc4008d13c16777eb8230b492458685bf9934a50cb5c88fbf74e77fc639c2",
-      "Data/StatDescriptions/atlas_stat_descriptions.csd": "17c24764a4669ad97b6af1dc9845c5d5a1a5ec34dda5817b66f446dc2ac603ee",
-      "Data/StatDescriptions/leaguestone_stat_descriptions.csd": "6ef4cd7b992ccaaff6ed8115e3d0bcdbb28e5f5d891e856b0d50160fd9557217",
-      "Data/StatDescriptions/heist_equipment_stat_descriptions.csd": "c048884deb73651066e11cdde29a1a0df83ec33a7e2b6daf6ab296b92aadc86b",
-      "Data/StatDescriptions/tablet_stat_descriptions.csd": "53c567809a52011a9dc20b0d2411bfd69b537f8d25de40c6a4404d214b89367e",
-      "Data/StatDescriptions/sanctum_relic_stat_descriptions.csd": "a5d49dbd8f8d31a2708a674f1c614276a2f95a05a062918a9ef6648859456013",
-      "Data/Balance/UltimatumWagerTypes.datc64": "0dda23404ea79830f6274128f3866d7e6d1151bc32bfe78cf6b99f9310889b29",
-      "Data/Balance/SkillGemsForUniqueStat.datc64": "4a20d930e6ad46ee6e6ee48e8354d31a793da84685fdc0714aeadc1153709e43",
-      "Data/Balance/UniqueMagesLegacy.datc64": "7448e64a84c9906a47059182207a0cd2e8deaca5c0f3f955cf08fd1dd07fd757",
-      "Data/Balance/UtilityFlaskBuffs.datc64": "7dd3c1fc82fd9ad72e062cad6743d769f9372258d905d8242521f5447686f6f2",
       "Data/Balance/Rarity.datc64": "470f3e116a4aaf69df2b52d06d52a845f5e699c9ff38c48e161f90958633860d",
       "Data/Balance/ModEquivalencies.datc64": "69a467c8d2674f1a6c245a1303dae2abd7715b644297d61b7a883f3ffc445dc5",
       "Data/Balance/AlternateQualityTypes.datc64": "5582415c67d6814f31112a4326203de2a85ba5fafcce40d03a192146f37fcde0",
@@ -58,12 +26,14 @@
       "Data/Balance/Chests.datc64": "c7b08a3a627296758ceee61c5d55a3405aa250edc6e4940455d0c8629b2de44c",
       "Data/Balance/TieredCurrency.datc64": "c558554464e75ef2b335784f6344ab2449922a18ca297287a8d73c586e3cee76",
       "Data/Balance/Essences.datc64": "85b292f79e0e3a662874896496b601de33ef6681f00a15d68fffd917dc0ab134",
+      "Data/Balance/EssenceMods.datc64": "a85fb3bbb5e738fcdf43b970227528bf0628b7c42d9f2f58b5038bdd150fd431",
       "Data/Balance/EssenceTargetItemCategories.datc64": "4d1eb17eee55662f218431faca22c071f6e43c3d7d44ee6af363ac1a9e275424",
       "Data/Balance/EssenceReplacementType.datc64": "c37ff49399e7caaad3a9801543465a985a4acb2c975f4e722b97cb86a0c8eb02",
       "Data/Balance/CraftableModTypes.datc64": "ef13e115986b23e6cbb17eec4dc33a1dd871dcda3db3fa836c25f902384694eb",
+      "Data/Balance/ModType.datc64": "e368b287b50042fe439fb44ded7fa5d7680bc8bb2c9182b731d93e0bea514f8c",
       "Data/Balance/AbyssBenchTicketTypes.datc64": "753f7582c7d3fa5f4c4173687cf458f1767caca6c802c180a9c6963e7c12a724",
       "Data/Balance/LiquidEmotionOutcomes.datc64": "1db326e13376314b2308f4c15dc68374ca2d558cba684669967b36dc012fb4ae",
-      "Data/Balance/KeywordPopups.datc64": "0e77c9e3020cf6f19261076325eba9dbe3f244b0e38ddf8dbb9e9a0682ce467a",
+      "Data/Balance/KeywordPopups.datc64": "31cbb2da6f99361d593bdc6eb4946fad7979464c61244e0e5124a65eca3fd0ba",
       "Data/Balance/PassiveSkillTrees.datc64": "5953c5287c6eedc3d2e1ba0b2a17794d30d2c89f1683249678ca4c5fefd159f5",
       "Data/Balance/Ascendancy.datc64": "44c27567b5dd8f763cabf1b74631d69bc098454d089cdfc7b7d1d0f0a2fabb4f",
       "Data/Balance/Maps.datc64": "9cf1ad93076b725e5eb6f93f60c589a7cc81763ee8bca1348161a46cfe362791",
@@ -75,11 +45,25 @@
       "Data/Balance/SoulCoreLimits.datc64": "6d90e881c8664117f2dbe1fad23cb39d5b1855a03fe688f4c174b6e8757b878c",
       "Data/Balance/SoulCoreTypes.datc64": "2e565c0e9390350b7ac7864db57631d3bea6002b39a5bc6cdef4a899b2e86fb9",
       "Data/Balance/SoulCoreStatCategories.datc64": "5517ee0de8ae6622a1ae358e6621ba6fd05191d4d93c4ec716e705cb3d510d93",
-      "Data/Balance/ClientStrings2.datc64": "78b8274325d42ca88700adfa3dd96529c0c3b7962274522120b08ac5401afd3d",
+      "Data/Balance/ClientStrings2.datc64": "704e7d3ba6700ddf3b61ffbf388acd22930f1d81cadc7802064286bcd601919c",
       "Data/Balance/Expedition2WarpingRuneStatToTag.datc64": "81d8e72041d89686a0077024c1946f17e6b9895b20ec07dca9978391f44ad954",
       "Data/Balance/Expedition2ElementalModConversions.datc64": "b467bafac85a3c0d7b664484a44110ee075ecce5f328b615fdba66bf08894bef",
       "Metadata/PassiveSkillGraph.psg": "c333607a0435c3f88f27f940c52976a270d0c0d81df325dea90ebd8ba6675636",
-      "Data/StatDescriptions/passive_skill_stat_descriptions.csd": "7da630a0bdbfa6399cbc928805e09813a747e70a9dbefbab95dfa9af845954f0"
+      "Data/StatDescriptions/passive_skill_stat_descriptions.csd": "91f5d05134178106274d514ffddbb7331031819fe161f983951725e8ad29136f",
+      "Data/StatDescriptions/stat_descriptions.csd": "b795a9e64755348d30c36d28be91bdd42eda4dc16247452007cd9fce6e6d94e4",
+      "Data/Balance/PassiveKeystoneList.datc64": "5acf5d0168e37319a624143c466a3454d0baf970c0a4ebe31a8fefe447dfbea2",
+      "Data/StatDescriptions/monster_stat_descriptions.csd": "155931caaf5366c607796e79edf353f9926ac544027594f9f0388ab6cc88560c",
+      "Data/StatDescriptions/map_stat_descriptions.csd": "9baf4e4229e01cf9766ce2cae6b29371e0d75e8c028630c6d342c3ebd4efd4d2",
+      "Data/StatDescriptions/chest_stat_descriptions.csd": "d9f9d8fad6fcd6ead6e417be8be387d5cead80c53e091214cfde3bc338e84c34",
+      "Data/StatDescriptions/sentinel_stat_descriptions.csd": "7bcfc4008d13c16777eb8230b492458685bf9934a50cb5c88fbf74e77fc639c2",
+      "Data/StatDescriptions/atlas_stat_descriptions.csd": "f4aa29f32d6868a1375e7020801c564fe09f4157b85fa6312e7284b1b468d4ad",
+      "Data/StatDescriptions/leaguestone_stat_descriptions.csd": "6ef4cd7b992ccaaff6ed8115e3d0bcdbb28e5f5d891e856b0d50160fd9557217",
+      "Data/StatDescriptions/heist_equipment_stat_descriptions.csd": "c048884deb73651066e11cdde29a1a0df83ec33a7e2b6daf6ab296b92aadc86b",
+      "Data/StatDescriptions/tablet_stat_descriptions.csd": "53c567809a52011a9dc20b0d2411bfd69b537f8d25de40c6a4404d214b89367e",
+      "Data/StatDescriptions/sanctum_relic_stat_descriptions.csd": "a5d49dbd8f8d31a2708a674f1c614276a2f95a05a062918a9ef6648859456013",
+      "Data/Balance/UltimatumWagerTypes.datc64": "0dda23404ea79830f6274128f3866d7e6d1151bc32bfe78cf6b99f9310889b29",
+      "Data/Balance/SkillGemsForUniqueStat.datc64": "e6882ddcd8a38d72c632ee5a1e4f3a4b40d404e59a460ca16d1236477f9c9612",
+      "Data/Balance/UniqueMagesLegacy.datc64": "7448e64a84c9906a47059182207a0cd2e8deaca5c0f3f955cf08fd1dd07fd757"
     }
   },
   "currencies": [
@@ -245578,7 +245562,7 @@
     "AssassinCoinReaper1": {
       "itemClasses": [],
       "influence": null,
-      "spawnLevel": 79,
+      "spawnLevel": 76,
       "gameMode": null
     },
     "AssassinCoinPointBlank1": {
@@ -245704,19 +245688,19 @@
     "AssassinThaumaturgicalInfusion1": {
       "itemClasses": [],
       "influence": null,
-      "spawnLevel": null,
+      "spawnLevel": 76,
       "gameMode": null
     },
     "AssassinThaumaturgicalInfusion2": {
       "itemClasses": [],
       "influence": null,
-      "spawnLevel": null,
+      "spawnLevel": 76,
       "gameMode": null
     },
     "AssassinThaumaturgicalInfusion3": {
       "itemClasses": [],
       "influence": null,
-      "spawnLevel": null,
+      "spawnLevel": 76,
       "gameMode": null
     },
     "AssassinAdaptiveCapability1": {
@@ -245788,13 +245772,13 @@
     "AssassinCoinWeaponMasteryConviction3": {
       "itemClasses": [],
       "influence": null,
-      "spawnLevel": null,
+      "spawnLevel": 76,
       "gameMode": null
     },
     "AssassinCoinWeaponMasteryBombardment1": {
       "itemClasses": [],
       "influence": null,
-      "spawnLevel": null,
+      "spawnLevel": 76,
       "gameMode": null
     },
     "AssassinCoinWeaponMasteryBombardment2": {
@@ -245824,7 +245808,7 @@
     "AssassinCoinWeaponMasteryConsideration2": {
       "itemClasses": [],
       "influence": null,
-      "spawnLevel": null,
+      "spawnLevel": 79,
       "gameMode": null
     },
     "AssassinCoinWeaponMasteryConsideration3": {
@@ -245836,19 +245820,19 @@
     "AssassinCoinDefensiveStyles1": {
       "itemClasses": [],
       "influence": null,
-      "spawnLevel": null,
+      "spawnLevel": 76,
       "gameMode": null
     },
     "AssassinCoinTheStormLord1": {
       "itemClasses": [],
       "influence": null,
-      "spawnLevel": null,
+      "spawnLevel": 76,
       "gameMode": null
     },
     "AssassinCoinFromtheAshes1": {
       "itemClasses": [],
       "influence": null,
-      "spawnLevel": null,
+      "spawnLevel": 76,
       "gameMode": null
     },
     "AssassinCoinOnewithWinter1": {
@@ -246142,7 +246126,7 @@
     "AssassinCoinUnnammedHeartwoodCombined1": {
       "itemClasses": [],
       "influence": null,
-      "spawnLevel": null,
+      "spawnLevel": 76,
       "gameMode": null
     },
     "AssassinCoinSacredFlow1": {
@@ -246184,7 +246168,7 @@
     "AssassinCoinTurningoftheSeasonsExposure1": {
       "itemClasses": [],
       "influence": null,
-      "spawnLevel": null,
+      "spawnLevel": 76,
       "gameMode": null
     },
     "AssassinCoinForceofWill1": {
@@ -246232,7 +246216,7 @@
     "AssassinCoinStormsRecollectionRemnantEffect1": {
       "itemClasses": [],
       "influence": null,
-      "spawnLevel": null,
+      "spawnLevel": 76,
       "gameMode": null
     },
     "AssassinCoinMuliplyingSquallsFireLimit1": {
@@ -246268,7 +246252,7 @@
     "AssassinCoinNowandAgainRepeat1": {
       "itemClasses": [],
       "influence": null,
-      "spawnLevel": null,
+      "spawnLevel": 76,
       "gameMode": null
     },
     "AssassinCoinQuicksandHourglass1": {
@@ -246508,13 +246492,13 @@
     "AssassinCoinMartialMaster1": {
       "itemClasses": [],
       "influence": null,
-      "spawnLevel": null,
+      "spawnLevel": 78,
       "gameMode": null
     },
     "AssassinCoinMartialMaster2": {
       "itemClasses": [],
       "influence": null,
-      "spawnLevel": null,
+      "spawnLevel": 78,
       "gameMode": null
     },
     "AssassinCoinMartialAdept1": {
@@ -246676,7 +246660,7 @@
     "AssassinCoinHulkingForm1": {
       "itemClasses": [],
       "influence": null,
-      "spawnLevel": null,
+      "spawnLevel": 79,
       "gameMode": null
     },
     "AssassinCoinCrushingImpacts1": {
@@ -246742,7 +246726,7 @@
     "AssassinCoinTurtleCharm1": {
       "itemClasses": [],
       "influence": null,
-      "spawnLevel": null,
+      "spawnLevel": 75,
       "gameMode": null
     },
     "AssassinCoinWarcallersBellow1": {

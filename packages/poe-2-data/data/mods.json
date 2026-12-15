@@ -646710,7 +646710,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -646743,7 +646743,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -646777,7 +646777,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -646811,7 +646811,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -646845,7 +646845,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -646879,7 +646879,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -646910,7 +646910,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -646941,7 +646941,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -646975,7 +646975,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -647009,7 +647009,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -647043,7 +647043,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -647077,7 +647077,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -647111,7 +647111,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -647145,7 +647145,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -647183,7 +647183,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -647221,7 +647221,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -647256,7 +647256,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -647291,7 +647291,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -647326,7 +647326,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -647361,7 +647361,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -647394,7 +647394,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -647427,7 +647427,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -647460,7 +647460,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -647493,7 +647493,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -647524,7 +647524,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -647555,7 +647555,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -647590,7 +647590,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -647625,7 +647625,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -647660,7 +647660,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -647695,7 +647695,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -647728,7 +647728,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -647761,7 +647761,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -647796,7 +647796,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -647831,7 +647831,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -647864,7 +647864,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -647897,7 +647897,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -647931,7 +647931,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -647965,7 +647965,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -647999,7 +647999,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -648033,7 +648033,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -648067,7 +648067,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -648101,7 +648101,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -648135,7 +648135,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -648169,7 +648169,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -648205,7 +648205,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -648241,7 +648241,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -648275,7 +648275,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -648309,7 +648309,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -648342,7 +648342,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -648375,7 +648375,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -648409,7 +648409,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -648443,7 +648443,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -648474,7 +648474,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -648505,7 +648505,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -648538,7 +648538,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -648571,7 +648571,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -648602,7 +648602,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -648633,7 +648633,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -648664,7 +648664,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -648695,7 +648695,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -648726,7 +648726,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -648757,7 +648757,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -648790,7 +648790,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -648823,7 +648823,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -648856,7 +648856,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -648889,7 +648889,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -648923,7 +648923,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -648957,7 +648957,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -648988,7 +648988,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -649019,7 +649019,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -649053,7 +649053,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -649087,7 +649087,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -649118,7 +649118,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -649149,7 +649149,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -649188,7 +649188,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -649227,7 +649227,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -649258,7 +649258,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -649289,7 +649289,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -649320,7 +649320,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -649351,7 +649351,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -649384,7 +649384,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -649417,7 +649417,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -649448,7 +649448,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -649479,7 +649479,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -649512,7 +649512,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -649545,7 +649545,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -649578,7 +649578,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -649611,7 +649611,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -649642,7 +649642,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -649673,7 +649673,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -649707,7 +649707,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -649741,7 +649741,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -649775,7 +649775,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -649809,7 +649809,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -649843,7 +649843,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -649877,7 +649877,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -649911,7 +649911,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -649945,7 +649945,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -649979,7 +649979,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -650013,7 +650013,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -650044,7 +650044,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -650075,7 +650075,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -650108,7 +650108,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -650141,7 +650141,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -650174,7 +650174,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -650207,7 +650207,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -650240,7 +650240,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -650273,7 +650273,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -650306,7 +650306,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -650339,7 +650339,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -650372,7 +650372,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -650405,7 +650405,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -650438,7 +650438,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -650471,7 +650471,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -650505,7 +650505,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -650539,7 +650539,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -650570,7 +650570,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -650601,7 +650601,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -650632,7 +650632,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -650663,7 +650663,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -650694,7 +650694,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -650725,7 +650725,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -650756,7 +650756,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -650787,7 +650787,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -650821,7 +650821,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -650855,7 +650855,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -650891,7 +650891,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -650927,7 +650927,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -650963,7 +650963,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -650999,7 +650999,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -651035,7 +651035,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -651071,7 +651071,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -651108,7 +651108,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -651145,7 +651145,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -651182,7 +651182,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -651219,7 +651219,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -651256,7 +651256,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -651293,7 +651293,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -651328,7 +651328,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -651363,7 +651363,7 @@
     ],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -651394,7 +651394,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -651425,7 +651425,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -651456,7 +651456,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Enter the Dark",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -651487,7 +651487,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Strike True",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -651522,7 +651522,7 @@
     ],
     "is_essence_only": false,
     "name": "- No Mercy",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -651553,7 +651553,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Back Stab",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -651584,7 +651584,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Slink Away",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -651620,7 +651620,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Lurk in the Shadows",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -651651,7 +651651,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Shademaster",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -651680,7 +651680,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Reaper",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -651709,7 +651709,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Point Blank",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -651743,7 +651743,7 @@
     ],
     "is_essence_only": false,
     "name": "- Watch How I Do It",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -651774,7 +651774,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- A Solid Plan",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -651805,7 +651805,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Whoever Pays Best",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -651834,7 +651834,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Suppressing Fire",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -651867,7 +651867,7 @@
     ],
     "is_essence_only": false,
     "name": "- Right Where We Want Them",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -651896,7 +651896,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Right Where We Want Them",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -651930,7 +651930,7 @@
     ],
     "is_essence_only": false,
     "name": "- Polish That Gear",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -651959,7 +651959,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Polish That Gear",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -651990,7 +651990,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Stay Light, Use Cover",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -652021,7 +652021,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Pitiless Killer",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -652052,7 +652052,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Judge, Jury and Executioner",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -652086,7 +652086,7 @@
     ],
     "is_essence_only": false,
     "name": "- Bolstering Implants",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -652120,7 +652120,7 @@
     ],
     "is_essence_only": false,
     "name": "- Neurological Implants",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -652154,7 +652154,7 @@
     ],
     "is_essence_only": false,
     "name": "- Motoric Implants",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -652187,7 +652187,7 @@
     ],
     "is_essence_only": false,
     "name": "- Advanced Thaumaturgy",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -652218,7 +652218,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Essence of Virtue",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -652247,7 +652247,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Integrated Efficiency",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -652276,7 +652276,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Integrated Efficiency",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -652305,7 +652305,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Integrated Efficiency",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -652334,7 +652334,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Thaumaturgical Infusion",
-    "required_level": 76,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -652363,7 +652363,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Thaumaturgical Infusion",
-    "required_level": 76,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -652392,7 +652392,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Thaumaturgical Infusion",
-    "required_level": 76,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -652423,7 +652423,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Adaptive Capability",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -652456,7 +652456,7 @@
     ],
     "is_essence_only": false,
     "name": "- Weapon Mastery: Ruin",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -652766,7 +652766,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Weapon Mastery: Conviction",
-    "required_level": 76,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -652797,7 +652797,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Weapon Mastery: Bombardment",
-    "required_level": 76,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -652954,7 +652954,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Weapon Mastery: Consideration",
-    "required_level": 79,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -653016,7 +653016,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Defensive Styles",
-    "required_level": 76,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -653047,7 +653047,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- The Storm Lord",
-    "required_level": 76,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -653083,7 +653083,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- From the Ashes",
-    "required_level": 76,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -653205,7 +653205,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Far Shot",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -653236,7 +653236,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Endless Munitions",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -653267,7 +653267,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Gathering Winds",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -653298,7 +653298,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Called Shots",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -653327,7 +653327,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Bullseye",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -653358,7 +653358,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Avidity",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -653387,7 +653387,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Thrilling Chase",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -653416,7 +653416,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Sustainable Practices",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -653445,7 +653445,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Overwhelming Toxicity",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -653481,7 +653481,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Relentless Pursuit",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -653514,7 +653514,7 @@
     ],
     "is_essence_only": false,
     "name": "- Running Assault",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -653545,7 +653545,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Traveller's Wisdom",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -653576,7 +653576,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Traveller's Wisdom",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -653607,7 +653607,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Traveller's Wisdom",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -653638,7 +653638,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Brew concoction",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -653671,7 +653671,7 @@
     ],
     "is_essence_only": false,
     "name": "- Enduring Elixirs",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -653807,7 +653807,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Beidat's Gaze",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -653838,7 +653838,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Beidat's Will",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -653869,7 +653869,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Beidat's Hand",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -653898,7 +653898,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Pyromantic Pact",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -653932,7 +653932,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Sunder the Flesh",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -653966,7 +653966,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Vitality Siphon",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -654000,7 +654000,7 @@
     ],
     "is_essence_only": false,
     "name": "- Sanguimancy",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -654029,7 +654029,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Whispers of the Flesh",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -654058,7 +654058,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Grasping Wounds",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -654087,7 +654087,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Crimson Power",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -654116,7 +654116,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Sanguine Tides",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -654150,7 +654150,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Blackened Heart",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -654181,7 +654181,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Necromantic Conduit",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -654210,7 +654210,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Rupture the Soul",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -654249,7 +654249,7 @@
     ],
     "is_essence_only": false,
     "name": "- Incessant Cacophony",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -654280,7 +654280,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Crystalline Phylactery.",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -654309,7 +654309,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Price of Power",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -654340,7 +654340,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Soulless Form",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -654369,7 +654369,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Soulless Form",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -654405,7 +654405,7 @@
     ],
     "is_essence_only": false,
     "name": "- Eternal Life",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -654436,7 +654436,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- The Lesser Harm",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -654467,7 +654467,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- The Lesser Harm",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -654496,7 +654496,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Forced Outcome",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -654541,7 +654541,7 @@
     ],
     "is_essence_only": false,
     "name": "- Harmony Within",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -654572,7 +654572,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Unnamed Heartwood",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -654603,7 +654603,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Unnamed Heartwood",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -654634,7 +654634,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Unnamed Heartwood",
-    "required_level": 79,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -654668,7 +654668,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Sacred Flow",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -654699,7 +654699,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Druidic Champion",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -654730,7 +654730,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Furious Wellspring",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -654759,7 +654759,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Reactive Growth",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -654800,7 +654800,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Avatar of Evolution",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -654835,7 +654835,7 @@
     ],
     "is_essence_only": false,
     "name": "- Turning of the Seasons",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -654866,7 +654866,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Turning of the Seasons",
-    "required_level": 76,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -654900,7 +654900,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Force of Will",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -654929,7 +654929,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Refracted Infusion",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -654964,7 +654964,7 @@
     ],
     "is_essence_only": false,
     "name": "- Strike Twice",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -654999,7 +654999,7 @@
     ],
     "is_essence_only": false,
     "name": "- Shaper of Storms",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -655034,7 +655034,7 @@
     ],
     "is_essence_only": false,
     "name": "- Heavy Snows",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -655069,7 +655069,7 @@
     ],
     "is_essence_only": false,
     "name": "- Shaper of Winter",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -655100,7 +655100,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Storm's Recollection",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -655136,7 +655136,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Storm's Recollection",
-    "required_level": 79,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -655167,7 +655167,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Multiplying Squalls",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -655198,7 +655198,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Multiplying Squalls",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -655229,7 +655229,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Multiplying Squalls",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -655258,7 +655258,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Apex of the Moment",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -655287,7 +655287,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Now and Again",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -655316,7 +655316,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Now and Again",
-    "required_level": 76,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -655352,7 +655352,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Quicksand Hourglass",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -655383,7 +655383,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Barya of Ruzhan",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -655414,7 +655414,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Ruzhan's Gambit",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -655445,7 +655445,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Ruzhan's Reckoning",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -655476,7 +655476,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Barya of Kelari",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -655507,7 +655507,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Kelari's Malediction",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -655538,7 +655538,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Kelari's Judgement",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -655569,7 +655569,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Barya of Navira",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -655600,7 +655600,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Navira's Fracturing",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -655634,7 +655634,7 @@
     ],
     "is_essence_only": false,
     "name": "- Navira's Well",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -655665,7 +655665,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Navira's Oasis",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -655694,7 +655694,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- The Fourth Teaching",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -655723,7 +655723,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- The Fourth Teaching",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -655752,7 +655752,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Sacred Rituals",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -655783,7 +655783,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Varashta's Intuition",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -655812,7 +655812,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Azmeri Brew",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -655841,7 +655841,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Azmeri Brew",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -655874,7 +655874,7 @@
     ],
     "is_essence_only": false,
     "name": "- Intricate Sigils",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -655903,7 +655903,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Wildwood Persistence",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -655938,7 +655938,7 @@
     ],
     "is_essence_only": false,
     "name": "- Wildwood Persistence",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -655967,7 +655967,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Mystic Attunement",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -655996,7 +655996,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Idolatry",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -656025,7 +656025,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Idolatry",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -656054,7 +656054,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- The Catha's Balance",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -656083,7 +656083,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Penetrate",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -656119,7 +656119,7 @@
     ],
     "is_essence_only": false,
     "name": "- Threads of Chaos",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -656150,7 +656150,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Into The Breach",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -656181,7 +656181,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Lucid Dreaming",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -656212,7 +656212,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Chayulas Gift",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -656247,7 +656247,7 @@
     ],
     "is_essence_only": false,
     "name": "- Chayulas Gift",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -656281,7 +656281,7 @@
     ],
     "is_essence_only": false,
     "name": "- Sap of Nightmares",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -656315,7 +656315,7 @@
     ],
     "is_essence_only": false,
     "name": "- Sap of Nightmares",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -656346,7 +656346,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Sap of Nightmares",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -656379,7 +656379,7 @@
     ],
     "is_essence_only": false,
     "name": "- Herald of the Dreamer",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -656414,7 +656414,7 @@
     ],
     "is_essence_only": false,
     "name": "- Keeper of the Flame",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -656447,7 +656447,7 @@
     ],
     "is_essence_only": false,
     "name": "- Dreamer's Path",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -656480,7 +656480,7 @@
     ],
     "is_essence_only": false,
     "name": "- Grasp of the Void",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -656511,7 +656511,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Grasp of the Void",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -656545,7 +656545,7 @@
     ],
     "is_essence_only": false,
     "name": "- Way of the Stonefist",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -656578,7 +656578,7 @@
     ],
     "is_essence_only": false,
     "name": "- Martial Master",
-    "required_level": 78,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -656609,7 +656609,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Martial Master",
-    "required_level": 78,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -656640,7 +656640,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Martial Addept",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -656671,7 +656671,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Way of the Mountain",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -656712,7 +656712,7 @@
     ],
     "is_essence_only": false,
     "name": "- Runic Meridians",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -656743,7 +656743,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Hollow Focus",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -656774,7 +656774,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Hollow Resonance",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -656805,7 +656805,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Hollow Form",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -656838,7 +656838,7 @@
     ],
     "is_essence_only": false,
     "name": "- Hollow Form",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -656874,7 +656874,7 @@
     ],
     "is_essence_only": false,
     "name": "- I am the Thunder",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -656908,7 +656908,7 @@
     ],
     "is_essence_only": false,
     "name": "- I am the Thunder",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -656944,7 +656944,7 @@
     ],
     "is_essence_only": false,
     "name": "- I am the Blizzard",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -656979,7 +656979,7 @@
     ],
     "is_essence_only": false,
     "name": "- I am the Blizzard",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -657017,7 +657017,7 @@
     ],
     "is_essence_only": false,
     "name": "- Unbound Avatar",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -657050,7 +657050,7 @@
     ],
     "is_essence_only": false,
     "name": "- Unbound Avatar",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -657084,7 +657084,7 @@
     ],
     "is_essence_only": false,
     "name": "- Meditate",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -657115,7 +657115,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Lead me through Grace",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -657150,7 +657150,7 @@
     ],
     "is_essence_only": false,
     "name": "- Protect me from Harm",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -657181,7 +657181,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- The Soul Springs Eternal",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -657212,7 +657212,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- The Soul Springs Eternal",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -657243,7 +657243,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Sunder my Enemies",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -657276,7 +657276,7 @@
     ],
     "is_essence_only": false,
     "name": "- Elemental Expression",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -657309,7 +657309,7 @@
     ],
     "is_essence_only": false,
     "name": "- Elemental Expression",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -657342,7 +657342,7 @@
     ],
     "is_essence_only": false,
     "name": "- Elemental Expression",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -657377,7 +657377,7 @@
     ],
     "is_essence_only": false,
     "name": "- Elemental Expression",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -657406,7 +657406,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Stone Skin",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -657440,7 +657440,7 @@
     ],
     "is_essence_only": false,
     "name": "- Mysterious Lineage",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -657471,7 +657471,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Colossal Capacity",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -657500,7 +657500,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Hulking Form",
-    "required_level": 79,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -657529,7 +657529,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Crushing Impacts",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -657560,7 +657560,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Mountainsplitter",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -657591,7 +657591,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Earthbreaker",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -657622,7 +657622,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Ancestral Empowerment",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -657653,7 +657653,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Anvil's Weight",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -657686,7 +657686,7 @@
     ],
     "is_essence_only": false,
     "name": "- Imploding Impacts",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -657717,7 +657717,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Answered Call",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -657748,7 +657748,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Wooden Wall",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -657781,7 +657781,7 @@
     ],
     "is_essence_only": false,
     "name": "- Jade Heritage",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -657812,7 +657812,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Renly's Training",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -657845,7 +657845,7 @@
     ],
     "is_essence_only": false,
     "name": "- Turtle Charm",
-    "required_level": 75,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -657876,7 +657876,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Warcaller's Bellow",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -657910,7 +657910,7 @@
     ],
     "is_essence_only": false,
     "name": "- Temper Weapon",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -657951,7 +657951,7 @@
     ],
     "is_essence_only": false,
     "name": "- Coal Stoker",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -657984,7 +657984,7 @@
     ],
     "is_essence_only": false,
     "name": "- Forged in Flame",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -658015,7 +658015,7 @@
     "implicit_tags": [],
     "is_essence_only": false,
     "name": "- Fire Spell On Hit",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -658050,7 +658050,7 @@
     ],
     "is_essence_only": false,
     "name": "- Manifest Weapon",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -658084,7 +658084,7 @@
     ],
     "is_essence_only": false,
     "name": "- Smith's Masterwork",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -658118,7 +658118,7 @@
     ],
     "is_essence_only": false,
     "name": "- Smith's Masterwork",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {
@@ -658152,7 +658152,7 @@
     ],
     "is_essence_only": false,
     "name": "- Smith's Masterwork",
-    "required_level": 0,
+    "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
       {

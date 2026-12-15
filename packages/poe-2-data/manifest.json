@@ -1,13 +1,13 @@
 {
   "format": 1,
   "game": "poe2",
-  "version": "1.0.0-build.3.3",
-  "client_build": "1.0.0.3.3",
-  "source_manifest_sha256": "ba587fb5a748ac0034e48cb3fc45e252af4b276101a4139833686c490de1065b",
-  "dat_schema_sha256": "d01ae5ec57be65d3358132a2af4d8fb8e2c2ae6cf67e4d6706a7f069aa7533a0",
-  "extractor_sha256": "210a2330f48772673b4853293154733e4b7eb25a071a2cf27e66f27915af5c06",
+  "version": "1.0.0-build.4.3",
+  "client_build": "1.0.0.4.3",
+  "source_manifest_sha256": "2957b24efdf015bc3762b813f06d519c0c740e0df723dfb2ded151e6e4958faa",
+  "dat_schema_sha256": "dcb5091a2ce1b23fd54658c2ae78b588c7cb502151581e567002657edbe18643",
+  "extractor_sha256": "903bd9c0efd88f3b5469632f1c2c558f64e1c3a5efbb191f4bf87cbbc17ec4eb",
   "zod_schema_sha256": "cde47ccdd4124d2af6eed075a5ccdf737a0e49d7a05c885c814c851938de4451",
-  "crafting_data_sha256": "403b054974b1fb44f16994dc0a205e151a5240ccdd6052e873530bd12dc6fc10",
+  "crafting_data_sha256": "687e334395c10f47ff348a2f28dc01f1c58178fb5b5cfd2fa88229ffa64fa1bc",
   "weight_provenance": "client-extracted; PoE 2 values are not Craft of Exile empirical weights",
   "files": {
     "Metadata/Items/Amulets/AbstractAmulet.json": {
@@ -951,8 +951,8 @@
       "schema": "json-schema/item_classes.schema.json"
     },
     "mods.json": {
-      "sha256": "56eb7583704c58beb0aca001be1dcb26bf27aff56fcdb8de75bfb833e9c38282",
-      "bytes": 14813118,
+      "sha256": "2e19e18ed87c37344127b2c5c9d427c0cebfd9ea13d5340afd5070dc61875ed1",
+      "bytes": 14813101,
       "schema": "json-schema/mods.schema.json"
     },
     "stats.json": {
