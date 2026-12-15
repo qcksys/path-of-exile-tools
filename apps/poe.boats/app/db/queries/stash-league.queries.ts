@@ -1,5 +1,5 @@
 import type { LeagueList } from "@poe-tools/market";
-import { and, eq, isNotNull, isNull, lt, notInArray, sql } from "drizzle-orm";
+import { and, eq, isNull, lt, notInArray, sql } from "drizzle-orm";
 import type { TDatabase } from "~/db/client.ts";
 import { stashGame } from "~/db/helpers/stash-game";
 import { tStashLeague } from "~/db/schema/stash.league";
@@ -58,15 +58,20 @@ export async function recordStashLeagues(db: TDatabase, list: LeagueList) {
     return list.rows.length;
 }
 
-/** The realm's stored leagues that have ended, by name. */
-export async function endedStashLeagues(db: TDatabase, realm: string) {
+export async function marketLeagueCalendar(db: TDatabase, realm: string) {
     const table = tStashLeague[stashGame(realm)];
     const rows = await traceQuery(
         "market.ended_leagues",
         db
-            .select({ league: table.league })
+            .select({
+                league: table.league,
+                endedAt: table.endedAt,
+                rules: table.rules,
+                startAt: table.startAt,
+                category: table.category,
+            })
             .from(table)
-            .where(and(eq(table.realm, realm), isNotNull(table.endedAt))),
+            .where(eq(table.realm, realm)),
     );
-    return new Set(rows.map((row) => row.league));
+    return new Map(rows.map((row) => [row.league, row]));
 }

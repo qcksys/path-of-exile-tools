@@ -8,7 +8,11 @@ import { useItemPresentations } from "~/hooks/use-item-presentations";
 import { findItemPresentation } from "~/lib/item-presentation";
 import type { MarketExchangeRow } from "~/lib/market-exchange";
 import { marketNumber as number } from "~/lib/market-number";
-import { MARKET_PRICE_WINDOWS, type MarketPriceTrend } from "~/lib/market-price-change";
+import {
+    type ChangeWindow,
+    MARKET_PRICE_WINDOWS,
+    type MarketPriceTrend,
+} from "~/lib/market-price-change";
 import {
     MARKET_PRICE_CURRENCIES,
     MARKET_PRICE_CURRENCY_NAMES,
@@ -88,13 +92,13 @@ const MarketDisplayContext = createContext<
 
 /** Shares one value display across a game's market pages, so it persists between list and detail. */
 export function MarketDisplayProvider({ children }: { children: ReactNode }) {
-    const state = useState<ExchangeDisplay>("adaptive");
+    const state = useState<ExchangeDisplay>("divine");
     return <MarketDisplayContext.Provider value={state}>{children}</MarketDisplayContext.Provider>;
 }
 
 /** The shared value display, or a local one outside a `MarketDisplayProvider`. */
 export function useMarketDisplay() {
-    const local = useState<ExchangeDisplay>("adaptive");
+    const local = useState<ExchangeDisplay>("divine");
     return useContext(MarketDisplayContext) ?? local;
 }
 
@@ -142,7 +146,9 @@ export function ExchangePrice({
     const [display] = useMarketDisplay();
     const price = exchangePrice(value, rates, display, game);
     const formatAmount = (amount: number) =>
-        itemsPerCurrency && amount > 0 && amount < 1 ? `${number(1 / amount)} per` : number(amount);
+        itemsPerCurrency && display !== "divine" && amount > 0 && amount < 1
+            ? `${number(1 / amount)} per`
+            : number(amount);
     return (
         <>
             {formatAmount(price.amount)} <CurrencyLabel currency={price.currency} game={game} />
@@ -213,11 +219,11 @@ export function changeTone(change: number) {
 }
 
 /** An exchange row's prices and changes as a price trend. */
-export function exchangeTrend(
-    row: Pick<MarketExchangeRow, "hourly" | "history" | "change24h" | "change3d" | "change">,
-): MarketPriceTrend {
+export function exchangeTrend(row: MarketExchangeRow, inDivines: boolean): MarketPriceTrend {
+    if (inDivines) return row.divineTrend;
     return {
         hourly: row.hourly,
+        sixHourly: row.sixHourly,
         daily: row.history,
         change24h: row.change24h,
         change3d: row.change3d,
@@ -225,39 +231,36 @@ export function exchangeTrend(
     };
 }
 
-/** The 24-hour, 3-day and 7-day changes on one line, e.g. `+3% 24h · -1% 3d · +25% 7d`. */
-export function MarketPriceChanges({ trend }: { trend: MarketPriceTrend }) {
-    if (MARKET_PRICE_WINDOWS.every((window) => trend[window.key] === null)) return null;
-    return (
-        <p className="text-xs text-muted-foreground">
-            {MARKET_PRICE_WINDOWS.map((window, index) => {
-                const change = trend[window.key];
-                return (
-                    <span key={window.key} title={`Change over the last ${window.name}`}>
-                        {index ? " · " : null}
-                        <span className={change === null ? undefined : changeTone(change)}>
-                            {change === null ? "—" : exchangeChange(change)}
-                        </span>{" "}
-                        {window.label}
-                    </span>
-                );
-            })}
-        </p>
-    );
-}
-
 /** The latest 24 hours', 3 days' and 7 days' prices, each as a sparkline and its change. */
-export function MarketPriceTrends({ trend }: { trend: MarketPriceTrend }) {
+export function MarketPriceTrends({
+    trend,
+    selected,
+}: {
+    trend: MarketPriceTrend;
+    selected?: ChangeWindow;
+}) {
     return (
         <dl className="grid grid-cols-[auto_auto] items-center gap-x-3 gap-y-1">
             {MARKET_PRICE_WINDOWS.map((window) => (
                 <div key={window.key} className="contents">
-                    <dt className="text-xs font-normal text-muted-foreground">
-                        <abbr title={`Last ${window.name}`} className="no-underline">
+                    <dt
+                        className={cn(
+                            "text-xs font-normal text-muted-foreground",
+                            selected === window.label && "font-semibold text-primary",
+                        )}
+                    >
+                        <abbr
+                            title={
+                                window.label === "3d"
+                                    ? "Last 3 days in six-hour blocks"
+                                    : `Last ${window.name}`
+                            }
+                            className="no-underline"
+                        >
                             {window.label}
                         </abbr>
                     </dt>
-                    <dd>
+                    <dd className={selected === window.label ? "rounded bg-primary/10" : ""}>
                         <ExchangeTrend history={window.points(trend)} change={trend[window.key]} />
                     </dd>
                 </div>
@@ -288,13 +291,19 @@ export function ExchangeTrend({
     const width = 64;
     const height = 20;
     const path = points
-        .map(
-            ({ index, value }) =>
-                `${((index / (history.length - 1)) * width).toFixed(1)},${(height - 2 - ((value - low) / span) * (height - 4)).toFixed(1)}`,
-        )
+        .map(({ index, value }) => {
+            const x = (index / (history.length - 1)) * width;
+            const y = height - 2 - ((value - low) / span) * (height - 4);
+            const start = history[index - 1] == null;
+            const isolated = start && history[index + 1] == null;
+            return `${start ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}${isolated ? "h0.1" : ""}`;
+        })
         .join(" ");
     return (
-        <span className={cn("inline-flex items-center gap-2", tone)}>
+        <span
+            className={cn("inline-flex items-center gap-2", tone)}
+            title={`${points.length}/${history.length} priced · Low ${number(low)} · High ${number(Math.max(...values))}`}
+        >
             <svg
                 viewBox={`0 0 ${width} ${height}`}
                 width={width}
@@ -302,8 +311,9 @@ export function ExchangeTrend({
                 aria-hidden="true"
                 className="overflow-visible"
             >
-                <polyline
-                    points={path}
+                <path
+                    d={path}
+                    strokeLinecap="round"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="1.5"

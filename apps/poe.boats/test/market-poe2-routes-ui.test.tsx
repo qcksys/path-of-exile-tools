@@ -7,6 +7,7 @@ import { dbContext } from "~/context";
 import { createDbConnection } from "~/db/client";
 import { getMarketExchangeItem, getPoe2MarketExchange } from "~/db/queries/market.queries";
 import type { MarketExchangeListRow } from "~/lib/market-exchange";
+import { marketPriceTrend } from "~/lib/market-price-change";
 import Poe2MarketIndex, { loader as listLoader } from "~/routes/market/poe2";
 import Poe2MarketExchangeItem, { loader as exchangeLoader } from "~/routes/market/poe2-exchange";
 import Poe2Market from "~/routes/market-poe2";
@@ -43,6 +44,16 @@ const runeRow: MarketExchangeListRow = {
     history: [600, null, null, null, null, null, 800],
     change: 1 / 3,
     hourly: Array<number | null>(24).fill(800),
+    sixHourly: Array<number>(12).fill(800),
+    divineTrend: marketPriceTrend(Array<number>(72).fill(2), [
+        1.5,
+        null,
+        null,
+        null,
+        null,
+        null,
+        2,
+    ]),
     change24h: 0,
     change3d: null,
     pair: { quoteId: divine, name: "Divine Orb", rate: 2 },
@@ -91,6 +102,7 @@ beforeEach(() => {
                 {
                     hour,
                     price: 800,
+                    divineRate: 400,
                     low: 760,
                     high: 840,
                     p25: 780,
@@ -164,6 +176,7 @@ function showMarket(path: string) {
 it("shows inverse ratios below one and keeps missing pairs separate from filtered items", async () => {
     showMarket("/2/market/currency?league=Rites&q=unlisted");
     const table = await screen.findByRole("table", { name: "Orb exchange rates" });
+    expect(table.querySelectorAll("thead [data-item-art]")).toHaveLength(4);
     const row = (label: string) =>
         within(table).getByRole("rowheader", { name: label }).closest("tr")!;
     expect(row("Annul").cells[3]?.textContent).toBe("1/4,000");
@@ -174,12 +187,54 @@ it("shows inverse ratios below one and keeps missing pairs separate from filtere
     expect(row("Chaos").cells[2]?.textContent).toBe("—");
 });
 
-it("lists a category's exchange items valued in exalted, in every PoE 2 price currency", async () => {
+it("reapplies the current sort and signed bounds when switching price change periods", async () => {
+    vi.mocked(getPoe2MarketExchange).mockImplementationOnce(async (_db, filters) => ({
+        ...exchangeFixture(filters),
+        rows: [
+            {
+                ...runeRow,
+                name: "Unknown",
+                itemId: "unknown",
+                divineTrend: marketPriceTrend([], []),
+            },
+            runeRow,
+            {
+                ...runeRow,
+                name: "Rising",
+                itemId: "rising",
+                divineTrend: marketPriceTrend([1, ...Array<number>(23).fill(4), 2], [4, 2]),
+            },
+        ],
+    }));
+    showMarket("/2/market/runes?league=Rites");
+    const table = await screen.findByRole("table", { name: "Runes exchange" });
+    const items = () =>
+        within(table)
+            .queryAllByRole("link")
+            .map((a) => a.textContent);
+    fireEvent.click(within(table).getByRole("button", { name: /Change % · 3d/ }));
+    expect(items()).toEqual(["Rising", "Desert Rune", "Unknown"]);
+    const period = within(screen.getByRole("group", { name: "Price change period" }));
+    fireEvent.click(period.getByRole("button", { name: "24h" }));
+    expect(items()).toEqual(["Desert Rune", "Rising", "Unknown"]);
+    fireEvent.change(within(table).getByLabelText("Maximum Change % · 24h"), {
+        target: { value: "-25" },
+    });
+    await waitFor(() => expect(items()).toEqual(["Rising"]));
+    fireEvent.click(period.getByRole("button", { name: "3d" }));
+    expect(items()).toEqual([]);
+    fireEvent.click(period.getByRole("button", { name: "7d" }));
+    expect(items()).toEqual(["Rising"]);
+});
+
+it("lists a category's exchange items valued in fractional Divines, in every PoE 2 price currency", async () => {
     showMarket("/2/market/runes?league=Rites");
     const table = await screen.findByRole("table", { name: "Runes exchange" });
     expect(screen.queryByRole("table", { name: "Orb exchange rates" })).toBeNull();
     const row = within(table).getByRole("link", { name: "Desert Rune" }).closest("tr")!;
     const value = () => row.cells[1]!.querySelector("p")!.textContent;
+    expect(value()).toBe("2 divine");
+    fireEvent.click(screen.getByRole("button", { name: "Adaptive" }));
     expect(value()).toBe("2 divine≈ 800 exalted");
     expect(row.cells[1]!.textContent).toContain("via Divine Orb");
     fireEvent.click(screen.getByRole("button", { name: "Exalted Orb" }));
@@ -233,7 +288,7 @@ it("opens a PoE 2 exchange item's page and returns to its category", async () =>
         itemId: rune,
     });
     expect(screen.getByLabelText("Current URL").textContent).toContain("category=runes");
-    expect(within(page).getByRole("button", { name: "Exalted value" })).toBeTruthy();
+    expect(within(page).getByRole("button", { name: "Divine value" })).toBeTruthy();
     fireEvent.click(within(page).getByRole("link", { name: /Back to markets/ }));
     await screen.findByRole("table", { name: "Runes exchange" });
     expect(screen.getByLabelText("Current URL").textContent).toMatch(/^\/2\/market\/runes\?/);

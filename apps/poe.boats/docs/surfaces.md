@@ -86,6 +86,12 @@ counts and the enclosing request's CPU time when investigating expensive calcula
 
 ## Coverage
 
+Market and arbitrage pages prefer the current softcore challenge league. Picking a league saves
+it for that realm in the browser. Explicit links take precedence. An unavailable preference
+falls back to the default. The exchange scanner shows the six hourly outcomes, the share of
+volume each trade needs, and the observed rates. Its buffer test rounds down each trade and
+can use the latest lows against a direct purchase at its high. These extremes need not coincide.
+
 Season market browsing uses a parent layout and outlet with separate list and item-history
 routes. Each category list lives at `/1/market/:category`; the web has no all-items list, so
 `/1/market` redirects to `/1/market/currency` with its filters, and legacy `?category=` links
@@ -131,7 +137,7 @@ volume-weighted rate of the newest of the last 7 UTC days the item traded, marke
 with its last traded hour. Stash prices never convert at such an earlier divine rate. Rows also
 carry each of those days' chaos price and the change across them, the chaos value traded per hour
 over them, and the pair with the most units of the item traded at its newest rate. Values follow
-the shared value display (adaptively, in chaos or in divine). Each row links to
+the shared value display, which defaults to fractional Divine Orbs. Each row links to
 `/1/market/exchange/<item ID after Metadata/Items/>` (`get_season_exchange_item`), which shows the
 same row and the item's hourly chaos price and per-pair rates over the list's period, each with the
 hour's lowest to highest traded rate as a shaded range (a converted price scales its pair's range
@@ -238,14 +244,20 @@ List rows carry `recentSales`: likely sales in each of the 24 hours to the seaso
 (`stash_market_daily`); the list charts them as 6-hour, 1-day and 7-day bars. Exchange rows of
 both games' lists carry `recentVolume` the same way, as units of the item traded over all its
 markets: hourly from `stash_*_currency_hourly` for the markets of the items the list shows,
-daily from `stash_*_currency_daily`. The exchange table charts them in place of the price trend
-lines and notes the 24-hour, 3-day and 7-day changes under the value; the item page charts each
-window's prices beside its change. Exchange rows price each of the 24 hours (`hourly`, from the
-hourly snapshots of the shown items' markets and the exchange unit markets that convert them) for
-`change24h`, and take `change3d` and `change` from the last 3 and 7 days of `history`. Stash list
-rows carry `priceTrend` the same way, in the selected `currency`: the price locked on each of the
+daily from `stash_*_currency_daily`. The exchange table keeps the volume charts alongside
+the same three price charts as the item page. They show 24 hourly prices, 12 six-hour blocks
+ending at the latest hour and 7 UTC days. Each block closes at its latest priced hour.
+Missing blocks stay empty. Change compares the first and last priced points and needs two.
+Exchange rows keep `hourly`, `sixHourly` and `history` in the game's exchange unit, with
+`divineTrend` converted using each hour or day's own Divine rate. When the league lacks a
+current Divine rate the charts use the exchange unit. Select 24h, 3d or 7d to sort and filter
+the change column by signed percentages. Exchange tables apply this to the full category
+in the browser. Stash lists apply `changeWindow`, `changeMin`, `changeMax` and the
+`change-asc` or `change-desc` order before pagination.
+
+Stash list rows carry `priceTrend` in the selected `currency`, using the price locked on each of the
 market's hours over the last 7 UTC days (`priceChaos` or `priceDivine`, or chaos converted at
-that hour's rate), hourly for 24 hours and each day's newest priced hour for 3 and 7 days; the
+that hour's rate), with the same three windows. The
 `forbidden` pairs page, which lists up to 1,000 markets and shows no trend, leaves it null. The
 item page's `priceTrend` takes `history`'s spike-protected lowest ask in `currency` instead, since
 a page reading one link count cannot use the market's merged locked price.

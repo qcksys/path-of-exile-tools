@@ -1,5 +1,6 @@
 import { ArbitragePage } from "~/components/arbitrage/arbitrage-page";
 import { dbContext } from "~/context";
+import { withLeaguePreference } from "~/lib/market-league";
 import type { SiteHandle } from "~/routes/layouts/site";
 import { ClusterRecipeItemLevelSchema } from "~/schemas/arbitrage";
 import { loadArbitrageMarket } from "~/services/arbitrage.server";
@@ -18,14 +19,20 @@ export function meta() {
 export async function loader({ request, context }: Route.LoaderArgs) {
     const params = new URL(request.url).searchParams;
     const db = context.get(dbContext);
-    const league = params.get("league");
     const itemLevel = ClusterRecipeItemLevelSchema.catch(84).parse(params.get("clusterIlvl") ?? 84);
-    const [market, clusterRecipe, forbiddenIdentify] = await Promise.all([
-        loadArbitrageMarket(db, "1", league),
-        loadClusterRecipeMarket(db, league, itemLevel),
-        loadForbiddenIdentifyMarket(db, league),
-    ]);
-    return { market, clusterRecipe, forbiddenIdentify };
+    return withLeaguePreference(
+        request,
+        "pc",
+        async (league) => {
+            const [market, clusterRecipe, forbiddenIdentify] = await Promise.all([
+                loadArbitrageMarket(db, "1", league || null),
+                loadClusterRecipeMarket(db, league || null, itemLevel),
+                loadForbiddenIdentifyMarket(db, league || null),
+            ]);
+            return { market, clusterRecipe, forbiddenIdentify };
+        },
+        (data, league) => data.market.leagues.includes(league),
+    );
 }
 
 export default function Poe1Arbitrage({ loaderData }: Route.ComponentProps) {

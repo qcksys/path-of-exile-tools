@@ -635,6 +635,8 @@ describe("market browsing", () => {
             [10800_000, 5],
         ]);
         // In divine, each hour converts at its own rate; an hour without one leaves a gap.
+        const markup = renderToStaticMarkup(<MarketPriceChart points={points} game="poe1" />);
+        expect(markup).toContain("likely sale prices in divine");
         const divine = marketPriceChartOption(points, "poe1", "divine")!;
         expect(series(divine, lowestAsk)).toMatchObject({
             name: "Min ask (divine)",

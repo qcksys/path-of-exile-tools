@@ -6,7 +6,12 @@ import {
     quoteExchangeWindow,
 } from "@poe-tools/market";
 import type { MarketExchangeCategory } from "~/lib/market-categories";
-import { MARKET_PRICE_HOURS, marketPriceTrend } from "~/lib/market-price-change";
+import {
+    MARKET_PRICE_HOURS,
+    MARKET_TREND_HOURS,
+    type MarketPriceTrend,
+    marketPriceTrend,
+} from "~/lib/market-price-change";
 import { MARKET_PRICE_CURRENCIES, type MarketPriceRates } from "~/lib/market-price-currencies";
 
 const CHAOS = exchangeCurrencyId("chaos")!;
@@ -326,9 +331,11 @@ export type MarketExchangeRow = {
     change: number | null;
     /** Price in each of the MARKET_EXCHANGE_RECENT_HOURS hours to the latest, oldest first. */
     hourly: (number | null)[];
+    sixHourly: (number | null)[];
+    divineTrend: MarketPriceTrend;
     /** Change from the first to the last priced hour in `hourly`, as a fraction. */
     change24h: number | null;
-    /** Change from the first to the last priced day of the last 3 in `history`, as a fraction. */
+    /** Change across the twelve six-hour closes. */
     change3d: number | null;
     /** The pair with the most units of this item traded in the period, at its newest rate. */
     pair: { quoteId: string; name: string; rate: number } | null;
@@ -341,8 +348,8 @@ export type MarketExchangeListRow = MarketExchangeRow & {
 
 /**
  * One row per `listed` item and per item traded in the latest hour, priced in `unit`. `snapshots`
- * are the latest hour's markets, plus any of the earlier MARKET_EXCHANGE_RECENT_HOURS hours' that
- * price items in `hourly`, and `daily` the last MARKET_EXCHANGE_DAYS days of daily totals.
+ * are the latest hour's markets plus the preceding hours needed for the 72-hour trend.
+ * `daily` holds the last MARKET_EXCHANGE_DAYS days of daily totals.
  * Items without trades get a row without a price. Volumes average over the hours since the
  * window's first day, or since `leagueStart` (the league's first exchange hour) when that is later.
  * Pairs low volume for an item over `daily` do not price it, in any hour or on any day.
@@ -362,10 +369,10 @@ export function marketExchangeRows(
     const days = tradedDays(daily);
     const isLowVolume = lowVolumeCheck(dailyPairHours(days));
     const byHour = Map.groupBy(snapshots, (snapshot) => snapshot.hour);
-    const requested = output === "listed" ? listed : undefined;
+    const requested = output === "listed" ? [...new Set([...listed, DIVINE])] : undefined;
     const recentHours = Array.from(
-        { length: MARKET_EXCHANGE_RECENT_HOURS },
-        (_, index) => latestHour - (MARKET_EXCHANGE_RECENT_HOURS - 1 - index) * 3600,
+        { length: MARKET_TREND_HOURS },
+        (_, index) => latestHour - (MARKET_TREND_HOURS - 1 - index) * 3600,
     ).map((hour) => hourRates(byHour.get(hour) ?? [], hour, anchor, isLowVolume, requested));
     const current = recentHours.at(-1)!;
     const dayRates = exchangeDailyRates(days, anchor, isLowVolume, requested);
@@ -422,6 +429,14 @@ export function marketExchangeRows(
                 : (rates.get(itemId)?.price ?? null),
         );
         const trend = marketPriceTrend(hourly, history);
+        const inDivines = (price: number | null, divine: number | undefined) =>
+            price !== null && divine ? price / divine : null;
+        const divineTrend = marketPriceTrend(
+            hourly.map((price, i) => inDivines(price, recentHours[i]!.rates.get(DIVINE)?.price)),
+            history.map((price, i) =>
+                inDivines(price, dayRates.get(window[i]!)?.get(DIVINE)?.price),
+            ),
+        );
         const top = [...pairs.values()].sort((a, b) => b.units - a.units)[0];
         const topRate = top && pairRate(itemId, top.quoteId, current.quote, days, window);
         const quoteName = top && describe(top.quoteId)?.name;
@@ -441,7 +456,9 @@ export function marketExchangeRows(
                 volume: price && hours > 0 ? (units * price.price) / hours : null,
                 history,
                 change: trend.change7d,
-                hourly,
+                hourly: trend.hourly,
+                sixHourly: trend.sixHourly,
+                divineTrend,
                 change24h: trend.change24h,
                 change3d: trend.change3d,
                 pair:
@@ -597,11 +614,15 @@ export function marketExchangeHistory(
     const pairs = new Map<string, MarketExchangePairHistory>();
     const prices: (Omit<MarketExchangePoint, "rate"> & {
         price: number | null;
+        divineRate: number | null;
         via: string | null;
     })[] = [];
     const hours = Map.groupBy(snapshots, (snapshot) => snapshot.hour);
     for (const [hour, rows] of [...hours].sort(([a], [b]) => a - b)) {
-        const { rates, full, pairKeys } = hourRates(rows, hour, anchor, isLowVolume, [itemId]);
+        const { rates, full, pairKeys } = hourRates(rows, hour, anchor, isLowVolume, [
+            itemId,
+            DIVINE,
+        ]);
         const rate = itemId === anchor ? { price: 1, via: anchor } : rates.get(itemId);
         let leg: ReturnType<typeof full> = null;
         let units = 0;
@@ -639,6 +660,7 @@ export function marketExchangeHistory(
         prices.push({
             hour,
             price: rate?.price ?? null,
+            divineRate: rates.get(DIVINE)?.price ?? null,
             low,
             high,
             ...marketExchangeIqr(low, high, rate?.price ?? null, leg?.itemVolume ?? 0),

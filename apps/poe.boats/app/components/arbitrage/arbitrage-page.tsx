@@ -46,6 +46,7 @@ import { findArbitrage } from "~/lib/arbitrage";
 import { ARBITRAGE_VOLUME_FILTERS } from "~/lib/arbitrage-volume-filters";
 import { calculateClusterRecipe } from "~/lib/cluster-recipe";
 import { calculateForbiddenIdentify } from "~/lib/forbidden-identify";
+import { rememberLeague } from "~/lib/market-league";
 import {
     ArbitrageOptionsSchema,
     ClusterRecipeOptionsSchema,
@@ -295,6 +296,13 @@ export function ArbitragePage({
                         name="league"
                         key={selectedLeague}
                         defaultValue={selectedLeague || null}
+                        onValueChange={(next) => {
+                            if (!next) return;
+                            rememberLeague(game === "2" ? "poe2" : "pc", next);
+                            const params = new URLSearchParams(searchParams);
+                            params.set("league", next);
+                            setSearchParams(params, { preventScrollReset: true });
+                        }}
                         items={leagues.map((name) => ({ value: name, label: name }))}
                     >
                         <SelectTrigger id="league" className="w-full">

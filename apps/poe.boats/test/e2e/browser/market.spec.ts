@@ -48,6 +48,7 @@ test("the currency market and exchange scanner show the same direct rates on mob
     for (const path of ["/2/market/currency?", "/2/arbitrage?tab=exchange&"]) {
         await page.goto(`${path}league=Exchange+Two`);
         const rates = page.getByRole("table", { name: "Orb exchange rates" });
+        await expect(rates.locator("thead [data-item-art]")).toHaveCount(4);
         await expect(
             rates
                 .getByRole("row")
@@ -417,6 +418,11 @@ test("changes an exchange item's season and period and keeps the way back", asyn
     await expect(page).toHaveURL(/category=currency/);
     await expect(page).toHaveURL(/order=name-asc/);
     await expect(page.getByRole("img", { name: /Hourly chaos/ }).locator("svg")).toBeVisible();
+    await expect(
+        page
+            .getByRole("region", { name: "Price change" })
+            .getByTitle("Last 3 days in six-hour blocks"),
+    ).toBeVisible();
     await page.screenshot({ path: testInfo.outputPath("exchange-desktop.png"), fullPage: true });
     await page.setViewportSize({ width: 390, height: 844 });
     // The chart redraws at the new width after the resize.
@@ -426,6 +432,14 @@ test("changes an exchange item's season and period and keeps the way back", asyn
     await page.screenshot({ path: testInfo.outputPath("exchange-mobile.png"), fullPage: true });
     await page.getByRole("link", { name: /Back to markets/ }).click();
     await expect(page).toHaveURL((url) => url.pathname === "/1/market/currency");
+    await page.goto("/1/market/currency");
+    await expect(page.getByRole("combobox", { name: "Season", exact: true })).toContainText(
+        "Exchange Two",
+    );
+    await page.goto("/1/arbitrage");
+    await expect(page.getByRole("combobox", { name: "League", exact: true })).toContainText(
+        "Exchange Two",
+    );
 });
 
 test("redirects legacy bookmarks and displays a usable mobile history page", async ({

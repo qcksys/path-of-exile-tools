@@ -13,6 +13,7 @@ import { FormSelect, FormSelectItem } from "~/components/ui/form-select";
 import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
 import { usePendingSearchParams } from "~/hooks/use-pending-search-params";
+import { rememberLeague } from "~/lib/market-league";
 import { MARKET_PERIODS, MARKET_REALMS } from "~/schemas/market";
 
 const APPLY_DELAY_MS = 400;
@@ -57,7 +58,7 @@ export function MarketSelect({
     label: string;
     value: string;
     options: Record<string, string> | [string, string][];
-    onChange: () => void;
+    onChange: (value: string) => void;
 }) {
     return (
         <Label className="grid gap-1.5 text-xs text-muted-foreground">
@@ -116,7 +117,7 @@ function MarketCurrencySelect({
 /** The season options, keeping a league the seasons leave out so the select can show it. */
 function marketSeasonOptions(league: string, seasons: { league: string }[]) {
     return {
-        "": "Latest available",
+        "": "Current challenge league",
         ...Object.fromEntries(
             [league, ...seasons.map((season) => season.league)]
                 .filter(Boolean)
@@ -160,7 +161,10 @@ function MarketScopeControls({
                 label="Season"
                 value={league}
                 options={marketSeasonOptions(league, seasons)}
-                onChange={onChange}
+                onChange={(next) => {
+                    rememberLeague(game === "poe2" ? "poe2" : (realm ?? "pc"), next);
+                    onChange();
+                }}
             />
             {days === undefined ? null : (
                 <MarketSelect

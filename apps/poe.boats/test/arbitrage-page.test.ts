@@ -98,6 +98,13 @@ describe("arbitrage page", () => {
         expect(await screen.findByText("+50")).toBeTruthy();
         const rates = screen.getByRole("table", { name: "Orb exchange rates" });
         expect(within(rates).getByRole("cell", { name: "2" })).toBeTruthy();
+        fireEvent.click(screen.getByText(/Trade details · 1\/6/));
+        expect(await screen.findByText(/150 Exalted Orb · \+50 gain/)).toBeTruthy();
+        expect(screen.getAllByText("No quote")).toHaveLength(5);
+        fireEvent.change(screen.getByLabelText("Test buffer %"), { target: { value: "1" } });
+        expect(screen.getByText(/145 Exalted Orb · \+45 gain/)).toBeTruthy();
+        fireEvent.change(screen.getByLabelText("Test rates"), { target: { value: "adverse" } });
+        expect(screen.getByText("Missing range")).toBeTruthy();
         expect(screen.getByRole("link", { name: /Crimson Iron/ }).getAttribute("href")).toContain(
             "league=Standard",
         );

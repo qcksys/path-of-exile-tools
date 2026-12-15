@@ -12,6 +12,7 @@ import { dbContext } from "~/context";
 import { getPoe2MarketExchange } from "~/db/queries/market.queries";
 import { usePendingSearchParams } from "~/hooks/use-pending-search-params";
 import { POE2_EXCHANGE_CATEGORIES } from "~/lib/market-categories";
+import { withLeaguePreference } from "~/lib/market-league";
 import {
     parsePoe2MarketFilters,
     poe2ExchangeCategorySchema,
@@ -35,7 +36,12 @@ export async function loader({ request, context, params }: Route.LoaderArgs) {
     const filters = parsePoe2MarketFilters(request, { category: params.category });
     if (!params.category || new URL(request.url).searchParams.has("category"))
         return redirect(poe2MarketLink(filters), 308);
-    return getPoe2MarketExchange(context.get(dbContext), filters);
+    return withLeaguePreference(
+        request,
+        "poe2",
+        (league) => getPoe2MarketExchange(context.get(dbContext), { ...filters, league }),
+        (data, league) => data.seasons.some((s) => s.league === league),
+    );
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {

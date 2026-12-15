@@ -22,6 +22,8 @@ export const MARKET_ORDERS = {
     oldest: "Least recently observed",
     "price-asc": "Price: low to high",
     "price-desc": "Price: high to low",
+    "change-asc": "Largest price falls",
+    "change-desc": "Largest price rises",
     "listings-desc": "Most listings",
     "listings-asc": "Fewest listings",
     "sellers-desc": "Most sellers",
@@ -33,6 +35,7 @@ export type MarketOrder = keyof typeof MARKET_ORDERS;
 export const MARKET_SORT_COLUMNS = {
     item: { asc: "name-asc", desc: "name-desc" },
     price: { asc: "price-asc", desc: "price-desc" },
+    change: { asc: "change-asc", desc: "change-desc" },
     listings: { asc: "listings-asc", desc: "listings-desc" },
     sellers: { asc: "sellers-asc", desc: "sellers-desc" },
     sales: { asc: "sales-asc", desc: "sales" },
@@ -43,6 +46,7 @@ export type MarketSortColumn = keyof typeof MARKET_SORT_COLUMNS;
 /** The URL params holding each range-filtered market table column's bounds. */
 export const MARKET_RANGE_COLUMNS = {
     price: ["priceMin", "priceMax"],
+    change: ["changeMin", "changeMax"],
     listings: ["listingsMin", "listingsMax"],
     sellers: ["sellersMin", "sellersMax"],
     sales: ["salesMin", "salesMax"],
@@ -69,6 +73,7 @@ export const marketFiltersSchema = z.object({
     page: z.coerce.number().int().min(1).max(10000).default(1),
     category: marketCategorySchema.or(z.literal("all")).default("all"),
     order: z.enum(Object.keys(MARKET_ORDERS) as [MarketOrder, ...MarketOrder[]]).default("sales"),
+    changeWindow: z.enum(["24h", "3d", "7d"]).default("3d"),
     identification: z.enum(["all", "true", "false"]).default("all"),
     /**
      * Omitted, unique equipment and Forbidden jewel categories search uncorrupted markets and
@@ -88,6 +93,18 @@ export const marketFiltersSchema = z.object({
         MarketRangeParam,
         typeof rangeBound
     >),
+    changeMin: z.coerce
+        .number()
+        .min(-100)
+        .max(1e12)
+        .optional()
+        .describe("Minimum price change in percent in changeWindow"),
+    changeMax: z.coerce
+        .number()
+        .min(-100)
+        .max(1e12)
+        .optional()
+        .describe("Maximum price change in percent in changeWindow"),
 });
 
 export type MarketFilters = z.infer<typeof marketFiltersSchema>;
@@ -164,6 +181,12 @@ export type MergedMarketPrice = z.infer<typeof mergedMarketPriceSchema>;
 
 /** A stash market's prices over the latest 24 hours and the last 7 UTC days, and their changes. */
 export const marketPriceTrendSchema = z.object({
+    sixHourly: z
+        .array(z.number().nullable())
+        .length(12)
+        .describe(
+            "Last priced hour in each six-hour block over 72 hours, oldest first. Empty blocks are null.",
+        ),
     hourly: z
         .array(z.number().nullable())
         .describe(
@@ -181,9 +204,7 @@ export const marketPriceTrendSchema = z.object({
     change3d: z
         .number()
         .nullable()
-        .describe(
-            "Change from the first to the last price of the last 3 days of `daily`, as a fraction",
-        ),
+        .describe("Fractional change from the first to last priced six-hour block"),
     change7d: z
         .number()
         .nullable()
@@ -205,6 +226,10 @@ export const marketExchangeUnitSchema = z
     .describe("The currency exchange prices are in: chaos for PoE 1 realms, exalted for poe2");
 
 export const marketExchangeRowSchema = z.object({
+    sixHourly: marketPriceTrendSchema.shape.sixHourly,
+    divineTrend: marketPriceTrendSchema.describe(
+        "Prices converted at the Divine Orb rate of each observation before bucketing",
+    ),
     itemId: z.string(),
     name: z.string(),
     category: marketExchangeCategorySchema,
@@ -252,9 +277,7 @@ export const marketExchangeRowSchema = z.object({
     change3d: z
         .number()
         .nullable()
-        .describe(
-            "Change from the first to the last priced day of the last 3 days of `history`, as a fraction",
-        ),
+        .describe("Fractional change from the first to last priced six-hour block"),
     pair: z
         .object({ quoteId: z.string(), name: z.string(), rate: z.number() })
         .nullable()
@@ -389,6 +412,7 @@ export function marketLink(
         currency: filters.currency,
         page: String(filters.page),
         order: filters.order,
+        ...(filters.changeWindow !== "3d" ? { changeWindow: filters.changeWindow } : {}),
         identification: filters.identification,
         ...(filters.corruption ? { corruption: filters.corruption } : {}),
     });

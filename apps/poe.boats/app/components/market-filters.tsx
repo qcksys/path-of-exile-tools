@@ -51,9 +51,28 @@ export function MarketFiltersForm({
                         name="order"
                         label="Order by"
                         value={filters.order}
-                        options={MARKET_ORDERS}
+                        options={
+                            settings.layout === "pairs"
+                                ? Object.entries(MARKET_ORDERS).filter(
+                                      ([order]) => !order.startsWith("change-"),
+                                  )
+                                : MARKET_ORDERS
+                        }
                         onChange={apply}
                     />
+                    {settings.layout !== "pairs" && (
+                        <MarketSelect
+                            name="changeWindow"
+                            label="Price change period"
+                            value={filters.changeWindow}
+                            options={{
+                                "24h": "24 hours",
+                                "3d": "3 days · 6h blocks",
+                                "7d": "7 days",
+                            }}
+                            onChange={apply}
+                        />
+                    )}
                     {settings.identification ? (
                         <MarketSelect
                             name="identification"

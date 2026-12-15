@@ -53,6 +53,7 @@ import { formatTime } from "~/lib/local-time";
 import { marketAnyVariant } from "~/lib/market-any-variants";
 import { MARKET_BASE_NOTE } from "~/lib/market-bases";
 import { MARKET_MAP_AXES } from "~/lib/market-kinds";
+import { withLeaguePreference } from "~/lib/market-league";
 import { marketNumber as number } from "~/lib/market-number";
 import { stashWatchEntry } from "~/lib/watch-lists";
 import {
@@ -70,10 +71,12 @@ export const meta: Route.MetaFunction = ({ params }) => [
 ];
 
 export function loader({ request, context, params }: Route.LoaderArgs) {
-    return getMarketData(
-        context.get(dbContext),
-        parseMarketFilters(request, { item: params.item }),
-        "history",
+    const filters = parseMarketFilters(request, { item: params.item });
+    return withLeaguePreference(
+        request,
+        filters.realm,
+        (league) => getMarketData(context.get(dbContext), { ...filters, league }, "history"),
+        (data, league) => data.seasons.some((s) => s.league === league),
     );
 }
 

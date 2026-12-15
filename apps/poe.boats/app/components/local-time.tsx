@@ -16,10 +16,12 @@ export function useTimeZone() {
 export function LocalTime({
     at,
     seconds = false,
+    timeOnly = false,
     className,
 }: {
     at: number;
     seconds?: boolean;
+    timeOnly?: boolean;
     className?: string;
 }) {
     const timeZone = useTimeZone();
@@ -30,14 +32,14 @@ export function LocalTime({
                 data-slot="local-time-skeleton"
                 className={cn(
                     "inline-block h-[1em] animate-pulse rounded bg-muted align-[-0.125em]",
-                    seconds ? "w-[19ch]" : "w-[16ch]",
+                    timeOnly ? "w-[5ch]" : seconds ? "w-[19ch]" : "w-[16ch]",
                     className,
                 )}
             />
         );
     return (
         <time dateTime={new Date(at).toISOString()} className={className}>
-            {formatTime(at, timeZone, { seconds })}
+            {formatTime(at, timeZone, { seconds, timeOnly })}
         </time>
     );
 }

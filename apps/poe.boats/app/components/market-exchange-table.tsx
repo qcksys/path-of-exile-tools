@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { CurrencyLabel } from "~/components/currency-label";
 import { DataTable, dataTableColumns } from "~/components/data-table";
 import { LocalTime } from "~/components/local-time";
@@ -7,9 +7,11 @@ import {
     ExchangePair,
     ExchangePrice,
     exchangeTrend,
-    MarketPriceChanges,
+    MarketPriceTrends,
+    useMarketDisplay,
 } from "~/components/market-exchange";
 import { MarketRecentSales } from "~/components/market-recent-sales";
+import { Button } from "~/components/ui/button";
 import { WatchButton } from "~/components/watch-lists";
 import {
     MARKET_EXCHANGE_DAYS,
@@ -18,17 +20,24 @@ import {
     marketExchangeUnitId,
 } from "~/lib/market-exchange";
 import { marketCompactNumber as compact } from "~/lib/market-number";
+import {
+    type ChangeWindow,
+    MARKET_PRICE_WINDOWS,
+    type MarketPriceTrend,
+    priceWindow,
+} from "~/lib/market-price-change";
 import type { MarketPriceRates } from "~/lib/market-price-currencies";
 
 type Game = "poe1" | "poe2";
 
-const column = dataTableColumns<MarketExchangeListRow>();
+const column = dataTableColumns<MarketExchangeListRow & { trend: MarketPriceTrend }>();
 
 function exchangeColumns(
     game: Game,
     unit: MarketExchangeUnit,
     rates: MarketPriceRates,
     itemLink: (itemId: string) => string,
+    selected: ChangeWindow,
 ) {
     return column.columns([
         column.accessor("name", {
@@ -74,7 +83,6 @@ function exchangeColumns(
                                 itemsPerCurrency
                             />
                         </p>
-                        <MarketPriceChanges trend={exchangeTrend(row)} />
                         {row.current ? null : (
                             <p className="text-xs text-muted-foreground">
                                 Last traded{" "}
@@ -97,6 +105,23 @@ function exchangeColumns(
                 );
             },
         }),
+        column.accessor(
+            (row) => {
+                const change = row.trend[priceWindow(selected).key];
+                return change === null ? undefined : 100 * change;
+            },
+            {
+                id: "change",
+                header: `Change % · ${selected}`,
+                filterFn: "inNumberRange",
+                sortDescFirst: true,
+                sortUndefined: "last",
+                meta: { filter: "range", rangeMin: -100 },
+                cell: ({ row }) => (
+                    <MarketPriceTrends trend={row.original.trend} selected={selected} />
+                ),
+            },
+        ),
         column.accessor((row) => row.recentVolume.daily.reduce((sum, units) => sum + units, 0), {
             id: "traded",
             header: "Units traded",
@@ -150,9 +175,36 @@ export function MarketExchangeTable({
     rates: MarketPriceRates;
     itemLink: (itemId: string) => string;
 }) {
-    const columns = useMemo(
-        () => exchangeColumns(game, unit, rates, itemLink),
-        [game, unit, rates, itemLink],
+    const [selected, setSelected] = useState<ChangeWindow>("3d");
+    const [display] = useMarketDisplay();
+    const inDivines = display === "divine" && !!rates.divine;
+    const { columns, data } = useMemo(
+        () => ({
+            columns: exchangeColumns(game, unit, rates, itemLink, selected),
+            data: rows.map((row) => ({ ...row, trend: exchangeTrend(row, inDivines) })),
+        }),
+        [game, unit, rates, itemLink, selected, rows, inDivines],
     );
-    return <DataTable label={label} data={rows} columns={columns} getRowId={(row) => row.itemId} />;
+    return (
+        <>
+            <fieldset className="flex flex-wrap items-center gap-2 border-b px-4 py-2 text-xs text-muted-foreground">
+                <legend className="sr-only">Price change period</legend>
+                Sort and filter change in {inDivines ? "Divine Orbs" : unit} over
+                {MARKET_PRICE_WINDOWS.map((w) => (
+                    <Button
+                        key={w.label}
+                        type="button"
+                        size="xs"
+                        variant={selected === w.label ? "secondary" : "ghost"}
+                        aria-pressed={selected === w.label}
+                        onClick={() => setSelected(w.label)}
+                    >
+                        {w.label}
+                    </Button>
+                ))}
+                <span>3d uses 6h blocks</span>
+            </fieldset>
+            <DataTable label={label} data={data} columns={columns} getRowId={(row) => row.itemId} />
+        </>
+    );
 }
