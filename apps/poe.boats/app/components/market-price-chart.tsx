@@ -493,7 +493,11 @@ export function marketPriceChartOption(
 
 /** An item's hourly ask and likely sale prices and listing counts, in the shared value display. */
 export function MarketPriceChart({ points, game }: { points: Point[]; game: Game }) {
-    const [display] = useMarketDisplay();
+    const [selected] = useMarketDisplay();
+    const display =
+        selected === "divine" && !points.some((point) => point.priceRates.divine)
+            ? MARKET_PRICE_CURRENCIES[game][0]
+            : selected;
     const option = useMemo(
         () => marketPriceChartOption(points, game, display),
         [points, game, display],

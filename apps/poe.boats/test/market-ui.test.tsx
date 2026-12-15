@@ -229,7 +229,7 @@ describe("market browsing", () => {
         expect(line.match(/M/g)).toHaveLength(2);
         expect(
             renderToStaticMarkup(<MarketPriceChart points={[point(3600, flat(10))]} game="poe1" />),
-        ).toContain("Hourly lowest and average asking and likely sale prices in divine");
+        ).toContain("Hourly lowest and average asking and likely sale prices in chaos");
     });
     it("shades the likely-sale interquartile range, ignoring outlying asks", () => {
         const outlier = { ...flat(4), p75: 300_000, p90: 300_000, max: 300_000 };
@@ -635,6 +635,8 @@ describe("market browsing", () => {
             [10800_000, 5],
         ]);
         // In divine, each hour converts at its own rate; an hour without one leaves a gap.
+        const markup = renderToStaticMarkup(<MarketPriceChart points={points} game="poe1" />);
+        expect(markup).toContain("likely sale prices in divine");
         const divine = marketPriceChartOption(points, "poe1", "divine")!;
         expect(series(divine, lowestAsk)).toMatchObject({
             name: "Min ask (divine)",
