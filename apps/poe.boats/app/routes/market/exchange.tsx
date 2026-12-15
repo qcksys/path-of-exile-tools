@@ -4,6 +4,7 @@ import { RouteError } from "~/components/route-error";
 import { dbContext } from "~/context";
 import { getMarketExchangeItem } from "~/db/queries/market.queries";
 import { MARKET_CATEGORIES, type MarketCategory } from "~/lib/market-categories";
+import { withLeaguePreference } from "~/lib/market-league";
 import {
     marketExchangeItemId,
     marketLink,
@@ -37,12 +38,18 @@ export async function loader({ request, context, params }: Route.LoaderArgs) {
             308,
         );
     }
-    const { item, history, ...data } = await getMarketExchangeItem(context.get(dbContext), {
-        realm: filters.realm,
-        league: filters.league,
-        days: filters.days,
-        itemId,
-    });
+    const { item, history, ...data } = await withLeaguePreference(
+        request,
+        filters.realm,
+        (league) =>
+            getMarketExchangeItem(context.get(dbContext), {
+                realm: filters.realm,
+                league,
+                days: filters.days,
+                itemId,
+            }),
+        (data, league) => data.seasons.some((s) => s.league === league),
+    );
     if (!item) throw new Response("Unknown exchange item", { status: 404 });
     return {
         ...data,

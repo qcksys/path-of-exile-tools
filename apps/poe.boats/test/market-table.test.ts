@@ -21,6 +21,26 @@ describe("market table state", () => {
         expect(marketTableOrder([])).toBe("sales");
     });
 
+    it("round trips signed change filters, the target period and order", () => {
+        const initial = marketFiltersSchema.parse({
+            order: "change-asc",
+            changeWindow: "24h",
+            page: 3,
+        });
+        expect(initial.currency).toBe("divine");
+        const next = applyMarketTableFilters(initial, [{ id: "change", value: ["-12.5", "0"] }]);
+        const url = new URL(marketLink(next), "https://example.invalid");
+        const parsed = marketFiltersSchema.parse(Object.fromEntries(url.searchParams));
+        expect(parsed).toMatchObject({
+            changeWindow: "24h",
+            order: "change-asc",
+            changeMin: -12.5,
+            changeMax: 0,
+            page: 1,
+        });
+        expect(marketTableFilters(parsed)).toContainEqual({ id: "change", value: ["-12.5", "0"] });
+    });
+
     it("keeps only the filters of the link's category", () => {
         const link = (category: string) =>
             new URL(

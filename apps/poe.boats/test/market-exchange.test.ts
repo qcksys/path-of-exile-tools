@@ -290,6 +290,8 @@ it("lists exchange items that did not trade without a price", () => {
         history: [null, null, null, null, null, null, null],
         change: null,
         hourly: Array(24).fill(null),
+        sixHourly: Array(12).fill(null),
+        divineTrend: expect.objectContaining({ sixHourly: Array(12).fill(null), change3d: null }),
         change24h: null,
         change3d: null,
         pair: null,
@@ -355,7 +357,9 @@ it("prices each of the latest 24 hours, for 24-hour and 3-day changes beside the
         change24h: 0.25,
         history: [null, null, null, null, 150, 180, 200],
     });
-    expect(rowsById[divine]!.change3d).toBeCloseTo(1 / 3, 9);
+    expect(rowsById[divine]!.sixHourly).toEqual([...nulls(7), 100, 160, null, null, 200]);
+    expect(rowsById[divine]!.change3d).toBe(1);
+    expect(rowsById[divine]!.divineTrend.change3d).toBe(0);
     expect(rowsById[divine]!.change).toBeCloseTo(1 / 3, 9);
     expect(rowsById[wisdom]).toMatchObject({
         price: null,
@@ -365,6 +369,15 @@ it("prices each of the latest 24 hours, for 24-hour and 3-day changes beside the
     // The exchange unit is worth 1 in every hour it traded.
     expect(rowsById[chaos]?.hourly).toEqual([1, ...nulls(21), 1, 1]);
     expect(rowsById[chaos]?.change24h).toBe(0);
+    expect(rowsById[chaos]?.divineTrend.sixHourly).toEqual([
+        ...nulls(7),
+        1 / 100,
+        1 / 160,
+        null,
+        null,
+        1 / 200,
+    ]);
+    expect(rowsById[chaos]?.divineTrend.change3d).toBe(-0.5);
 });
 
 it("prices over 24 hours, weighted by units and recency, so a one-hour spike cannot set a price", () => {
@@ -455,6 +468,7 @@ it("returns an item's hourly chaos price and range through a bridge and each pai
         {
             hour: hour - 3600,
             price: 600,
+            divineRate: null,
             low: 540,
             high: 720,
             p25: null,
@@ -462,7 +476,17 @@ it("returns an item's hourly chaos price and range through a bridge and each pai
             via: taintedExalted,
             units: 6,
         },
-        { hour, price: 400, low: 380, high: 410, p25: null, p75: null, via: chaos, units: 5 },
+        {
+            hour,
+            price: 400,
+            divineRate: null,
+            low: 380,
+            high: 410,
+            p25: null,
+            p75: null,
+            via: chaos,
+            units: 5,
+        },
     ]);
     expect(history.pairs).toEqual([
         {
@@ -680,7 +704,17 @@ it("returns an item's hourly exalted price through a chaos bridge", () => {
         "exalted",
     );
     expect(history.prices).toEqual([
-        { hour, price: 0.02, low: null, high: null, p25: null, p75: null, via: chaos, units: 100 },
+        {
+            hour,
+            price: 0.02,
+            divineRate: null,
+            low: null,
+            high: null,
+            p25: null,
+            p75: null,
+            via: chaos,
+            units: 100,
+        },
     ]);
 });
 

@@ -163,12 +163,10 @@ it("shows the spike-protected ask across currencies and folds each currency's ow
     const lines = () => [...cell.querySelectorAll("p")].map((price) => price.textContent);
     // The 10–20 chaos asks sit under half the median beside 1–3 divine, so they are bait.
     expect(lines()).toEqual([
-        "1.2 divine≈ 180 chaos",
+        "1.2 divine",
         "9 listed",
-        "10 chaos 4 listed",
+        "0.06667 divine as 10 chaos · 4 listed",
         "1 divine 5 listed",
-        // The price change in the selected currency, under the prices.
-        "— 24h · +25% 3d · +25% 7d",
     ]);
     const details = cell.querySelector("details")!;
     expect(details.open).toBe(false);
@@ -180,7 +178,6 @@ it("shows the spike-protected ask across currencies and folds each currency's ow
         "9 listed",
         "10 chaos 4 listed",
         "150 chaos as 1 divine · 5 listed",
-        "— 24h · +25% 3d · +25% 7d",
     ]);
 });
 
@@ -195,7 +192,8 @@ it("shows exchange-traded items with their value, trend, volume and most traded 
     const cells = [...row.querySelectorAll("td")].map((cell) => cell.textContent);
     expect(cells).toEqual([
         "Scroll of Wisdom",
-        "500 per chaos≈ 75,000 per divine-5% 24h · — 3d · +25% 7d",
+        "0.00001333 divine",
+        "24h-5%3d—7d+25%",
         // Units traded in the latest 6 hours, day and 7 days, as the stash rows chart likely sales.
         "6h2K1d2K7d6K",
         "1.5K chaos",
@@ -209,12 +207,12 @@ it("shows exchange-traded items with their value, trend, volume and most traded 
 
 it.each([
     { price: 300, adaptive: "2 divine≈ 300 chaos", chaos: "300 chaos", divine: "2 divine" },
-    { price: 1, adaptive: "1 chaos≈ 150 per divine", chaos: "1 chaos", divine: "150 per divine" },
+    { price: 1, adaptive: "1 chaos≈ 150 per divine", chaos: "1 chaos", divine: "0.006667 divine" },
     {
         price: 1 / 30,
         adaptive: "30 per chaos≈ 4,500 per divine",
         chaos: "30 per chaos",
-        divine: "4,500 per divine",
+        divine: "0.0002222 divine",
     },
 ])(
     "switches exchange values between adaptive, chaos and divine for a $price chaos item",
@@ -229,6 +227,8 @@ it.each([
         showMarket("/1/market?league=Allflame&category=armour");
         const table = await screen.findByRole("table", { name: "Unique armour exchange" });
         const value = () => exchangeRow(table, "Scroll of Wisdom").cells[1]!.querySelector("p")!;
+        expect(value().textContent).toBe(divine);
+        fireEvent.click(screen.getByRole("button", { name: "Adaptive" }));
         expect(value().textContent).toBe(adaptive);
         fireEvent.click(screen.getByRole("button", { name: "Chaos Orb" }));
         expect(value().textContent).toBe(chaos);
@@ -295,8 +295,8 @@ it("opens an exchange item's page with its history and returns to the list", asy
         itemId: "Metadata/Items/Currency/CurrencyIdentification",
     });
     expect(page.textContent).toContain("Traded in the latest hour");
-    expect(page.textContent).toContain("500 per chaos≈ 75,000 per divine");
-    // Each window charts its prices beside its change; 3 days needs a second priced day.
+    expect(page.textContent).toContain("0.00001333 divine");
+    // The last two trades fall in one six-hour block.
     const change = within(page).getByText("Price change").closest("div")!;
     expect([...change.querySelectorAll("dt")].map((term) => term.textContent)).toEqual([
         "24h",
@@ -378,7 +378,7 @@ it("hides an exchange item's low volume pairs until asked, leaving their series 
     // Hiding the charted pair falls back to the value series.
     fireEvent.click(toggle);
     expect(within(history).queryByRole("button", { name: divineSeries })).toBeNull();
-    expect(pressed("Chaos value")).toBe("true");
+    expect(pressed("Divine value")).toBe("true");
 });
 
 it("offers no low volume toggle when an exchange item has none", async () => {
@@ -401,7 +401,7 @@ it("answers 404 for an item outside the exchange catalogue", async () => {
     ).rejects.toMatchObject({ status: 404 });
 });
 
-it("rounds prices to two places, leaving out divine equivalents under 0.01", async () => {
+it("shows fractions of a divine below 0.01 and keeps the original listing", async () => {
     vi.mocked(getMarketData).mockImplementation(async (_db, filters) => {
         const fixture = marketFixture(filters);
         return {
@@ -420,17 +420,15 @@ it("rounds prices to two places, leaving out divine equivalents under 0.01", asy
     showMarket();
     const cell = (await screen.findByText("34 listed")).closest("td")!;
     expect([...cell.querySelectorAll("p")].map((price) => price.textContent)).toEqual([
-        "1 chaos",
+        "0.006667 divine",
         "34 listed",
-        // Currencies cheaper than chaos show in chaos; fractions of a divine below 0.01 say so.
-        "0.05 chaos as 1 alch · 1 listed",
-        "1 chaos 32 listed",
+        "0.000331 divine as 1 alch · 1 listed",
+        "0.006667 divine as 1 chaos · 32 listed",
         "6 divine 1 listed",
-        "— 24h · +25% 3d · +25% 7d",
     ]);
     expect(cell.querySelector("summary")!.textContent).toBe("3 currencies");
     fireEvent.click(screen.getByRole("button", { name: "Divine Orb" }));
-    expect(cell.querySelector("p")!.textContent).toBe("< 0.01 divine");
+    expect(cell.querySelector("p")!.textContent).toBe("0.006667 divine");
 });
 
 it("applies search and filters after a pause, resets pagination, and keeps filters but not the search on category navigation", async () => {
@@ -749,7 +747,13 @@ it("lists many variants as their best sellers, with prices, until all are shown"
     // The top 10 by sales, then the selected variant, which is below them.
     expect(rows()).toHaveLength(11);
     // Each variant's spike-protected lowest ask: 6–12 chaos asks have no bait under half the median.
-    expect(cells(rows()[0]!)).toEqual(["Templar · Inquisitor", "Pious Path", "6 chaos", "3", "30"]);
+    expect(cells(rows()[0]!)).toEqual([
+        "Templar · Inquisitor",
+        "Pious Path",
+        "0.04 divine",
+        "3",
+        "30",
+    ]);
     expect(cells(rows()[1]!).slice(0, 2)).toEqual(["Other notables", "Notable 1"]);
     expect(
         within(table).getByRole("link", { name: "Notable 25" }).getAttribute("aria-current"),
@@ -812,8 +816,8 @@ it("prices tier 3 temple rooms alone and with the Apex at each area level", asyn
             .map((row) => [...row.children].map((cell) => cell.textContent)),
     ).toEqual([
         ["Tier 3 room", "Room open", "With Apex, area level 83", "With Apex, area level 84"],
-        ["Locus of Corruption", "10 chaos2 listings", "—", "40 chaos2 listings"],
-        ["Doryani's Institute", "—", "30 chaos2 listings", "—"],
+        ["Locus of Corruption", "0.06667 divine2 listings", "—", "0.2667 divine2 listings"],
+        ["Doryani's Institute", "—", "0.2 divine2 listings", "—"],
     ]);
     expect(
         within(matrix)
@@ -832,11 +836,11 @@ it("prices tier 3 temple rooms alone and with the Apex at each area level", asyn
     ).toEqual([
         ["Increased Soul Core chance", "Apex, area level 83", "Apex, area level 84"],
         ["0–99%", "—", "—"],
-        ["100–199%", "25 chaos2 listings", "—"],
+        ["100–199%", "0.1667 divine2 listings", "—"],
         ["200–299%", "—", "—"],
         ["300–399%", "—", "—"],
         ["400–499%", "—", "—"],
-        ["500%+", "—", "60 chaos2 listings"],
+        ["500%+", "—", "0.4 divine2 listings"],
     ]);
 });
 
@@ -1174,11 +1178,11 @@ it("lists every temple market as the Chronicle's page does, each linking to its 
         cells(within(temples).getByRole("table", { name: "Tier 3 room prices with the Apex" })),
     ).toEqual([
         ["Tier 3 room", "Room open", "With Apex, area level 83", "With Apex, area level 84"],
-        ["Locus of Corruption", "10 chaos2 listings", "—", "40 chaos2 listings"],
+        ["Locus of Corruption", "0.06667 divine2 listings", "—", "0.2667 divine2 listings"],
     ]);
     expect(
         cells(within(temples).getByRole("table", { name: "Apex prices by Soul Core chance" }))[2],
-    ).toEqual(["100–199%", "25 chaos2 listings", "—"]);
+    ).toEqual(["100–199%", "0.1667 divine2 listings", "—"]);
     // Markets outside both tables, such as tier 2 rooms, list with every other market.
     const list = within(temples).getByRole("table", { name: "Item variants" });
     expect(
@@ -1482,7 +1486,7 @@ it("prices each variant link", async () => {
     showMarket("/1/market/items/Abberath's%20Hooves?league=Allflame&category=armour");
     const variants = await screen.findByRole("navigation", { name: "Item variants" });
     const link = within(variants).getByRole("link", { name: /Corrupted/ });
-    expect(link.textContent).toBe("Corrupted6 chaos · 1 sales");
+    expect(link.textContent).toBe("Corrupted0.04 divine · 1 sales");
 });
 
 it("links an identified unique to its unidentified market", async () => {
@@ -1753,6 +1757,8 @@ it("shows one merged price history in the value display at each hour's rate", as
             .slice(1)
             .map((tableRow) => within(tableRow).getAllByRole("cell")[1]!.textContent);
     // The newest hour has no divine rate, so it shows chaos only.
+    expect(asks()).toEqual(["2 chaos", "0.02 divine"]);
+    fireEvent.click(screen.getByRole("button", { name: "Adaptive" }));
     expect(asks()).toEqual(["2 chaos", "2 chaos≈ 0.02 divine"]);
     fireEvent.click(within(history).getByRole("button", { name: "Divine Orb" }));
     expect(asks()).toEqual(["2 chaos", "0.02 divine"]);
@@ -1913,7 +1919,7 @@ it("filters unique equipment by its base's type and attributes, without base-onl
 it("charts a market's likely sales in the latest 6 hours, day and week", async () => {
     showMarket();
     const row = (await screen.findByRole("link", { name: "Abberath's Hooves" })).closest("tr")!;
-    const sales = row.querySelector("dl")!;
+    const sales = within(row).getByText("6h").closest("dl")!;
     expect(
         [...sales.querySelectorAll("dt")].map((term) => [
             term.textContent,

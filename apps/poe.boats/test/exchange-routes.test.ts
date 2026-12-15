@@ -1,7 +1,11 @@
 import { exchangeCurrencyId } from "@poe-tools/market";
 import { describe, expect, it } from "vite-plus/test";
 import type { ExchangeHour } from "~/db/queries/exchange-snapshots.queries";
-import { exchangeRouteOptions, findExchangeRoutes } from "~/lib/exchange-routes";
+import {
+    checkExchangeRoute,
+    exchangeRouteOptions,
+    findExchangeRoutes,
+} from "~/lib/exchange-routes";
 
 const ex = exchangeCurrencyId("exalted")!;
 const chaos = exchangeCurrencyId("chaos")!;
@@ -78,6 +82,35 @@ describe("PoE 2 exchange routes", () => {
             scan({ minWins: 0 }, [...rest, pair(ex, chaos, 1000, 2000, [latest, 3600, 0])])
                 .routes[0]?.observed,
         ).toBe(1);
+    });
+    it("keeps six aligned hourly observations and reverses both ends of each price range", () => {
+        const data = pairs.map(({ marketId, hours }, i) => ({
+            marketId,
+            hours: hours.map(
+                ([hour, x, y]): ExchangeHour =>
+                    i === 2 ? [hour, x, y, 1, 2, 1, 1] : [hour, x, y, 2, 3, 2, 5],
+            ),
+        }));
+        const loop = scan({}, data).routes[0]!;
+        expect(loop.history.map((h) => h.gain)).toEqual([null, null, null, 50, 50, 50]);
+        expect(loop.history.at(-1)).toEqual({
+            hour: latest,
+            gain: 50,
+            share: 10,
+            rates: [2, 0.5, 1.5],
+        });
+        expect(loop.legs[1]).toMatchObject({ low: 0.4, high: 2 / 3 });
+        expect(checkExchangeRoute(loop, 100, 0, true)).toMatchObject({ received: 60, gain: -40 });
+        expect(checkExchangeRoute(loop, 100, 1, false)).toMatchObject({ received: 145, gain: 45 });
+        expect(checkExchangeRoute(loop, 100, 99, true)).toEqual({ failed: 2 });
+        const compare = scan({ mode: "compare" }, data).routes[0]!;
+        expect(compare.history.at(-1)?.rates).toEqual([2, 0.5, 2 / 3]);
+        expect(checkExchangeRoute(compare, 100, 0, true)).toMatchObject({
+            received: 60,
+            gain: -40,
+        });
+        data[1]!.hours[0]![3] = null;
+        expect(checkExchangeRoute(scan({}, data).routes[0]!, 100, 0, true)).toBeNull();
     });
     it("validates amount, share, history threshold and allowance", () => {
         for (const invalid of [

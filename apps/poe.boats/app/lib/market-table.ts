@@ -56,10 +56,12 @@ export function marketTableFilters(filters: MarketFilters): ColumnFiltersState {
     ];
 }
 
-function bound(raw: string | undefined) {
+function bound(raw: string | undefined, change: boolean) {
     if (!raw?.trim()) return undefined;
     const value = Number(raw);
-    return Number.isFinite(value) && value >= 0 && value <= 1e12 ? value : undefined;
+    return Number.isFinite(value) && value >= (change ? -100 : 0) && value <= 1e12
+        ? value
+        : undefined;
 }
 
 /** Applies the table's column filters to the market filters and returns to the first page. */
@@ -72,8 +74,8 @@ export function applyMarketTableFilters(
     for (const id of MARKET_BAND_COLUMNS) next[id] = String(value(id) ?? "");
     for (const [id, [minParam, maxParam]] of rangeColumns) {
         const [min, max] = (value(id) as RangeFilter | undefined) ?? [];
-        next[minParam] = bound(min);
-        next[maxParam] = bound(max);
+        next[minParam] = bound(min, id === "change");
+        next[maxParam] = bound(max, id === "change");
     }
     return next;
 }

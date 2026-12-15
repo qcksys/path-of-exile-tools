@@ -1,5 +1,6 @@
 import type { getMarketData, getMarketExchangeItem } from "~/db/queries/market.queries";
 import type { MarketPriceSummary } from "~/db/schema/stash.unique-hourly";
+import { marketPriceTrend } from "~/lib/market-price-change";
 import { isModPool, modPoolValues } from "~/lib/mod-pools";
 import {
     type MarketExchangeItemInput,
@@ -97,6 +98,11 @@ export function marketFixture(
                           history: [0.0016, null, null, null, null, null, 0.002],
                           change: 0.25,
                           hourly: [...Array<null>(22).fill(null), 0.0021, 0.002],
+                          sixHourly: [...Array<null>(11).fill(null), 0.002],
+                          divineTrend: marketPriceTrend(
+                              [...Array<null>(22).fill(null), 0.0021 / 150, 0.002 / 150],
+                              [0.0016 / 150, null, null, null, null, null, 0.002 / 150],
+                          ),
                           change24h: 0.002 / 0.0021 - 1,
                           change3d: null,
                           recentVolume: {
@@ -126,6 +132,7 @@ export function marketFixture(
                 },
                 priceTrend: {
                     hourly: [...Array<null>(23).fill(null), 2],
+                    sixHourly: [...Array<null>(9).fill(null), 1.6, 2.2, 2],
                     daily: [null, null, null, null, 1.6, 2.2, 2],
                     change24h: null,
                     change3d: 2 / 1.6 - 1,
@@ -222,6 +229,7 @@ export function marketFixture(
         priceTrend: filters.item
             ? {
                   hourly: [...Array<null>(22).fill(null), 1.8, 2],
+                  sixHourly: [...Array<null>(11).fill(null), 2],
                   daily: [1.5, null, null, null, null, null, 2],
                   change24h: 2 / 1.8 - 1,
                   change3d: null,
@@ -261,6 +269,7 @@ export function marketExchangeFixture(
                 {
                     hour: hour - 3600,
                     price: 0.0016,
+                    divineRate: 150,
                     low: 0.0015,
                     high: 0.0018,
                     p25: 0.0016,
@@ -271,6 +280,7 @@ export function marketExchangeFixture(
                 {
                     hour,
                     price: 0.002,
+                    divineRate: 150,
                     low: null,
                     high: null,
                     p25: null,

@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { Form, Link, useNavigation } from "react-router";
+import { TradeDetails } from "~/components/arbitrage/trade-details";
 import { VolumeQueryFields } from "~/components/arbitrage/volume-query-fields";
 import { ItemName } from "~/components/item-art";
 import { LocalTime } from "~/components/local-time";
@@ -152,128 +153,87 @@ export function ExchangeRoutes({ data }: { data: ExchangeRoutesData }) {
                         </TableRow>
                     </TableHeader>
                     <TableBody className="max-sm:block">
-                        {routes.map(
-                            ({
-                                legs,
-                                direct,
-                                gain,
-                                minReceive,
-                                percent: change,
-                                share,
-                                wins,
-                                observed,
-                            }) => {
-                                const last = legs.at(-1)!;
-                                return (
-                                    <TableRow
-                                        key={legs.map((l) => l.itemId).join("|")}
-                                        className="max-sm:grid max-sm:grid-cols-4"
-                                    >
-                                        <TableCell className="min-w-52 space-y-2 py-3 whitespace-normal max-sm:col-span-4">
-                                            <div className="flex flex-wrap items-center gap-2">
-                                                {legs.map((leg, i) => (
-                                                    <span
-                                                        key={leg.itemId}
-                                                        className="inline-flex items-center gap-2"
-                                                    >
-                                                        {i > 0 && (
-                                                            <ArrowRight
-                                                                aria-hidden="true"
-                                                                className="size-4 shrink-0 text-muted-foreground"
-                                                            />
+                        {routes.map((route) => {
+                            const { legs, direct, gain, percent: change, share, wins } = route;
+                            const last = legs.at(-1)!;
+                            return (
+                                <TableRow
+                                    key={legs.map((l) => l.itemId).join("|")}
+                                    className="max-sm:grid max-sm:grid-cols-4"
+                                >
+                                    <TableCell className="min-w-52 space-y-2 py-3 whitespace-normal max-sm:col-span-4">
+                                        <div className="flex flex-wrap items-center gap-2">
+                                            <span className="font-medium">
+                                                {quantity.format(options.amount)} × {start}
+                                            </span>
+                                            {legs.map((leg) => (
+                                                <span
+                                                    key={leg.itemId}
+                                                    className="inline-flex items-center gap-2"
+                                                >
+                                                    <ArrowRight
+                                                        aria-hidden="true"
+                                                        className="size-4 shrink-0 text-muted-foreground"
+                                                    />
+                                                    <Link
+                                                        className="hover:underline"
+                                                        to={poe2MarketExchangeLink(
+                                                            {
+                                                                league,
+                                                                days: "7",
+                                                                category: "all",
+                                                                q: "",
+                                                            },
+                                                            leg.itemId,
                                                         )}
-                                                        <Link
-                                                            className="hover:underline"
-                                                            to={poe2MarketExchangeLink(
-                                                                {
-                                                                    league,
-                                                                    days: "7",
-                                                                    category: "all",
-                                                                    q: "",
-                                                                },
-                                                                leg.itemId,
-                                                            )}
-                                                        >
-                                                            <ItemName
-                                                                game="poe2"
-                                                                id={leg.itemId}
-                                                                name={leg.name}
-                                                                label={`${quantity.format(leg.amount)} × ${leg.name}`}
-                                                            />
-                                                        </Link>
-                                                    </span>
-                                                ))}
-                                            </div>
-                                            <details className="text-xs text-muted-foreground">
-                                                <summary className="cursor-pointer">
-                                                    Check final trade · {observed} of 6 hours priced
-                                                </summary>
-                                                <p className="mt-2 font-medium text-foreground">
-                                                    To beat{" "}
-                                                    {compare
-                                                        ? "the direct trade"
-                                                        : "your starting amount"}
-                                                    , trade {quantity.format(legs.at(-2)!.amount)}{" "}
-                                                    {legs.at(-2)!.name} for at least{" "}
-                                                    {quantity.format(minReceive)} {last.name} after
-                                                    the buffer.
-                                                </p>
-                                                <p className="mt-2 font-semibold">
-                                                    Hourly volume per pair
-                                                </p>
-                                                <ul className="mt-2 space-y-1">
-                                                    {legs.map((leg, i) => (
-                                                        <li key={leg.itemId}>
-                                                            {quantity.format(leg.inputVolume)}{" "}
-                                                            {legs[i - 1]?.name ?? start} →{" "}
-                                                            {quantity.format(leg.outputVolume)}{" "}
-                                                            {leg.name}
-                                                        </li>
-                                                    ))}
-                                                    {direct && (
-                                                        <li>
-                                                            Direct ·{" "}
-                                                            {quantity.format(direct.inputVolume)}{" "}
-                                                            {start} →{" "}
-                                                            {quantity.format(direct.outputVolume)}{" "}
-                                                            {direct.name}
-                                                        </li>
-                                                    )}
-                                                </ul>
-                                            </details>
-                                        </TableCell>
-                                        <TableCell className="text-right tabular-nums">
-                                            <span className="block text-xs text-muted-foreground sm:hidden">
-                                                {compare ? "Direct" : "Return"}
-                                            </span>
-                                            {quantity.format((direct ?? last).amount)}
-                                        </TableCell>
-                                        <TableCell
-                                            className={`text-right font-semibold tabular-nums ${gain > 0 ? "text-emerald-600 dark:text-emerald-400" : "text-muted-foreground"}`}
-                                        >
-                                            <span className="block text-xs font-normal text-muted-foreground sm:hidden">
-                                                Gain
-                                            </span>
-                                            {gain > 0 ? "+" : ""}
-                                            {quantity.format(gain)}
-                                            <div className="text-xs">{percent.format(change)}%</div>
-                                        </TableCell>
-                                        <TableCell className="text-right tabular-nums">
-                                            <span className="block text-xs text-muted-foreground sm:hidden">
-                                                Max share
-                                            </span>
-                                            {share < 0.01 ? "<0.01" : percent.format(share)}%
-                                        </TableCell>
-                                        <TableCell className="text-right tabular-nums">
-                                            <span className="block text-xs text-muted-foreground sm:hidden">
-                                                Wins / 6h
-                                            </span>
-                                            {wins} / 6
-                                        </TableCell>
-                                    </TableRow>
-                                );
-                            },
-                        )}
+                                                    >
+                                                        <ItemName
+                                                            game="poe2"
+                                                            id={leg.itemId}
+                                                            name={leg.name}
+                                                            label={`${quantity.format(leg.amount)} × ${leg.name}`}
+                                                        />
+                                                    </Link>
+                                                </span>
+                                            ))}
+                                        </div>
+                                        <TradeDetails
+                                            key={JSON.stringify(options)}
+                                            route={route}
+                                            options={options}
+                                        />
+                                    </TableCell>
+                                    <TableCell className="text-right tabular-nums">
+                                        <span className="block text-xs text-muted-foreground sm:hidden">
+                                            {compare ? "Direct" : "Return"}
+                                        </span>
+                                        {quantity.format((direct ?? last).amount)}
+                                    </TableCell>
+                                    <TableCell
+                                        className={`text-right font-semibold tabular-nums ${gain > 0 ? "text-emerald-600 dark:text-emerald-400" : "text-muted-foreground"}`}
+                                    >
+                                        <span className="block text-xs font-normal text-muted-foreground sm:hidden">
+                                            Gain
+                                        </span>
+                                        {gain > 0 ? "+" : ""}
+                                        {quantity.format(gain)}
+                                        <div className="text-xs">{percent.format(change)}%</div>
+                                    </TableCell>
+                                    <TableCell className="text-right tabular-nums">
+                                        <span className="block text-xs text-muted-foreground sm:hidden">
+                                            Max share
+                                        </span>
+                                        {share < 0.01 ? "<0.01" : percent.format(share)}%
+                                    </TableCell>
+                                    <TableCell className="text-right tabular-nums">
+                                        <span className="block text-xs text-muted-foreground sm:hidden">
+                                            Wins / 6h
+                                        </span>
+                                        {wins} / 6
+                                    </TableCell>
+                                </TableRow>
+                            );
+                        })}
                     </TableBody>
                 </Table>
             ) : (

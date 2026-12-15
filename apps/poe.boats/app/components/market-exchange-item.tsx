@@ -10,6 +10,7 @@ import {
     ExchangePrice,
     exchangeTrend,
     MarketPriceTrends,
+    useMarketDisplay,
 } from "~/components/market-exchange";
 import { MarketExchangeChart } from "~/components/market-exchange-chart";
 import { MarketDetailFilters } from "~/components/market-form";
@@ -54,13 +55,27 @@ export function MarketExchangeItem({
     const [series, setSeries] = useState(PRICE_SERIES);
     const [showLowVolume, setShowLowVolume] = useState(false);
     const unitName = EXCHANGE_UNIT_NAMES[unit].replace(/ Orb$/, "");
+    const [display] = useMarketDisplay();
+    const inDivines = display === "divine" && !!priceRates.divine;
+    const comparison = inDivines ? "Divine" : unitName;
     const lowVolumeCount = history.pairs.filter((entry) => entry.lowVolume).length;
     const pairs = showLowVolume ? history.pairs : history.pairs.filter((entry) => !entry.lowVolume);
     const pair = pairs.find((entry) => entry.quoteId === series);
     const shownSeries = pair?.quoteId ?? PRICE_SERIES;
     const points = pair
         ? pair.hours.map(({ rate, ...point }) => ({ ...point, value: rate }))
-        : history.prices.map(({ price, ...point }) => ({ ...point, value: price }));
+        : history.prices.map(({ price, divineRate, ...point }) => {
+              const convert = (value: number | null) =>
+                  !inDivines ? value : divineRate && value !== null ? value / divineRate : null;
+              return {
+                  ...point,
+                  value: convert(price),
+                  low: convert(point.low),
+                  high: convert(point.high),
+                  p25: convert(point.p25),
+                  p75: convert(point.p75),
+              };
+          });
     const summary = (label: string, value: ReactNode, detail?: ReactNode) => (
         <div className="rounded-lg border border-border p-3">
             <p className="text-xs text-muted-foreground">{label}</p>
@@ -145,7 +160,13 @@ export function MarketExchangeItem({
                             )}
                         </>,
                     )}
-                    {summary("Price change", <MarketPriceTrends trend={exchangeTrend(item)} />)}
+                    {summary(
+                        "Price change",
+                        <section aria-label="Price change">
+                            <MarketPriceTrends trend={exchangeTrend(item, inDivines)} />
+                        </section>,
+                        `${comparison} · 3d in 6h blocks`,
+                    )}
                     {summary(
                         "Volume / hour",
                         item.volume === null ? (
@@ -171,7 +192,7 @@ export function MarketExchangeItem({
                     </h3>
                     <div className="flex flex-wrap gap-2 text-sm">
                         {[
-                            { id: PRICE_SERIES, label: `${unitName} value` },
+                            { id: PRICE_SERIES, label: `${comparison} value` },
                             ...pairs.map((entry) => ({
                                 id: entry.quoteId,
                                 label: `${entry.name} per ${item.name}`,
@@ -192,7 +213,7 @@ export function MarketExchangeItem({
                     </div>
                     <MarketExchangeChart
                         points={points}
-                        valueName={pair ? `${pair.name} per unit` : `${unitName} per unit`}
+                        valueName={pair ? `${pair.name} per unit` : `${comparison} per unit`}
                         unitsName="Units traded"
                     />
                 </section>

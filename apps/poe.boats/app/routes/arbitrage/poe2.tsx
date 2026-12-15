@@ -1,6 +1,7 @@
 import { ArbitragePage } from "~/components/arbitrage/arbitrage-page";
 import { dbContext } from "~/context";
 import { exchangeRouteOptions } from "~/lib/exchange-routes";
+import { withLeaguePreference } from "~/lib/market-league";
 import type { SiteHandle } from "~/routes/layouts/site";
 import { loadArbitrageMarket, loadExchangeRoutes } from "~/services/arbitrage.server";
 import type { Route } from "./+types/poe2";
@@ -16,10 +17,18 @@ export function meta() {
 export async function loader({ request, context }: Route.LoaderArgs) {
     const db = context.get(dbContext);
     const params = new URL(request.url).searchParams;
-    const market = await loadArbitrageMarket(db, "2", params.get("league"));
+    const market = await withLeaguePreference(
+        request,
+        "poe2",
+        (league) => loadArbitrageMarket(db, "2", league || null),
+        (data, league) => data.leagues.includes(league),
+    );
     if (params.get("tab") !== "exchange") return { market, exchange: null };
     const parsed = exchangeRouteOptions.safeParse(Object.fromEntries(params));
-    const options = parsed.data ?? exchangeRouteOptions.parse({ league: market.league });
+    const options = {
+        ...(parsed.data ?? exchangeRouteOptions.parse({})),
+        league: params.get("league") || market.league,
+    };
     const result = await loadExchangeRoutes(db, options, market.leagues);
     return { market, exchange: { options, result, invalid: !parsed.success } };
 }

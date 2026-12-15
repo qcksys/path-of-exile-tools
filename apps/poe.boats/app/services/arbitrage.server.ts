@@ -45,8 +45,7 @@ function exchangeMarketLink(game: ArbitrageGame, league: string, itemId: string)
 /**
  * The game's vendor recipes priced from its PC currency exchange over the last 24 completed hours,
  * recent hours weighted more, with each item's latest-hour price beside it, in chaos for PoE 1 and
- * exalted for PoE 2, and each recipe item's exchange page in the season market. Without a league,
- * the one that traded most recently.
+ * exalted for PoE 2, and each recipe item's exchange page in the season market.
  */
 export function loadArbitrageMarket(
     db: TDatabase,

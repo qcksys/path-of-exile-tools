@@ -23,6 +23,7 @@ import { marketItemArtUrl } from "~/lib/item-presentation";
 import { MARKET_BASE_NOTE } from "~/lib/market-bases";
 import { MARKET_CATEGORIES, type MarketCategory } from "~/lib/market-categories";
 import { MARKET_AXES, marketSettings } from "~/lib/market-kinds";
+import { withLeaguePreference } from "~/lib/market-league";
 import type { MarketPriceRates } from "~/lib/market-price-currencies";
 import { type MARKET_BAND_COLUMNS, marketTableState } from "~/lib/market-table";
 import { stashWatchEntry } from "~/lib/watch-lists";
@@ -68,7 +69,12 @@ export async function loader({ request, context, params }: Route.LoaderArgs) {
         );
     if (!params.category || new URL(request.url).searchParams.has("category"))
         return redirect(marketLink(filters), 308);
-    return getMarketData(context.get(dbContext), filters, "list");
+    return withLeaguePreference(
+        request,
+        filters.realm,
+        (league) => getMarketData(context.get(dbContext), { ...filters, league }, "list"),
+        (data, league) => data.seasons.some((s) => s.league === league),
+    );
 }
 
 type MarketRow = Awaited<ReturnType<typeof getMarketData>>["rows"][number];

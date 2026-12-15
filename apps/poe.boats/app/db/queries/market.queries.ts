@@ -66,6 +66,7 @@ import { marketExchangeItem, searchPoe2Uniques } from "~/lib/market-exchange.ser
 import { marketSettings } from "~/lib/market-kinds";
 import {
     MARKET_PRICE_DAYS,
+    MARKET_TREND_HOURS,
     type MarketPriceTrend,
     marketPriceTrendFromHours,
 } from "~/lib/market-price-change";
@@ -102,7 +103,7 @@ import {
 } from "./exchange-pricing-inputs.server";
 import { exchangeSnapshotGroups, exchangeSnapshots } from "./exchange-snapshots.queries";
 import { marketRateSnapshots } from "./market-rates.queries";
-import { endedStashLeagues } from "./stash-league.queries";
+import { marketLeagueCalendar } from "./stash-league.queries";
 import { utcDay } from "./stash-rollups.queries";
 
 const PAGE_SIZE = 50;
@@ -511,10 +512,10 @@ export async function getMarketSeasons(
     realm: string,
     exchangeHour = marketObservationRange().latestHour,
 ) {
-    const [stashSeasons, exchangeSeasons, ended] = await Promise.all([
+    const [stashSeasons, exchangeSeasons, calendar] = await Promise.all([
         marketStashSeasons(db, realm),
         marketExchangeSeasons(db, realm, exchangeHour),
-        endedStashLeagues(db, realm),
+        marketLeagueCalendar(db, realm),
     ]);
     const byLeague = new Map(stashSeasons.map((season) => [season.league, season]));
     for (const { league, firstHour, latestHour } of exchangeSeasons) {
@@ -533,7 +534,7 @@ export async function getMarketSeasons(
     }
     const seasons = activeFirst(
         [...byLeague.values()].sort((a, b) => Number(b.latestHour) - Number(a.latestHour)),
-        ended,
+        calendar,
     );
     return { seasons, exchangeSeasons };
 }
@@ -686,14 +687,18 @@ async function readMarketData(
         "sellers-asc": asc(sellers),
         "sellers-desc": desc(sellers),
     };
-    const latestRowOrder = latestRowOrders[filters.order];
+    let latestRowOrder = latestRowOrders[filters.order];
+    const byChange =
+        filters.order.startsWith("change-") ||
+        filters.changeMin !== undefined ||
+        filters.changeMax !== undefined;
     const latestRowFilters = [
         ...between(price, filters.priceMin, filters.priceMax),
         ...between(listings, filters.listingsMin, filters.listingsMax),
         ...between(sellers, filters.sellersMin, filters.sellersMax),
     ];
     // Ordering or filtering on the latest row's values must happen before pagination.
-    const pageLatestRows = Boolean(latestRowOrder) || latestRowFilters.length > 0;
+    const pageLatestRows = byChange || Boolean(latestRowOrder) || latestRowFilters.length > 0;
     const grouped = db
         .select({
             itemKey: daily.itemKey,
@@ -769,7 +774,90 @@ async function readMarketData(
         ])
         .$dynamic();
     if (!pageLatestRows) grouped.limit(pageSize + 1).offset((filters.page - 1) * pageSize);
-    const page = grouped.as("page");
+    const candidates = grouped.as("page");
+    // Only change sorting or filtering needs price history for markets outside the page.
+    async function changePage() {
+        const start =
+            filters.changeWindow === "7d"
+                ? utcDay(latestHour) - 6 * 86400
+                : latestHour - (filters.changeWindow === "3d" ? 71 : 23) * 3600;
+        const block =
+            filters.changeWindow === "7d"
+                ? sql`floor(${market.hour}/86400)`
+                : filters.changeWindow === "3d"
+                  ? sql`floor((${market.hour}-${start})/21600)`
+                  : sql`${market.hour}`;
+        let value =
+            filters.currency === "divine" ? sql`${market.priceDivine}` : sql`${market.priceChaos}`;
+        if (filters.currency !== "divine" && filters.currency !== "chaos") {
+            const hours = Array.from(
+                { length: (latestHour - start) / 3600 + 1 },
+                (_, i) => start + i * 3600,
+            );
+            const rates = await marketChaosRates(db, filters, [], hours);
+            const cases = hours.map(
+                (hour) =>
+                    sql`when ${hour} then ${marketDisplayRate(rates, "chaos", hour)(filters.currency) ?? null}`,
+            );
+            value = sql`${market.priceChaos} / (case ${market.hour} ${sql.join(cases, sql` `)} end)`;
+        }
+        const {
+            itemKey,
+            identified,
+            corrupted,
+            signatureKind,
+            signatureValue,
+            periodSales,
+            periodRemovals,
+            periodPending,
+        } = candidates;
+        const partition = sql`partition by ${itemKey}, ${identified}, ${corrupted}, ${signatureKind}, ${signatureValue}`;
+        // Latest priced hour in the first block, and latest priced hour overall. At the same hour
+        // use the highest locked price across linked variants, matching marketRecentPrices.
+        const first = sql`first_value(${value}) over (${partition} order by ${block}, ${market.hour} desc, ${value} desc)`;
+        const last = sql`first_value(${value}) over (${partition} order by ${market.hour} desc, ${value} desc)`;
+        const percent = sql`case when min(${block}) over (${partition}) < max(${block}) over (${partition})
+            then 100 * (${last} / ${first} - 1) end`;
+        return db
+            .selectDistinct({
+                itemKey,
+                identified,
+                corrupted,
+                signatureKind,
+                signatureValue,
+                latestHour: candidates.latestHour,
+                periodSales,
+                periodRemovals,
+                periodPending,
+                change: percent.as("price_change"),
+            })
+            .from(candidates)
+            .leftJoin(
+                market,
+                and(
+                    eq(market.realm, filters.realm),
+                    eq(market.league, filters.league),
+                    merchantTab(market),
+                    eq(market.itemKey, itemKey),
+                    eq(market.identified, identified),
+                    eq(market.corrupted, corrupted),
+                    eq(market.signatureKind, signatureKind),
+                    eq(market.signatureValue, signatureValue),
+                    gte(market.hour, start),
+                    lte(market.hour, latestHour),
+                    gt(value, 0),
+                ),
+            )
+            .as("changed");
+    }
+    const ranked = byChange ? await changePage() : undefined;
+    if (ranked) {
+        const delta = sql`max(${ranked.change})`;
+        latestRowFilters.push(...between(delta, filters.changeMin, filters.changeMax));
+        if (filters.order === "change-desc") latestRowOrder = desc(delta);
+        if (filters.order === "change-asc") latestRowOrder = asc(delta);
+    }
+    const page = ranked ?? candidates;
     // One row per market: its latest hour's totals across its foil and non-foil rows.
     const marketsQuery = db
         .select({
@@ -814,6 +902,9 @@ async function readMarketData(
             ...(latestRowOrder
                 ? [
                       ...(filters.order.startsWith("price-") ? [asc(sql`${price} is null`)] : []),
+                      ...(ranked && filters.order.startsWith("change-")
+                          ? [asc(sql`max(${ranked.change}) is null`)]
+                          : []),
                       latestRowOrder,
                   ]
                 : aggregateOrder(filters.order, page.periodSales, page.latestHour)),
@@ -1187,14 +1278,32 @@ async function modPoolRows(
 }
 
 /**
- * Seasons of leagues with market features, those the league API still lists first, keeping each
- * group's order.
+ * Prefer the ongoing softcore challenge league. Older captures can predate the league calendar.
  */
-function activeFirst<T extends { league: string }>(seasons: T[], ended: Set<string>) {
+export function activeFirst<T extends { league: string }>(
+    seasons: T[],
+    calendar: Awaited<ReturnType<typeof marketLeagueCalendar>>,
+) {
     const tracked = seasons.filter((season) => marketLeagueTracked(season.league));
+    const active = tracked.filter((s) => calendar.get(s.league)?.endedAt == null);
+    const challenges = active.filter(({ league }) => {
+        const row = calendar.get(league);
+        return (
+            !/^(?:Standard$|Early Access$|Hardcore\b|HC\b)|\b(?:Hardcore|HC)$/i.test(league) &&
+            !row?.rules.includes("Hardcore") &&
+            (!row?.startAt || row.startAt <= Date.now() / 1000) &&
+            !/^(?:standard|permanent|event)$/i.test(row?.category ?? "")
+        );
+    });
+    const preferred =
+        challenges.sort(
+            (a, b) =>
+                (calendar.get(b.league)?.startAt ?? 0) - (calendar.get(a.league)?.startAt ?? 0),
+        )[0] ?? active.find((s) => s.league === "Standard");
     return [
-        ...tracked.filter((season) => !ended.has(season.league)),
-        ...tracked.filter((season) => ended.has(season.league)),
+        ...(preferred ? [preferred] : []),
+        ...active.filter((s) => s !== preferred),
+        ...tracked.filter((s) => calendar.get(s.league)?.endedAt != null),
     ];
 }
 
@@ -1226,12 +1335,12 @@ async function activeExchangeSeasons(
     latestHour: number,
     revisions?: Map<string, string>,
 ) {
-    const [seasons, ended] = await Promise.all([
+    const [seasons, calendar] = await Promise.all([
         marketExchangeSeasons(db, realm, latestHour),
-        endedStashLeagues(db, realm),
+        marketLeagueCalendar(db, realm),
     ]);
     for (const season of seasons) revisions?.set(season.league, exchangeRevision(season));
-    return activeFirst(seasons, ended).map((season) => ({
+    return activeFirst(seasons, calendar).map((season) => ({
         league: season.league,
         firstHour: Number(season.firstHour),
         latestHour: Number(season.latestHour),
@@ -1331,7 +1440,7 @@ async function marketExchange(
         markets.map((row) => row.marketId.split("|")),
         [...charted],
         marketExchangeUnitId(marketExchangeUnit(scope.realm)),
-        [],
+        [DIVINE],
     );
     const [latest, days, earlier] = await Promise.all([
         exchangeSnapshots(db, scope, [latestHour, latestHour]),
@@ -1340,7 +1449,7 @@ async function marketExchange(
             ? exchangeSnapshots(
                   db,
                   scope,
-                  [latestHour - (MARKET_EXCHANGE_RECENT_HOURS - 1) * 3600, latestHour - 3600],
+                  [latestHour - (MARKET_TREND_HOURS - 1) * 3600, latestHour - 3600],
                   recentIds,
                   "market.exchange_recent",
               )
@@ -1509,7 +1618,7 @@ async function exchangePricingInputs(
         exchangeSnapshotGroups(
             db,
             scope,
-            [hour - (MARKET_EXCHANGE_RECENT_HOURS - 1) * 3600, hour],
+            [hour - (MARKET_TREND_HOURS - 1) * 3600, hour],
             marketIds,
             "market.exchange_recent",
         ),
@@ -1736,7 +1845,7 @@ export function getMarketExchangeItem(db: TDatabase, input: MarketExchangeItemIn
 
 /**
  * The PoE 2 market: every item on the season's exchange markets, priced in exalted, matching the
- * category and search, dearest first. An empty league reads the season that traded most recently.
+ * category and search, dearest first. An empty league prefers the active softcore challenge.
  */
 export function getPoe2MarketExchange(db: TDatabase, input: Poe2MarketFilters) {
     return traceSpan("market.poe2_exchange", async (span) => {

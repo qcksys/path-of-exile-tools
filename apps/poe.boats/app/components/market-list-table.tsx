@@ -3,14 +3,14 @@ import { Link } from "react-router";
 import { dataTableColumns } from "~/components/data-table";
 import { ItemTooltip, type TooltipItem } from "~/components/item-tooltip";
 import { LocalTime } from "~/components/local-time";
-import { MarketPriceChanges } from "~/components/market-exchange";
+import { MarketPriceTrends } from "~/components/market-exchange";
 import { MarketListingPrices } from "~/components/market-listing-price";
 import { MarketRecentSales } from "~/components/market-recent-sales";
 import { WatchButton } from "~/components/watch-lists";
 import type { MarketPriceSummary } from "~/db/schema/stash.unique-hourly";
 import { marketShownAsk } from "~/lib/market-listing-prices";
 import { marketNumber as number } from "~/lib/market-number";
-import type { MarketPriceTrend } from "~/lib/market-price-change";
+import { type MarketPriceTrend, priceWindow } from "~/lib/market-price-change";
 import type { MarketPriceRates } from "~/lib/market-price-currencies";
 import type { MarketFilters } from "~/schemas/market";
 import type { WatchEntry } from "~/schemas/watch-lists";
@@ -116,17 +116,34 @@ export function marketListColumns<Row extends MarketListRow>(
             sortDescFirst: true,
             meta: { filter: "range", className: "tabular-nums" },
             cell: ({ row: { original: row } }) => (
-                <>
-                    <MarketListingPrices
-                        prices={row.prices}
-                        game={game}
-                        chaosRates={chaosRates}
-                        rates={rates}
-                    />
-                    <MarketPriceChanges trend={row.priceTrend} />
-                </>
+                <MarketListingPrices
+                    prices={row.prices}
+                    game={game}
+                    chaosRates={chaosRates}
+                    rates={rates}
+                />
             ),
         }),
+        column.accessor(
+            (row) => {
+                const change = row.priceTrend[priceWindow(filters.changeWindow).key];
+                return change === null ? undefined : 100 * change;
+            },
+            {
+                id: "change",
+                header: `Change % · ${filters.changeWindow}`,
+                filterFn: "inNumberRange",
+                sortDescFirst: true,
+                sortUndefined: "last",
+                meta: { filter: "range", rangeMin: -100 },
+                cell: ({ row }) => (
+                    <MarketPriceTrends
+                        trend={row.original.priceTrend}
+                        selected={filters.changeWindow}
+                    />
+                ),
+            },
+        ),
         column.accessor((row) => row.listingCount, {
             id: "listings",
             header: "Listings",

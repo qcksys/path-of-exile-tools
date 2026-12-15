@@ -40,6 +40,7 @@ export interface DataTableColumnMeta {
      * `options` under the header. Only server-filtered tables offer `select`.
      */
     filter?: "text" | "range" | "select";
+    rangeMin?: number;
     /** A `select` filter's values and labels; the empty value clears the filter. */
     options?: readonly (readonly [value: string, label: string])[];
     className?: string;
@@ -294,7 +295,7 @@ function ColumnFilter<TData extends RowData>({
                     value={min}
                     onCommit={(bound) => setBound(0, bound)}
                     type="number"
-                    min={0}
+                    min={meta.rangeMin ?? 0}
                     step="any"
                     inputMode="decimal"
                     placeholder="Min"
@@ -306,7 +307,7 @@ function ColumnFilter<TData extends RowData>({
                     value={max}
                     onCommit={(bound) => setBound(1, bound)}
                     type="number"
-                    min={0}
+                    min={meta.rangeMin ?? 0}
                     step="any"
                     inputMode="decimal"
                     placeholder="Max"

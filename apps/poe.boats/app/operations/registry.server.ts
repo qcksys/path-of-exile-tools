@@ -380,7 +380,7 @@ export const operations = [
         name: "get_poe2_exchange_routes",
         ui: "/2/arbitrage?tab=exchange",
         description:
-            "Rank up to 100 PoE 2 exchange loops or two-step purchases against direct trades by percentage gain. Uses completed hourly trades, whole quantities and a per-leg buffer (%). maxShare limits the percentage of latest hourly volume needed on each pair. minWins requires positive hours out of six and a positive latest hour. Set it to zero to include losses. Excludes gold and cannot predict fills.",
+            "Rank up to 100 PoE 2 exchange loops or two-step purchases against direct trades by percentage gain. Each trade includes its average and low/high rates. Hourly history shows six hours of gain, volume share and rates in trade order, direct comparison last. Uses whole quantities and a per-leg buffer (%). maxShare caps the share of latest hourly volume needed. minWins requires positive hours out of six and a positive latest hour. Set it to zero to include losses. Excludes gold and cannot predict fills.",
         input: exchangeRouteOptions,
         output: exchangeRouteResult,
         execute: (input, context) => loadExchangeRoutes(context.db, input),
@@ -546,7 +546,7 @@ export const operations = [
         name: "get_season_exchange_item",
         ui: "/1/market/currency",
         description:
-            "Read one currency exchange item (an item ID from the season market's `exchange` rows, or the PoE 2 market's `rows` with realm `poe2`): its current price in `unit`, 24-hour, 3-day and 7-day changes, volume and most traded pair as listed, plus its hourly history over the last `days` days through its chaos, divine and exalted pairs and its eight other most traded pairs. An empty league reads the league whose exchange traded most recently.",
+            "Read one currency exchange item by item ID in either game. Includes its price in `unit`, trends in that unit and Divine Orbs over 24 hours, 12 six-hour blocks and 7 days, volume and most traded pair, plus hourly history through its chaos, divine and exalted pairs and eight other most traded pairs. An empty league prefers the active softcore challenge.",
         input: marketExchangeItemInputSchema,
         output: z.object({
             realm: z.string(),
@@ -569,6 +569,10 @@ export const operations = [
                         z.object({
                             hour: z.number(),
                             price: z.number().nullable(),
+                            divineRate: z
+                                .number()
+                                .nullable()
+                                .describe("Exchange units per Divine Orb at this hour"),
                             low: z.number().nullable(),
                             high: z.number().nullable(),
                             p25: z.number().nullable(),
@@ -617,7 +621,7 @@ export const operations = [
         name: "get_poe2_season_exchange",
         ui: "/2/market/currency",
         description:
-            "Read the PoE 2 season market by category, including Conquerors, Forgemarks and lineage gems, priced in exalted, dearest first. Each row has its 7-day trend, volume and most traded pair. Read one with get_season_exchange_item and realm `poe2`. An empty league reads the season whose exchange traded most recently.",
+            "Read the PoE 2 season market by category, including Conquerors, Forgemarks and lineage gems, priced in exalted, dearest first. Each row has trends in exalted and divine over 24 hours, 12 six-hour blocks and 7 days, volume and most traded pair. Read one with get_season_exchange_item and realm `poe2`. An empty league prefers the active softcore challenge.",
         input: poe2MarketFiltersSchema,
         output: z.object({
             filters: poe2MarketFiltersSchema,

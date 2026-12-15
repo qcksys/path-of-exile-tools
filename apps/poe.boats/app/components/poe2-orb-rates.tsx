@@ -19,7 +19,7 @@ const orbs = [
 ] as const;
 const format = new Intl.NumberFormat("en", { maximumSignificantDigits: 4 });
 
-function formatRate(rate: number) {
+export function formatRate(rate: number) {
     return rate < 1 ? `1/${format.format(1 / rate)}` : format.format(rate);
 }
 
@@ -48,7 +48,13 @@ export function Poe2OrbRates({ data }: { data: OrbRates }) {
                                     className="h-8 px-1 text-right last:pr-3 sm:px-3"
                                     title={MARKET_PRICE_CURRENCY_NAMES[id]}
                                 >
-                                    {label}
+                                    <span className="[&>span]:gap-1 max-sm:[&>span]:flex-col [&_[data-item-art]]:size-5 [&_[data-item-art]]:border-0 [&_[data-item-art]]:bg-transparent [&_[data-item-art]]:p-0">
+                                        <ItemName
+                                            game="poe2"
+                                            name={MARKET_PRICE_CURRENCY_NAMES[id]}
+                                            label={label}
+                                        />
+                                    </span>
                                 </TableHead>
                             ))}
                         </TableRow>

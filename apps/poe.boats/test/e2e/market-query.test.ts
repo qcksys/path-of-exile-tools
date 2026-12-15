@@ -1524,6 +1524,39 @@ describe("prices locked when a stash hour is written", () => {
         expect(await names(league, { currency: "unrated", priceMin: 1 })).toEqual([]);
     });
 
+    it("ranks closing prices by the selected period and applies signed change bounds before paging", async () => {
+        const league = "PriceMovers";
+        const add = (itemKey: string, ago: number, price: number) =>
+            observation({
+                league,
+                itemKey,
+                hour: hour - ago * 3600,
+                prices: { divine: summary(price, 5) },
+            });
+        await ingest([
+            add("Fall", 71, 1),
+            add("Fall", 66, 4),
+            add("Fall", 2, 1),
+            add("Fall", 0, 2),
+            add("Rise", 66, 1),
+            add("Rise", 2, 4),
+            add("Rise", 0, 3),
+            add("Unknown", 0, 7),
+        ]);
+        const filters = { order: "change-asc", currency: "divine" };
+        expect(await names(league, filters)).toEqual(["Fall", "Rise", "Unknown"]);
+        expect(await names(league, { ...filters, changeMax: -50 })).toEqual(["Fall"]);
+        expect(await names(league, { ...filters, changeWindow: "24h", changeMax: 0 })).toEqual([
+            "Rise",
+        ]);
+        expect(await names(league, { ...filters, order: "change-desc" })).toEqual([
+            "Rise",
+            "Fall",
+            "Unknown",
+        ]);
+        expect((await read(league, filters)).rows[0]!.priceTrend.change3d).toBe(-0.5);
+    });
+
     it("trends each row's locked price in the selected currency over 24 hours and 7 days", async () => {
         const league = "LockedTrend";
         const exaltedId = "Metadata/Items/Currency/CurrencyAddModToRare";
@@ -1577,6 +1610,7 @@ describe("prices locked when a stash hour is written", () => {
         // Steady in divine, so it is flat in divine while divine rose against chaos.
         expect(await trend("divine")).toEqual({
             hourly: [...nulls(22), 1, 1],
+            sixHourly: [...nulls(11), 1],
             daily: [null, 1, null, null, null, null, 1],
             change24h: 0,
             change3d: null,
@@ -1584,6 +1618,7 @@ describe("prices locked when a stash hour is written", () => {
         });
         expect(await trend("chaos")).toEqual({
             hourly: [...nulls(22), 160, 200],
+            sixHourly: [...nulls(11), 200],
             daily: [null, 100, null, null, null, null, 200],
             change24h: 0.25,
             change3d: null,
@@ -2344,7 +2379,17 @@ it("lists exchange-only PoE 2 leagues in exalted, from the latest completed hour
     expect(item).toMatchObject({ unit: "exalted", divine: 400, item: { price: 40 } });
     expect(item.seasons.map((season) => season.league)).toContain("Forbidden Rites");
     expect(item.history.prices).toEqual([
-        { hour, price: 40, low: null, high: null, p25: null, p75: null, via: divineId, units: 10 },
+        {
+            hour,
+            price: 40,
+            divineRate: 400,
+            low: null,
+            high: null,
+            p25: null,
+            p75: null,
+            via: divineId,
+            units: 10,
+        },
     ]);
     // Divine Orb trades against exalted itself, which must not pull in every exalted market.
     statements.length = 0;

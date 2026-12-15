@@ -46,7 +46,8 @@ function Amount({
 }) {
     return (
         <>
-            {price(amount)} <CurrencyLabel currency={currency} game={game} iconOnly={iconOnly} />
+            {currency === "divine" ? number(amount) : price(amount)}{" "}
+            <CurrencyLabel currency={currency} game={game} iconOnly={iconOnly} />
         </>
     );
 }

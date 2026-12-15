@@ -229,7 +229,7 @@ describe("market browsing", () => {
         expect(line.match(/M/g)).toHaveLength(2);
         expect(
             renderToStaticMarkup(<MarketPriceChart points={[point(3600, flat(10))]} game="poe1" />),
-        ).toContain("Hourly lowest and average asking and likely sale prices in chaos");
+        ).toContain("Hourly lowest and average asking and likely sale prices in divine");
     });
     it("shades the likely-sale interquartile range, ignoring outlying asks", () => {
         const outlier = { ...flat(4), p75: 300_000, p90: 300_000, max: 300_000 };
