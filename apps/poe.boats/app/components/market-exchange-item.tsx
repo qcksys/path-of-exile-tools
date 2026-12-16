@@ -18,6 +18,7 @@ import { Button } from "~/components/ui/button";
 import { WatchButton } from "~/components/watch-lists";
 import type { getMarketExchangeItem } from "~/db/queries/market.queries";
 import {
+    DIVINE,
     MARKET_EXCHANGE_DAYS,
     type MarketExchangeRow,
     marketExchangeUnitId,
@@ -163,7 +164,10 @@ export function MarketExchangeItem({
                     {summary(
                         "Price change",
                         <section aria-label="Price change">
-                            <MarketPriceTrends trend={exchangeTrend(item, inDivines)} />
+                            <MarketPriceTrends
+                                trend={exchangeTrend(item, inDivines)}
+                                currency={inDivines ? "divine" : unit}
+                            />
                         </section>,
                         `${comparison} · 3d in 6h blocks`,
                     )}
@@ -213,6 +217,9 @@ export function MarketExchangeItem({
                     </div>
                     <MarketExchangeChart
                         points={points}
+                        currency={
+                            (pair ? pair.quoteId === DIVINE : inDivines) ? "divine" : undefined
+                        }
                         valueName={pair ? `${pair.name} per unit` : `${comparison} per unit`}
                         unitsName="Units traded"
                     />

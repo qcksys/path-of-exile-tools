@@ -6,7 +6,7 @@ import { ItemTooltip } from "~/components/item-tooltip";
 import { Button } from "~/components/ui/button";
 import { useItemPresentations } from "~/hooks/use-item-presentations";
 import { findItemPresentation } from "~/lib/item-presentation";
-import type { MarketExchangeRow } from "~/lib/market-exchange";
+import { DIVINE, type MarketExchangeRow } from "~/lib/market-exchange";
 import { marketNumber as number } from "~/lib/market-number";
 import {
     type ChangeWindow,
@@ -41,6 +41,7 @@ export function exchangeDisplays(game: Game) {
     } as Record<ExchangeDisplay, string>;
 }
 export type ExchangeDisplay = "adaptive" | MarketPriceCurrency;
+type CurrencyAmount = { amount: number; currency: string };
 
 /** A value in the game's exchange unit, restated in the chosen display currency at `rates`. */
 export function exchangePrice(
@@ -48,11 +49,7 @@ export function exchangePrice(
     rates: MarketPriceRates,
     display: ExchangeDisplay,
     game: Game,
-): {
-    amount: number;
-    currency: string;
-    equivalent?: { amount: number; currency: string };
-} {
+): CurrencyAmount & { equivalent?: CurrencyAmount } {
     const [unit] = MARKET_PRICE_CURRENCIES[game];
     if (display !== "adaptive") {
         const rate = rates[display];
@@ -82,8 +79,10 @@ export function exchangePriceText(
     display: ExchangeDisplay,
     game: Game,
 ) {
-    const { amount, currency, equivalent } = exchangePrice(price, rates, display, game);
-    return `${number(amount)} ${currency}${equivalent ? ` ≈ ${number(equivalent.amount)} ${equivalent.currency}` : ""}`;
+    const shown = exchangePrice(price, rates, display, game);
+    const text = ({ amount, currency }: CurrencyAmount) =>
+        `${number(amount, currency)} ${currency}`;
+    return shown.equivalent ? `${text(shown)} ≈ ${text(shown.equivalent)}` : text(shown);
 }
 
 const MarketDisplayContext = createContext<
@@ -145,16 +144,16 @@ export function ExchangePrice({
 }) {
     const [display] = useMarketDisplay();
     const price = exchangePrice(value, rates, display, game);
-    const formatAmount = (amount: number) =>
-        itemsPerCurrency && display !== "divine" && amount > 0 && amount < 1
+    const formatAmount = ({ amount, currency }: CurrencyAmount) =>
+        itemsPerCurrency && currency !== "divine" && amount > 0 && amount < 1
             ? `${number(1 / amount)} per`
-            : number(amount);
+            : number(amount, currency);
     return (
         <>
-            {formatAmount(price.amount)} <CurrencyLabel currency={price.currency} game={game} />
+            {formatAmount(price)} <CurrencyLabel currency={price.currency} game={game} />
             {price.equivalent ? (
                 <span className="ml-2 text-xs font-normal text-muted-foreground">
-                    ≈ {formatAmount(price.equivalent.amount)}{" "}
+                    ≈ {formatAmount(price.equivalent)}{" "}
                     <CurrencyLabel currency={price.equivalent.currency} game={game} iconOnly />
                 </span>
             ) : null}
@@ -235,9 +234,11 @@ export function exchangeTrend(row: MarketExchangeRow, inDivines: boolean): Marke
 export function MarketPriceTrends({
     trend,
     selected,
+    currency,
 }: {
     trend: MarketPriceTrend;
     selected?: ChangeWindow;
+    currency: string;
 }) {
     return (
         <dl className="grid grid-cols-[auto_auto] items-center gap-x-3 gap-y-1">
@@ -261,7 +262,11 @@ export function MarketPriceTrends({
                         </abbr>
                     </dt>
                     <dd className={selected === window.label ? "rounded bg-primary/10" : ""}>
-                        <ExchangeTrend history={window.points(trend)} change={trend[window.key]} />
+                        <ExchangeTrend
+                            history={window.points(trend)}
+                            change={trend[window.key]}
+                            currency={currency}
+                        />
                     </dd>
                 </div>
             ))}
@@ -273,9 +278,11 @@ export function MarketPriceTrends({
 export function ExchangeTrend({
     history,
     change,
+    currency,
 }: {
     history: (number | null)[];
     change: number | null;
+    currency?: string;
 }) {
     const points = history.flatMap((value, index) => (value === null ? [] : [{ index, value }]));
     const tone =
@@ -302,7 +309,7 @@ export function ExchangeTrend({
     return (
         <span
             className={cn("inline-flex items-center gap-2", tone)}
-            title={`${points.length}/${history.length} priced · Low ${number(low)} · High ${number(Math.max(...values))}`}
+            title={`${points.length}/${history.length} priced · Low ${number(low, currency)} · High ${number(Math.max(...values), currency)}`}
         >
             <svg
                 viewBox={`0 0 ${width} ${height}`}
@@ -352,7 +359,7 @@ export function ExchangePair({
     return (
         <span
             className="inline-flex items-center gap-1 whitespace-nowrap"
-            title={`${number(rate)} ${name} per ${row.name}`}
+            title={`${number(rate, quoteId === DIVINE ? "divine" : undefined)} ${name} per ${row.name}`}
         >
             {rate >= 1 ? side(quoteId, name, rate) : side(quoteId, name, 1)}
             <span aria-hidden="true" className="text-muted-foreground">

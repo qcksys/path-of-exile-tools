@@ -381,8 +381,9 @@ separate for `/1` and `/2`. Exchange rows, stash listing prices (the spike-prote
 converted through chaos, noting a single listing currency's listed amount when shown in another
 currency, and each listing currency's own ask behind it), the item
 history charts (plotted in the chosen currency at each hour's rate) and hourly tables all use
-it. Exchange list and detail values show items per currency whenever one item is worth less than
-one unit of that currency, e.g. `30 per chaos ≈ 4,500 per divine`.
+it. Prices below one Divine Orb use inverse ratios, e.g. `1/150 divine`. Adaptive exchange
+prices keep the items-per-currency notation for the exchange unit, e.g. `30 per chaos ≈ 1/4,500 divine`.
+Charts, sorting and filters use the underlying numeric prices.
 Display rates are `priceRates` on `get_season_market` (stash rates at the season's latest hour,
 else the exchange's), `get_season_exchange_item` and
 `get_poe2_season_exchange` (from the exchange rows' prices).

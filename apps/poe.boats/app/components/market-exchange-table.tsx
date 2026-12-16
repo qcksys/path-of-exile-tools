@@ -38,6 +38,7 @@ function exchangeColumns(
     rates: MarketPriceRates,
     itemLink: (itemId: string) => string,
     selected: ChangeWindow,
+    trendCurrency: string,
 ) {
     return column.columns([
         column.accessor("name", {
@@ -118,7 +119,11 @@ function exchangeColumns(
                 sortUndefined: "last",
                 meta: { filter: "range", rangeMin: -100 },
                 cell: ({ row }) => (
-                    <MarketPriceTrends trend={row.original.trend} selected={selected} />
+                    <MarketPriceTrends
+                        trend={row.original.trend}
+                        selected={selected}
+                        currency={trendCurrency}
+                    />
                 ),
             },
         ),
@@ -180,7 +185,14 @@ export function MarketExchangeTable({
     const inDivines = display === "divine" && !!rates.divine;
     const { columns, data } = useMemo(
         () => ({
-            columns: exchangeColumns(game, unit, rates, itemLink, selected),
+            columns: exchangeColumns(
+                game,
+                unit,
+                rates,
+                itemLink,
+                selected,
+                inDivines ? "divine" : unit,
+            ),
             data: rows.map((row) => ({ ...row, trend: exchangeTrend(row, inDivines) })),
         }),
         [game, unit, rates, itemLink, selected, rows, inDivines],

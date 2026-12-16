@@ -1,7 +1,6 @@
 import { useId, useState } from "react";
 import { LocalTime } from "~/components/local-time";
 import { changeTone, ExchangeTrend } from "~/components/market-exchange";
-import { formatRate } from "~/components/poe2-orb-rates";
 import { Input } from "~/components/ui/input";
 import { NativeSelect } from "~/components/ui/native-select";
 import {
@@ -9,7 +8,8 @@ import {
     type ExchangeRouteOptions,
     type ExchangeRouteResult,
 } from "~/lib/exchange-routes";
-import { marketNumber } from "~/lib/market-number";
+import { DIVINE } from "~/lib/market-exchange";
+import { formatRate, marketNumber } from "~/lib/market-number";
 import { marketPriceChange } from "~/lib/market-price-change";
 import { MARKET_PRICE_CURRENCY_NAMES } from "~/lib/market-price-currencies";
 
@@ -69,7 +69,12 @@ function TradeHistory({ route, options }: Props) {
                             {leg.name}
                         </p>
                         <span className="flex items-center gap-2 sm:row-span-2">
-                            6h <ExchangeTrend history={rates} change={marketPriceChange(rates)} />
+                            6h{" "}
+                            <ExchangeTrend
+                                history={rates}
+                                change={marketPriceChange(rates)}
+                                currency={leg.itemId === DIVINE ? "divine" : undefined}
+                            />
                         </span>
                         <p>
                             Per unit · {formatRate(leg.rate)} average ·{" "}

@@ -17,25 +17,27 @@ const IQR_COLOR = "var(--chart-2)";
 const LOWEST_NAME = "Lowest rate";
 const IQR_NAME = "Estimated IQR";
 
-function rangeSummary(point: Point | undefined) {
+function rangeSummary(point: Point | undefined, format: (value: number) => string) {
     if (!point || point.value === null) return "No rate";
     const details = [
         ...(point.low !== null && point.high !== null
-            ? [`range ${marketNumber(point.low)}–${marketNumber(point.high)}`]
+            ? [`range ${format(point.low)}–${format(point.high)}`]
             : []),
         ...(point.p25 !== null && point.p75 !== null
-            ? [`estimated interquartile ${marketNumber(point.p25)}–${marketNumber(point.p75)}`]
+            ? [`estimated interquartile ${format(point.p25)}–${format(point.p75)}`]
             : []),
     ];
-    return `${marketNumber(point.value)}${details.length ? ` (${details.join(", ")})` : ""}`;
+    return `${format(point.value)}${details.length ? ` (${details.join(", ")})` : ""}`;
 }
 
 export function marketExchangeChartOption(
     points: Point[],
     valueName: string,
     unitsName: string,
+    currency?: string,
 ): ChartOption | null {
     if (!points.length) return null;
+    const format = (value: number) => marketNumber(value, currency);
     const ranged = (point: Point) => point.low !== null && point.high !== null;
     // The low-high band stacks the high - low width on an invisible low line.
     const band = {
@@ -82,7 +84,7 @@ export function marketExchangeChartOption(
             {
                 type: "value",
                 scale: true,
-                axisLabel: { formatter: (value: number) => marketNumber(value) },
+                axisLabel: { formatter: format },
             },
             {
                 type: "value",
@@ -137,7 +139,7 @@ export function marketExchangeChartOption(
                 lineStyle: { width: 1.5 },
                 data: points.map(({ hour, low }) => [hour * 1000, low]),
                 tooltip: {
-                    valueFormatter: (value) => (value === null ? "—" : marketNumber(Number(value))),
+                    valueFormatter: (value) => (value === null ? "—" : format(Number(value))),
                 },
             },
             {
@@ -147,7 +149,7 @@ export function marketExchangeChartOption(
                 lineStyle: { width: 2 },
                 data: points.map(({ hour, value }) => [hour * 1000, value]),
                 tooltip: {
-                    valueFormatter: (_value, dataIndex) => rangeSummary(points[dataIndex]),
+                    valueFormatter: (_value, dataIndex) => rangeSummary(points[dataIndex], format),
                 },
             },
         ],
@@ -158,14 +160,16 @@ export function MarketExchangeChart({
     points,
     valueName,
     unitsName,
+    currency,
 }: {
     points: Point[];
     valueName: string;
     unitsName: string;
+    currency?: string;
 }) {
     const option = useMemo(
-        () => marketExchangeChartOption(points, valueName, unitsName),
-        [points, valueName, unitsName],
+        () => marketExchangeChartOption(points, valueName, unitsName, currency),
+        [points, valueName, unitsName, currency],
     );
     if (!option)
         return <p className="py-12 text-center text-muted-foreground">No trades in this period.</p>;
