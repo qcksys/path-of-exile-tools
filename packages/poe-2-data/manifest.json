@@ -1,13 +1,13 @@
 {
   "format": 1,
   "game": "poe2",
-  "version": "1.0.0-build.3.3",
-  "client_build": "1.0.0.3.3",
-  "source_manifest_sha256": "ba587fb5a748ac0034e48cb3fc45e252af4b276101a4139833686c490de1065b",
-  "dat_schema_sha256": "d01ae5ec57be65d3358132a2af4d8fb8e2c2ae6cf67e4d6706a7f069aa7533a0",
-  "extractor_sha256": "210a2330f48772673b4853293154733e4b7eb25a071a2cf27e66f27915af5c06",
+  "version": "1.0.0-build.5",
+  "client_build": "1.0.0.5",
+  "source_manifest_sha256": "c08744083e5ec60cdbae3b997ea836f2cdaca0a3a5f998a9a7f0a3b402e91c67",
+  "dat_schema_sha256": "b7b9b258b4eab7631890c5d75814ca0b4b25aaea7470f6549ee0fbad80e0006c",
+  "extractor_sha256": "903bd9c0efd88f3b5469632f1c2c558f64e1c3a5efbb191f4bf87cbbc17ec4eb",
   "zod_schema_sha256": "cde47ccdd4124d2af6eed075a5ccdf737a0e49d7a05c885c814c851938de4451",
-  "crafting_data_sha256": "403b054974b1fb44f16994dc0a205e151a5240ccdd6052e873530bd12dc6fc10",
+  "crafting_data_sha256": "4fea6b05ddbb586081835d6b19759025e1e2d984c3468386c5b48d0265b9f375",
   "weight_provenance": "client-extracted; PoE 2 values are not Craft of Exile empirical weights",
   "files": {
     "Metadata/Items/Amulets/AbstractAmulet.json": {
@@ -471,8 +471,8 @@
       "schema": "json-schema/item_metadata.schema.json"
     },
     "base_items.json": {
-      "sha256": "489f91a24f9d1508bc14b8b23cf61605f30bf61f429a21f6349310247475b36a",
-      "bytes": 8985453,
+      "sha256": "c0628b0649650b7177619b22fd92390e4e3f359c27e9303247bdf2c49b1e626d",
+      "bytes": 8985439,
       "schema": "json-schema/base_items.schema.json"
     },
     "base_items/Active Skill Gem.json": {
@@ -516,7 +516,7 @@
       "schema": "json-schema/base_items.schema.json"
     },
     "base_items/Boots.json": {
-      "sha256": "4dc7e09cbabe4a6dd162560af3a7f3dbea68304671c77336fb54aeb45a179ef0",
+      "sha256": "651bad7e20bd841a2c24760ffe46560f5cc9bc18c72d51242efbae46405fd785",
       "bytes": 313539,
       "schema": "json-schema/base_items.schema.json"
     },
@@ -781,8 +781,8 @@
       "schema": "json-schema/base_items.schema.json"
     },
     "base_items/QuestItem.json": {
-      "sha256": "49ce2b08dbd3197f9c5d5212106480e120dfb0a2062258b68c2b7c70686f7b8a",
-      "bytes": 564088,
+      "sha256": "383d15dda84276baefa46c675d9c74452fd460c7d80ad9adcba874ec3a628fd6",
+      "bytes": 564086,
       "schema": "json-schema/base_items.schema.json"
     },
     "base_items/Quiver.json": {
@@ -831,8 +831,8 @@
       "schema": "json-schema/base_items.schema.json"
     },
     "base_items/StackableCurrency.json": {
-      "sha256": "be63d63927bda9bfb9cb942415704c41ecb3511948f160388f5afaf419616852",
-      "bytes": 1327440,
+      "sha256": "d6f0fdfab3840da28298936e92afb4b1cb3dac2e6b03475977baf5e74bbc4a5c",
+      "bytes": 1327428,
       "schema": "json-schema/base_items.schema.json"
     },
     "base_items/Staff.json": {
@@ -951,13 +951,13 @@
       "schema": "json-schema/item_classes.schema.json"
     },
     "mods.json": {
-      "sha256": "56eb7583704c58beb0aca001be1dcb26bf27aff56fcdb8de75bfb833e9c38282",
-      "bytes": 14813118,
+      "sha256": "83bf8200c92c035055c45e184d64b406fc83088d58131d5c291d3d84b3b2b88e",
+      "bytes": 14814245,
       "schema": "json-schema/mods.schema.json"
     },
     "stats.json": {
-      "sha256": "8e13bc0e40211fca142e1e419e832596323b6555a2eee190719025093857ef13",
-      "bytes": 5662361,
+      "sha256": "8a3d4f605db72a38fecdc870e32324e4a7d92983926acde34d45cb465ef0bd44",
+      "bytes": 5662722,
       "schema": "json-schema/stats.schema.json"
     },
     "tag_details.json": {
