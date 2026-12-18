@@ -15,6 +15,7 @@ import {
 import { exchangeRouteOptions, exchangeRouteResult } from "~/lib/exchange-routes";
 import { orbRatesSchema } from "~/lib/poe2-orb-rates";
 import { beastFilters, listTamedBeasts, tamedBeastsSchema } from "~/lib/tamed-beasts";
+import { getExchangeRankings } from "~/operations/exchange-ranking.server";
 import {
     ArbitrageGameSchema,
     ClusterRecipeItemLevelSchema,
@@ -24,6 +25,7 @@ import {
     VendorRecipeSchema,
 } from "~/schemas/arbitrage";
 import { bossRotaInputSchema, bossRotaResultSchema } from "~/schemas/boss-rota";
+import { rankingInput, rankingResult } from "~/schemas/exchange-ranking";
 import {
     marketCategorySchema,
     marketExchangeItemInputSchema,
@@ -538,6 +540,18 @@ export const operations = [
         execute: async (filters, context) => {
             return getMarketData(context.db, filters, filters.item ? "history" : "list");
         },
+    }),
+    defineOperation({
+        ...shared,
+        family: "market",
+        path: "/rankings",
+        name: "get_exchange_rankings",
+        ui: "/1/market/rankings",
+        description:
+            "Rank PoE 1 or PoE 2 exchange items by their worst same-age return in up to three earlier leagues. Prices and turnover are in Divine Orbs. Returns are fractions. Check status and passed before using live results. Supply a league hour to replay a past decision with subsequent six-hour entry and exit prices.",
+        input: rankingInput,
+        output: rankingResult,
+        execute: (input, context) => getExchangeRankings(context.db, input),
     }),
     defineOperation({
         ...shared,

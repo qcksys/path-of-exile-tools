@@ -24,6 +24,7 @@ export default function Market() {
     const pending = usePendingSearchParams();
     const { category } = useParams();
     const { pathname } = useLocation();
+    const rankings = pathname === "/1/market/rankings";
     const parsed = marketFiltersSchema.safeParse({
         ...Object.fromEntries(pending ?? searchParams),
         ...(category ? { category } : {}),
@@ -39,13 +40,15 @@ export default function Market() {
         <main className="container mx-auto flex-1 space-y-6 px-4 py-8">
             <header>
                 <p className="mb-2 text-xs font-medium tracking-widest text-muted-foreground">
-                    PUBLIC STASH DATA
+                    {rankings ? "PATH OF EXILE 1 · CURRENCY EXCHANGE" : "PUBLIC STASH DATA"}
                 </p>
                 <h1 className="font-heading text-3xl font-bold tracking-tight">
-                    Prices &amp; likely sales
+                    {rankings ? "Short-term rankings" : "Prices & likely sales"}
                 </h1>
                 <p className="mt-2 text-muted-foreground">
-                    Browse items by category and compare asking prices across seasons.
+                    {rankings
+                        ? "Compare returns at the same league hour and replay an earlier selection."
+                        : "Browse items by category and compare asking prices across seasons."}
                 </p>
             </header>
             <WatchListsProvider>

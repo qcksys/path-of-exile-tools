@@ -22,6 +22,7 @@ export default function Poe2Market() {
     const pending = usePendingSearchParams();
     const { category } = useParams();
     const { pathname } = useLocation();
+    const rankings = pathname === "/2/market/rankings";
     const parsed = poe2MarketFiltersSchema.safeParse({
         ...Object.fromEntries(pending ?? searchParams),
         ...(category ? { category } : {}),
@@ -32,13 +33,15 @@ export default function Poe2Market() {
         <main className="container mx-auto flex-1 space-y-6 px-4 py-8">
             <header>
                 <p className="mb-2 text-xs font-medium tracking-widest text-muted-foreground">
-                    CURRENCY EXCHANGE DATA
+                    {rankings ? "PATH OF EXILE 2 · CURRENCY EXCHANGE" : "CURRENCY EXCHANGE DATA"}
                 </p>
                 <h1 className="font-heading text-3xl font-bold tracking-tight">
-                    Path of Exile 2 exchange prices
+                    {rankings ? "Short-term rankings" : "Path of Exile 2 exchange prices"}
                 </h1>
                 <p className="mt-2 text-muted-foreground">
-                    Browse currency exchange items by category, valued in exalted orbs.
+                    {rankings
+                        ? "Compare returns at the same league hour and replay an earlier selection."
+                        : "Browse currency exchange items by category, valued in exalted orbs."}
                 </p>
             </header>
             <WatchListsProvider>

@@ -1329,7 +1329,7 @@ function marketStashSeasons(db: TDatabase, realm: string) {
 }
 
 /** `marketExchangeSeasons` with leagues the league API still lists first. */
-async function activeExchangeSeasons(
+export async function activeExchangeSeasons(
     db: TDatabase,
     realm: string,
     latestHour: number,

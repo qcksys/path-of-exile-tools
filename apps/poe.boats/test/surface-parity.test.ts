@@ -46,6 +46,7 @@ import { calculateRecombinatorPlan } from "~/lib/recombinator";
 import { exampleRecombinatorDraft, parseRecombinatorDraft } from "~/lib/recombinator-plan";
 import { listTamedBeasts } from "~/lib/tamed-beasts";
 import { handleMcpRequest } from "~/mcp/server.server";
+import * as rankings from "~/operations/exchange-ranking.server";
 import { importPlannerShare } from "~/operations/import-share";
 import type { OperationContext } from "~/operations/operation";
 import { editPlanner, newPlannerSet } from "~/operations/planner";
@@ -60,6 +61,7 @@ import { craftingGraphSchema } from "~/schemas/crafting-graph";
 import { craftingItemQueryTextResultSchema } from "~/schemas/crafting-item-query-text";
 import { craftingSourceQuoteSchema } from "~/schemas/crafting-sources";
 import type { CraftingItemEdit } from "~/schemas/crafting-workbench";
+import { rankingInput } from "~/schemas/exchange-ranking";
 import { STORAGE_VERSION, type StorageData } from "~/schemas/storage";
 import * as craftingSources from "~/services/crafting-sources.server";
 import { ServerTiming } from "~/services/server-timing.server";
@@ -3043,6 +3045,61 @@ it("shares market categories, search, ordering and filters across HTTP and MCP",
         );
         expect(CallToolResultSchema.parse(invalidRpc.result).isError).toBe(true);
         expect(query).toHaveBeenCalledTimes(3);
+    } finally {
+        query.mockRestore();
+    }
+});
+
+it.each(["pc", "poe2"])("shares exchange ranking replays and validation for %s", async (realm) => {
+    const request = { realm, league: "Test", days: "2", hour: "24", backtest: "yes" };
+    const input = rankingInput.parse(request);
+    const seasons = ["One", "Two", "Three", "Test"].map((league, i) => ({
+        league,
+        firstHour: i * 360000,
+        latestHour: (i * 100 + 99) * 3600,
+    }));
+    const fixture = await rankings.evaluateRanking(
+        input,
+        seasons,
+        400 * 3600,
+        async (_league, t) => {
+            const price = t % 360000 > 23 * 3600 ? 1.5 : 1;
+            return new Map([
+                [
+                    "Metadata/Items/Currency/CurrencyRerollRare",
+                    {
+                        price,
+                        volume: 200,
+                        quote: "Metadata/Items/Currency/CurrencyModValues",
+                        rate: price,
+                    },
+                ],
+            ]);
+        },
+    );
+    expect(fixture.rows[0]?.passed).toBe(true);
+    const query = vi.spyOn(rankings, "getExchangeRankings").mockResolvedValue(fixture);
+    try {
+        const url = "https://poe.boats/api/v1/market/rankings";
+        const response = await api.request(
+            `${url}?${new URLSearchParams(request)}`,
+            {},
+            { runtime },
+        );
+        expect(response.status).toBe(200);
+        expect(await response.json()).toEqual(fixture);
+        const name = "get_exchange_rankings";
+        const rpc = RpcSchema.parse(
+            await (await mcp("tools/call", { name, arguments: input })).json(),
+        );
+        expect(CallToolResultSchema.parse(rpc.result).structuredContent).toEqual(fixture);
+        expect(query).toHaveBeenLastCalledWith(context.db, input);
+        expect((await api.request(`${url}?days=4`, {}, { runtime })).status).toBe(400);
+        const invalid = RpcSchema.parse(
+            await (await mcp("tools/call", { name, arguments: { ...input, hour: 23 } })).json(),
+        );
+        expect(CallToolResultSchema.parse(invalid.result).isError).toBe(true);
+        expect(query).toHaveBeenCalledTimes(2);
     } finally {
         query.mockRestore();
     }

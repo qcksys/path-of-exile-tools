@@ -16,6 +16,7 @@ export default [
             route("recombinator", "routes/recombinator.tsx"),
             route("market", "routes/market.tsx", [
                 route("lists", "routes/market/lists.tsx"),
+                route("rankings", "routes/market/rankings.tsx"),
                 route(":category?", "routes/market/index.tsx"),
                 route("items/:item", "routes/market/item.tsx"),
                 route("exchange/*", "routes/market/exchange.tsx"),
@@ -31,6 +32,7 @@ export default [
             route("arbitrage", "routes/arbitrage/poe2.tsx"),
             route("market", "routes/market-poe2.tsx", [
                 route("lists", "routes/market/poe2-lists.tsx"),
+                route("rankings", "routes/market/poe2-rankings.tsx"),
                 route(":category?", "routes/market/poe2.tsx"),
                 route("exchange/*", "routes/market/poe2-exchange.tsx"),
             ]),
