@@ -29,18 +29,16 @@ function SalesBars({ values }: { values: number[] }) {
                 stroke="currentColor"
                 strokeOpacity="0.25"
             />
-            {values.map((value, index) =>
-                value > 0 ? (
-                    <rect
-                        key={index}
-                        x={(index * step + step * 0.15).toFixed(2)}
-                        y={(height - (value / peak) * height).toFixed(2)}
-                        width={(step * 0.7).toFixed(2)}
-                        height={((value / peak) * height).toFixed(2)}
-                        fill="currentColor"
-                    />
-                ) : null,
-            )}
+            <path
+                fill="currentColor"
+                d={values
+                    .map((value, index) => {
+                        if (value <= 0) return "";
+                        const x = ((index + 0.15) * step).toFixed(2);
+                        return `M${x} ${height}v-${((value / peak) * height).toFixed(2)}h${(step * 0.7).toFixed(2)}V${height}Z`;
+                    })
+                    .join("")}
+            />
         </svg>
     );
 }

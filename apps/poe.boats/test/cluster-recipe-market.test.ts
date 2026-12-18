@@ -2,7 +2,7 @@ import { exchangeCurrencyId } from "@poe-tools/market";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import type { TDatabase } from "~/db/client";
 import {
-    findCraftingRecipeListings,
+    findJewelListings,
     type RecipeListing,
     recipeMarketKey,
 } from "~/db/queries/crafting-recipes.queries";
@@ -15,7 +15,7 @@ vi.mock("~/db/queries/market.queries", () => ({
 }));
 vi.mock("~/db/queries/crafting-recipes.queries", async (importOriginal) => ({
     ...(await importOriginal<typeof import("~/db/queries/crafting-recipes.queries")>()),
-    findCraftingRecipeListings: vi.fn(),
+    findJewelListings: vi.fn(),
 }));
 
 const db = {} as TDatabase;
@@ -42,13 +42,13 @@ const reservation3 = {
 
 type Entry = [{ itemKey: string; base: string }, RecipeListing];
 
-/** Lowest asks, and lower-quartile asks for the read that asks for them. */
 function mockListings(lowest: Entry[], quartile: Entry[] = []) {
     const listings = (entries: Entry[]) =>
         new Map(entries.map(([market, listing]) => [recipeMarketKey(market), listing]));
-    vi.mocked(findCraftingRecipeListings).mockImplementation(async (...[, , , , , ask]) =>
-        listings(ask === "lower-quartile" ? quartile : lowest),
-    );
+    vi.mocked(findJewelListings).mockResolvedValue({
+        listings: listings(lowest),
+        quartiles: listings(quartile),
+    });
 }
 
 beforeEach(() => {
@@ -69,11 +69,10 @@ describe("cluster jewel recipe market", () => {
         const result = await loadClusterRecipeMarket(db, null, 84);
         expect(result).toMatchObject({ league: "Current League", itemLevel: 84, error: null });
         expect(getMarketExchangeLeagues).toHaveBeenCalledWith(db, "pc");
-        const calls = vi.mocked(findCraftingRecipeListings).mock.calls;
-        expect(calls.map((call) => call[5])).toEqual(["lowest", "lower-quartile"]);
-        const [, league, currency, markets, at] = calls[0]!;
-        expect([league, currency, at]).toEqual(["Current League", "chaos", undefined]);
-        expect(calls[1]![3]).toEqual(markets);
+        expect(findJewelListings).toHaveBeenCalledOnce();
+        const [, league, markets, inputs] = vi.mocked(findJewelListings).mock.calls[0]!;
+        expect(league).toBe("Current League");
+        expect(inputs).toBeUndefined();
         expect(markets).toHaveLength(28 + 57 + 85);
         expect(markets).toContainEqual(minion12);
         expect(markets.every((market) => market.base?.endsWith(" · ilvl 84+"))).toBe(true);
@@ -126,7 +125,7 @@ describe("cluster jewel recipe market", () => {
 
     it("reads the band that holds a lower item level", async () => {
         await loadClusterRecipeMarket(db, "Standard", 80);
-        const [, league, , markets] = vi.mocked(findCraftingRecipeListings).mock.calls[0]!;
+        const [, league, markets] = vi.mocked(findJewelListings).mock.calls[0]!;
         expect(league).toBe("Standard");
         expect(markets.every((market) => market.base?.endsWith(" · ilvl 75–83"))).toBe(true);
     });
@@ -135,7 +134,7 @@ describe("cluster jewel recipe market", () => {
         const result = await loadClusterRecipeMarket(db, "not-a-league", 84);
         expect(result).toMatchObject({ league: "", snapshot: null });
         expect(result.error).toContain("not available");
-        expect(findCraftingRecipeListings).not.toHaveBeenCalled();
+        expect(findJewelListings).not.toHaveBeenCalled();
     });
 
     it("explains when no Cluster Jewel ask was captured", async () => {

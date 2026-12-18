@@ -118,6 +118,7 @@ export function ClusterRecipeCalculator({
                 <div className="flex flex-wrap items-end gap-4">
                     <Form method="get" className="flex flex-wrap items-end gap-3">
                         <VolumeQueryFields />
+                        <Input type="hidden" name="tab" value="clusters" />
                         {league ? (
                             <Input
                                 type="hidden"

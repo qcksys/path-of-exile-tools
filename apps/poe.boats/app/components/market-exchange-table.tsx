@@ -176,6 +176,7 @@ export function MarketExchangeTable({
     itemLink: (itemId: string) => string;
 }) {
     const [selected, setSelected] = useState<ChangeWindow>("3d");
+    const [expanded, setExpanded] = useState(false);
     const [display] = useMarketDisplay();
     const inDivines = display === "divine" && !!rates.divine;
     const { columns, data } = useMemo(
@@ -204,7 +205,13 @@ export function MarketExchangeTable({
                 ))}
                 <span>3d uses 6h blocks</span>
             </fieldset>
-            <DataTable label={label} data={data} columns={columns} getRowId={(row) => row.itemId} />
+            <DataTable
+                label={label}
+                data={data}
+                columns={columns}
+                getRowId={(row) => row.itemId}
+                limit={{ maxRows: 20, expanded, setExpanded }}
+            />
         </>
     );
 }

@@ -8,7 +8,11 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vite-plus/test";
 import type { TDatabase } from "~/db/client";
 import { stashGame, stashTableName } from "~/db/helpers/stash-game";
 import { findBossStashQuotes } from "~/db/queries/boss-rota.queries";
-import { findCraftingRecipeListings, type RecipeAsk } from "~/db/queries/crafting-recipes.queries";
+import {
+    findCraftingRecipeListings,
+    findJewelListings,
+    type RecipeAsk,
+} from "~/db/queries/crafting-recipes.queries";
 import {
     getMarketData,
     getMarketExchangeItem,
@@ -16,6 +20,7 @@ import {
     getMarketExchangePrices,
     getPoe2MarketExchange,
     getWatchListMarkets,
+    refreshExchangeSummaries,
 } from "~/db/queries/market.queries";
 import {
     upsertStashCurrencyHourly,
@@ -2365,6 +2370,10 @@ it("lists exchange-only PoE 2 leagues in exalted, from the latest completed hour
         q: "desert",
     });
     expect(runes.rows.map((row) => row.name)).toEqual(["Desert Rune"]);
+    await refreshExchangeSummaries(db as unknown as TDatabase, "poe2", hour, ["Forbidden Rites"]);
+    statements.length = 0;
+    expect(await getPoe2MarketExchange(db as unknown as TDatabase, runes.filters)).toEqual(runes);
+    expect(statements.some((s) => s.sql.includes("json_arrayagg"))).toBe(false);
     // The PoE 1 market operation prices a poe2 realm's exchange in exalted too, without chaos rates.
     const legacy = await marketData(
         db as unknown as TDatabase,
@@ -2967,6 +2976,22 @@ it("reads corrupted Forbidden jewel markets by exact signature beside clean reci
     expect(
         (await find("lower-quartile"))[`${unidentified}|forbidden-jewel-level|ilvl 86-|false|true`],
     ).toEqual({ unitPrice: quartile, listingCount: 12, hour });
+    const input = { itemKey: unidentified, signature: signature("ilvl 86-", false) };
+    const output = { itemKey: "Forbidden Flame", signature: signature("Deadeye", true) };
+    const { listings, quartiles } = await findJewelListings(
+        db as unknown as TDatabase,
+        league,
+        [input, output],
+        [input],
+    );
+    expect(listings.size).toBe(2);
+    expect(Object.fromEntries(quartiles)).toEqual({
+        [`${unidentified}|forbidden-jewel-level|ilvl 86-|false|true`]: {
+            unitPrice: quartile,
+            listingCount: 12,
+            hour,
+        },
+    });
 });
 
 it("prices boss drops from the latest eligible merchant hour and exact item state", async () => {
@@ -3396,6 +3421,13 @@ it("prices a market at its spike-protected, lowest or lower-quartile merchant as
     const quartile = (base: keyof typeof prices) => merged(base).p25;
     expect(quartile(minion)).toBeGreaterThan(200);
     expect(quartile(minion)).toBeLessThan(400);
+    const { listings, quartiles } = await findJewelListings(
+        db as unknown as TDatabase,
+        league,
+        markets,
+    );
+    expect(Object.fromEntries(listings)).toEqual(await find("lowest"));
+    expect(Object.fromEntries(quartiles)).toEqual(await find("lower-quartile"));
     expect(await find("lower-quartile")).toEqual({
         [`Large Cluster Jewel|${minion}`]: { unitPrice: quartile(minion), listingCount: 6, hour },
         [`Large Cluster Jewel|${spell}`]: { unitPrice: quartile(spell), listingCount: 6, hour },
@@ -3570,5 +3602,65 @@ it.each(["pc", "poe2"])(
             sell: 1.32,
         });
         expect(data.rows[0]?.actual).toBeCloseTo(0.2);
+    },
+);
+
+it.each(["pc", "poe2"] as const)(
+    "reuses %s category summaries until a same-count correction",
+    async (realm) => {
+        const database = db as unknown as TDatabase;
+        const league = "Summaries";
+        const divine = "Metadata/Items/Currency/CurrencyModValues";
+        const unit =
+            realm === "pc"
+                ? "Metadata/Items/Currency/CurrencyRerollRare"
+                : "Metadata/Items/Currency/CurrencyAddModToRare";
+        const snapshot = (at: number, rate: number) => ({
+            realm,
+            league,
+            hour: at,
+            marketId: `${divine}|${unit}`,
+            volumeTraded: { [divine]: 10, [unit]: 10 * rate },
+            lowestRatio: null,
+            highestRatio: null,
+            lowestStock: null,
+            highestStock: null,
+        });
+        const read = async (q = "") => {
+            if (realm === "poe2") {
+                const { rows, priceRates, orbRates } = await getPoe2MarketExchange(database, {
+                    league,
+                    category: "currency",
+                    days: "7",
+                    q,
+                });
+                return { rows, priceRates, orbRates };
+            }
+            const { exchange, priceRates, chaosRates } = await getMarketData(
+                database,
+                marketFiltersSchema.parse({ league, realm, category: "currency", q }),
+                "list",
+            );
+            return { rows: exchange, priceRates, chaosRates };
+        };
+        await upsertStashCurrencyHourly(database, [
+            snapshot(hour - 3600, 150),
+            snapshot(hour, 200),
+        ]);
+        const live = await read();
+        expect(live.rows.find((r) => r.itemId === divine)?.price).toBe(200);
+        await refreshExchangeSummaries(database, realm, hour, [league]);
+        statements.length = 0;
+        await refreshExchangeSummaries(database, realm, hour, [league]);
+        expect(await read()).toEqual(live);
+        expect((await read("divine")).rows).toEqual(live.rows.filter((r) => r.itemId === divine));
+        expect(statements.some((s) => s.sql.includes("json_arrayagg"))).toBe(false);
+        await upsertStashCurrencyHourly(database, [snapshot(hour, 300)]);
+        const corrected = await read();
+        expect(corrected.rows.find((r) => r.itemId === divine)?.price).toBe(300);
+        await refreshExchangeSummaries(database, realm, hour, [league]);
+        statements.length = 0;
+        expect(await read()).toEqual(corrected);
+        expect(statements.some((s) => s.sql.includes("json_arrayagg"))).toBe(false);
     },
 );

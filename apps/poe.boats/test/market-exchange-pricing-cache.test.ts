@@ -4,7 +4,8 @@ import { afterEach, expect, it, vi } from "vite-plus/test";
 import { type TDatabase, workerDatabaseCacheScopes } from "~/db/client";
 import { exchangePricingCache } from "~/db/queries/exchange-pricing-cache.server";
 import type { PriceBook } from "~/db/queries/exchange-pricing-inputs.server";
-import { marketFiltersSchema } from "~/schemas/market";
+import { rankingInput } from "~/schemas/exchange-ranking";
+import { marketFiltersSchema, poe2MarketFiltersSchema } from "~/schemas/market";
 import { createTraceRecorder } from "./trace-recorder";
 
 const recorder = createTraceRecorder();
@@ -77,6 +78,71 @@ afterEach(async () => {
     await Promise.all(writes.splice(0));
     recorder.spans.length = 0;
     vi.unstubAllGlobals();
+});
+
+it("reuses ranking books by league and hour and invalidates only a corrected league", async () => {
+    edgeCache();
+    const { getExchangeRankings } = await import("~/operations/exchange-ranking.server");
+    const hour = marketObservationRange().latestHour;
+    let revision = 0;
+    const selectBook = vi.fn();
+    const db = drizzle(async (sql, params) => {
+        if (sql.includes("hour_coverage"))
+            return {
+                rows: [
+                    [league, hour - 24 * 3600, hour, 25, 0],
+                    ["Earlier", hour - 120 * 3600, hour - 48 * 3600, 73, revision],
+                ],
+            };
+        if (sql.includes("currency_hourly")) {
+            selectBook(params);
+            return { rows: [[`${chaos}|${divine}`, 2000, 10, 8000, 40, 200, 1, 6, hour]] };
+        }
+        return { rows: [] };
+    }) as unknown as TDatabase;
+    workerDatabaseCacheScopes.set(db, { host: "market.example", source: "ranking" });
+    const read = () =>
+        getExchangeRankings(db, rankingInput.parse({ league, realm: "pc", backtest: "yes" }));
+    const first = await read();
+    expect(first.comparisons).toEqual(["Earlier"]);
+    expect(selectBook).toHaveBeenCalledTimes(3);
+    selectBook.mockClear();
+    expect(await read()).toEqual(first);
+    expect(selectBook).not.toHaveBeenCalled();
+    revision++;
+    expect(await read()).toEqual(first);
+    expect(selectBook).toHaveBeenCalledTimes(2);
+    for (const [params] of selectBook.mock.calls) expect(params).toContain("Earlier");
+});
+
+it("shares PoE 2 category prices and orb rates across requests until coverage changes", async () => {
+    const cache = edgeCache();
+    const { getPoe2MarketExchange } = await import("~/db/queries/market.queries");
+    const read = (coverage: number, category = "currency", q = "") =>
+        getPoe2MarketExchange(
+            database(coverage).db,
+            poe2MarketFiltersSchema.parse({ league, category, q }),
+        );
+    const first = await read(2);
+    expect(first.rows.length).toBeGreaterThan(0);
+    recorder.spans.length = 0;
+    expect(await read(2)).toEqual(first);
+    expect(recorder.spans.some((s) => s.name === "market.exchange_recent")).toBe(false);
+    expect(
+        recorder.spans.find((s) => s.name === "market.poe2_exchange")?.attributes[
+            "market.category_exchange_cache"
+        ],
+    ).toBe("hit");
+    expect((await read(2, "ritual")).rows).not.toEqual(first.rows);
+    await read(3);
+    expect(
+        recorder.spans.findLast((s) => s.name === "market.poe2_exchange")?.attributes[
+            "market.category_exchange_cache"
+        ],
+    ).toBe("miss");
+    cache.put.mockClear();
+    await read(3, "currency", "divine");
+    expect(cache.put).not.toHaveBeenCalled();
 });
 
 it("shares the currency category exchange rows across periods and sorting and bypasses free-text searches", async () => {

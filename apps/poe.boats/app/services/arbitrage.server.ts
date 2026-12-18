@@ -1,4 +1,4 @@
-import { marketObservationRange } from "@poe-tools/market";
+import { exchangeCurrencyId, marketObservationRange } from "@poe-tools/market";
 import { getVendorRecipes } from "~/data/vendor-recipes";
 import type { TDatabase } from "~/db/client";
 import {
@@ -51,10 +51,11 @@ export function loadArbitrageMarket(
     db: TDatabase,
     game: ArbitrageGame,
     requestedLeague: string | null,
+    includeDivine = false,
 ) {
     return traceSpan("arbitrage.vendor_recipes", (span) => {
         span.setAttributes({ "arbitrage.game": game });
-        return readArbitrageMarket(db, game, requestedLeague);
+        return readArbitrageMarket(db, game, requestedLeague, includeDivine);
     });
 }
 
@@ -62,6 +63,7 @@ async function readArbitrageMarket(
     db: TDatabase,
     game: ArbitrageGame,
     requestedLeague: string | null,
+    includeDivine: boolean,
 ) {
     const recipes = getVendorRecipes(game);
     const realm = REALMS[game];
@@ -85,10 +87,13 @@ async function readArbitrageMarket(
             const itemId = marketExchangeItemId(GAMES[game], item.name);
             if (itemId) items.set(item.id, itemId);
         }
+    const itemIds = new Set(items.values());
+    const divine = exchangeCurrencyId("divine")!;
+    if (includeDivine) itemIds.add(divine);
     const { latestHour, prices } = await getMarketExchangePrices(db, {
         realm,
         league,
-        itemIds: [...new Set(items.values())],
+        itemIds: [...itemIds],
         includeVolume: true,
     });
     const quotes: MarketSnapshot["quotes"] = {};
@@ -118,10 +123,19 @@ async function readArbitrageMarket(
     const error = Object.keys(quotes).length
         ? null
         : "Market prices are unavailable for this league. Try another league or retry shortly.";
-    return { game, leagues, league, recipes, snapshot, error };
+    return {
+        game,
+        leagues,
+        league,
+        recipes,
+        snapshot,
+        error,
+        ...(includeDivine && { divine: prices.get(divine)?.price }),
+    };
 }
 
 export type ArbitrageMarketData = Awaited<ReturnType<typeof loadArbitrageMarket>>;
+export type JewelPricing = { leagues: string[]; divine?: number };
 
 export async function loadExchangeRoutes(
     db: TDatabase,

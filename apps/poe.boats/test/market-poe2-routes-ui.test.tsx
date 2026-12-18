@@ -173,6 +173,28 @@ function showMarket(path: string) {
     return render(<Routes initialEntries={[path]} />);
 }
 
+it("renders the first 20 exchange rows and filters across the full set", async () => {
+    vi.mocked(getPoe2MarketExchange).mockImplementationOnce(async (_db, filters) => ({
+        ...exchangeFixture(filters),
+        rows: Array.from({ length: 23 }, (_, i) => ({
+            ...runeRow,
+            name: `Rune ${i}`,
+            itemId: `rune-${i}`,
+        })),
+    }));
+    showMarket("/2/market/runes?league=Rites");
+    const table = await screen.findByRole("table", { name: "Runes exchange" });
+    const rows = () => table.querySelectorAll("tbody tr");
+    expect(rows()).toHaveLength(20);
+    expect(rows()[0]?.querySelectorAll('dl svg[width="56"] path')).toHaveLength(3);
+    fireEvent.click(screen.getByRole("button", { name: "Show all 23" }));
+    expect(rows()).toHaveLength(23);
+    fireEvent.click(screen.getByRole("button", { name: "Show top 20" }));
+    fireEvent.change(within(table).getByLabelText("Filter Item"), { target: { value: "Rune 22" } });
+    await waitFor(() => expect(rows()).toHaveLength(1));
+    expect(rows()[0]?.textContent).toContain("Rune 22");
+});
+
 it("shows inverse ratios below one and keeps missing pairs separate from filtered items", async () => {
     showMarket("/2/market/currency?league=Rites&q=unlisted");
     const table = await screen.findByRole("table", { name: "Orb exchange rates" });

@@ -20,19 +20,24 @@ export async function loader({ request, context }: Route.LoaderArgs) {
     const params = new URL(request.url).searchParams;
     const db = context.get(dbContext);
     const itemLevel = ClusterRecipeItemLevelSchema.catch(84).parse(params.get("clusterIlvl") ?? 84);
-    return withLeaguePreference(
+    const tab = params.get("tab");
+    const market = await withLeaguePreference(
         request,
         "pc",
-        async (league) => {
-            const [market, clusterRecipe, forbiddenIdentify] = await Promise.all([
-                loadArbitrageMarket(db, "1", league || null),
-                loadClusterRecipeMarket(db, league || null, itemLevel),
-                loadForbiddenIdentifyMarket(db, league || null),
-            ]);
-            return { market, clusterRecipe, forbiddenIdentify };
-        },
-        (data, league) => data.market.leagues.includes(league),
+        (league) =>
+            loadArbitrageMarket(db, "1", league || null, tab === "clusters" || tab === "forbidden"),
+        (data, league) => data.leagues.includes(league),
     );
+    const league = market.league;
+    return {
+        market,
+        clusterRecipe:
+            tab === "clusters"
+                ? await loadClusterRecipeMarket(db, league, itemLevel, market)
+                : undefined,
+        forbiddenIdentify:
+            tab === "forbidden" ? await loadForbiddenIdentifyMarket(db, league, market) : undefined,
+    };
 }
 
 export default function Poe1Arbitrage({ loaderData }: Route.ComponentProps) {

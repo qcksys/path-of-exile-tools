@@ -35,6 +35,7 @@ import {
 } from "drizzle-orm";
 import type { TDatabase } from "~/db/client";
 import { stashGame } from "~/db/helpers/stash-game";
+import { tMarketExchangeSummary as summary } from "~/db/schema/market.exchange-summary";
 import { tStashCurrencyDaily } from "~/db/schema/stash.currency-daily";
 import { tStashCurrencyMarket } from "~/db/schema/stash.currency-market";
 import { tStashHourCoverage } from "~/db/schema/stash.hour-coverage";
@@ -630,22 +631,20 @@ async function readMarketData(
             ? modPoolRows(db, filters, filters.item, scope, windowStart)
             : Promise.resolve(null);
     // Items listed on the exchange are priced from it; the rows query leaves out their stash listings.
-    const currencyCategorySeason =
-        view !== "history" &&
-        filters.category === "currency" &&
-        !filters.q &&
-        exchangeListed(filters)
+    const summarySeason =
+        view !== "history" && !selection && filters.category !== "all" && exchangeListed(filters)
             ? exchangeSeasons.find((entry) => entry.league === filters.league)
             : undefined;
-    const categoryCache = currencyCategorySeason
-        ? await exchangePricingCache(
-              db,
-              filters.realm,
-              filters.league,
-              exchangeHour,
-              exchangeRevision(currencyCategorySeason),
-          )
-        : undefined;
+    const categoryCache =
+        summarySeason && !filters.q
+            ? await exchangePricingCache(
+                  db,
+                  filters.realm,
+                  filters.league,
+                  exchangeHour,
+                  exchangeRevision(summarySeason),
+              )
+            : undefined;
     const { value: listedMarkets } =
         season && view !== "history"
             ? await cachedExchangeValue(categoryCache, "markets", () =>
@@ -947,8 +946,18 @@ async function readMarketData(
         historyPromise,
         variantsPromise,
         listed.length
-            ? cachedExchangeValue(categoryCache, "category/currency", () =>
-                  marketExchange(
+            ? cachedExchangeValue(categoryCache, `category/${filters.category}`, async () => {
+                  if (summarySeason) {
+                      const ready = await readExchangeSummary(
+                          db,
+                          filters,
+                          exchangeHour,
+                          exchangeRevision(summarySeason),
+                          filters.category,
+                      );
+                      if (ready) return ready.rows;
+                  }
+                  return marketExchange(
                       db,
                       filters,
                       exchangeHour,
@@ -958,13 +967,13 @@ async function readMarketData(
                           : (item) =>
                                 exchangeListed(filters) &&
                                 exchangeMatch(item, filters.category, filters.q),
-                  ).then(({ rows }) => rows),
-              )
+                  ).then(({ rows }) => rows);
+              })
             : { value: [], status: "bypass" },
         modRowsPromise,
     ]);
     const exchange = exchangeResult.value;
-    if (currencyCategorySeason)
+    if (summarySeason)
         span.setAttributes({ "market.category_exchange_cache": exchangeResult.status });
     // Variants are priced at the season's latest rates, as list rows are.
     const priced = [...rows, ...variants];
@@ -1348,7 +1357,7 @@ export async function activeExchangeSeasons(
 }
 
 function exchangeRevision(season: Awaited<ReturnType<typeof marketExchangeSeasons>>[number]) {
-    return `${season.firstHour}/${season.latestHour}/${season.rows}`;
+    return `v1/${season.firstHour}/${season.latestHour}/${season.rows}/${season.revision ?? 0}`;
 }
 
 /**
@@ -1366,6 +1375,7 @@ function marketExchangeSeasons(db: TDatabase, realm: string, latestHour: number)
                 firstHour: min(hourCoverage.hour),
                 latestHour: max(hourCoverage.hour),
                 rows: sum(hourCoverage.rowCount),
+                revision: sum(hourCoverage.revision),
             })
             .from(hourCoverage)
             .where(
@@ -1485,8 +1495,86 @@ async function marketExchange(
             ...row,
             recentVolume: volumes.get(row.itemId) ?? marketExchangeNoRecentVolume(),
         }));
-        return { rows, latest };
+        return {
+            rows,
+            orbRates: poe2OrbRates(scope.league, latestHour, scope.realm === "poe2" ? latest : []),
+        };
     });
+}
+
+function summaryScope(scope: { realm: string; league: string }, hour: number, revision: string) {
+    return and(
+        eq(summary.realm, scope.realm),
+        eq(summary.league, scope.league),
+        eq(summary.hour, hour),
+        eq(summary.revision, revision),
+    );
+}
+
+async function readExchangeSummary(
+    db: TDatabase,
+    scope: { realm: string; league: string },
+    hour: number,
+    revision: string,
+    category: string,
+) {
+    const [stored] = await traceQuery(
+        "market.exchange_summary",
+        db
+            .select({ payload: summary.payload })
+            .from(summary)
+            .where(and(summaryScope(scope, hour, revision), eq(summary.category, category))),
+    );
+    return stored?.payload;
+}
+
+/** Compute all categories together once per complete league digest, including its conversion rates. */
+export async function refreshExchangeSummaries(
+    db: TDatabase,
+    realm: string,
+    hour: number,
+    leagues: string[],
+) {
+    if (!leagues.length) return;
+    const seasons = await marketExchangeSeasons(db, realm, hour);
+    for (const season of seasons) {
+        if (!leagues.includes(season.league) || Number(season.latestHour) !== hour) continue;
+        const scope = { realm, league: season.league };
+        const revision = exchangeRevision(season);
+        const [ready] = await db
+            .select({ category: summary.category })
+            .from(summary)
+            .where(summaryScope(scope, hour, revision))
+            .limit(1);
+        if (ready) continue;
+        const markets = await marketExchangeMarkets(db, scope, hour);
+        if (!markets.length) continue;
+        const { rows, orbRates } = await marketExchange(db, scope, hour, markets, () => true);
+        const currencies = new Set(marketPriceCurrencyIds(realm));
+        const display = rows.filter((row) => currencies.has(row.itemId));
+        const categories = Map.groupBy(rows, (row) => row.category);
+        const docs = Array.from(categories, ([category, items]) => ({
+            ...scope,
+            category,
+            hour,
+            revision,
+            payload: {
+                rows: items.concat(display.filter((row) => row.category !== category)),
+                orbRates,
+            },
+        }));
+        if (docs.length)
+            await db
+                .insert(summary)
+                .values(docs)
+                .onDuplicateKeyUpdate({
+                    set: {
+                        hour: sql`values(${summary.hour})`,
+                        revision: sql`values(${summary.revision})`,
+                        payload: sql`values(${summary.payload})`,
+                    },
+                });
+    }
 }
 
 // Exchange rows need a divine rate even on pages without stash listings. Stash prices convert
@@ -1851,18 +1939,45 @@ export function getPoe2MarketExchange(db: TDatabase, input: Poe2MarketFilters) {
     return traceSpan("market.poe2_exchange", async (span) => {
         const realm = "poe2";
         const latestHour = marketObservationRange().latestHour;
-        const seasons = await activeExchangeSeasons(db, realm, latestHour);
+        const revisions = new Map<string, string>();
+        const seasons = await activeExchangeSeasons(db, realm, latestHour, revisions);
         const filters = { ...input, league: input.league || seasons[0]?.league || "" };
         const season = seasons.find((entry) => entry.league === filters.league);
         const scope = { realm, league: filters.league };
-        const markets = season ? await marketExchangeMarkets(db, scope, latestHour) : [];
-        const { rows, latest } = markets.length
-            ? await marketExchange(db, scope, latestHour, markets, (item) =>
-                  exchangeMatch(item, filters.category, filters.q),
-              )
-            : { rows: [], latest: [] };
+        const revision = season ? revisions.get(filters.league) : undefined;
+        const cache = filters.q
+            ? undefined
+            : await exchangePricingCache(db, realm, filters.league, latestHour, revision);
+        const {
+            value: { rows, orbRates },
+            status,
+        } = await cachedExchangeValue(cache, `poe2-category/${filters.category}`, async () => {
+            if (revision && filters.category !== "all") {
+                const ready = await readExchangeSummary(
+                    db,
+                    scope,
+                    latestHour,
+                    revision,
+                    filters.category,
+                );
+                if (ready) return ready;
+            }
+            const markets = season
+                ? (
+                      await cachedExchangeValue(cache, "markets", () =>
+                          marketExchangeMarkets(db, scope, latestHour),
+                      )
+                  ).value
+                : [];
+            return markets.length
+                ? marketExchange(db, scope, latestHour, markets, (item) =>
+                      exchangeMatch(item, filters.category, filters.q),
+                  )
+                : { rows: [], orbRates: poe2OrbRates(filters.league, latestHour, []) };
+        });
         const matches = exchangeSearch(rows, filters.category, filters.q);
         span.setAttributes({
+            "market.category_exchange_cache": status,
             "market.league": filters.league,
             "market.category": filters.category,
             "market.search": Boolean(filters.q),
@@ -1875,7 +1990,7 @@ export function getPoe2MarketExchange(db: TDatabase, input: Poe2MarketFilters) {
             unit: marketExchangeUnit(realm),
             divine: rows.find((row) => row.itemId === DIVINE)?.price ?? null,
             priceRates: marketExchangePriceRates(rows, realm),
-            orbRates: poe2OrbRates(filters.league, latestHour, latest),
+            orbRates,
             rows: matches,
             uniqueItems: searchPoe2Uniques(filters.q),
         };

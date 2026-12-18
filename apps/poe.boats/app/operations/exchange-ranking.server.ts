@@ -2,6 +2,10 @@ import { listingCurrencyId, marketObservationRange } from "@poe-tools/market";
 import { and, eq, gt, gte, inArray, lte, sql } from "drizzle-orm";
 import type { TDatabase } from "~/db/client";
 import { stashGame } from "~/db/helpers/stash-game";
+import {
+    cachedExchangeValue,
+    exchangePricingCache,
+} from "~/db/queries/exchange-pricing-cache.server";
 import { activeExchangeSeasons } from "~/db/queries/market.queries";
 import { tStashCurrencyHourly } from "~/db/schema/stash.currency-hourly";
 import {
@@ -18,16 +22,21 @@ import {
 } from "~/lib/exchange-ranking";
 import { marketExchangeItem } from "~/lib/market-exchange.server";
 import type { RankingInput, RankingResult } from "~/schemas/exchange-ranking";
+import { traceSpan } from "~/services/tracing.server";
+
+function bookLeagues(realm: string, league: string) {
+    // Before the first challenge, the same PoE 2 economy was reported under two names.
+    if (realm === "poe2" && league.endsWith("Early Access"))
+        return [league, league === "Early Access" ? "Standard" : "Hardcore"];
+    return [league];
+}
 
 async function loadBook(db: TDatabase, realm: string, league: string, at: number) {
     const game = stashGame(realm);
     const table = tStashCurrencyHourly[game];
     const { volumeTradedFirst: a, volumeTradedSecond: b, hour } = table;
     const recent = gte(hour, at - 5 * HOUR);
-    const labels = [league];
-    // Before the first challenge, the same PoE 2 economy was reported under two names.
-    if (game === "poe2" && league.endsWith("Early Access"))
-        labels.push(league === "Early Access" ? "Standard" : "Hardcore");
+    const labels = bookLeagues(realm, league);
     const rows = await db
         .select({
             marketId: table.marketId,
@@ -169,11 +178,28 @@ export async function evaluateRanking(
 
 export async function getExchangeRankings(db: TDatabase, input: RankingInput) {
     const latest = marketObservationRange().latestHour;
-    const seasons = rankingSeasons(await activeExchangeSeasons(db, input.realm, latest));
+    const revisions = new Map<string, string>();
+    const seasons = rankingSeasons(await activeExchangeSeasons(db, input.realm, latest, revisions));
     const books = new Map<string, Promise<RankingBook>>();
     return evaluateRanking(input, seasons, latest, (league, at) => {
         const key = `${league}/${at}`;
-        const book = books.get(key) ?? loadBook(db, input.realm, league, at);
+        const book =
+            books.get(key) ??
+            traceSpan("ranking.book", async (span) => {
+                const revision = bookLeagues(input.realm, league)
+                    .map((name) => revisions.get(name))
+                    .join("|");
+                const cache = await exchangePricingCache(db, input.realm, league, at, revision);
+                const { value, status } = await cachedExchangeValue(cache, "ranking", async () => [
+                    ...(await loadBook(db, input.realm, league, at)),
+                ]);
+                span.setAttributes({
+                    "ranking.cache": status,
+                    "ranking.hour": at,
+                    "ranking.rows": value.length,
+                });
+                return new Map(value);
+            });
         books.set(key, book);
         return book;
     });

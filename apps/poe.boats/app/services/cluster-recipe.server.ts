@@ -5,10 +5,11 @@ import {
     clusterRecipeMarketValue,
 } from "~/data/cluster-jewel-recipe";
 import type { TDatabase } from "~/db/client";
-import { findCraftingRecipeListings, recipeMarketKey } from "~/db/queries/crafting-recipes.queries";
+import { findJewelListings, recipeMarketKey } from "~/db/queries/crafting-recipes.queries";
 import { getMarketExchangeLeagues, getMarketExchangePrices } from "~/db/queries/market.queries";
 import { MARKET_IQR_MIN_COUNT } from "~/lib/market-exchange";
 import type { ClusterRecipeSnapshot } from "~/schemas/arbitrage";
+import type { JewelPricing } from "~/services/arbitrage.server";
 import { traceSpan } from "~/services/tracing.server";
 
 const DIVINE = exchangeCurrencyId("divine")!;
@@ -24,9 +25,10 @@ export function loadClusterRecipeMarket(
     db: TDatabase,
     requestedLeague: string | null,
     itemLevel: number,
+    shared?: JewelPricing,
 ) {
     return traceSpan("arbitrage.cluster_recipes", () =>
-        readClusterRecipeMarket(db, requestedLeague, itemLevel),
+        readClusterRecipeMarket(db, requestedLeague, itemLevel, shared),
     );
 }
 
@@ -34,8 +36,9 @@ async function readClusterRecipeMarket(
     db: TDatabase,
     requestedLeague: string | null,
     itemLevel: number,
+    shared?: JewelPricing,
 ) {
-    const leagues = await getMarketExchangeLeagues(db, "pc");
+    const leagues = shared?.leagues ?? (await getMarketExchangeLeagues(db, "pc"));
     const league = requestedLeague ?? leagues[0] ?? "";
     if (!leagues.includes(league))
         return {
@@ -56,12 +59,14 @@ async function readClusterRecipeMarket(
         })),
     );
     const recipeMarkets = markets.map(({ market }) => market);
-    const [listings, quartiles, exchange] = await Promise.all([
-        findCraftingRecipeListings(db, league, "chaos", recipeMarkets, undefined, "lowest"),
-        findCraftingRecipeListings(db, league, "chaos", recipeMarkets, undefined, "lower-quartile"),
-        getMarketExchangePrices(db, { realm: "pc", league, itemIds: [DIVINE] }),
+    const [{ listings, quartiles }, divine] = await Promise.all([
+        findJewelListings(db, league, recipeMarkets),
+        shared
+            ? shared.divine
+            : getMarketExchangePrices(db, { realm: "pc", league, itemIds: [DIVINE] }).then(
+                  (result) => result.prices.get(DIVINE)?.price,
+              ),
     ]);
-    const divine = exchange.prices.get(DIVINE)?.price;
     const quotes: ClusterRecipeSnapshot["quotes"] = {};
     let latestHour = 0;
     for (const { id, market } of markets) {

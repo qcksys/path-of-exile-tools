@@ -73,7 +73,33 @@ export async function findCraftingRecipeListings(
     at?: number,
     ask: RecipeAsk = "protected",
 ) {
-    const result = new Map<string, RecipeListing>();
+    const rows = await recipeListingRows(db, league, markets, at);
+    return selectListings(db, league, currency, rows, markets, ask, new Map());
+}
+
+/** Jewel inputs and outputs use different asks from the same listings and hourly rates. */
+export async function findJewelListings(
+    db: TDatabase,
+    league: string,
+    markets: RecipeMarket[],
+    inputs = markets,
+) {
+    const rows = await recipeListingRows(db, league, markets);
+    const rates = new Map<number, ReturnType<typeof findCraftingExchangePrices>>();
+    const [listings, quartiles] = await Promise.all([
+        selectListings(db, league, "chaos", rows, markets, "lowest", rates),
+        selectListings(db, league, "chaos", rows, inputs, "lower-quartile", rates),
+    ]);
+    return { listings, quartiles };
+}
+
+async function recipeListingRows(
+    db: TDatabase,
+    league: string,
+    markets: RecipeMarket[],
+    at?: number,
+) {
+    if (!markets.length) return [];
     const beasts = markets.filter(
         (market) =>
             market.rooms === undefined &&
@@ -90,8 +116,6 @@ export async function findCraftingRecipeListings(
         ({ itemKey, kind, identified, corrupted }) =>
             JSON.stringify([itemKey, kind, identified, corrupted]),
     );
-    if (!markets.length) return result;
-    const requested = new Set(markets.map(recipeMarketKey));
     const clean = or(
         beasts.length
             ? and(
@@ -162,14 +186,26 @@ export async function findCraftingRecipeListings(
             ),
         )
         .orderBy(desc(hourly.hour));
-    const rows = await traceQuery("crafting.recipe_hourly_listings", hourlyListings, {
+    return traceQuery("crafting.recipe_hourly_listings", hourlyListings, {
         "recipe.markets": markets.length,
     });
-    const rates = new Map<number, Awaited<ReturnType<typeof findCraftingExchangePrices>>>();
+}
+
+function selectListings(
+    db: TDatabase,
+    league: string,
+    currency: Currency,
+    rows: Awaited<ReturnType<typeof recipeListingRows>>,
+    markets: RecipeMarket[],
+    ask: RecipeAsk,
+    rates: Map<number, ReturnType<typeof findCraftingExchangePrices>>,
+) {
+    const requested = new Set(markets.map(recipeMarketKey));
+    const result = new Map<string, RecipeListing>();
     async function rate(from: Currency, hour: number) {
         let exchange = rates.get(hour);
         if (!exchange) {
-            exchange = await traceSpan("crafting.recipe_exchange_rates", () =>
+            exchange = traceSpan("crafting.recipe_exchange_rates", () =>
                 findCraftingExchangePrices(
                     db,
                     {
@@ -186,7 +222,7 @@ export async function findCraftingRecipeListings(
             );
             rates.set(hour, exchange);
         }
-        return exchange.quotes[exchangeCurrencyId(from)!]?.amount;
+        return (await exchange).quotes[exchangeCurrencyId(from)!]?.amount;
     }
     const order = [currency, ...CURRENCIES.filter((entry) => entry !== currency)];
     async function quote(
@@ -249,7 +285,7 @@ export async function findCraftingRecipeListings(
                       rooms: row.signatureKind === "temple" ? row.signatureValue : undefined,
                       base: row.signatureKind === "base" ? row.signatureValue : undefined,
                   });
-            if (result.has(key) || !(row.listingCount > 0)) continue;
+            if (!requested.has(key) || result.has(key) || !(row.listingCount > 0)) continue;
             const price = await quote(row.prices, row.hour);
             if (price)
                 result.set(key, { ...price, listingCount: row.listingCount, hour: row.hour });

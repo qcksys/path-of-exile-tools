@@ -214,6 +214,13 @@ test("a failed market sort restores the URL, rows and selected order", async ({ 
     await expect(page).toHaveURL(url);
 });
 
+test("the boss rota overview renders in the initial document", async ({ page }) => {
+    const response = await page.goto("/1/boss-rota?league=Exchange+One");
+    expect(response?.status()).toBe(200);
+    expect(await response?.text()).toContain("Your rotas");
+    await expect(page.getByRole("heading", { name: "Your rotas" })).toBeVisible();
+});
+
 test("arbitrage keeps recipe returns visible and switches between calculators", async ({
     page,
 }, testInfo) => {
@@ -283,6 +290,7 @@ test("arbitrage keeps recipe returns visible and switches between calculators", 
     for (const [name, title] of [
         ["Item recipes", "3-for-1 and 5-for-1 item recipes"],
         ["Cluster Jewel rerolls", "5-for-1 Cluster Jewel rerolls"],
+        ["Forbidden jewel identify", "Identify Forbidden Flame and Flesh"],
     ] as const) {
         await sections.getByRole("tab", { name: new RegExp(name) }).click();
         await expect(page.getByText(title, { exact: true })).toBeInViewport({ ratio: 1 });

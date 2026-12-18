@@ -263,7 +263,12 @@ export function refreshStashHourCoverage(
                 )
                 .groupBy(table.realm, table.league, table.hour),
         )
-        .onDuplicateKeyUpdate({ set: { rowCount: sql`values(${coverage.rowCount})` } });
+        .onDuplicateKeyUpdate({
+            set: {
+                rowCount: sql`values(${coverage.rowCount})`,
+                ...(stream === "currency" && { revision: sql`${coverage.revision} + 1` }),
+            },
+        });
 }
 
 /** Records each market's earliest hour; an older hour arriving later lowers it. */

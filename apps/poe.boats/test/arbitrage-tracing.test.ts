@@ -1,4 +1,5 @@
 import { drizzle } from "drizzle-orm/mysql-proxy";
+import { RouterContextProvider } from "react-router";
 import { expect, it, vi } from "vite-plus/test";
 import type { TDatabase } from "~/db/client";
 import { createTraceRecorder } from "./trace-recorder";
@@ -49,9 +50,8 @@ it("attributes concurrent arbitrage reads to the vendor and Cluster Jewel branch
             attributes: { "db.rows": 2, "recipe.markets": expect.any(Number) },
         }),
     );
-    // The lowest and lower-quartile reads each convert divine asks at the hour's rate.
+    // Both price selections reuse the same hour's conversion.
     expect(spans.filter(({ name }) => name === "crafting.recipe_exchange_rates")).toEqual([
-        expect.objectContaining({ parent: "crafting.recipe_select_quotes" }),
         expect.objectContaining({ parent: "crafting.recipe_select_quotes" }),
     ]);
     expect(spans).toContainEqual(
@@ -62,3 +62,34 @@ it("attributes concurrent arbitrage reads to the vendor and Cluster Jewel branch
         }),
     );
 });
+
+it.each(["", "clusters", "forbidden"])(
+    "loads only the selected jewel market for tab '%s' and shares league and price queries",
+    async (tab) => {
+        const { dbContext } = await import("~/context");
+        const { loader } = await import("~/routes/arbitrage/poe1");
+        const context = new RouterContextProvider();
+        const query = vi.fn(async (sql: string) => {
+            if (sql.includes("hour_coverage"))
+                return { rows: [["Standard", 1792836000, 1792836000, 1, 0]] };
+            return { rows: [] };
+        });
+        context.set(dbContext, drizzle(query) as unknown as TDatabase);
+        const url = new URL("https://example.invalid/1/arbitrage");
+        if (tab) url.searchParams.set("tab", tab);
+        const data = await loader({
+            context,
+            request: new Request(url),
+            url,
+            params: {},
+            pattern: "/1/arbitrage",
+        });
+        expect(Boolean(data.clusterRecipe)).toBe(tab === "clusters");
+        expect(Boolean(data.forbiddenIdentify)).toBe(tab === "forbidden");
+        const reads = (table: string) =>
+            query.mock.calls.filter(([sql]) => sql.includes(table)).length;
+        expect(reads("hour_coverage")).toBe(1);
+        expect(reads("currency_market")).toBe(1);
+        expect(reads("unique_hourly")).toBe(tab ? 1 : 0);
+    },
+);

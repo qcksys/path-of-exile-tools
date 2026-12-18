@@ -63,15 +63,24 @@ price applies across the 7-, 30- and 90-day chart windows. Items in the same rea
 completed hour share the market list and recent pricing inputs. On a price miss,
 `market.price_input_cached_markets` and `market.price_input_read_markets` show how many market
 pairs came from the cache and the database. Broad requests populate groups of pairs that other
-items can use. A change in exchange coverage selects fresh entries. Entries also expire after five
-minutes to pick up corrections with the same row count. Workers using Hyperdrive keep entries
+items can use. Exchange coverage includes a revision counter for each hour. Rewriting an hour
+invalidates that league's entries even when the row count stays the same. Entries expire after
+five minutes. Workers using Hyperdrive keep entries
 within the deployed Worker version so connections through different proxies share prices.
 
 `market.history_cache` records whether the requested item's chart was reused for the same period.
 On a miss, the hourly query returns one row per pair. The `market.exchange_parse_snapshots` span
-records the number of hourly observations in those rows. For the PoE 1 currency category,
+records the number of hourly observations in those rows. For both games' exchange categories,
 `market.category_exchange_cache` shows whether the unsearched list reused its exchange rows.
-The stash listing and sales queries still run for the requested filters.
+On a miss, `market.exchange_summary` looks for the completed hour and revision in MySQL.
+Text searches filter the stored category without caching individual search terms.
+The stash listing and sales queries still run for the requested filters. The table initially
+renders 20 rows. Sorting and filtering apply to the full result before the limit.
+
+Each `ranking.book` span reports `ranking.hour`, `ranking.rows` and `ranking.cache` for a
+league and hour used in a ranking or backtest. PoE 1 arbitrage loads jewel listings only with
+`tab=clusters` or `tab=forbidden`. The two ask estimates share one listings query and one set
+of hourly conversions.
 
 On stash item pages, `market.variant_latest_rows` measures a single query that totals sales and
 finds the latest hour for each variant, then reads its price and listing count by hour and market
@@ -622,6 +631,14 @@ The exchange lookup reads
 `currency_daily`; the latest hour's prices and an exchange item page's history read hourly
 snapshots. MySQL plan and result regressions live in
 `test/e2e/market-query.test.ts` and `test/e2e/crafting-market-performance.test.ts`.
+
+Apply the [exchange summary migration](../app/db/migrations/20261218030024_exchange_summary/migration.sql)
+before deploying the reader and scheduled capture. It adds the revision counters and an empty
+`market_exchange_summary` table. After each scheduled capture, the worker checks the latest
+complete digest for each game, including hours already uploaded by the ingester. It calculates
+prices, trends and volume once per changed league and writes the categories together. A missing
+or stale summary falls back to the hourly calculation until a scheduled capture refreshes it.
+Increment the version in `exchangeRevision` when changing the stored format or price calculation.
 
 Full server status reads each game's `hour_coverage` and reuses each database/realm/league
 summary for up to one minute per Worker isolate. Concurrent requests share a pending read;

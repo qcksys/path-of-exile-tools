@@ -99,11 +99,20 @@ export function ArbitragePage({
     const [minimumProfit, setMinimumProfit] = useState("0");
     const [filtersOpen, setFiltersOpen] = useState(false);
     const [recipeTab, setRecipeTab] = useState("upgrades");
-    const tab = exchange ? "exchange" : recipeTab;
+    const requestedTab = searchParams.get("tab");
+    const jewelTab =
+        game === "1" && (requestedTab === "clusters" || requestedTab === "forbidden")
+            ? requestedTab
+            : null;
+    const tab = exchange ? "exchange" : (jewelTab ?? recipeTab);
     function setTab(next: string) {
-        if (game === "1") return setRecipeTab(next);
         const params = new URLSearchParams(searchParams);
-        if (next === "exchange") params.set("tab", next);
+        if (game === "1" && next !== "clusters" && next !== "forbidden") {
+            setRecipeTab(next);
+            if (!jewelTab) return;
+        }
+        if (next === "exchange" || next === "clusters" || next === "forbidden")
+            params.set("tab", next);
         else params.delete("tab");
         setSearchParams(params, { preventScrollReset: true });
     }
@@ -189,23 +198,33 @@ export function ArbitragePage({
             label: RECIPE_CATEGORY_LABELS.cards,
             detail: roiLabel(cardResults?.bestRoi),
         });
-    if (clusterRecipe)
+    if (game === "1")
         tabs.push({
             id: "clusters",
             label: "Cluster Jewel rerolls",
-            detail: roiLabel(
-                clusterRois.length ? Math.max(...clusterRois) : null,
-                "Best expected ROI",
-            ),
+            detail:
+                pending?.get("tab") === "clusters"
+                    ? "Loading prices…"
+                    : !clusterRecipe
+                      ? "Load prices"
+                      : roiLabel(
+                            clusterRois.length ? Math.max(...clusterRois) : null,
+                            "Best expected ROI",
+                        ),
         });
-    if (forbiddenIdentify)
+    if (game === "1")
         tabs.push({
             id: "forbidden",
             label: "Forbidden jewel identify",
-            detail: roiLabel(
-                forbiddenRois.length ? Math.max(...forbiddenRois) : null,
-                "Best expected ROI",
-            ),
+            detail:
+                pending?.get("tab") === "forbidden"
+                    ? "Loading prices…"
+                    : !forbiddenIdentify
+                      ? "Load prices"
+                      : roiLabel(
+                            forbiddenRois.length ? Math.max(...forbiddenRois) : null,
+                            "Best expected ROI",
+                        ),
         });
     if (game === "1")
         tabs.push({
@@ -273,6 +292,7 @@ export function ArbitragePage({
 
             <Form method="get" className="flex flex-wrap items-end gap-3">
                 <VolumeQueryFields />
+                {jewelTab && <Input type="hidden" name="tab" value={jewelTab} />}
                 {exchange && (
                     <>
                         <Input type="hidden" name="tab" value="exchange" />

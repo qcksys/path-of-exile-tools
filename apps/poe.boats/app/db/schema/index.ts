@@ -12,6 +12,7 @@ import { tIdolPlannerSet } from "~/db/schema/idol-planner.set";
 import { tIdolPlannerSharedSet } from "~/db/schema/idol-planner.shared-set";
 import { tIdolPlannerUserPrefs } from "~/db/schema/idol-planner.user-prefs";
 import { tIngestWorker } from "~/db/schema/ingest.worker";
+import { tMarketExchangeSummary } from "~/db/schema/market.exchange-summary";
 import { tMarketWatchList } from "~/db/schema/market.watch-list";
 import { tPushSubscription } from "~/db/schema/notifications.push-subscription";
 import {
@@ -45,6 +46,7 @@ import {
 } from "~/db/schema/stash.unique-hourly";
 
 export const schema = {
+    tMarketExchangeSummary,
     tStashPoe1Checkpoint,
     tStashPoe2Checkpoint,
     tStashPoe1DailySample,

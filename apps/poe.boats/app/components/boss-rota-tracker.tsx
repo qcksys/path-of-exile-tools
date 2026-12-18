@@ -15,7 +15,7 @@ import {
     TableRow,
 } from "~/components/ui/table";
 import { BOSS_ENCOUNTERS, type BossId } from "~/data/boss-encounters";
-import { authClient } from "~/lib/auth.client";
+import { useBrowserSession } from "~/hooks/use-browser-session";
 import {
     analyzeRotaLog,
     killSecondsSchema,
@@ -122,7 +122,7 @@ type RotaBook = {
  * edits apply at once and are saved in the background, one request at a time per rota.
  */
 function useRotaBook(league: string, boss: string): RotaBook {
-    const session = authClient.useSession();
+    const session = useBrowserSession();
     const userId = session.data?.user.id;
     const [local, saveLocal] = useRotaStorage(browserBookKey(league, boss), bookSchema, emptyBook);
     const scope = userId ? `${userId}\n${league}\n${boss}` : null;
@@ -214,7 +214,7 @@ function useRotaBook(league: string, boss: string): RotaBook {
 
 /** Every tracked rota in a league, by boss: on the signed-in account, otherwise in this browser. */
 export function useLeagueRotas(league: string) {
-    const session = authClient.useSession();
+    const session = useBrowserSession();
     const userId = session.data?.user.id;
     const prefix = browserBookKey(league, "");
     const browser = useSyncExternalStore(
