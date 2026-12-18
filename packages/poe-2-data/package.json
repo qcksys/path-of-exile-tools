@@ -1,6 +1,6 @@
 {
     "name": "@qcksys/poe-2-data",
-    "version": "1.0.0-build.5.2",
+    "version": "1.0.0-build.5.3",
     "exports": {
         ".": {
             "types": "./dist/index.d.ts",

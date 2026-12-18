@@ -1,13 +1,13 @@
 {
   "format": 1,
   "game": "poe2",
-  "version": "1.0.0-build.5.2",
-  "client_build": "1.0.0.5.2",
-  "source_manifest_sha256": "7ee8b9d31113954218c7050834c4204f032ac7dc23f9f52e4343480ec2f68f58",
+  "version": "1.0.0-build.5.3",
+  "client_build": "1.0.0.5.3",
+  "source_manifest_sha256": "cad4ebde7a4cc149a935016704e05c00ca9491cfb1241105c712e20748dfe48e",
   "dat_schema_sha256": "232de549d8cc2851cd1d96be8591c9316722b0f517d765c6a949d35465ec1623",
-  "extractor_sha256": "903bd9c0efd88f3b5469632f1c2c558f64e1c3a5efbb191f4bf87cbbc17ec4eb",
+  "extractor_sha256": "795de5047db7015b77784873007e20266dcff5c4928bdbef5dcd9c2b87e825d1",
   "zod_schema_sha256": "cde47ccdd4124d2af6eed075a5ccdf737a0e49d7a05c885c814c851938de4451",
-  "crafting_data_sha256": "d8521948e80f5cfd888319ad670170a315880fab5960e3e09ef81ced4e9b3349",
+  "crafting_data_sha256": "45042bafcd38a6fd85ae03f013d4a1e9f67232e85e4292a65d5c67484f232362",
   "weight_provenance": "client-extracted; PoE 2 values are not Craft of Exile empirical weights",
   "files": {
     "Metadata/Items/Amulets/AbstractAmulet.json": {

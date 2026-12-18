@@ -29,6 +29,6 @@
       ]
     }
   },
-  "$id": "urn:qcksys:poe2:1.0.0-build.5.2:item_metadata.schema.json",
+  "$id": "urn:qcksys:poe2:1.0.0-build.5.3:item_metadata.schema.json",
   "$comment": "Generated from Zod. Cross-field refinements (such as min <= max) and dataset reference checks remain in the Zod validators."
 }
