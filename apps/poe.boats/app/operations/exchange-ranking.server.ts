@@ -88,16 +88,16 @@ export async function getExchangeRankingChart(
 ): Promise<RankingChartResult> {
     const { realm, league, itemId, hour, endHour } = input;
     const latest = marketObservationRange().latestHour;
-    const seasons = rankingSeasons(await activeExchangeSeasons(db, realm, latest));
+    const { seasons, load } = await rankingBooks(db, realm, latest);
     const target = seasons.find((s) => s.league === league);
     if (!target || target.firstHour + (hour - 1) * HOUR > Math.min(latest, target.latestHour))
         return { hours: [], series: [] };
     const at = target.firstHour + (hour - 1) * HOUR;
-    const prior = comparisonSeasons(seasons, target, at, (endHour - hour) * HOUR);
+    const prior = await comparisonSeasons(seasons, target, at, (endHour - hour) * HOUR, load);
     const hours = rankingHours(hour, endHour);
     const table = tStashCurrencyHourly[stashGame(realm)];
     const series = [];
-    for (const s of [target, ...prior]) {
+    for (const s of [target, ...prior.map((p) => p.season)]) {
         const { labels, divine, currencies } = pricing(realm, s.league);
         const ids = new Set<string>();
         for (const other of [divine, ...currencies])
@@ -265,7 +265,8 @@ export async function evaluateRanking(
     const at =
         input.hour === undefined ? target.latestHour : target.firstHour + (input.hour - 1) * HOUR;
     if (at > Math.min(latest, target.latestHour) || at < target.firstHour + 23 * HOUR) return empty;
-    const prior = comparisonSeasons(seasons, target, at, hold);
+    const history = await comparisonSeasons(seasons, target, at, hold, load);
+    const prior = history.map((p) => p.season);
     const status = input.hour !== undefined ? "replay" : latest - at > 2 * HOUR ? "stale" : "live";
     const result: RankingResult = { ...empty, status, at, comparisons: prior.map((p) => p.league) };
     if (!prior.length) return result;
@@ -273,14 +274,6 @@ export async function evaluateRanking(
     result.liquid = [...current.values()].filter(
         (p) => p.volume >= RANKING_RULES.currentVolume,
     ).length;
-    const history = await Promise.all(
-        prior.map(async (s) => {
-            const hour = s.firstHour + (at - target.firstHour);
-            const entry = await load(s.league, hour);
-            const exit = await load(s.league, hour + hold);
-            return { league: s.league, entry, exit };
-        }),
-    );
     const ranked = rankExchange(current, history);
     result.settled = at + hold + 6 * HOUR <= Math.min(latest, target.latestHour);
     const [entry, exit] =
@@ -361,28 +354,25 @@ export async function evaluateRanking(
     return result;
 }
 
-export async function getExchangeRankings(db: TDatabase, input: RankingInput) {
-    const latest = marketObservationRange().latestHour;
+async function rankingBooks(db: TDatabase, realm: string, latest: number) {
     const revisions = new Map<string, string>();
-    const seasons = rankingSeasons(await activeExchangeSeasons(db, input.realm, latest, revisions));
+    const seasons = rankingSeasons(await activeExchangeSeasons(db, realm, latest, revisions));
     const books = new Map<string, Promise<RankingBook>>();
-    return evaluateRanking(
-        input,
+    return {
         seasons,
-        latest,
-        (league, at) => {
+        load(league: string, at: number) {
             const key = `${league}/${at}`;
             const book =
                 books.get(key) ??
                 traceSpan("ranking.book", async (span) => {
-                    const revision = pricing(input.realm, league)
+                    const revision = pricing(realm, league)
                         .labels.map((name) => revisions.get(name))
                         .join("|");
-                    const cache = await exchangePricingCache(db, input.realm, league, at, revision);
+                    const cache = await exchangePricingCache(db, realm, league, at, revision);
                     const { value, status } = await cachedExchangeValue(
                         cache,
                         "ranking",
-                        async () => [...(await loadBook(db, input.realm, league, at))],
+                        async () => [...(await loadBook(db, realm, league, at))],
                     );
                     span.setAttributes({
                         "ranking.cache": status,
@@ -394,6 +384,11 @@ export async function getExchangeRankings(db: TDatabase, input: RankingInput) {
             books.set(key, book);
             return book;
         },
-        directTimingLoader(db, input.realm),
-    );
+    };
+}
+
+export async function getExchangeRankings(db: TDatabase, input: RankingInput) {
+    const latest = marketObservationRange().latestHour;
+    const { seasons, load } = await rankingBooks(db, input.realm, latest);
+    return evaluateRanking(input, seasons, latest, load, directTimingLoader(db, input.realm));
 }

@@ -3574,7 +3574,7 @@ it.each(["pc", "poe2"])(
         const database = db as unknown as TDatabase;
         const chaos = "Metadata/Items/Currency/CurrencyRerollRare";
         const divine = "Metadata/Items/Currency/CurrencyModValues";
-        const leagues = ["Rank A", "Rank B", "Rank C", "Rank D"];
+        const leagues = ["Rank A", "Rank B", "Rank C", "Rank Gap", "Rank D"];
         await upsertStashCurrencyHourly(
             database,
             leagues.flatMap((league, index) =>
@@ -3584,7 +3584,7 @@ it.each(["pc", "poe2"])(
                     hour: hour - (10000 - index * 250 - h) * 3600,
                     marketId: `${chaos}|${divine}`,
                     volumeTraded: {
-                        [chaos]: 100,
+                        [chaos]: league === "Rank Gap" && h >= 24 ? 0 : 100,
                         [divine]: h < 24 ? 100 : h < 42 ? 110 : h < 48 ? 125 : 132,
                     },
                 })),
@@ -3620,7 +3620,8 @@ it.each(["pc", "poe2"])(
         expect(weekly.rows[0]?.timing?.worst).toBeCloseTo(0.164);
         expect(weekly.rows[0]?.timing?.samples.map((s) => s.league)).toEqual(weekly.comparisons);
         expect(weekly.rows[0]?.timing?.samples[0]?.net[0]).toBeCloseTo(0.2804);
-        expect(weekly.backtests).toHaveLength(3);
+        expect(weekly.backtests).toHaveLength(4);
+        expect(weekly.comparisons).toEqual(["Rank C", "Rank B", "Rank A"]);
         const chart = await getExchangeRankingChart(database, {
             realm: rankingInput.parse({ realm }).realm,
             league: "Rank D",
