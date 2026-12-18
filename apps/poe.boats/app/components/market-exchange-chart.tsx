@@ -58,8 +58,10 @@ export function marketExchangeChartOption(
     } as const;
     const hasIqr = points.some((point) => point.p25 !== null && point.p75 !== null);
     return {
+        animation: false,
         grid: { left: 8, right: 8, top: 32, bottom: 40, outerBoundsMode: "same" },
         legend: {
+            textStyle: { color: "var(--muted-foreground)" },
             data: [
                 valueName,
                 LOWEST_NAME,

@@ -43,7 +43,7 @@ import {
 import { yellowBeastMarket } from "~/lib/crafting-yellow-beasts";
 import { marketExchangeItemId } from "~/lib/market-exchange.server";
 import { marketProtectedAsk, mergeMarketPrices } from "~/lib/market-price-merge";
-import { getExchangeRankings } from "~/operations/exchange-ranking.server";
+import { getExchangeRankingChart, getExchangeRankings } from "~/operations/exchange-ranking.server";
 import { getServerStatus } from "~/operations/server-status.server";
 import { bossRotaInputSchema } from "~/schemas/boss-rota";
 import { rankingInput } from "~/schemas/exchange-ranking";
@@ -2394,6 +2394,7 @@ it("lists exchange-only PoE 2 leagues in exalted, from the latest completed hour
             hour,
             price: 40,
             divineRate: 400,
+            currencyRates: {},
             low: null,
             high: null,
             p25: null,
@@ -2466,7 +2467,7 @@ it("retains old exchange identities without treating future-only markets as list
     expect(result.exchange.some((row) => row.name === "Orb of Alchemy")).toBe(false);
 });
 
-it("reads one exchange item's list row and hourly history through every pair", async () => {
+it("shows non-core rates in Divine without letting them set the headline or trend", async () => {
     const chaosId = "Metadata/Items/Currency/CurrencyRerollRare";
     const divineId = "Metadata/Items/Currency/CurrencyModValues";
     const taintedId = "Metadata/Items/Currency/CurrencyHellscapeAddModToRare";
@@ -2499,6 +2500,7 @@ it("reads one exchange item's list row and hourly history through every pair", a
         },
         snapshot(`${taintedId}|${chaosId}`, hour, { [taintedId]: 1, [chaosId]: 320 }),
         snapshot(`${divineId}|${chaosId}`, hour, { [divineId]: 1, [chaosId]: 160 }),
+        snapshot(`${teardropId}|${divineId}`, hour, { [teardropId]: 2, [divineId]: 5 }),
         // Unrelated markets are not read.
         snapshot(`${otherId}|${chaosId}`, hour, { [otherId]: 10, [chaosId]: 1 }),
     ]);
@@ -2518,35 +2520,37 @@ it("reads one exchange item's list row and hourly history through every pair", a
         priceRates: { chaos: 1, divine: 1 / 160 },
         item: {
             name: "Tainted Divine Teardrop",
-            price: 320,
+            price: 400,
             current: true,
-            via: { itemId: taintedId, name: "Tainted Exalted Orb" },
+            via: { itemId: divineId, name: "Divine Orb" },
             pair: { quoteId: taintedId, name: "Tainted Exalted Orb", rate: 1 },
         },
         history: {
             prices: [
                 {
                     hour: yesterday,
-                    price: 600,
+                    price: null,
                     low: null,
                     high: null,
-                    via: taintedId,
+                    via: null,
                     units: 6,
                 },
-                { hour, price: 320, low: 288, high: 384, via: taintedId, units: 4 },
+                { hour, price: 400, low: null, high: null, via: divineId, units: 6 },
             ],
             pairs: [
                 {
                     quoteId: taintedId,
+                    divine: 2,
                     hours: [
                         { hour: yesterday, rate: 2, low: null, high: null, units: 6 },
                         { hour, rate: 1, low: 0.9, high: 1.2, units: 4 },
                     ],
                 },
+                { quoteId: divineId, divine: 2.5 },
             ],
         },
     });
-    expect(result.item?.history.slice(-2)).toEqual([600, 320]);
+    expect(result.item?.history.slice(-2)).toEqual([null, 400]);
     expect(statements.filter(({ params }) => params.includes(`${otherId}|${chaosId}`))).toEqual([]);
     const unknown = await getMarketExchangeItem(db as unknown as TDatabase, {
         realm: "pc",
@@ -3574,10 +3578,10 @@ it.each(["pc", "poe2"])(
         await upsertStashCurrencyHourly(
             database,
             leagues.flatMap((league, index) =>
-                Array.from({ length: 54 }, (_, h) => ({
+                Array.from({ length: 200 }, (_, h) => ({
                     realm,
                     league,
-                    hour: hour - (10000 - index * 100 - h) * 3600,
+                    hour: hour - (10000 - index * 250 - h) * 3600,
                     marketId: `${chaos}|${divine}`,
                     volumeTraded: {
                         [chaos]: 100,
@@ -3602,6 +3606,34 @@ it.each(["pc", "poe2"])(
             sell: 1.32,
         });
         expect(data.rows[0]?.actual).toBeCloseTo(0.2);
+        const weekly = await getExchangeRankings(
+            database,
+            rankingInput.parse({ realm, league: "Rank D", hour: 24, days: "7", backtest: "yes" }),
+        );
+        expect(weekly.timingOffsets).toEqual([-12, -6, 0, 6]);
+        expect(weekly.settled).toBe(true);
+        expect(weekly.rows[0]).toMatchObject({
+            passed: true,
+            checks: { timing: true },
+            timing: { priced: 12, wins: 12 },
+        });
+        expect(weekly.rows[0]?.timing?.worst).toBeCloseTo(0.164);
+        expect(weekly.rows[0]?.timing?.samples.map((s) => s.league)).toEqual(weekly.comparisons);
+        expect(weekly.rows[0]?.timing?.samples[0]?.net[0]).toBeCloseTo(0.2804);
+        expect(weekly.backtests).toHaveLength(3);
+        const chart = await getExchangeRankingChart(database, {
+            realm: rankingInput.parse({ realm }).realm,
+            league: "Rank D",
+            hour: 24,
+            endHour: 48,
+            itemId: chaos,
+        });
+        expect(chart.hours).toHaveLength(25);
+        expect(chart.series.map((s) => s.league)).toEqual(["Rank D", ...data.comparisons]);
+        for (const series of chart.series) {
+            expect(series.prices[0]).toBe(1);
+            expect(series.prices.at(-1)).toBe(1.25);
+        }
     },
 );
 

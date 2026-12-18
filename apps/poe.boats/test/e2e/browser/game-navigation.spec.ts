@@ -11,7 +11,7 @@ test("lists each game's tools under its home page link", async ({ page }) => {
         "Vendor Recipe Arbitrage",
         "Boss Rota Profits",
         "Recombinator Simulator",
-        "Season market",
+        "Market",
         "Collector Gallery",
     ]);
     const second = page.getByRole("navigation", { name: "Path of Exile 2 tools" });
@@ -19,7 +19,7 @@ test("lists each game's tools under its home page link", async ({ page }) => {
         "Path of Exile 2",
         "Game Data",
         "Crafting Calculator",
-        "Exchange Prices",
+        "Market",
         "Exchange & Reforging Arbitrage",
     ]);
     await second.getByRole("link", { name: "Crafting Calculator" }).click();

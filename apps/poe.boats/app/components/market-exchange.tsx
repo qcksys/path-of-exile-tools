@@ -7,7 +7,7 @@ import { Button } from "~/components/ui/button";
 import { useItemPresentations } from "~/hooks/use-item-presentations";
 import { findItemPresentation } from "~/lib/item-presentation";
 import { DIVINE, type MarketExchangeRow } from "~/lib/market-exchange";
-import { marketNumber as number } from "~/lib/market-number";
+import { marketPriceNumber, marketNumber as number } from "~/lib/market-number";
 import {
     type ChangeWindow,
     MARKET_PRICE_WINDOWS,
@@ -22,6 +22,19 @@ import {
 import { cn } from "~/lib/utils";
 
 type Game = "poe1" | "poe2";
+
+export function ExchangePricingNote({ game }: { game: Game }) {
+    return (
+        <p className="mt-3 max-w-4xl">
+            The value uses the cheapest qualifying{" "}
+            {game === "poe1" ? "Chaos or Divine" : "Exalted, Chaos, Annulment or Divine"} pair in
+            the latest completed hour. “Via” identifies the pair. We compare active hours and item
+            volume over seven days, then volume in the latest hour. Each must reach 10% of the
+            busiest qualifying market. If no pair qualifies this hour, we show the latest available
+            daily average from those seven days.
+        </p>
+    );
+}
 
 export const EXCHANGE_UNIT_NAMES = { chaos: "Chaos Orb", exalted: "Exalted Orb" } as const;
 
@@ -144,16 +157,19 @@ export function ExchangePrice({
 }) {
     const [display] = useMarketDisplay();
     const price = exchangePrice(value, rates, display, game);
-    const formatAmount = ({ amount, currency }: CurrencyAmount) =>
-        itemsPerCurrency && currency !== "divine" && amount > 0 && amount < 1
-            ? `${number(1 / amount)} per`
-            : number(amount, currency);
+    const formatAmount = (amount: number, currency: string) => {
+        if (!itemsPerCurrency) return number(amount, currency);
+        if (amount > 0 && (currency === "divine" ? amount <= 0.5 : amount < 1))
+            return `${number(1 / amount)} per`;
+        return currency === "divine" && amount < 0.995 ? marketPriceNumber(amount) : number(amount);
+    };
     return (
         <>
-            {formatAmount(price)} <CurrencyLabel currency={price.currency} game={game} />
+            {formatAmount(price.amount, price.currency)}{" "}
+            <CurrencyLabel currency={price.currency} game={game} />
             {price.equivalent ? (
                 <span className="ml-2 text-xs font-normal text-muted-foreground">
-                    ≈ {formatAmount(price.equivalent)}{" "}
+                    ≈ {formatAmount(price.equivalent.amount, price.equivalent.currency)}{" "}
                     <CurrencyLabel currency={price.equivalent.currency} game={game} iconOnly />
                 </span>
             ) : null}

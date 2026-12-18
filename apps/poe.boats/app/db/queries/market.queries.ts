@@ -110,9 +110,7 @@ import { utcDay } from "./stash-rollups.queries";
 const PAGE_SIZE = 50;
 /** Forbidden jewels list every notable on one page, so each class and ascendancy is complete. */
 const FORBIDDEN_PAGE_SIZE = 1000;
-const CHAOS = exchangeCurrencyId("chaos")!;
 const DIVINE = exchangeCurrencyId("divine")!;
-const EXALTED = exchangeCurrencyId("exalted")!;
 
 /** The realm's game's stash tables. */
 function marketTables(realm: string) {
@@ -1357,7 +1355,7 @@ export async function activeExchangeSeasons(
 }
 
 function exchangeRevision(season: Awaited<ReturnType<typeof marketExchangeSeasons>>[number]) {
-    return `v1/${season.firstHour}/${season.latestHour}/${season.rows}/${season.revision ?? 0}`;
+    return `v2/${season.firstHour}/${season.latestHour}/${season.rows}/${season.revision ?? 0}`;
 }
 
 /**
@@ -1450,7 +1448,7 @@ async function marketExchange(
         markets.map((row) => row.marketId.split("|")),
         [...charted],
         marketExchangeUnitId(marketExchangeUnit(scope.realm)),
-        [DIVINE],
+        marketPriceCurrencyIds(scope.realm),
     );
     const [latest, days, earlier] = await Promise.all([
         exchangeSnapshots(db, scope, [latestHour, latestHour]),
@@ -1587,25 +1585,28 @@ function exchangeDivine(rows: MarketExchangeRow[]): Record<string, number> {
 /** Pairs whose hourly history an exchange item page reads, besides its chaos, divine and exalted pairs. */
 const EXCHANGE_HISTORY_PAIRS = 8;
 
-/**
- * Markets of `itemIds` and the `anchor` markets of the items they trade against (and of the
- * `priced` currencies, which the page values are shown in).
- */
+/** Include core conversions, plus non-core quote conversions for the detail pairs table. */
 function exchangeItemMarkets(
     markets: string[][],
     itemIds: string[],
     anchor: string,
     priced: string[],
+    history = false,
 ) {
+    const core = new Set(priced);
     const items = new Set(itemIds);
     const own = (ids: string[]) => ids.some((id) => items.has(id));
-    const counterparts = new Set(markets.flatMap((ids) => (own(ids) ? ids : [])));
-    for (const id of priced) counterparts.add(id);
+    const counterparts = history
+        ? new Set(markets.flatMap((ids) => (own(ids) ? ids : [])))
+        : undefined;
     return markets
         .filter(
             (ids) =>
                 own(ids) ||
-                (ids.includes(anchor) && ids.some((id) => id !== anchor && counterparts.has(id))),
+                ids.every((id) => core.has(id)) ||
+                (counterparts &&
+                    (ids.includes(anchor) || ids.includes(DIVINE)) &&
+                    ids.some((id) => !core.has(id) && counterparts.has(id))),
         )
         .map((ids) => ids.join("|"));
 }
@@ -1632,7 +1633,7 @@ export function getMarketExchangePrices(
             markets,
             input.itemIds,
             marketExchangeUnitId(unit),
-            [],
+            marketPriceCurrencyIds(input.realm),
         );
         const [snapshots, days] = marketIds.length
             ? await Promise.all([
@@ -1850,6 +1851,7 @@ export function getMarketExchangeItem(db: TDatabase, input: MarketExchangeItemIn
                         Math.min(...listed.map((row) => row.firstHour)),
                         unit,
                         "listed",
+                        input.itemId,
                     ),
                 );
                 return {
@@ -1866,8 +1868,9 @@ export function getMarketExchangeItem(db: TDatabase, input: MarketExchangeItemIn
                 const historyIds = await traceSpan(
                     "market.exchange_select_history_pairs",
                     async () => {
-                        // Every pair of chaos, divine or exalted includes itself, so it must not count as an anchor.
-                        const always = [CHAOS, DIVINE, EXALTED].filter((id) => id !== input.itemId);
+                        const always = [...priced, exchangeCurrencyId("exalted")!].filter(
+                            (id) => id !== input.itemId,
+                        );
                         const own = markets.filter((ids) => ids.includes(input.itemId));
                         const anchored = own.filter((ids) => always.some((id) => ids.includes(id)));
                         const others = own
@@ -1893,6 +1896,7 @@ export function getMarketExchangeItem(db: TDatabase, input: MarketExchangeItemIn
                             [input.itemId],
                             anchor,
                             priced,
+                            true,
                         );
                     },
                 );

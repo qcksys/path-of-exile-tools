@@ -67,7 +67,7 @@ test("the currency market and exchange scanner show the same direct rates on mob
     }
 });
 
-test("PoE 2 market item cards show the PoE 2 effect on a narrow screen", async ({ page }) => {
+test("Market item cards show the PoE 2 effect on a narrow screen", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/2/market/currency?league=Exchange+Two");
     const chaos = page.getByRole("link", { name: "Chaos Orb", exact: true });
@@ -137,7 +137,106 @@ test("finds a PoE 2 unique through market search and shows its own roll ranges",
     await expect(card).toContainText("6 Jewel Sockets");
 });
 
-test("offers the season market alongside the other PoE 1 tools", async ({ page }) => {
+test("shows the cheapest active Fracturing Orb pair and its hourly Divine equivalents", async ({
+    page,
+}, testInfo) => {
+    await page.setViewportSize({ width: 1280, height: 1400 });
+    await page.goto("/2/market/currency?league=Price+Check");
+    const link = (name: string) => page.getByRole("link", { name, exact: true });
+    const value = (name: string) =>
+        page
+            .getByRole("row")
+            .filter({ has: link(name) })
+            .getByRole("cell")
+            .nth(1);
+    await expect(value("Orb of Annulment")).toContainText("5.88 per divine");
+    await expect(value("Perfect Jeweller's Orb")).toContainText("0.7 divine");
+    await expect(value("Fracturing Orb")).toContainText("1.6 divine");
+    await expect(value("Fracturing Orb")).toContainText("via Chaos Orb");
+    await link("Fracturing Orb").click();
+    const pairs = page.getByRole("region", { name: "Exchange pairs" });
+    const source = pairs.getByRole("row").filter({ hasText: "Value source" });
+    await expect(source).toContainText("Chaos Orb");
+    await expect(source.getByRole("cell").nth(2)).toHaveText("1.6");
+    await expect(pairs.getByRole("row").filter({ hasText: "Orb of Annulment" })).toHaveCount(0);
+    await pairs.getByRole("button", { name: /Show low volume pairs/ }).click();
+    await expect(
+        pairs.getByRole("row").filter({ hasText: "Low volume" }).getByRole("cell").nth(2),
+    ).toHaveText("1.36");
+    await expect(page.getByRole("img", { name: /Hourly divine/ }).locator("svg")).toBeVisible();
+    await page
+        .getByRole("region", { name: "Exchange item", exact: true })
+        .screenshot({ path: testInfo.outputPath("fracturing.png") });
+    await page.getByRole("combobox", { name: "Chart currency" }).selectOption("chaos");
+    await expect(page.getByRole("img", { name: /Hourly chaos/ }).locator("svg")).toBeVisible();
+    await expect(page.getByRole("region", { name: "Exchange item", exact: true })).toContainText(
+        "40 chaos",
+    );
+    await page.getByRole("combobox", { name: "Chart currency" }).selectOption("divine");
+    await page.getByRole("link", { name: /Back to markets/ }).click();
+    await expect(value("Orb of Annulment")).toContainText("5.88 per divine");
+    await page
+        .getByRole("table")
+        .filter({ has: link("Fracturing Orb") })
+        .screenshot({ path: testInfo.outputPath("currency.png") });
+});
+
+for (const game of [1, 2]) {
+    test(`checks every weekly entry timing in PoE ${game}`, async ({ page }, testInfo) => {
+        await page.goto(`/${game}/market/rankings?league=Ranked&hour=24`);
+        await page.getByRole("link", { name: "1 week", exact: true }).click();
+        await expect(page).toHaveURL((url) => url.searchParams.get("hold") === "7");
+        await expect(page.getByTestId("timing-summary")).toContainText("1 profitable at all 12");
+        await page.getByRole("button", { name: "Compare Chaos Orb across leagues" }).click();
+        const timing = page.getByRole("region", { name: "Entry timing", exact: true });
+        await expect(timing.getByRole("row")).toHaveCount(4);
+        await expect(timing).toContainText("12/12 profitable");
+        await expect(
+            page.getByRole("img", { name: /League prices from hour 24 to 192/ }).locator("svg"),
+        ).toBeVisible();
+        await page.setViewportSize({ width: 390, height: 844 });
+        await expect
+            .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
+            .toBeLessThanOrEqual(390);
+        await page
+            .locator("article")
+            .filter({ has: timing })
+            .screenshot({ path: testInfo.outputPath("weekly.png") });
+        await page.getByRole("link", { name: "Backtest earlier leagues" }).click();
+        await expect(page.getByText("Earlier selections at hour 24")).toBeVisible();
+        await page.getByRole("combobox", { name: "Entry timing" }).selectOption("no");
+        await page.getByRole("button", { name: "Run ranking" }).click();
+        await expect(page).toHaveURL((url) => url.searchParams.get("timing") === "no");
+        await expect(page.getByTestId("timing-summary")).toHaveCount(0);
+    });
+    test(`compares a custom interval across four leagues in PoE ${game}`, async ({
+        page,
+    }, testInfo) => {
+        await page.goto(`/${game}/market/rankings?league=Ranked&hour=24`);
+        await page.getByRole("spinbutton", { name: "End hour" }).fill("43");
+        await page.getByRole("button", { name: "Run ranking" }).click();
+        await expect(page).toHaveURL((url) => url.searchParams.get("endHour") === "43");
+        const button = page.getByRole("button", { name: "Compare Chaos Orb across leagues" });
+        await button.click();
+        const plot = page.getByRole("img", { name: /League prices from hour 24 to 43/ });
+        await expect(plot.locator("svg")).toBeVisible();
+        const article = page.locator("article").filter({ has: button });
+        await expect(article.getByRole("row")).toHaveCount(5);
+        await expect(article.getByRole("row", { name: /Ranked/ })).toContainText("+66.0%");
+        await article.getByRole("button", { name: "Change %" }).click();
+        await expect(plot).toHaveAttribute("aria-label", /change from start/);
+        await article.screenshot({ path: testInfo.outputPath("rankings.png") });
+        await page.setViewportSize({ width: 390, height: 844 });
+        await expect
+            .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
+            .toBeLessThanOrEqual(390);
+        await article.screenshot({ path: testInfo.outputPath("rankings-mobile.png") });
+        await button.click();
+        await expect(plot).toHaveCount(0);
+    });
+}
+
+test("offers Market alongside the other PoE 1 tools", async ({ page }) => {
     await page.goto("/1");
     const tools = page.getByRole("navigation", { name: "Path of Exile 1 tools" });
     await expect(tools.getByRole("link")).toHaveCount(GAME_TOOLS["1"].length);
@@ -145,11 +244,11 @@ test("offers the season market alongside the other PoE 1 tools", async ({ page }
         "href",
         "/1/boss-rota",
     );
-    const market = tools.getByRole("link", { name: "Season market" });
+    const market = tools.getByRole("link", { name: "Market" });
     await expect(market.locator("svg").first()).toBeVisible();
     await market.click();
     await expect(page).toHaveURL(/\/1\/market\/currency/);
-    await expect(tools.getByRole("link", { name: "Season market" })).toHaveAttribute(
+    await expect(tools.getByRole("link", { name: "Market" })).toHaveAttribute(
         "aria-current",
         "page",
     );
@@ -425,6 +524,7 @@ test("changes an exchange item's season and period and keeps the way back", asyn
     // The way back keeps the list's filters.
     await expect(page).toHaveURL(/category=currency/);
     await expect(page).toHaveURL(/order=name-asc/);
+    await page.getByRole("combobox", { name: "Chart currency" }).selectOption("chaos");
     await expect(page.getByRole("img", { name: /Hourly chaos/ }).locator("svg")).toBeVisible();
     await expect(
         page

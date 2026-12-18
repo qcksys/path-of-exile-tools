@@ -16,6 +16,7 @@ const today = Math.floor(hour / DAY) * DAY;
 const chaos = exchangeCurrencyId("chaos")!;
 const divine = exchangeCurrencyId("divine")!;
 const exalted = exchangeCurrencyId("exalted")!;
+const annul = listingCurrencyId("annul", "poe2")!;
 const wisdom = listingCurrencyId("wisdom", "poe1")!;
 const unknown = "Metadata/Items/Unknown";
 const taintedExalted = "Metadata/Items/Currency/CurrencyHellscapeAddModToRare";
@@ -91,6 +92,7 @@ const names: Record<string, string> = {
     [divine]: "Divine Orb",
     [exalted]: "Exalted Orb",
     [wisdom]: "Scroll of Wisdom",
+    [annul]: "Orb of Annulment",
     [taintedExalted]: "Tainted Exalted Orb",
     [teardrop]: "Tainted Divine Teardrop",
 };
@@ -106,7 +108,7 @@ it("prices each exchange item from the latest hour's trades", () => {
             snapshot(exalted, 10, chaos, 50),
             // An older direct pair is excluded from the price.
             snapshot(wisdom, 100, chaos, 2, hour - 3600),
-            snapshot(wisdom, 500, exalted, 1),
+            snapshot(wisdom, 20_000, divine, 1),
             snapshot(unknown, 1, chaos, 1),
         ],
         [],
@@ -125,7 +127,7 @@ it("prices each exchange item from the latest hour's trades", () => {
         "Scroll of Wisdom": expect.objectContaining({
             price: expect.closeTo(0.01, 9),
             current: true,
-            via: { itemId: exalted, name: "Exalted Orb" },
+            via: { itemId: divine, name: "Divine Orb" },
             // Volume and trend come only from daily totals.
             volume: 0,
             change: null,
@@ -133,7 +135,7 @@ it("prices each exchange item from the latest hour's trades", () => {
     });
 });
 
-it("prices an item through another traded item when both legs are in the latest hour", () => {
+it("excludes non-core pairs even when both legs are in the latest hour", () => {
     const rows = marketExchangeRows(
         [snapshot(teardrop, 6, taintedExalted, 6), snapshot(taintedExalted, 1, chaos, 320)],
         [],
@@ -141,8 +143,8 @@ it("prices an item through another traded item when both legs are in the latest 
         describe,
     );
     expect(rows.find((row) => row.itemId === teardrop)).toMatchObject({
-        price: 320,
-        via: { itemId: taintedExalted, name: "Tainted Exalted Orb" },
+        price: null,
+        via: null,
         hour,
     });
     const missingBridge = marketExchangeRows(
@@ -162,7 +164,7 @@ it("prices an item through another traded item when both legs are in the latest 
     });
 });
 
-it("prefers the direct quote over conversion, matching crafting exchange pricing", () => {
+it("ignores a cheaper non-core pair when calculating the headline price", () => {
     const rows = marketExchangeRows(
         [
             snapshot(wisdom, 100, chaos, 2),
@@ -176,12 +178,9 @@ it("prefers the direct quote over conversion, matching crafting exchange pricing
     expect(rows.find((row) => row.itemId === wisdom)?.price).toBe(0.02);
 });
 
-it("returns only requested rows while pricing them through other traded items", () => {
-    const snapshots = [
-        snapshot(teardrop, 2, taintedExalted, 4),
-        snapshot(taintedExalted, 1, chaos, 30),
-    ];
-    const days = [daily(teardrop, 2, taintedExalted, 3), daily(taintedExalted, 1, chaos, 25)];
+it("returns only requested rows while pricing them through Divine Orbs", () => {
+    const snapshots = [snapshot(teardrop, 2, divine, 4), snapshot(divine, 1, chaos, 30)];
+    const days = [daily(teardrop, 2, divine, 3), daily(divine, 1, chaos, 25)];
     const listed = [teardrop, wisdom];
     const all = marketExchangeRows(snapshots, days, hour, describe, listed);
     const projected = marketExchangeRows(
@@ -196,7 +195,7 @@ it("returns only requested rows while pricing them through other traded items", 
     );
     expect(projected).toEqual(all.filter((row) => listed.includes(row.itemId)));
     expect(projected.map((row) => [row.itemId, row.price, row.via?.itemId])).toEqual([
-        [teardrop, 60, taintedExalted],
+        [teardrop, 60, divine],
         [wisdom, null, undefined],
     ]);
 });
@@ -335,7 +334,7 @@ it("prices each of the latest 24 hours, for 24-hour and 3-day changes beside the
     const rows = marketExchangeRows(
         [
             snapshot(divine, 10, chaos, 1600, hour - 23 * 3600),
-            // Earlier hours convert through a bridge traded in the same hour.
+            // An earlier non-core pair cannot set the price.
             snapshot(exalted, 10, chaos, 50, hour - 3600),
             snapshot(wisdom, 500, exalted, 1, hour - 3600),
             // Before the 24 hours.
@@ -363,7 +362,7 @@ it("prices each of the latest 24 hours, for 24-hour and 3-day changes beside the
     expect(rowsById[divine]!.change).toBeCloseTo(1 / 3, 9);
     expect(rowsById[wisdom]).toMatchObject({
         price: null,
-        hourly: [...nulls(22), expect.closeTo(0.01, 9), null],
+        hourly: nulls(24),
         change24h: null,
     });
     // The exchange unit is worth 1 in every hour it traded.
@@ -454,32 +453,32 @@ it("returns an item's hourly chaos price and range through a bridge and each pai
     });
     const history = marketExchangeHistory(
         [
-            ranged(teardrop, 6, taintedExalted, 12, hour - 3600, [1.8, 2.4]),
-            snapshot(taintedExalted, 1, chaos, 300, hour - 3600),
-            snapshot(teardrop, 4, taintedExalted, 4),
+            ranged(teardrop, 6, divine, 12, hour - 3600, [1.8, 2.4]),
+            snapshot(divine, 1, chaos, 300, hour - 3600),
+            snapshot(teardrop, 4, divine, 8),
             ranged(teardrop, 1, chaos, 400, hour, [380, 410]),
-            snapshot(taintedExalted, 2, chaos, 640),
+            snapshot(divine, 2, chaos, 640),
         ],
         teardrop,
         describe,
     );
     expect(history.prices).toEqual([
-        // Through Tainted Exalted Orb, its pair's range scales by that orb's chaos price.
+        // Through Divine Orb, its pair's range scales by that orb's chaos price.
         {
             hour: hour - 3600,
             price: 600,
-            divineRate: null,
+            divineRate: 300,
             low: 540,
             high: 720,
             p25: null,
             p75: null,
-            via: taintedExalted,
+            via: divine,
             units: 6,
         },
         {
             hour,
             price: 400,
-            divineRate: null,
+            divineRate: 320,
             low: 380,
             high: 410,
             p25: null,
@@ -490,17 +489,19 @@ it("returns an item's hourly chaos price and range through a bridge and each pai
     ]);
     expect(history.pairs).toEqual([
         {
-            quoteId: taintedExalted,
-            name: "Tainted Exalted Orb",
+            quoteId: divine,
+            name: "Divine Orb",
+            divine: 2,
             hours: [
                 { hour: hour - 3600, rate: 2, low: 1.8, high: 2.4, p25: null, p75: null, units: 6 },
-                { hour, rate: 1, low: null, high: null, p25: null, p75: null, units: 4 },
+                { hour, rate: 2, low: null, high: null, p25: null, p75: null, units: 4 },
             ],
             lowVolume: false,
         },
         {
             quoteId: chaos,
             name: "Chaos Orb",
+            divine: 1.25,
             hours: [{ hour, rate: 400, low: 380, high: 410, p25: null, p75: null, units: 1 }],
             lowVolume: false,
         },
@@ -522,7 +523,7 @@ it("marks pairs trading in under a tenth of the hours of the item's busiest pair
         "Divine Orb": false,
         "Chaos Orb": true,
     });
-    // Exactly a tenth is kept, and units do not count: many units in one hour is still thin.
+    // Exactly a tenth qualifies. A one-hour spike cannot disqualify the regular market.
     expect(lowVolume([...pairHours(divine, 20), ...pairHours(chaos, 2)])).toEqual({
         "Divine Orb": false,
         "Chaos Orb": false,
@@ -655,11 +656,11 @@ it("estimates each hour's IQR in the exchange unit through a bridge", () => {
     const history = marketExchangeHistory(
         [
             {
-                ...snapshot(teardrop, 100, taintedExalted, 150),
-                lowestRatio: { [teardrop]: 1, [taintedExalted]: 1 },
-                highestRatio: { [teardrop]: 1, [taintedExalted]: 2 },
+                ...snapshot(teardrop, 100, divine, 150),
+                lowestRatio: { [teardrop]: 1, [divine]: 1 },
+                highestRatio: { [teardrop]: 1, [divine]: 2 },
             },
-            snapshot(taintedExalted, 1, chaos, 300),
+            snapshot(divine, 1, chaos, 300),
         ],
         teardrop,
         describe,
@@ -671,7 +672,7 @@ it("estimates each hour's IQR in the exchange unit through a bridge", () => {
     expect(point!.p75).toBeCloseTo(direct.p75! * 300);
 });
 
-it("prices PoE 2 items in exalted, through divine before chaos when there is no exalted pair", () => {
+it("prices PoE 2 items via the cheapest qualifying core currency", () => {
     const rows = marketExchangeRows(
         [
             snapshot(divine, 1, exalted, 400),
@@ -692,7 +693,7 @@ it("prices PoE 2 items in exalted, through divine before chaos when there is no 
         "Divine Orb": { price: 400, via: { itemId: exalted } },
         "Chaos Orb": { price: 2, via: { itemId: exalted } },
         "Scroll of Wisdom": { price: 0.02, via: { itemId: chaos } },
-        "Tainted Divine Teardrop": { price: 120, via: { itemId: divine } },
+        "Tainted Divine Teardrop": { price: 100, via: { itemId: chaos } },
     });
 });
 
@@ -708,6 +709,7 @@ it("returns an item's hourly exalted price through a chaos bridge", () => {
             hour,
             price: 0.02,
             divineRate: null,
+            currencyRates: { chaos: 2 },
             low: null,
             high: null,
             p25: null,
@@ -716,6 +718,60 @@ it("returns an item's hourly exalted price through a chaos bridge", () => {
             units: 100,
         },
     ]);
+});
+
+it("compares Divine costs and excludes a 13-unit Annulment market from the headline", () => {
+    const snapshots = [
+        snapshot(divine, 1000, exalted, 100000),
+        snapshot(chaos, 10000, exalted, 40000),
+        snapshot(annul, 1000, exalted, 50000),
+        snapshot(teardrop, 10000, exalted, 1800000),
+        snapshot(teardrop, 6000, chaos, 240000),
+        snapshot(teardrop, 3500, divine, 6650),
+        snapshot(teardrop, 13, annul, 26),
+    ];
+    const rows = marketExchangeRows(
+        snapshots,
+        [],
+        hour,
+        describe,
+        [],
+        0,
+        "exalted",
+        "listed-and-traded",
+        teardrop,
+    );
+    const row = rows.find((r) => r.itemId === teardrop)!;
+    expect(row).toMatchObject({ price: 160, via: { itemId: chaos } });
+    expect(row.currencyTrends?.chaos?.hourly.at(-1)).toBe(40);
+    expect(row.divineTrend.hourly.at(-1)).toBe(1.6);
+    const history = marketExchangeHistory(snapshots, teardrop, describe, "exalted");
+    expect(history.prices[0]).toMatchObject({ price: 160, divineRate: 100, via: chaos });
+    expect(history.pairs.map((p) => [p.name, p.divine, p.lowVolume])).toEqual([
+        ["Exalted Orb", 1.8, false],
+        ["Chaos Orb", 1.6, false],
+        ["Divine Orb", 1.9, false],
+        ["Orb of Annulment", 1, true],
+    ]);
+});
+
+it("uses the same core currency conversion in list values, charts and pair costs", () => {
+    const snapshots = [
+        snapshot(divine, 1000, exalted, 100000),
+        snapshot(chaos, 10000, exalted, 50000),
+        snapshot(chaos, 10000, divine, 400),
+        snapshot(teardrop, 10000, exalted, 1800000),
+        snapshot(teardrop, 6000, chaos, 240000),
+    ];
+    const rows = marketExchangeRows(snapshots, [], hour, describe, [], 0, "exalted");
+    expect(byName(rows)["Chaos Orb"]).toMatchObject({ price: 4, via: { itemId: divine } });
+    expect(byName(rows)["Tainted Divine Teardrop"]).toMatchObject({
+        price: 160,
+        via: { itemId: chaos },
+    });
+    const history = marketExchangeHistory(snapshots, teardrop, describe, "exalted");
+    expect(history.prices[0]).toMatchObject({ price: 160, currencyRates: { chaos: 4 } });
+    expect(history.pairs.find((p) => p.quoteId === chaos)?.divine).toBe(1.6);
 });
 
 it("sums each item's units traded across its markets by hour and UTC day", () => {

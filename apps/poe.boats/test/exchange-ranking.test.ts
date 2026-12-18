@@ -6,10 +6,12 @@ import {
     type RankingPair,
     rankExchange,
     rankingBook,
+    rankingHours,
+    rankingLine,
     replayStats,
 } from "~/lib/exchange-ranking";
 import { evaluateRanking, rankingSeasons } from "~/operations/exchange-ranking.server";
-import { rankingInput, rankingResult } from "~/schemas/exchange-ranking";
+import { rankingChartInput, rankingInput, rankingResult } from "~/schemas/exchange-ranking";
 
 const season = (league: string, start: number, length = 200) => ({
     league,
@@ -148,6 +150,111 @@ describe("short-term exchange rankings", () => {
             });
         },
     );
+    it("uses both custom endpoints for the ranking and each earlier league replay", async () => {
+        const input = rankingInput.parse({ league: "Now", hour: 24, endHour: 65, backtest: "yes" });
+        const load = vi.fn(async (_league: string, t: number) =>
+            book((t / HOUR) % 250 === 23 ? 1 : 1.25),
+        );
+        const result = await evaluateRanking(input, seasons, at + 47 * HOUR, load);
+        expect(result.rows[0]?.median).toBe(0.25);
+        expect(result.settled).toBe(true);
+        expect(load).toHaveBeenCalledWith("Three", (750 + 64) * HOUR);
+        expect(load).toHaveBeenCalledWith("Three", (750 + 70) * HOUR);
+        expect(load).toHaveBeenCalledWith("Now", at + 47 * HOUR);
+        expect(result.backtests.at(-1)?.checked.priced).toBe(1);
+        for (const range of [
+            { endHour: 64 },
+            { hour: 26, endHour: 26 },
+            { hour: 26, endHour: 25 },
+            { hour: 23, endHour: 27 },
+        ]) {
+            expect(rankingInput.safeParse(range).success).toBe(false);
+        }
+    });
+    it("preserves the catalogue casing for PoE 2 gem charts", () => {
+        const itemId = "Metadata/items/Gems/SkillGemStaffConsecrate";
+        const input = { realm: "poe2", league: "Now", hour: 24, endHour: 31, itemId };
+        expect(rankingChartInput.parse(input).itemId).toBe(itemId);
+        expect(
+            rankingChartInput.safeParse({ ...input, itemId: `${itemId}|${itemId}` }).success,
+        ).toBe(false);
+    });
+    it("keeps exact chart endpoints and gaps, using only trades through each hour", () => {
+        const hours = rankingHours(48, 1499);
+        expect(hours[0]).toBe(48);
+        expect(hours.at(-1)).toBe(1499);
+        expect(hours.length).toBeLessThanOrEqual(241);
+        expect(rankingHours(24, 26)).toEqual([24, 25, 26]);
+        const rows = Array.from({ length: 7 }, (_, i) => ({
+            hour: at + (i - 5) * HOUR,
+            marketId: "gem|div",
+            a: 100,
+            b: i === 6 ? 250 : 100,
+        }));
+        expect(
+            rankingLine(rows, [at - 5 * HOUR, at, at + HOUR, at + 3 * HOUR], "gem", "div", [
+                "chaos",
+            ]),
+        ).toEqual([null, 1, 1.25, null]);
+    });
+    it("checks weekly entry timing before sorting, with missing and losing windows failing", async () => {
+        const input = rankingInput.parse({ league: "Now", hour: 24, days: "7" });
+        const prices = async (_league: string, t: number): Promise<RankingBook> => {
+            const exit = t % (250 * HOUR) > 23 * HOUR;
+            return new Map(
+                ["loss", "gap", "winner", "best"].map((id, i) => [
+                    id,
+                    { price: exit ? 1.5 - i * 0.05 : 1, volume: 200, quote: "div", rate: 1 },
+                ]),
+            );
+        };
+        const loader = vi.fn(
+            async () =>
+                new Map([
+                    ["loss", [0.1, 0.2, 0.3, -0.01]],
+                    ["gap", [0.2, null, 0.3, 0.4]],
+                    ["best", [0.35, 0.3, 0.32, 0.4]],
+                    ["winner", [0.19, 0.17, 0.21, 0.23]],
+                ]),
+        );
+        const result = rankingResult.parse(
+            await evaluateRanking(input, seasons, at, prices, loader),
+        );
+        expect(result.timingOffsets).toEqual([-12, -6, 0, 6]);
+        expect(result.rows.map((r) => r.itemId)).toEqual(["best", "winner", "loss", "gap"]);
+        expect(result.rows.map((r) => r.passed)).toEqual([true, true, false, false]);
+        expect(result.rows[0]?.timing).toMatchObject({ priced: 12, wins: 12, worst: 0.3 });
+        expect(result.rows[2]?.timing).toMatchObject({ priced: 12, wins: 9, worst: -0.01 });
+        expect(result.rows[3]?.timing).toMatchObject({ priced: 9, wins: 9, worst: null });
+        expect(loader).toHaveBeenCalledWith(
+            seasons[3],
+            773 * HOUR,
+            168 * HOUR,
+            at,
+            expect.any(Array),
+        );
+        expect(loader).toHaveBeenCalledTimes(3);
+        const plain = await evaluateRanking(
+            { ...input, timing: "no" },
+            seasons,
+            at,
+            prices,
+            loader,
+        );
+        expect(plain.rows[0]?.itemId).toBe("loss");
+        expect(plain.timingOffsets).toBeUndefined();
+        expect(loader).toHaveBeenCalledTimes(3);
+        const custom = await evaluateRanking(
+            { ...input, days: "1", endHour: 192 },
+            seasons,
+            at,
+            prices,
+            loader,
+        );
+        expect(custom.rows).toEqual(result.rows);
+        expect(rankingInput.safeParse({ days: "6" }).success).toBe(false);
+        expect(rankingInput.safeParse({ timing: "invalid" }).success).toBe(false);
+    });
     it("reports gaps and stale selections without using future data", async () => {
         const input = rankingInput.parse({ league: "Now" });
         const load = vi.fn(async () => book(1));

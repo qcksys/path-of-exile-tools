@@ -1,4 +1,5 @@
 export const HOUR = 3600;
+export const ENTRY_OFFSETS = [-12, -6, 0, 6] as const;
 export const RANKING_RULES = {
     comparisons: 3,
     currentVolume: 100,
@@ -114,6 +115,63 @@ export function rankingBook(
     return book;
 }
 
+export function rankingHours(start: number, end: number) {
+    const hours = [];
+    const step = Math.ceil((end - start) / 240);
+    for (let i = start; i < end; i += step) hours.push(i);
+    return [...hours, end];
+}
+
+export function rankingLine(
+    rows: { hour: number; marketId: string; a: number | null; b: number | null }[],
+    times: number[],
+    itemId: string,
+    divine: string,
+    currencies: string[],
+    minimumVolume = 0,
+) {
+    const history = Map.groupBy(rows, (r) => r.hour);
+    return times.map((at) => {
+        const pairs = new Map<string, RankingPair>();
+        for (let t = at - 23 * HOUR; t <= at; t += HOUR) {
+            for (const { marketId, a, b } of history.get(t) ?? []) {
+                if (!a || !b) continue;
+                const p: RankingPair = pairs.get(marketId) ?? {
+                    marketId,
+                    first: 0,
+                    second: 0,
+                    dayFirst: 0,
+                    daySecond: 0,
+                    hours: 0,
+                    latest: t,
+                };
+                p.dayFirst += a;
+                p.daySecond += b;
+                if (t >= at - 5 * HOUR) {
+                    p.first += a;
+                    p.second += b;
+                    p.hours++;
+                    p.latest = t;
+                }
+                pairs.set(marketId, p);
+            }
+        }
+        const point = rankingBook([...pairs.values()], at, divine, currencies).get(itemId);
+        return point && point.volume >= minimumVolume ? point.price : null;
+    });
+}
+
+export function entryTiming(samples: { league: string; net: (number | null)[] }[]) {
+    const priced = samples.flatMap((s) => s.net.filter((v) => v !== null));
+    const complete = priced.length === ENTRY_OFFSETS.length * RANKING_RULES.comparisons;
+    return {
+        samples,
+        priced: priced.length,
+        wins: priced.filter((v) => v > 0).length,
+        worst: complete ? Math.min(...priced) : null,
+    };
+}
+
 export interface Comparison {
     league: string;
     entry: RankingBook;
@@ -165,12 +223,16 @@ export function rankExchange(current: RankingBook, history: Comparison[]) {
             passed: checks.history && checks.price && checks.margin,
         });
     }
-    return rows.sort(
-        (a, b) =>
-            b.worst - a.worst ||
-            b.median - a.median ||
-            b.volume - a.volume ||
-            a.itemId.localeCompare(b.itemId),
+    return rows.sort(compareRanking);
+}
+
+type Ranked = { worst: number; median: number; volume: number; itemId: string };
+export function compareRanking(a: Ranked, b: Ranked) {
+    return (
+        b.worst - a.worst ||
+        b.median - a.median ||
+        b.volume - a.volume ||
+        a.itemId.localeCompare(b.itemId)
     );
 }
 

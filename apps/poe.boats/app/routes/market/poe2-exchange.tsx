@@ -9,7 +9,7 @@ import type { Route } from "./+types/poe2-exchange";
 
 export const meta: Route.MetaFunction = ({ loaderData }) => [
     {
-        title: `${loaderData?.item ? `${loaderData.item.name} · ` : ""}PoE 2 market · POE.BOATS`,
+        title: `${loaderData?.item ? `${loaderData.item.name} · ` : ""}Market · POE.BOATS`,
     },
 ];
 

@@ -17,7 +17,6 @@ import {
     MARKET_EXCHANGE_DAYS,
     type MarketExchangeListRow,
     type MarketExchangeUnit,
-    marketExchangeUnitId,
 } from "~/lib/market-exchange";
 import { marketCompactNumber as compact } from "~/lib/market-number";
 import {
@@ -76,7 +75,13 @@ function exchangeColumns(
                         : "No rate";
                 return (
                     <>
-                        <p className={row.current ? "font-semibold" : "text-muted-foreground"}>
+                        <p
+                            className={
+                                row.current
+                                    ? "whitespace-nowrap font-semibold"
+                                    : "whitespace-nowrap text-muted-foreground"
+                            }
+                        >
                             <ExchangePrice
                                 price={row.price}
                                 rates={rates}
@@ -90,8 +95,8 @@ function exchangeColumns(
                                 {row.hour === null ? "—" : <LocalTime at={row.hour * 1000} />}
                             </p>
                         )}
-                        {row.via && row.via.itemId !== marketExchangeUnitId(unit) ? (
-                            <p className="text-xs text-muted-foreground">
+                        {row.via && row.via.itemId !== row.itemId ? (
+                            <p className="whitespace-nowrap text-xs text-muted-foreground">
                                 via{" "}
                                 <ExchangeItemName
                                     itemId={row.via.itemId}

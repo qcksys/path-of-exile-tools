@@ -3051,19 +3051,26 @@ it("shares market categories, search, ordering and filters across HTTP and MCP",
 });
 
 it.each(["pc", "poe2"])("shares exchange ranking replays and validation for %s", async (realm) => {
-    const request = { realm, league: "Test", days: "2", hour: "24", backtest: "yes" };
+    const request = {
+        realm,
+        league: "Test",
+        days: "7",
+        hour: "24",
+        backtest: "yes",
+        timing: "yes",
+    };
     const input = rankingInput.parse(request);
     const seasons = ["One", "Two", "Three", "Test"].map((league, i) => ({
         league,
-        firstHour: i * 360000,
-        latestHour: (i * 100 + 99) * 3600,
+        firstHour: i * 900000,
+        latestHour: (i * 250 + 249) * 3600,
     }));
     const fixture = await rankings.evaluateRanking(
         input,
         seasons,
-        400 * 3600,
+        1000 * 3600,
         async (_league, t) => {
-            const price = t % 360000 > 23 * 3600 ? 1.5 : 1;
+            const price = t % 900000 > 23 * 3600 ? 1.5 : 1;
             return new Map([
                 [
                     "Metadata/Items/Currency/CurrencyRerollRare",
@@ -3076,7 +3083,10 @@ it.each(["pc", "poe2"])("shares exchange ranking replays and validation for %s",
                 ],
             ]);
         },
+        async () =>
+            new Map([["Metadata/Items/Currency/CurrencyRerollRare", [0.25, 0.21, 0.22, 0.2]]]),
     );
+    expect(fixture.rows[0]?.timing?.worst).toBe(0.2);
     expect(fixture.rows[0]?.passed).toBe(true);
     const query = vi.spyOn(rankings, "getExchangeRankings").mockResolvedValue(fixture);
     try {
@@ -3104,6 +3114,43 @@ it.each(["pc", "poe2"])("shares exchange ranking replays and validation for %s",
         query.mockRestore();
     }
 });
+
+it.each(["pc", "poe2"])(
+    "shares league overlays and rejects reversed ranges for %s",
+    async (realm) => {
+        const input = {
+            realm,
+            league: "Target",
+            hour: 24,
+            endHour: 25,
+            itemId: "Metadata/Items/Currency/CurrencyRerollRare",
+        };
+        const fixture = { hours: [24, 25], series: [{ league: "Target", prices: [1, null] }] };
+        const query = vi.spyOn(rankings, "getExchangeRankingChart").mockResolvedValue(fixture);
+        try {
+            const url = "https://poe.boats/api/v1/market/rankings/chart?";
+            const params = new URLSearchParams({ ...input, hour: "24", endHour: "25" });
+            const response = await api.request(url + params, {}, { runtime });
+            expect(response.status).toBe(200);
+            expect(await response.json()).toEqual(fixture);
+            const name = "get_exchange_ranking_chart";
+            const rpc = RpcSchema.parse(
+                await (await mcp("tools/call", { name, arguments: input })).json(),
+            );
+            expect(CallToolResultSchema.parse(rpc.result).structuredContent).toEqual(fixture);
+            expect(query).toHaveBeenLastCalledWith(context.db, input);
+            params.set("hour", "26");
+            expect((await api.request(url + params, {}, { runtime })).status).toBe(400);
+            const invalid = RpcSchema.parse(
+                await (await mcp("tools/call", { name, arguments: { ...input, hour: 26 } })).json(),
+            );
+            expect(CallToolResultSchema.parse(invalid.result).isError).toBe(true);
+            expect(query).toHaveBeenCalledTimes(2);
+        } finally {
+            query.mockRestore();
+        }
+    },
+);
 
 it("reads an exchange item's price, trend and pair history alike over HTTP and MCP", async () => {
     const input = {

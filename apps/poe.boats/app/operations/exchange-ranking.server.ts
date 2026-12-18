@@ -1,5 +1,5 @@
 import { listingCurrencyId, marketObservationRange } from "@poe-tools/market";
-import { and, eq, gt, gte, inArray, lte, sql } from "drizzle-orm";
+import { and, between, eq, gt, gte, inArray, lte, or, sql } from "drizzle-orm";
 import type { TDatabase } from "~/db/client";
 import { stashGame } from "~/db/helpers/stash-game";
 import {
@@ -9,26 +9,44 @@ import {
 import { activeExchangeSeasons } from "~/db/queries/market.queries";
 import { tStashCurrencyHourly } from "~/db/schema/stash.currency-hourly";
 import {
+    afterCost,
+    compareRanking,
     comparisonSeasons,
+    ENTRY_OFFSETS,
+    entryTiming,
     HOUR,
     RANKING_RULES,
     type RankingBook,
     type RankingSeason,
     rankExchange,
     rankingBook,
+    rankingHours,
+    rankingLine,
     rankingMode,
     replayReturn,
     replayStats,
 } from "~/lib/exchange-ranking";
 import { marketExchangeItem } from "~/lib/market-exchange.server";
-import type { RankingInput, RankingResult } from "~/schemas/exchange-ranking";
+import type {
+    RankingChartInput,
+    RankingChartResult,
+    RankingInput,
+    RankingResult,
+} from "~/schemas/exchange-ranking";
+
 import { traceSpan } from "~/services/tracing.server";
 
-function bookLeagues(realm: string, league: string) {
-    // Before the first challenge, the same PoE 2 economy was reported under two names.
-    if (realm === "poe2" && league.endsWith("Early Access"))
-        return [league, league === "Early Access" ? "Standard" : "Hardcore"];
-    return [league];
+function pricing(realm: string, league: string) {
+    const game = stashGame(realm);
+    const labels = [league];
+    if (game === "poe2" && league.endsWith("Early Access"))
+        labels.push(league === "Early Access" ? "Standard" : "Hardcore");
+    const quotes = game === "poe2" ? ["chaos", "exalted", "annul"] : ["chaos"];
+    return {
+        labels,
+        divine: listingCurrencyId("divine", game)!,
+        currencies: quotes.map((q) => listingCurrencyId(q, game)!),
+    };
 }
 
 async function loadBook(db: TDatabase, realm: string, league: string, at: number) {
@@ -36,7 +54,7 @@ async function loadBook(db: TDatabase, realm: string, league: string, at: number
     const table = tStashCurrencyHourly[game];
     const { volumeTradedFirst: a, volumeTradedSecond: b, hour } = table;
     const recent = gte(hour, at - 5 * HOUR);
-    const labels = bookLeagues(realm, league);
+    const { labels, divine, currencies } = pricing(realm, league);
     const rows = await db
         .select({
             marketId: table.marketId,
@@ -61,13 +79,143 @@ async function loadBook(db: TDatabase, realm: string, league: string, at: number
             ),
         )
         .groupBy(table.marketId);
-    const quotes = game === "poe2" ? ["chaos", "exalted", "annul"] : ["chaos"];
-    return rankingBook(
-        rows,
-        at,
-        listingCurrencyId("divine", game)!,
-        quotes.map((q) => listingCurrencyId(q, game)!),
-    );
+    return rankingBook(rows, at, divine, currencies);
+}
+
+export async function getExchangeRankingChart(
+    db: TDatabase,
+    input: RankingChartInput,
+): Promise<RankingChartResult> {
+    const { realm, league, itemId, hour, endHour } = input;
+    const latest = marketObservationRange().latestHour;
+    const seasons = rankingSeasons(await activeExchangeSeasons(db, realm, latest));
+    const target = seasons.find((s) => s.league === league);
+    if (!target || target.firstHour + (hour - 1) * HOUR > Math.min(latest, target.latestHour))
+        return { hours: [], series: [] };
+    const at = target.firstHour + (hour - 1) * HOUR;
+    const prior = comparisonSeasons(seasons, target, at, (endHour - hour) * HOUR);
+    const hours = rankingHours(hour, endHour);
+    const table = tStashCurrencyHourly[stashGame(realm)];
+    const series = [];
+    for (const s of [target, ...prior]) {
+        const { labels, divine, currencies } = pricing(realm, s.league);
+        const ids = new Set<string>();
+        for (const other of [divine, ...currencies])
+            for (const id of [itemId, divine]) {
+                if (id === other) continue;
+                ids.add(`${id}|${other}`);
+                ids.add(`${other}|${id}`);
+            }
+        const times = hours.map((h) => s.firstHour + (h - 1) * HOUR);
+        const until = Math.min(s.latestHour, s === target ? latest : at);
+        const prices: (number | null)[] = [];
+        // Bound each query even when the requested range spans an entire season.
+        for (let i = 0; i < times.length; ) {
+            const first = times[i]!;
+            if (first > until) {
+                prices.push(...times.slice(i).map(() => null));
+                break;
+            }
+            let j = i + 1;
+            while (j < times.length && times[j]! <= Math.min(until, first + 720 * HOUR)) j++;
+            const rows = await db
+                .select({
+                    hour: table.hour,
+                    marketId: table.marketId,
+                    a: table.volumeTradedFirst,
+                    b: table.volumeTradedSecond,
+                })
+                .from(table)
+                .where(
+                    and(
+                        eq(table.realm, realm),
+                        inArray(table.league, labels),
+                        inArray(table.marketId, [...ids]),
+                        gte(table.hour, first - 23 * HOUR),
+                        lte(table.hour, times[j - 1]!),
+                        gt(table.volumeTradedFirst, 0),
+                        gt(table.volumeTradedSecond, 0),
+                    ),
+                );
+            prices.push(...rankingLine(rows, times.slice(i, j), itemId, divine, currencies));
+            i = j;
+        }
+        series.push({ league: s.league, prices });
+    }
+    return { hours, series };
+}
+
+type TimingLoader = (
+    season: RankingSeason,
+    entry: number,
+    hold: number,
+    cutoff: number,
+    items: string[],
+) => Promise<Map<string, (number | null)[]>>;
+
+function directTimingLoader(db: TDatabase, realm: string): TimingLoader {
+    const table = tStashCurrencyHourly[stashGame(realm)];
+    return async (season, entry, hold, cutoff, items) => {
+        const { divine, labels } = pricing(realm, season.league);
+        const until = Math.min(cutoff, season.latestHour);
+        const starts = ENTRY_OFFSETS.map((offset) => entry + offset * HOUR);
+        const times = [...starts, ...starts.map((t) => t + hold)];
+        // Only two narrow windows are needed even for multi-week holds.
+        const window = (at: number) =>
+            between(
+                table.hour,
+                Math.max(season.firstHour, at + (ENTRY_OFFSETS[0] - 23) * HOUR),
+                Math.min(until, at + ENTRY_OFFSETS.at(-1)! * HOUR),
+            );
+        const net = new Map<string, (number | null)[]>();
+        for (let i = 0; i < items.length; i += 64) {
+            const batch = items.slice(i, i + 64);
+            const ids = batch.flatMap((id) => [`${id}|${divine}`, `${divine}|${id}`]);
+            const rows = await db
+                .select({
+                    hour: table.hour,
+                    marketId: table.marketId,
+                    a: table.volumeTradedFirst,
+                    b: table.volumeTradedSecond,
+                })
+                .from(table)
+                .where(
+                    and(
+                        eq(table.realm, realm),
+                        inArray(table.league, labels),
+                        inArray(table.marketId, ids),
+                        or(window(entry), window(entry + hold)),
+                        gt(table.volumeTradedFirst, 0),
+                        gt(table.volumeTradedSecond, 0),
+                    ),
+                );
+            const byItem = Map.groupBy(rows, (r) => {
+                const [a, b] = r.marketId.split("|");
+                return a === divine ? b : a;
+            });
+            for (const id of batch) {
+                const prices = rankingLine(
+                    byItem.get(id) ?? [],
+                    times,
+                    id,
+                    divine,
+                    [],
+                    RANKING_RULES.priorVolume,
+                );
+                net.set(
+                    id,
+                    starts.map((start, j) => {
+                        const a = prices[j],
+                            b = prices[j + starts.length];
+                        if (!a || !b || start + hold > until || start < season.firstHour + 5 * HOUR)
+                            return null;
+                        return afterCost(b / a - 1);
+                    }),
+                );
+            }
+        }
+        return net;
+    };
 }
 
 export function rankingSeasons(source: RankingSeason[]) {
@@ -86,6 +234,7 @@ export async function evaluateRanking(
     seasons: RankingSeason[],
     latest: number,
     load: (league: string, at: number) => Promise<RankingBook>,
+    timingLoader?: TimingLoader,
 ): Promise<RankingResult> {
     const league =
         input.league ||
@@ -94,6 +243,11 @@ export async function evaluateRanking(
         )?.league ||
         seasons[0]?.league ||
         "";
+    const hold =
+        (input.endHour !== undefined && input.hour !== undefined
+            ? input.endHour - input.hour
+            : Number(input.days) * 24) * HOUR;
+    const timing = input.timing === "yes" || (input.timing === undefined && hold === 168 * HOUR);
     const target = seasons.find((s) => s.league === league);
     const empty: RankingResult = {
         league,
@@ -105,12 +259,12 @@ export async function evaluateRanking(
         status: "unavailable",
         settled: false,
         backtests: [],
+        ...(timing && { timingOffsets: [...ENTRY_OFFSETS] }),
     };
     if (!target) return empty;
     const at =
         input.hour === undefined ? target.latestHour : target.firstHour + (input.hour - 1) * HOUR;
     if (at > Math.min(latest, target.latestHour) || at < target.firstHour + 23 * HOUR) return empty;
-    const hold = Number(input.days) * 24 * HOUR;
     const prior = comparisonSeasons(seasons, target, at, hold);
     const status = input.hour !== undefined ? "replay" : latest - at > 2 * HOUR ? "stale" : "live";
     const result: RankingResult = { ...empty, status, at, comparisons: prior.map((p) => p.league) };
@@ -147,6 +301,34 @@ export async function evaluateRanking(
             sell: exit?.get(row.itemId)?.price ?? null,
         };
     });
+    const candidates = result.rows.filter((r) => r.passed);
+    if (timing && candidates.length) {
+        if (!timingLoader) throw new Error("Entry timing requires direct exchange history");
+        const items = candidates.map((r) => r.itemId);
+        const checks = await Promise.all(
+            prior.map(async (season) => ({
+                league: season.league,
+                values: await timingLoader(
+                    season,
+                    season.firstHour + (at - target.firstHour),
+                    hold,
+                    at,
+                    items,
+                ),
+            })),
+        );
+        for (const row of candidates) {
+            row.timing = entryTiming(
+                checks.map(({ league, values }) => ({
+                    league,
+                    net: values.get(row.itemId) ?? ENTRY_OFFSETS.map(() => null),
+                })),
+            );
+            row.checks.timing = row.timing.worst !== null && row.timing.worst > 0;
+            row.passed = row.checks.timing;
+        }
+        result.rows.sort((a, b) => (b.timing?.worst ?? -1) - (a.timing?.worst ?? -1));
+    }
     if (input.backtest === "yes") {
         const age = at - target.firstHour;
         for (const past of seasons) {
@@ -161,11 +343,14 @@ export async function evaluateRanking(
                 seasons,
                 at,
                 load,
+                timingLoader,
             );
             result.backtests.push({
                 league: past.league,
                 comparisons: replay.comparisons.length,
-                original: replayStats(replay.rows.slice(0, RANKING_RULES.picks)),
+                original: replayStats(
+                    replay.rows.toSorted(compareRanking).slice(0, RANKING_RULES.picks),
+                ),
                 checked: replayStats(
                     replay.rows.filter((r) => r.passed).slice(0, RANKING_RULES.picks),
                 ),
@@ -181,26 +366,34 @@ export async function getExchangeRankings(db: TDatabase, input: RankingInput) {
     const revisions = new Map<string, string>();
     const seasons = rankingSeasons(await activeExchangeSeasons(db, input.realm, latest, revisions));
     const books = new Map<string, Promise<RankingBook>>();
-    return evaluateRanking(input, seasons, latest, (league, at) => {
-        const key = `${league}/${at}`;
-        const book =
-            books.get(key) ??
-            traceSpan("ranking.book", async (span) => {
-                const revision = bookLeagues(input.realm, league)
-                    .map((name) => revisions.get(name))
-                    .join("|");
-                const cache = await exchangePricingCache(db, input.realm, league, at, revision);
-                const { value, status } = await cachedExchangeValue(cache, "ranking", async () => [
-                    ...(await loadBook(db, input.realm, league, at)),
-                ]);
-                span.setAttributes({
-                    "ranking.cache": status,
-                    "ranking.hour": at,
-                    "ranking.rows": value.length,
+    return evaluateRanking(
+        input,
+        seasons,
+        latest,
+        (league, at) => {
+            const key = `${league}/${at}`;
+            const book =
+                books.get(key) ??
+                traceSpan("ranking.book", async (span) => {
+                    const revision = pricing(input.realm, league)
+                        .labels.map((name) => revisions.get(name))
+                        .join("|");
+                    const cache = await exchangePricingCache(db, input.realm, league, at, revision);
+                    const { value, status } = await cachedExchangeValue(
+                        cache,
+                        "ranking",
+                        async () => [...(await loadBook(db, input.realm, league, at))],
+                    );
+                    span.setAttributes({
+                        "ranking.cache": status,
+                        "ranking.hour": at,
+                        "ranking.rows": value.length,
+                    });
+                    return new Map(value);
                 });
-                return new Map(value);
-            });
-        books.set(key, book);
-        return book;
-    });
+            books.set(key, book);
+            return book;
+        },
+        directTimingLoader(db, input.realm),
+    );
 }
