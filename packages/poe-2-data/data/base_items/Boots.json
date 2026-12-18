@@ -11086,7 +11086,7 @@
   },
   "Metadata/Items/Armours/Boots/FourBootsDex4VerisiumUnique1": {
     "domain": "item",
-    "drop_level": 40,
+    "drop_level": 48,
     "implicits": [],
     "inventory_height": 2,
     "inventory_width": 2,
@@ -11097,8 +11097,8 @@
       "armour": null,
       "energy_shield": null,
       "evasion": {
-        "min": 113,
-        "max": 113
+        "min": 133,
+        "max": 133
       },
       "ward": null,
       "movement_speed": null,
@@ -11140,9 +11140,9 @@
     },
     "requirements": {
       "strength": 0,
-      "dexterity": 54,
+      "dexterity": 65,
       "intelligence": 0,
-      "level": 40
+      "level": 48
     },
     "grants_buff": null,
     "skills_granted": null

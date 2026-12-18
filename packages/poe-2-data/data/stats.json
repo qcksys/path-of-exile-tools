@@ -131583,7 +131583,7 @@
     "is_aliased": false,
     "is_local": false
   },
-  "recover_4_life_per_x_life_regeneration_per_minute_every_4_seconds": {
+  "recover_4_life_per_30_life_regeneration_per_minute_every_4_seconds": {
     "alias": {
       "when_in_main_hand": null,
       "when_in_off_hand": null
@@ -241184,6 +241184,22 @@
     "is_local": false
   },
   "object_inherent_additional_base_culling_strike_threshold": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "active_skill_unscalable_area_of_effect_radius": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "poison_on_ambushing_hit": {
     "alias": {
       "when_in_main_hand": null,
       "when_in_off_hand": null

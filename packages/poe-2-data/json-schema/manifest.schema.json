@@ -12,11 +12,11 @@
     },
     "version": {
       "type": "string",
-      "const": "1.0.0-build.3.3"
+      "const": "1.0.0-build.5.2"
     },
     "client_build": {
       "type": "string",
-      "const": "1.0.0.3.3"
+      "const": "1.0.0.5.2"
     },
     "source_manifest_sha256": {
       "type": "string",
@@ -87,6 +87,6 @@
     "files"
   ],
   "additionalProperties": false,
-  "$id": "urn:qcksys:poe2:1.0.0-build.3.3:manifest.schema.json",
+  "$id": "urn:qcksys:poe2:1.0.0-build.5.2:manifest.schema.json",
   "$comment": "Generated from Zod. Cross-field refinements (such as min <= max) and dataset reference checks remain in the Zod validators."
 }
