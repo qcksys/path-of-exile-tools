@@ -12,22 +12,39 @@ import {
     type RankingSeason,
     rankExchange,
     rankingBook,
+    rankingHours,
+    rankingLine,
     rankingMode,
     replayReturn,
     replayStats,
 } from "~/lib/exchange-ranking";
 import { marketExchangeItem } from "~/lib/market-exchange.server";
-import type { RankingInput, RankingResult } from "~/schemas/exchange-ranking";
+import type {
+    RankingChartInput,
+    RankingChartResult,
+    RankingInput,
+    RankingResult,
+} from "~/schemas/exchange-ranking";
+
+function pricing(realm: string, league: string) {
+    const game = stashGame(realm);
+    const labels = [league];
+    if (game === "poe2" && league.endsWith("Early Access"))
+        labels.push(league === "Early Access" ? "Standard" : "Hardcore");
+    const quotes = game === "poe2" ? ["chaos", "exalted", "annul"] : ["chaos"];
+    return {
+        labels,
+        divine: listingCurrencyId("divine", game)!,
+        currencies: quotes.map((q) => listingCurrencyId(q, game)!),
+    };
+}
 
 async function loadBook(db: TDatabase, realm: string, league: string, at: number) {
     const game = stashGame(realm);
     const table = tStashCurrencyHourly[game];
     const { volumeTradedFirst: a, volumeTradedSecond: b, hour } = table;
     const recent = gte(hour, at - 5 * HOUR);
-    const labels = [league];
-    // Before the first challenge, the same PoE 2 economy was reported under two names.
-    if (game === "poe2" && league.endsWith("Early Access"))
-        labels.push(league === "Early Access" ? "Standard" : "Hardcore");
+    const { labels, divine, currencies } = pricing(realm, league);
     const rows = await db
         .select({
             marketId: table.marketId,
@@ -52,13 +69,70 @@ async function loadBook(db: TDatabase, realm: string, league: string, at: number
             ),
         )
         .groupBy(table.marketId);
-    const quotes = game === "poe2" ? ["chaos", "exalted", "annul"] : ["chaos"];
-    return rankingBook(
-        rows,
-        at,
-        listingCurrencyId("divine", game)!,
-        quotes.map((q) => listingCurrencyId(q, game)!),
-    );
+    return rankingBook(rows, at, divine, currencies);
+}
+
+export async function getExchangeRankingChart(
+    db: TDatabase,
+    input: RankingChartInput,
+): Promise<RankingChartResult> {
+    const { realm, league, itemId, hour, endHour } = input;
+    const latest = marketObservationRange().latestHour;
+    const seasons = rankingSeasons(await activeExchangeSeasons(db, realm, latest));
+    const target = seasons.find((s) => s.league === league);
+    if (!target || target.firstHour + (hour - 1) * HOUR > Math.min(latest, target.latestHour))
+        return { hours: [], series: [] };
+    const at = target.firstHour + (hour - 1) * HOUR;
+    const prior = comparisonSeasons(seasons, target, at, (endHour - hour) * HOUR);
+    const hours = rankingHours(hour, endHour);
+    const table = tStashCurrencyHourly[stashGame(realm)];
+    const series = [];
+    for (const s of [target, ...prior]) {
+        const { labels, divine, currencies } = pricing(realm, s.league);
+        const ids = new Set<string>();
+        for (const other of [divine, ...currencies])
+            for (const id of [itemId, divine]) {
+                if (id === other) continue;
+                ids.add(`${id}|${other}`);
+                ids.add(`${other}|${id}`);
+            }
+        const times = hours.map((h) => s.firstHour + (h - 1) * HOUR);
+        const until = Math.min(s.latestHour, s === target ? latest : at);
+        const prices: (number | null)[] = [];
+        // Bound each query even when the requested range spans an entire season.
+        for (let i = 0; i < times.length; ) {
+            const first = times[i]!;
+            if (first > until) {
+                prices.push(...times.slice(i).map(() => null));
+                break;
+            }
+            let j = i + 1;
+            while (j < times.length && times[j]! <= Math.min(until, first + 720 * HOUR)) j++;
+            const rows = await db
+                .select({
+                    hour: table.hour,
+                    marketId: table.marketId,
+                    a: table.volumeTradedFirst,
+                    b: table.volumeTradedSecond,
+                })
+                .from(table)
+                .where(
+                    and(
+                        eq(table.realm, realm),
+                        inArray(table.league, labels),
+                        inArray(table.marketId, [...ids]),
+                        gte(table.hour, first - 23 * HOUR),
+                        lte(table.hour, times[j - 1]!),
+                        gt(table.volumeTradedFirst, 0),
+                        gt(table.volumeTradedSecond, 0),
+                    ),
+                );
+            prices.push(...rankingLine(rows, times.slice(i, j), itemId, divine, currencies));
+            i = j;
+        }
+        series.push({ league: s.league, prices });
+    }
+    return { hours, series };
 }
 
 export function rankingSeasons(source: RankingSeason[]) {
@@ -101,7 +175,10 @@ export async function evaluateRanking(
     const at =
         input.hour === undefined ? target.latestHour : target.firstHour + (input.hour - 1) * HOUR;
     if (at > Math.min(latest, target.latestHour) || at < target.firstHour + 23 * HOUR) return empty;
-    const hold = Number(input.days) * 24 * HOUR;
+    const hold =
+        (input.endHour !== undefined && input.hour !== undefined
+            ? input.endHour - input.hour
+            : Number(input.days) * 24) * HOUR;
     const prior = comparisonSeasons(seasons, target, at, hold);
     const status = input.hour !== undefined ? "replay" : latest - at > 2 * HOUR ? "stale" : "live";
     const result: RankingResult = { ...empty, status, at, comparisons: prior.map((p) => p.league) };

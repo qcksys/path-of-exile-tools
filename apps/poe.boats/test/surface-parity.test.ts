@@ -3105,6 +3105,43 @@ it.each(["pc", "poe2"])("shares exchange ranking replays and validation for %s",
     }
 });
 
+it.each(["pc", "poe2"])(
+    "shares league overlays and rejects reversed ranges for %s",
+    async (realm) => {
+        const input = {
+            realm,
+            league: "Target",
+            hour: 24,
+            endHour: 25,
+            itemId: "Metadata/Items/Currency/CurrencyRerollRare",
+        };
+        const fixture = { hours: [24, 25], series: [{ league: "Target", prices: [1, null] }] };
+        const query = vi.spyOn(rankings, "getExchangeRankingChart").mockResolvedValue(fixture);
+        try {
+            const url = "https://poe.boats/api/v1/market/rankings/chart?";
+            const params = new URLSearchParams({ ...input, hour: "24", endHour: "25" });
+            const response = await api.request(url + params, {}, { runtime });
+            expect(response.status).toBe(200);
+            expect(await response.json()).toEqual(fixture);
+            const name = "get_exchange_ranking_chart";
+            const rpc = RpcSchema.parse(
+                await (await mcp("tools/call", { name, arguments: input })).json(),
+            );
+            expect(CallToolResultSchema.parse(rpc.result).structuredContent).toEqual(fixture);
+            expect(query).toHaveBeenLastCalledWith(context.db, input);
+            params.set("hour", "26");
+            expect((await api.request(url + params, {}, { runtime })).status).toBe(400);
+            const invalid = RpcSchema.parse(
+                await (await mcp("tools/call", { name, arguments: { ...input, hour: 26 } })).json(),
+            );
+            expect(CallToolResultSchema.parse(invalid.result).isError).toBe(true);
+            expect(query).toHaveBeenCalledTimes(2);
+        } finally {
+            query.mockRestore();
+        }
+    },
+);
+
 it("reads an exchange item's price, trend and pair history alike over HTTP and MCP", async () => {
     const input = {
         realm: "pc",

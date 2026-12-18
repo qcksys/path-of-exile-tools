@@ -1,24 +1,46 @@
 import { z } from "zod";
 import { marketFiltersSchema } from "~/schemas/market";
 
-export const rankingInput = marketFiltersSchema.pick({ realm: true, league: true }).extend({
-    days: z.enum(["1", "2", "3"]).default("1"),
-    backtest: z
-        .enum(["yes", "no"])
-        .default("no")
-        .describe(
-            "Replay the same league hour in earlier seasons, using only then-known comparisons.",
-        ),
-    hour: z.coerce
-        .number()
-        .int()
-        .min(24)
-        .max(87600)
-        .optional()
-        .describe(
-            "Completed hours since the first exchange observation, 1-based. Omit for latest.",
-        ),
+const leagueScope = marketFiltersSchema.pick({ realm: true, league: true });
+const start = z.coerce.number().int().min(24).max(87600);
+const end = z.coerce.number().int().min(25).max(87600);
+const validRange = ({ hour, endHour }: { hour?: number; endHour?: number }) =>
+    endHour === undefined || (hour !== undefined && endHour > hour);
+const invalidRange = { message: "Choose an end hour after the start hour", path: ["endHour"] };
+
+export const rankingInput = leagueScope
+    .extend({
+        days: z.enum(["1", "2", "3"]).default("1"),
+        backtest: z
+            .enum(["yes", "no"])
+            .default("no")
+            .describe(
+                "Replay the same league hour in earlier seasons, using only then-known comparisons.",
+            ),
+        hour: start
+            .optional()
+            .describe("First league hour to compare, starting at 1. Omit for latest."),
+        endHour: end.optional().describe("Last league hour. Overrides days and requires hour."),
+    })
+    .refine(validRange, invalidRange);
+
+export const rankingChartInput = leagueScope
+    .extend({
+        league: z.string().min(1).max(100),
+        hour: start,
+        endHour: end,
+        itemId: z
+            .string()
+            .regex(/^Metadata\/[Ii]tems\/[^|]+$/)
+            .max(500),
+    })
+    .refine(validRange, invalidRange);
+export const rankingChartResult = z.object({
+    hours: z.array(z.number()),
+    series: z.array(z.object({ league: z.string(), prices: z.array(z.number().nullable()) })),
 });
+export type RankingChartInput = z.infer<typeof rankingChartInput>;
+export type RankingChartResult = z.infer<typeof rankingChartResult>;
 
 const rankingSeason = z.object({
     league: z.string(),

@@ -114,6 +114,50 @@ export function rankingBook(
     return book;
 }
 
+export function rankingHours(start: number, end: number) {
+    const hours = [];
+    const step = Math.ceil((end - start) / 240);
+    for (let i = start; i < end; i += step) hours.push(i);
+    return [...hours, end];
+}
+
+export function rankingLine(
+    rows: { hour: number; marketId: string; a: number | null; b: number | null }[],
+    times: number[],
+    itemId: string,
+    divine: string,
+    currencies: string[],
+) {
+    const history = Map.groupBy(rows, (r) => r.hour);
+    return times.map((at) => {
+        const pairs = new Map<string, RankingPair>();
+        for (let t = at - 23 * HOUR; t <= at; t += HOUR) {
+            for (const { marketId, a, b } of history.get(t) ?? []) {
+                if (!a || !b) continue;
+                const p: RankingPair = pairs.get(marketId) ?? {
+                    marketId,
+                    first: 0,
+                    second: 0,
+                    dayFirst: 0,
+                    daySecond: 0,
+                    hours: 0,
+                    latest: t,
+                };
+                p.dayFirst += a;
+                p.daySecond += b;
+                if (t >= at - 5 * HOUR) {
+                    p.first += a;
+                    p.second += b;
+                    p.hours++;
+                    p.latest = t;
+                }
+                pairs.set(marketId, p);
+            }
+        }
+        return rankingBook([...pairs.values()], at, divine, currencies).get(itemId)?.price ?? null;
+    });
+}
+
 export interface Comparison {
     league: string;
     entry: RankingBook;

@@ -16,7 +16,7 @@ import type { Route } from "./+types/exchange";
 
 export const meta: Route.MetaFunction = ({ loaderData }) => [
     {
-        title: `${loaderData?.item ? `${loaderData.item.name} · ` : ""}Season market · POE.BOATS`,
+        title: `${loaderData?.item ? `${loaderData.item.name} · ` : ""}Market · POE.BOATS`,
     },
 ];
 

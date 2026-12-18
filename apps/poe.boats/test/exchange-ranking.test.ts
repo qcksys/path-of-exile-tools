@@ -6,10 +6,12 @@ import {
     type RankingPair,
     rankExchange,
     rankingBook,
+    rankingHours,
+    rankingLine,
     replayStats,
 } from "~/lib/exchange-ranking";
 import { evaluateRanking, rankingSeasons } from "~/operations/exchange-ranking.server";
-import { rankingInput, rankingResult } from "~/schemas/exchange-ranking";
+import { rankingChartInput, rankingInput, rankingResult } from "~/schemas/exchange-ranking";
 
 const season = (league: string, start: number, length = 200) => ({
     league,
@@ -148,6 +150,53 @@ describe("short-term exchange rankings", () => {
             });
         },
     );
+    it("uses both custom endpoints for the ranking and each earlier league replay", async () => {
+        const input = rankingInput.parse({ league: "Now", hour: 24, endHour: 65, backtest: "yes" });
+        const load = vi.fn(async (_league: string, t: number) =>
+            book((t / HOUR) % 250 === 23 ? 1 : 1.25),
+        );
+        const result = await evaluateRanking(input, seasons, at + 47 * HOUR, load);
+        expect(result.rows[0]?.median).toBe(0.25);
+        expect(result.settled).toBe(true);
+        expect(load).toHaveBeenCalledWith("Three", (750 + 64) * HOUR);
+        expect(load).toHaveBeenCalledWith("Three", (750 + 70) * HOUR);
+        expect(load).toHaveBeenCalledWith("Now", at + 47 * HOUR);
+        expect(result.backtests.at(-1)?.checked.priced).toBe(1);
+        for (const range of [
+            { endHour: 64 },
+            { hour: 26, endHour: 26 },
+            { hour: 26, endHour: 25 },
+            { hour: 23, endHour: 27 },
+        ]) {
+            expect(rankingInput.safeParse(range).success).toBe(false);
+        }
+    });
+    it("preserves the catalogue casing for PoE 2 gem charts", () => {
+        const itemId = "Metadata/items/Gems/SkillGemStaffConsecrate";
+        const input = { realm: "poe2", league: "Now", hour: 24, endHour: 31, itemId };
+        expect(rankingChartInput.parse(input).itemId).toBe(itemId);
+        expect(
+            rankingChartInput.safeParse({ ...input, itemId: `${itemId}|${itemId}` }).success,
+        ).toBe(false);
+    });
+    it("keeps exact chart endpoints and gaps, using only trades through each hour", () => {
+        const hours = rankingHours(48, 1499);
+        expect(hours[0]).toBe(48);
+        expect(hours.at(-1)).toBe(1499);
+        expect(hours.length).toBeLessThanOrEqual(241);
+        expect(rankingHours(24, 26)).toEqual([24, 25, 26]);
+        const rows = Array.from({ length: 7 }, (_, i) => ({
+            hour: at + (i - 5) * HOUR,
+            marketId: "gem|div",
+            a: 100,
+            b: i === 6 ? 250 : 100,
+        }));
+        expect(
+            rankingLine(rows, [at - 5 * HOUR, at, at + HOUR, at + 3 * HOUR], "gem", "div", [
+                "chaos",
+            ]),
+        ).toEqual([null, 1, 1.25, null]);
+    });
     it("reports gaps and stale selections without using future data", async () => {
         const input = rankingInput.parse({ league: "Now" });
         const load = vi.fn(async () => book(1));

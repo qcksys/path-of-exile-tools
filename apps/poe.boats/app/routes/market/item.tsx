@@ -67,7 +67,7 @@ import {
 import type { Route } from "./+types/item";
 
 export const meta: Route.MetaFunction = ({ params }) => [
-    { title: `${params.item} · Season market · POE.BOATS` },
+    { title: `${params.item} · Market · POE.BOATS` },
 ];
 
 export function loader({ request, context, params }: Route.LoaderArgs) {

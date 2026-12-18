@@ -25,7 +25,7 @@ export const meta: Route.MetaFunction = ({ params }) => {
     const category = poe2ExchangeCategorySchema.safeParse(params.category);
     return [
         {
-            title: `${category.success ? `${POE2_EXCHANGE_CATEGORIES[category.data].label} · ` : ""}PoE 2 market · POE.BOATS`,
+            title: `${category.success ? `${POE2_EXCHANGE_CATEGORIES[category.data].label} · ` : ""}Market · POE.BOATS`,
         },
     ];
 };

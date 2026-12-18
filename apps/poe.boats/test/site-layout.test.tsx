@@ -24,7 +24,7 @@ function showRoute(path: string) {
                 {
                     path: "/1/market",
                     handle: {
-                        section: "Season market",
+                        section: "Market",
                         sectionBadge: "Estimates",
                     } satisfies SiteHandle,
                     Component: () => <main>Market</main>,
@@ -53,7 +53,7 @@ it("renders one header and footer around the matched page", () => {
 it("fills the header from the matched route's handle", () => {
     showRoute("/1/market");
     const header = within(screen.getByRole("banner"));
-    expect(header.getByText("Season market")).toBeTruthy();
+    expect(header.getByText("Market")).toBeTruthy();
     expect(header.getByText("Estimates")).toBeTruthy();
 });
 
@@ -61,5 +61,5 @@ it("uses the deepest handle when nested routes both define one", () => {
     showRoute("/1/market/items/example");
     const header = within(screen.getByRole("banner"));
     expect(header.getByText("Item")).toBeTruthy();
-    expect(header.queryByText("Season market")).toBeNull();
+    expect(header.queryByText("Market")).toBeNull();
 });

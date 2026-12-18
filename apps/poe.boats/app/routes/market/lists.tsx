@@ -5,7 +5,7 @@ import { WatchListPage } from "~/components/watch-list-page";
 import { marketExchangeLink, marketFiltersSchema } from "~/schemas/market";
 import type { Route } from "./+types/lists";
 
-export const meta: Route.MetaFunction = () => [{ title: "My lists · Season market · POE.BOATS" }];
+export const meta: Route.MetaFunction = () => [{ title: "My lists · Market · POE.BOATS" }];
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
     return <RouteError error={error} />;

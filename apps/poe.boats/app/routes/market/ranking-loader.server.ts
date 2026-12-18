@@ -9,6 +9,7 @@ export async function loadRankingPage(db: TDatabase, request: Request, poe2: boo
         ...Object.fromEntries(query),
         days: query.get("hold") ?? undefined,
         hour: query.get("hour") || undefined,
+        endHour: query.get("endHour") || undefined,
         realm: poe2 ? "poe2" : (query.get("realm") ?? "pc"),
     });
     if (!parsed.success || (!poe2 && parsed.data.realm === "poe2"))

@@ -4,7 +4,6 @@ import { CurrencyLabel } from "~/components/currency-label";
 import { LocalTime } from "~/components/local-time";
 import {
     EXCHANGE_UNIT_NAMES,
-    ExchangeDisplayPicker,
     ExchangeItemName,
     ExchangePair,
     ExchangePrice,
@@ -15,14 +14,16 @@ import {
 import { MarketExchangeChart } from "~/components/market-exchange-chart";
 import { MarketDetailFilters } from "~/components/market-form";
 import { Button } from "~/components/ui/button";
+import { NativeSelect } from "~/components/ui/native-select";
 import { WatchButton } from "~/components/watch-lists";
 import type { getMarketExchangeItem } from "~/db/queries/market.queries";
-import {
-    MARKET_EXCHANGE_DAYS,
-    type MarketExchangeRow,
-    marketExchangeUnitId,
-} from "~/lib/market-exchange";
+import { MARKET_EXCHANGE_DAYS, type MarketExchangeRow } from "~/lib/market-exchange";
 import { marketCompactNumber as compact, marketNumber as number } from "~/lib/market-number";
+import {
+    MARKET_PRICE_CURRENCIES,
+    MARKET_PRICE_CURRENCY_NAMES,
+    type MarketPriceCurrency,
+} from "~/lib/market-price-currencies";
 
 type ExchangeItemData = Awaited<ReturnType<typeof getMarketExchangeItem>>;
 
@@ -55,18 +56,34 @@ export function MarketExchangeItem({
     const [series, setSeries] = useState(PRICE_SERIES);
     const [showLowVolume, setShowLowVolume] = useState(false);
     const unitName = EXCHANGE_UNIT_NAMES[unit].replace(/ Orb$/, "");
-    const [display] = useMarketDisplay();
-    const inDivines = display === "divine" && !!priceRates.divine;
-    const comparison = inDivines ? "Divine" : unitName;
-    const lowVolumeCount = history.pairs.filter((entry) => entry.lowVolume).length;
-    const pairs = showLowVolume ? history.pairs : history.pairs.filter((entry) => !entry.lowVolume);
+    const [display, setDisplay] = useMarketDisplay();
+    const available = MARKET_PRICE_CURRENCIES[game].filter(
+        (c) =>
+            c === unit ||
+            priceRates[c] ||
+            history.prices.some((p) => (c === "divine" ? p.divineRate : p.currencyRates?.[c])),
+    );
+    const currency = display === "adaptive" || !available.includes(display) ? unit : display;
+    const comparison = MARKET_PRICE_CURRENCY_NAMES[currency].replace(/ Orb$/, "");
+    const trend = item.currencyTrends?.[currency] ?? exchangeTrend(item, currency === "divine");
+    const activePairs = history.pairs.filter(
+        (entry) => !entry.lowVolume || entry.quoteId === item.via?.itemId,
+    );
+    const lowVolumeCount = history.pairs.length - activePairs.length;
+    const pairs = showLowVolume ? history.pairs : activePairs;
     const pair = pairs.find((entry) => entry.quoteId === series);
     const shownSeries = pair?.quoteId ?? PRICE_SERIES;
     const points = pair
         ? pair.hours.map(({ rate, ...point }) => ({ ...point, value: rate }))
-        : history.prices.map(({ price, divineRate, ...point }) => {
+        : history.prices.map(({ price, divineRate, currencyRates, ...point }) => {
+              const rate =
+                  currency === unit
+                      ? 1
+                      : currency === "divine"
+                        ? divineRate
+                        : currencyRates?.[currency];
               const convert = (value: number | null) =>
-                  !inDivines ? value : divineRate && value !== null ? value / divineRate : null;
+                  rate && value !== null ? value / rate : null;
               return {
                   ...point,
                   value: convert(price),
@@ -76,7 +93,7 @@ export function MarketExchangeItem({
                   p75: convert(point.p75),
               };
           });
-    const summary = (label: string, value: ReactNode, detail?: ReactNode) => (
+    const summary = (label: ReactNode, value: ReactNode, detail?: ReactNode) => (
         <div className="rounded-lg border border-border p-3">
             <p className="text-xs text-muted-foreground">{label}</p>
             <div className="mt-1 text-lg font-semibold tabular-nums">{value}</div>
@@ -146,26 +163,41 @@ export function MarketExchangeItem({
                                     {item.hour === null ? "—" : <LocalTime at={item.hour * 1000} />}
                                 </>
                             )}
-                            {item.via && item.via.itemId !== marketExchangeUnitId(unit) && (
-                                <>
-                                    {" "}
-                                    · via{" "}
+                            {item.via && item.via.itemId !== item.itemId && (
+                                <span className="mt-0.5 block whitespace-nowrap">
+                                    via{" "}
                                     <ExchangeItemName
                                         itemId={item.via.itemId}
                                         name={item.via.name}
                                         game={game}
                                         artClassName="size-4 border-0 bg-transparent"
                                     />
-                                </>
+                                </span>
                             )}
                         </>,
                     )}
                     {summary(
-                        "Price change",
+                        <span className="inline-flex items-center gap-1">
+                            <span>Price change</span> ·
+                            <NativeSelect
+                                aria-label="Chart currency"
+                                value={currency}
+                                onChange={(e) => {
+                                    setDisplay(e.target.value as MarketPriceCurrency);
+                                    setSeries(PRICE_SERIES);
+                                }}
+                                className="h-6 cursor-pointer border-none bg-transparent p-0 font-medium text-foreground"
+                            >
+                                {available.map((c) => (
+                                    <option value={c} key={c}>
+                                        {MARKET_PRICE_CURRENCY_NAMES[c].replace(/ Orb$/, "")}
+                                    </option>
+                                ))}
+                            </NativeSelect>
+                        </span>,
                         <section aria-label="Price change">
-                            <MarketPriceTrends trend={exchangeTrend(item, inDivines)} />
+                            <MarketPriceTrends trend={trend} />
                         </section>,
-                        `${comparison} · 3d in 6h blocks`,
                     )}
                     {summary(
                         "Volume / hour",
@@ -181,13 +213,11 @@ export function MarketExchangeItem({
                     )}
                     {summary("Most traded", <ExchangePair row={item} game={game} />)}
                 </div>
-                <ExchangeDisplayPicker game={game} />
                 <section aria-label="Price history" className="space-y-3">
                     <h3 className="text-sm font-semibold">
                         Hourly price history{" "}
                         <span className="font-normal text-muted-foreground">
-                            · last {days} days, lowest to highest rate shaded, with an interquartile
-                            range estimated from those rates and the volume
+                            · last {days} days
                         </span>
                     </h3>
                     <div className="flex flex-wrap gap-2 text-sm">
@@ -227,76 +257,108 @@ export function MarketExchangeItem({
                                     size="xs"
                                     variant={showLowVolume ? "secondary" : "ghost"}
                                     aria-pressed={showLowVolume}
-                                    title="Pairs traded in under a tenth of the hours of this item's busiest pair"
+                                    title="Below 10% of the busiest core pair by traded hours or item units"
                                     onClick={() => setShowLowVolume(!showLowVolume)}
                                 >
-                                    Show low volume pairs ({lowVolumeCount})
+                                    {showLowVolume ? "Hide" : "Show"} low volume pairs (
+                                    {lowVolumeCount})
                                 </Button>
                             ) : null}
                         </div>
-                        <table className="w-full text-sm">
-                            <thead className="text-left text-xs text-muted-foreground">
-                                <tr>
-                                    <th className="py-2 font-medium">Traded against</th>
-                                    <th className="py-2 font-medium">Newest hourly rate</th>
-                                    <th className="py-2 text-right font-medium">Units traded</th>
-                                    <th className="py-2 text-right font-medium">Last traded</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {pairs.map((entry) => {
-                                    const newest = entry.hours.at(-1)!;
-                                    return (
-                                        <tr key={entry.quoteId} className="border-t border-border">
-                                            <td className="py-2">
-                                                <WatchButton
-                                                    game={game}
-                                                    entry={{
-                                                        kind: "pair",
-                                                        itemId: item.itemId,
-                                                        quoteId: entry.quoteId,
-                                                        name: item.name,
-                                                        quoteName: entry.name,
-                                                    }}
-                                                    className="mr-1 align-middle"
-                                                />
-                                                <ExchangeItemName
-                                                    itemId={entry.quoteId}
-                                                    name={entry.name}
-                                                    game={game}
-                                                    artClassName="size-6 rounded-none border-0 bg-transparent p-0"
-                                                />
-                                            </td>
-                                            <td className="py-2 tabular-nums">
-                                                <ExchangePair
-                                                    row={{
-                                                        itemId: item.itemId,
-                                                        name: item.name,
-                                                        pair: {
+                        <div className="overflow-x-auto">
+                            <table className="w-full text-sm">
+                                <thead className="text-left text-xs text-muted-foreground">
+                                    <tr>
+                                        <th className="py-2 font-medium">Traded against</th>
+                                        <th className="py-2 font-medium">Newest hourly rate</th>
+                                        <th className="px-3 py-2 text-right font-medium">
+                                            Divine / item
+                                        </th>
+                                        <th className="py-2 text-right font-medium">
+                                            Units traded
+                                        </th>
+                                        <th className="py-2 text-right font-medium">Last traded</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {pairs.map((entry) => {
+                                        const newest = entry.hours.at(-1)!;
+                                        const source = item.via?.itemId === entry.quoteId;
+                                        return (
+                                            <tr
+                                                key={entry.quoteId}
+                                                className={
+                                                    source
+                                                        ? "border-t border-border bg-primary/5"
+                                                        : "border-t border-border"
+                                                }
+                                            >
+                                                <td className="py-2">
+                                                    <WatchButton
+                                                        game={game}
+                                                        entry={{
+                                                            kind: "pair",
+                                                            itemId: item.itemId,
                                                             quoteId: entry.quoteId,
-                                                            name: entry.name,
-                                                            rate: newest.rate,
-                                                        },
-                                                    }}
-                                                    game={game}
-                                                />
-                                            </td>
-                                            <td className="py-2 text-right tabular-nums">
-                                                {number(
-                                                    entry.hours.reduce(
-                                                        (sum, point) => sum + point.units,
-                                                        0,
-                                                    ),
-                                                )}
-                                            </td>
-                                            <td className="py-2 text-right text-xs text-muted-foreground sm:whitespace-nowrap">
-                                                <LocalTime at={newest.hour * 1000} />
-                                            </td>
-                                        </tr>
-                                    );
-                                })}
-                            </tbody>
-                        </table>
+                                                            name: item.name,
+                                                            quoteName: entry.name,
+                                                        }}
+                                                        className="mr-1 align-middle"
+                                                    />
+                                                    <ExchangeItemName
+                                                        itemId={entry.quoteId}
+                                                        name={entry.name}
+                                                        game={game}
+                                                        artClassName="size-6 rounded-none border-0 bg-transparent p-0"
+                                                    />
+                                                    {source ? (
+                                                        <span className="ml-2 text-xs font-semibold text-primary">
+                                                            {item.current
+                                                                ? "Value source"
+                                                                : "Daily source"}
+                                                        </span>
+                                                    ) : entry.lowVolume ? (
+                                                        <span className="ml-2 text-xs text-muted-foreground">
+                                                            Low volume
+                                                        </span>
+                                                    ) : null}
+                                                </td>
+                                                <td className="py-2 tabular-nums">
+                                                    <ExchangePair
+                                                        row={{
+                                                            itemId: item.itemId,
+                                                            name: item.name,
+                                                            pair: {
+                                                                quoteId: entry.quoteId,
+                                                                name: entry.name,
+                                                                rate: newest.rate,
+                                                            },
+                                                        }}
+                                                        game={game}
+                                                    />
+                                                </td>
+                                                <td className="px-3 py-2 text-right tabular-nums">
+                                                    {entry.divine == null
+                                                        ? "—"
+                                                        : number(entry.divine)}
+                                                </td>
+                                                <td className="py-2 text-right tabular-nums">
+                                                    {number(
+                                                        entry.hours.reduce(
+                                                            (sum, point) => sum + point.units,
+                                                            0,
+                                                        ),
+                                                    )}
+                                                </td>
+                                                <td className="py-2 text-right text-xs text-muted-foreground sm:whitespace-nowrap">
+                                                    <LocalTime at={newest.hour * 1000} />
+                                                </td>
+                                            </tr>
+                                        );
+                                    })}
+                                </tbody>
+                            </table>
+                        </div>
                     </section>
                 ) : null}
             </section>

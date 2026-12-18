@@ -42,7 +42,7 @@ export const meta: Route.MetaFunction = ({ params }) => {
     const category = marketCategorySchema.safeParse(params.category);
     return [
         {
-            title: `${category.success ? `${MARKET_CATEGORIES[category.data].label} · ` : ""}Season market · POE.BOATS`,
+            title: `${category.success ? `${MARKET_CATEGORIES[category.data].label} · ` : ""}Market · POE.BOATS`,
         },
     ];
 };

@@ -1,6 +1,6 @@
 import { Outlet, useLocation, useParams, useSearchParams } from "react-router";
 import { MarketCategoryNav, MarketPageContent } from "~/components/market-category-nav";
-import { MarketDisplayProvider } from "~/components/market-exchange";
+import { ExchangePricingNote, MarketDisplayProvider } from "~/components/market-exchange";
 import { WatchListsProvider } from "~/context/watch-lists";
 import { usePendingSearchParams } from "~/hooks/use-pending-search-params";
 import { MARKET_CATEGORIES, type MarketCategory } from "~/lib/market-categories";
@@ -15,9 +15,9 @@ import {
 } from "~/schemas/market";
 import type { Route } from "./+types/market";
 
-export const meta: Route.MetaFunction = () => [{ title: "Season market · POE.BOATS" }];
+export const meta: Route.MetaFunction = () => [{ title: "Market · POE.BOATS" }];
 
-export const handle = { section: "Season market", sectionBadge: "Estimates" } satisfies SiteHandle;
+export const handle = { section: "Market", sectionBadge: "Estimates" } satisfies SiteHandle;
 
 export default function Market() {
     const [searchParams] = useSearchParams();
@@ -38,18 +38,11 @@ export default function Market() {
             : filters.corruption;
     return (
         <main className="container mx-auto flex-1 space-y-6 px-4 py-8">
-            <header>
-                <p className="mb-2 text-xs font-medium tracking-widest text-muted-foreground">
-                    {rankings ? "PATH OF EXILE 1 · CURRENCY EXCHANGE" : "PUBLIC STASH DATA"}
-                </p>
+            <header className="flex items-baseline gap-3">
                 <h1 className="font-heading text-3xl font-bold tracking-tight">
-                    {rankings ? "Short-term rankings" : "Prices & likely sales"}
+                    {rankings ? "Short-term rankings" : "Market"}
                 </h1>
-                <p className="mt-2 text-muted-foreground">
-                    {rankings
-                        ? "Compare returns at the same league hour and replay an earlier selection."
-                        : "Browse items by category and compare asking prices across seasons."}
-                </p>
+                <span className="text-sm font-medium text-muted-foreground">Path of Exile 1</span>
             </header>
             <WatchListsProvider>
                 <div className="grid items-start gap-6 lg:grid-cols-[13rem_minmax(0,1fr)]">
@@ -79,20 +72,23 @@ export default function Market() {
                     </MarketPageContent>
                 </div>
             </WatchListsProvider>
-            <details className="rounded-xl border border-border bg-card p-4 text-sm text-muted-foreground">
-                <summary className="cursor-pointer font-medium text-foreground">
-                    About prices &amp; likely sales
-                </summary>
-                <p className="mt-3 max-w-4xl">
-                    Likely sales are estimates, not confirmed trades. An item must disappear for at
-                    least one hour of continuous caught-up observation, have no matching relist by
-                    the same seller, and be priced within 25% of the median from at least three
-                    other recent sellers. Whole-stash withdrawals are excluded. Later relists can
-                    retract estimates. Prices are shown in the chosen value display, converted at
-                    the currency exchange rate, and note their listed currency. Listing counts are
-                    observations, not total market supply.
-                </p>
-            </details>
+            {!rankings && (
+                <details className="rounded-xl border border-border bg-card p-4 text-sm text-muted-foreground">
+                    <summary className="cursor-pointer font-medium text-foreground">
+                        About prices &amp; likely sales
+                    </summary>
+                    <ExchangePricingNote game="poe1" />
+                    <p className="mt-3 max-w-4xl">
+                        Likely sales are estimates, not confirmed trades. An item must disappear for
+                        at least one hour of continuous caught-up observation, have no matching
+                        relist by the same seller, and be priced within 25% of the median from at
+                        least three other recent sellers. Whole-stash withdrawals are excluded.
+                        Later relists can retract estimates. Prices are shown in the chosen value
+                        display, converted at the currency exchange rate, and note their listed
+                        currency. Listing counts are observations, not total market supply.
+                    </p>
+                </details>
+            )}
         </main>
     );
 }

@@ -71,29 +71,45 @@ type Quote = (itemId: string, quoteId: string) => number | undefined;
 type AnchorRate = { price: number; via: string };
 type IsLowVolume = (itemId: string, otherId: string) => boolean;
 
-/**
- * A pair trading in under this share of the hours of an item's busiest pair is low volume for that
- * item. Hours rather than units, since a pair's units are not comparable: Divine Orb's Exalted Orb
- * pair trades every hour with under 1% of its units, while Mirror of Kalandra's Chaos Orb pair
- * traded once.
- */
+/** Compare the same item's units across markets, never units of different currencies. */
 export const MARKET_EXCHANGE_LOW_VOLUME_SHARE = 0.1;
 
-/**
- * Whether a pair is low volume for one of its items, from each pair's traded hours. A pair without
- * counted hours is not. An item's busiest pair never is, so every item that traded keeps a pair.
- */
-function lowVolumeCheck(pairHours: Map<string, number>): IsLowVolume {
-    const busiest = new Map<string, number>();
-    for (const [key, hours] of pairHours)
-        for (const id of key.split("|")) busiest.set(id, Math.max(busiest.get(id) ?? 0, hours));
-    return (itemId, otherId) => {
-        const hours = pairHours.get([itemId, otherId].sort().join("|"));
-        return (
-            hours !== undefined &&
-            hours < (busiest.get(itemId) ?? 0) * MARKET_EXCHANGE_LOW_VOLUME_SHARE
-        );
-    };
+const poe1Core = marketPriceCurrencyIds("pc");
+const poe2Core = marketPriceCurrencyIds("poe2");
+
+function coreIds(anchor: string) {
+    return anchor === CHAOS ? poe1Core : poe2Core;
+}
+
+function liquidity(anchor: string) {
+    const core = coreIds(anchor);
+    const items = new Map<string, Map<string, { hours: number; units: number }>>();
+    function record(item: string, quote: string, units: number, hours: number) {
+        if (!core.includes(quote) || !units) return;
+        const pairs = items.get(item) ?? new Map<string, { hours: number; units: number }>();
+        const pair = pairs.get(quote) ?? { hours: 0, units: 0 };
+        pair.hours += hours;
+        pair.units += units;
+        pairs.set(quote, pair);
+        items.set(item, pairs);
+    }
+    function finish(): IsLowVolume {
+        const thin = new Set<string>();
+        for (const [item, pairs] of items) {
+            if (pairs.size < 2) continue;
+            const volumes = [...pairs.values()];
+            const minHours =
+                Math.max(...volumes.map((v) => v.hours)) * MARKET_EXCHANGE_LOW_VOLUME_SHARE;
+            const minUnits =
+                Math.max(...volumes.filter((v) => v.hours >= minHours).map((v) => v.units)) *
+                MARKET_EXCHANGE_LOW_VOLUME_SHARE;
+            for (const [id, v] of pairs) {
+                if (v.hours < minHours || v.units < minUnits) thin.add(`${item}|${id}`);
+            }
+        }
+        return (item, quote) => thin.has(`${item}|${quote}`);
+    }
+    return { record, finish };
 }
 
 /** The day's markets with trades, one per pair: a pair stored under both orders keeps its first ID. */
@@ -127,11 +143,7 @@ function dailyQuote(pairs: Map<string, MarketExchangeDaily>): Quote {
     };
 }
 
-/**
- * Units of `anchor` per unit of every item with a usable path: its own anchor pair, or else a
- * pair with an item that has one (divine first, then chaos or exalted, then by ID). A pair that is
- * low volume for an item never prices it, even as its only path in that period.
- */
+/** Each candidate must have an observed core pair and a conversion in this same period. */
 function anchorRates(
     pairs: ReadonlyMap<string, unknown>,
     quote: Quote,
@@ -140,48 +152,34 @@ function anchorRates(
     requested?: string[],
 ) {
     const rates = new Map<string, AnchorRate>();
-    const direct = new Map<string, number | undefined>();
-    const directPrice = (id: string) => {
-        if (!direct.has(id))
-            direct.set(id, isLowVolume(id, anchor) ? undefined : quote(id, anchor));
-        return direct.get(id);
-    };
-    const unresolved = new Set<string>();
-    for (const item of requested ?? new Set([...pairs.keys()].flatMap((key) => key.split("|")))) {
-        if (item === anchor) continue;
-        const price = directPrice(item);
-        if (price) rates.set(item, { price, via: anchor });
-        else unresolved.add(item);
+    const core = coreIds(anchor);
+    const direct = new Map<string, number>([[anchor, 1]]);
+    for (const id of core) {
+        if (id === anchor) continue;
+        const value = quote(id, anchor);
+        if (value && !isLowVolume(id, anchor)) direct.set(id, value);
     }
-    if (!unresolved.size) return rates;
-    const candidates = new Map<string, string[]>();
-    const addBridge = (id: string, bridge: string) => {
-        if (!unresolved.has(id) || isLowVolume(id, bridge)) return;
-        const existing = candidates.get(id);
-        if (existing) existing.push(bridge);
-        else candidates.set(id, [bridge]);
-    };
-    for (const key of pairs.keys()) {
-        const [a, b] = key.split("|");
-        if (!a || !b || a === anchor || b === anchor) continue;
-        addBridge(a, b);
-        addBridge(b, a);
-    }
-    const priority = (id: string) => (id === DIVINE ? 0 : id === CHAOS || id === EXALTED ? 1 : 2);
-    for (const [item, bridges] of candidates) {
-        for (const bridge of bridges.sort(
-            (a, b) => priority(a) - priority(b) || (a < b ? -1 : a > b ? 1 : 0),
-        )) {
-            const bridgePrice = directPrice(bridge);
-            if (!bridgePrice) continue;
-            const amount = quote(item, bridge);
-            const converted = amount && amount * bridgePrice;
-            if (converted && Number.isFinite(converted)) {
-                rates.set(item, { price: converted, via: bridge });
-                break;
-            }
+    function cheapest(item: string, conversions: ReadonlyMap<string, number>) {
+        for (const [via, conversion] of conversions) {
+            if (item === via || isLowVolume(item, via)) continue;
+            const rate = quote(item, via);
+            if (!rate) continue;
+            const price = rate * conversion;
+            if (price < (rates.get(item)?.price ?? Infinity)) rates.set(item, { price, via });
         }
     }
+    // Freeze core values before pricing other items so the displayed conversion and pair costs agree.
+    const conversions = new Map<string, number>([[anchor, 1]]);
+    for (const id of core) {
+        if (id === anchor) continue;
+        const reference = direct.get(id);
+        if (id === DIVINE && reference) rates.set(id, { price: reference, via: anchor });
+        else cheapest(id, direct);
+        const rate = rates.get(id);
+        if (rate) conversions.set(id, rate.price);
+    }
+    const items = requested ?? new Set([...pairs.keys()].flatMap((key) => key.split("|")));
+    for (const item of items) if (!core.includes(item)) cheapest(item, conversions);
     return rates;
 }
 
@@ -218,8 +216,16 @@ function hourRates(
             : null;
     };
     const quote: Quote = (itemId, quoteId) => full(itemId, quoteId)?.amount;
+    const thin = hourlyLiquidity(snapshots, anchor, isLowVolume);
     return {
-        rates: anchorRates(pairs, quote, anchor, isLowVolume, requested),
+        rates: anchorRates(
+            pairs,
+            quote,
+            anchor,
+            (a, b) => thin(a, b) || isLowVolume(a, b),
+            requested,
+        ),
+        thin,
         pairKeys: pairs.keys(),
         quote,
         full,
@@ -240,24 +246,31 @@ function exchangeDailyRates(
     return result;
 }
 
-/** Each pair's traded hours over the given days. */
-function dailyPairHours(days: Map<number, Map<string, MarketExchangeDaily>>) {
-    const hours = new Map<string, number>();
+function dailyLiquidity(days: ReturnType<typeof tradedDays>, anchor: string) {
+    const stats = liquidity(anchor);
     for (const pairs of days.values())
-        for (const [key, row] of pairs) hours.set(key, (hours.get(key) ?? 0) + row.tradedHours);
-    return hours;
+        for (const row of pairs.values()) {
+            const [a, b] = row.marketId.split("|");
+            stats.record(a!, b!, row.firstVolume, row.tradedHours);
+            stats.record(b!, a!, row.secondVolume, row.tradedHours);
+        }
+    return stats.finish();
 }
 
-/** Each pair's hours in which both sides traded, counting both orders of a pair once. */
-function snapshotPairHours(snapshots: ExchangeSnapshot[]) {
-    const traded = new Map<string, Set<number>>();
-    for (const snapshot of snapshots) {
-        const ids = snapshot.marketId.split("|");
-        if (ids.length !== 2 || !ids.every((id) => snapshot.volumeTraded?.[id])) continue;
-        const key = ids.toSorted().join("|");
-        traded.set(key, (traded.get(key) ?? new Set()).add(snapshot.hour));
+function hourlyLiquidity(snapshots: ExchangeSnapshot[], anchor: string, exclude?: IsLowVolume) {
+    const stats = liquidity(anchor);
+    const seen = new Set<string>();
+    for (const row of snapshots) {
+        const ids = row.marketId.split("|");
+        if (ids.length !== 2 || !ids.every((id) => row.volumeTraded?.[id])) continue;
+        const [a, b] = ids.sort();
+        const key = `${row.hour}|${a}|${b}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        if (!exclude?.(a!, b!)) stats.record(a!, b!, row.volumeTraded![a!]!, 1);
+        if (!exclude?.(b!, a!)) stats.record(b!, a!, row.volumeTraded![b!]!, 1);
     }
-    return new Map([...traded].map(([key, hours]) => [key, hours.size]));
+    return stats.finish();
 }
 
 /** Hours of exchange volume and prices the list charts, with MARKET_EXCHANGE_DAYS days. */
@@ -333,6 +346,7 @@ export type MarketExchangeRow = {
     hourly: (number | null)[];
     sixHourly: (number | null)[];
     divineTrend: MarketPriceTrend;
+    currencyTrends?: Record<string, MarketPriceTrend>;
     /** Change from the first to the last priced hour in `hourly`, as a fraction. */
     change24h: number | null;
     /** Change across the twelve six-hour closes. */
@@ -364,12 +378,14 @@ export function marketExchangeRows(
     leagueStart = 0,
     unit: MarketExchangeUnit = "chaos",
     output: "listed" | "listed-and-traded" = "listed-and-traded",
+    detailId?: string,
 ): MarketExchangeRow[] {
     const anchor = marketExchangeUnitId(unit);
     const days = tradedDays(daily);
-    const isLowVolume = lowVolumeCheck(dailyPairHours(days));
+    const isLowVolume = dailyLiquidity(days, anchor);
     const byHour = Map.groupBy(snapshots, (snapshot) => snapshot.hour);
-    const requested = output === "listed" ? [...new Set([...listed, DIVINE])] : undefined;
+    const requested =
+        output === "listed" ? [...new Set([...listed, ...coreIds(anchor)])] : undefined;
     const recentHours = Array.from(
         { length: MARKET_TREND_HOURS },
         (_, index) => latestHour - (MARKET_TREND_HOURS - 1 - index) * 3600,
@@ -429,14 +445,21 @@ export function marketExchangeRows(
                 : (rates.get(itemId)?.price ?? null),
         );
         const trend = marketPriceTrend(hourly, history);
-        const inDivines = (price: number | null, divine: number | undefined) =>
-            price !== null && divine ? price / divine : null;
-        const divineTrend = marketPriceTrend(
-            hourly.map((price, i) => inDivines(price, recentHours[i]!.rates.get(DIVINE)?.price)),
-            history.map((price, i) =>
-                inDivines(price, dayRates.get(window[i]!)?.get(DIVINE)?.price),
-            ),
-        );
+        const trendIn = (id: string) => {
+            const convert = (price: number | null, rates: Map<string, AnchorRate> | undefined) => {
+                const rate = rates?.get(id)?.price;
+                return price !== null && rate ? price / rate : null;
+            };
+            return marketPriceTrend(
+                hourly.map((price, i) => convert(price, recentHours[i]!.rates)),
+                history.map((price, i) => convert(price, dayRates.get(window[i]!))),
+            );
+        };
+        const divineTrend = trendIn(DIVINE);
+        const currencyTrends =
+            itemId === detailId && unit === "exalted"
+                ? { chaos: trendIn(CHAOS), annul: trendIn(listingCurrencyId("annul", "poe2")!) }
+                : undefined;
         const top = [...pairs.values()].sort((a, b) => b.units - a.units)[0];
         const topRate = top && pairRate(itemId, top.quoteId, current.quote, days, window);
         const quoteName = top && describe(top.quoteId)?.name;
@@ -459,6 +482,7 @@ export function marketExchangeRows(
                 hourly: trend.hourly,
                 sixHourly: trend.sixHourly,
                 divineTrend,
+                ...(currencyTrends && { currencyTrends }),
                 change24h: trend.change24h,
                 change3d: trend.change3d,
                 pair:
@@ -475,9 +499,8 @@ export function marketExchangeRows(
  * `latestHour`, so one hour's outlying trades cannot set the price alone. Each pair's units are
  * summed with the latest hour counting MARKET_EXCHANGE_RECENT_HOURS times and each earlier hour
  * once less, which makes the rate a volume-weighted harmonic mean of the hourly rates that favours
- * recent hours. Items are then priced as on a day: directly, or through divine, chaos or exalted,
- * or another item. Pairs low volume for an item over `daily` do not price it. Items without trades
- * on a usable path in those hours have no entry.
+ * recent hours. Use the cheapest qualifying core pair, excluding low volume pairs over `daily`.
+ * Items without trades on a usable path in those hours have no entry.
  */
 export function marketExchangeRecentPrices(
     snapshots: Pick<ExchangeSnapshot, "marketId" | "hour" | "volumeTraded">[],
@@ -510,9 +533,14 @@ export function marketExchangeRecentPrices(
         const other = pair?.get(quoteId);
         return item && other ? other / item : undefined;
     };
-    const isLowVolume = lowVolumeCheck(dailyPairHours(tradedDays(daily)));
+    const isLowVolume = dailyLiquidity(tradedDays(daily), marketExchangeUnitId(unit));
     const rates = anchorRates(units, quote, marketExchangeUnitId(unit), isLowVolume, itemIds);
-    return new Map([...rates].map(([itemId, rate]) => [itemId, rate.price]));
+    return new Map(
+        itemIds.flatMap((id) => {
+            const rate = rates.get(id);
+            return rate ? [[id, rate.price] as const] : [];
+        }),
+    );
 }
 
 /** Units of `quoteId` per `itemId`: the latest hour's rate, else the newest traded day's. */
@@ -593,7 +621,8 @@ export type MarketExchangePairHistory = {
     name: string;
     /** Units of the other item per unit, per traded hour. */
     hours: MarketExchangePoint[];
-    /** Traded in under MARKET_EXCHANGE_LOW_VOLUME_SHARE of the hours of the item's busiest pair. */
+    /** Divine equivalent of the newest trade at that hour’s exchange rates. */
+    divine?: number | null;
     lowVolume: boolean;
 };
 
@@ -610,19 +639,24 @@ export function marketExchangeHistory(
     unit: MarketExchangeUnit = "chaos",
 ) {
     const anchor = marketExchangeUnitId(unit);
-    const isLowVolume = lowVolumeCheck(snapshotPairHours(snapshots));
+    const isLowVolume = hourlyLiquidity(snapshots, anchor);
     const pairs = new Map<string, MarketExchangePairHistory>();
     const prices: (Omit<MarketExchangePoint, "rate"> & {
         price: number | null;
         divineRate: number | null;
+        currencyRates?: Record<string, number>;
         via: string | null;
     })[] = [];
     const hours = Map.groupBy(snapshots, (snapshot) => snapshot.hour);
     for (const [hour, rows] of [...hours].sort(([a], [b]) => a - b)) {
-        const { rates, full, pairKeys } = hourRates(rows, hour, anchor, isLowVolume, [
-            itemId,
-            DIVINE,
-        ]);
+        const {
+            rates,
+            full,
+            pairKeys,
+            thin,
+            quote: rawQuote,
+        } = hourRates(rows, hour, anchor, isLowVolume, [itemId, ...coreIds(anchor)]);
+        const divineRate = rates.get(DIVINE)?.price;
         const rate = itemId === anchor ? { price: 1, via: anchor } : rates.get(itemId);
         let leg: ReturnType<typeof full> = null;
         let units = 0;
@@ -641,8 +675,23 @@ export function marketExchangeHistory(
                 quoteId,
                 name,
                 hours: [],
-                lowVolume: isLowVolume(itemId, quoteId),
+                lowVolume: false,
             };
+            pair.lowVolume = isLowVolume(itemId, quoteId) || thin(itemId, quoteId);
+            const scale =
+                quoteId === anchor
+                    ? 1
+                    : coreIds(anchor).includes(itemId)
+                      ? rawQuote(quoteId, anchor)
+                      : (rates.get(quoteId)?.price ?? rawQuote(quoteId, anchor));
+            pair.divine =
+                quoteId === DIVINE
+                    ? quote.amount
+                    : scale && divineRate
+                      ? (quote.amount * scale) / divineRate
+                      : rawQuote(quoteId, DIVINE)
+                        ? quote.amount * rawQuote(quoteId, DIVINE)!
+                        : null;
             pair.hours.push({
                 hour,
                 rate: quote.amount,
@@ -654,13 +703,21 @@ export function marketExchangeHistory(
             pairs.set(quoteId, pair);
         }
         if (!units) continue;
-        const scale = rate?.via === anchor ? 1 : rate ? full(rate.via, anchor)?.amount : undefined;
+        const scale = rate && leg?.amount ? rate.price / leg.amount : undefined;
         const low = leg?.low && scale ? leg.low * scale : null;
         const high = leg?.high && scale ? leg.high * scale : null;
         prices.push({
             hour,
             price: rate?.price ?? null,
-            divineRate: rates.get(DIVINE)?.price ?? null,
+            divineRate: divineRate ?? null,
+            ...(unit === "exalted" && {
+                currencyRates: Object.fromEntries(
+                    ["chaos", "annul"].flatMap((c) => {
+                        const value = rates.get(listingCurrencyId(c, "poe2")!)?.price;
+                        return value ? [[c, value]] : [];
+                    }),
+                ),
+            }),
             low,
             high,
             ...marketExchangeIqr(low, high, rate?.price ?? null, leg?.itemVolume ?? 0),

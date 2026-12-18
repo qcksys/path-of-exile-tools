@@ -9,9 +9,9 @@ export async function exchangePricingCache(
 ) {
     const scope = workerDatabaseCacheScopes.get(db);
     if (!scope || !revision || typeof caches === "undefined") return undefined;
-    const store = await caches.open("exchange-pricing-v2").catch(() => undefined);
+    const store = await caches.open("exchange-pricing-v3").catch(() => undefined);
     if (!store) return undefined;
-    const key = new URL(`https://${scope.host}/exchange-pricing/v2`);
+    const key = new URL(`https://${scope.host}/exchange-pricing/v3`);
     key.search = new URLSearchParams({
         db: scope.source,
         realm,

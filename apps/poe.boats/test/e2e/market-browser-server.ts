@@ -117,6 +117,46 @@ await upsertStashCurrencyHourly(db as unknown as TDatabase, [
         highestStock: null,
     },
 ]);
+const divine = "Metadata/Items/Currency/CurrencyModValues";
+const annul = "Metadata/Items/Currency/CurrencyRemoveMod";
+const fracture = "Metadata/Items/Currency/CurrencyFractureRare";
+const perfect = "Metadata/Items/Currency/CurrencyAddSkillGemSocket5";
+await upsertStashCurrencyHourly(
+    db as unknown as TDatabase,
+    Array.from({ length: 24 }, (_, i) => {
+        const trade = (item: string, units: number, quote: string, cost: number) => ({
+            league: "Price Check",
+            realm: "poe2",
+            marketId: `${item}|${quote}`,
+            hour: latestHour - i * 3600,
+            volumeTraded: { [item]: units, [quote]: cost },
+        });
+        return [
+            trade(divine, 1000, exalted, 100000),
+            trade(chaos, 10000, exalted, 40000),
+            trade(annul, 1000, exalted, 17000),
+            trade(perfect, 100, exalted, 70 * 100),
+            trade(fracture, 10000, exalted, 1800000),
+            trade(fracture, 6000, chaos, 240000 - i * 1200),
+            trade(fracture, 3500, divine, 6650),
+            trade(fracture, 13, annul, 104),
+        ];
+    }).flat(),
+);
+for (const realm of ["pc", "poe2"]) {
+    await upsertStashCurrencyHourly(
+        db as unknown as TDatabase,
+        ["Past A", "Past B", "Past C", "Ranked"].flatMap((league, i) =>
+            Array.from({ length: 54 }, (_, h) => ({
+                realm,
+                league,
+                marketId: `${chaos}|${divine}`,
+                hour: latestHour - (1000 - i * 100 - h) * 3600,
+                volumeTraded: { [chaos]: 100, [divine]: 100 + Math.max(0, h - 23) * (i + 1) },
+            })),
+        ),
+    );
+}
 await refreshStashRollups(db as unknown as TDatabase);
 await connection.end();
 process.env.PLAYWRIGHT_MARKET_DATABASE_URL = container.getConnectionUri();

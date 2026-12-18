@@ -131,33 +131,35 @@ merchant tabs were first recorded. Likely sales compare a removal only with othe
 in the same kind of tab. Crafting base cohorts count merchant tabs only; cohort hours delivered
 before the split mix both.
 Items on the currency exchange get their own table in each category, dearest first, and leave
-their stash listings out of the rows. Each row's price is the latest completed hour's chaos rate
-(direct, or through divine, exalted or another traded item in that hour); without one, it is the
-volume-weighted rate of the newest of the last 7 UTC days the item traded, marked as not current
-with its last traded hour. Stash prices never convert at such an earlier divine rate. Rows also
+their stash listings out of the rows. The headline uses the cheapest qualifying core pair in
+the latest completed hour. PoE 1 uses Chaos and Divine. PoE 2 adds Exalted and Annulment.
+Without a qualifying price the row falls back to the newest priced day in the last seven UTC
+days, marked with its last trade time. Stash prices never convert at such an earlier divine rate. Rows also
 carry each of those days' chaos price and the change across them, the chaos value traded per hour
 over them, and the pair with the most units of the item traded at its newest rate. Values follow
-the shared value display, which defaults to fractional Divine Orbs. Each row links to
+the shared value display, which defaults to Divine Orbs. Exchange rows show items per Divine
+when one Divine buys at least two. The via label identifies the pair that set the value. Each row links to
 `/1/market/exchange/<item ID after Metadata/Items/>` (`get_season_exchange_item`), which shows the
 same row and the item's hourly chaos price and per-pair rates over the list's period, each with the
 hour's lowest to highest traded rate as a shaded range (a converted price scales its pair's range
 by the bridge item's chaos price), the lowest rate as a line, and `p25`/`p75`, an interquartile
 range estimated from those rates and the volume-weighted rate as a triangular distribution (null
-at 8 units or fewer, since the exchange digest has no individual trades). The history reads the item's chaos, divine and exalted pairs,
-its eight other most traded pairs and the chaos markets that convert them. Pairs that traded in
-under a tenth of the hours of the item's busiest pair carry `lowVolume`; the page hides them from
-its series and pairs table until asked, and the operation returns them all. A low volume pair never
-sets the item's price, whether on the list and `getMarketExchangePrices` (judged over the last 7 UTC
-days from `tradedHours`) or in the hourly history (judged over the period). An hour or day where
-only such a pair traded has no price from it. Stash listing rates (`chaosRatesByHour`) still read
+at 8 units or fewer, since the exchange digest has no individual trades). The history reads the item's main pairs,
+up to eight additional markets and the conversion pairs. The chart selector converts each point
+at its own hour's rate. Pair rows include the latest rate's Divine cost per item when convertible.
+The headline source is highlighted. Low volume pairs are hidden until requested.
+
+A core pair needs at least 10% of the busiest core pair's active hours and at least 10% of
+the largest qualifying volume, measured in units of the same item. Apply the filter over the
+last seven UTC days for the list and over the selected period for history. For hourly prices
+also compare the qualifying pairs' units in that hour. Stash listing rates (`chaosRatesByHour`) still read
 every pair.
 `getMarketExchangePrices`, which prices arbitrage recipes, boss rota exchange quotes and the idol
 planner's scarabs, does not take the latest hour alone, so that one hour's outlying trades cannot
 set a price (one hour of Crimson Oil at about seven times its rate in the previous 23 hours once
 made a Violet Oil upgrade the top arbitrage opportunity). `marketExchangeRecentPrices` sums each
 pair's units over the last 24 completed hours, the latest hour counting 24 times and each earlier
-hour once less, and prices items from those totals as from a day's: directly, or through divine,
-chaos, exalted or another item, never through a low volume pair. The result is a volume-weighted
+hour once less, and uses the cheapest qualifying core pair from those totals. The result is a volume-weighted
 harmonic mean of the hourly rates that favours recent hours. An item without such trades in those
 hours keeps the list's price from the newest traded day. Each price carries `latestPrice`, the
 list's latest-hour price (null when the item did not trade in that hour), and `units24h` sums the
@@ -173,10 +175,17 @@ buffers. Missing direct pairs stay empty even when an indirect or older price ex
 Both market sidebars link to `/1/market/rankings` and `/2/market/rankings`.
 The page's `hold` parameter is the operation's `days` (1, 2 or 3). The optional `hour` is
 one-based from the first recorded exchange hour of the league. Truncated archives can shift
-that origin. Omit it for the latest snapshot. `backtest=yes` also evaluates earlier leagues at
+that origin. Omit it for the latest snapshot. A custom interval starts at `hour` (at least 24)
+and ends at `endHour` (strictly later), overriding the day preset. `backtest=yes` also evaluates earlier leagues at
 the same age when the exit window was complete at the selected cutoff. Replays buy over the
 next six hours, then sell over the equivalent window one holding period later. Unpriced
 outcomes are reported separately. Prices and turnover are in Divine Orbs. Changes are fractions.
+
+Expanding a row loads `get_exchange_ranking_chart` for the selected item and hours. It compares
+the target and the same earlier leagues as the ranking. Lines show Divine prices or change
+from each league's start price. The chart keeps both exact endpoints and samples at most
+241 points. Missing or future hours stay empty. The table gives the observed endpoints,
+while replay fills use the subsequent six hours.
 
 Each ranking uses the most liquid qualifying pair over 24 hours and the last six hours'
 volume-weighted exchange rates. It requires three traded hours out of six, one in the last
@@ -191,8 +200,8 @@ unchanged. A short history can leave no
 eligible items. No build or stash data is used.
 
 The PoE 2 market at `/2/market/:category` (`get_poe2_season_exchange`) lists only the currency
-exchange, since PoE 2 has no public stash data. It prices the same rows in exalted (direct, or
-through divine, chaos or another traded item) and shows values adaptively or in exalted, chaos,
+exchange, since PoE 2 has no public stash data. It prices the same rows in exalted
+and shows values adaptively or in exalted, chaos,
 annul or divine. Run `vp run game-data:exchange-categories` to combine the trade site's bulk
 groups with the client's lineage art paths and item IDs in `app/data/exchange-categories-poe2.json`.
 Conqueror signets and Mark of Silas have their own category beside Forgemarks and Bloodmarks.
@@ -516,6 +525,7 @@ the Magic purchase must have its own quote, and no rarity conversion is charged.
 | Forbidden Flame and Flesh identify prices | `arbitrage/forbidden-jewels/market` | `get_forbidden_identify_market`; `loadForbiddenIdentifyMarket` prices both unidentified item level markets (`ilvl 86-`, `ilvl 87+`) of each jewel and every notable in `FORBIDDEN_IDENTIFY_NOTABLES`, all corrupted, through `findCraftingRecipeListings` with exact `signature` markets (kind, value, identification and corruption; the other recipe markets stay identified and uncorrupted): each market's lowest merchant-tab ask in its latest hour within 24 completed hours. A second read takes the unidentified markets' lower quartile as their `input` price, given only above `MARKET_IQR_MIN_COUNT` listings. `divine` is the PC exchange's chaos per Divine Orb. The PoE 1 page loader calls it beside `loadArbitrageMarket`. Unit tests cover the markets read, the input price's listing gate, league choice and missing asks; MySQL tests cover exact-signature markets beside clean ones; HTTP/MCP parity covers success and an overlong league. |
 | Forbidden Flame and Flesh identify expected value | `arbitrage/forbidden-jewels/calculate` | `calculate_forbidden_identify`; `calculateForbiddenIdentify`, shared with the PoE 1 page's "Forbidden jewel identify" tab. Odds are not published: `FORBIDDEN_NOTABLE_CHANCES` makes every class equally likely, then every notable of that class, which fit the class counts among about 13,500 identified Covens jewels in 26 hours of public stash pages far better than equal odds per notable (sampled 2026-12-09). Reliquarian and Luminary notables, the Ascendant's choices not named after an ascendancy, and notables no listed jewel allocated (Assassination Style) are left out; `ilvl 87+` jewels allocate one of the seven hidden notables at `HIDDEN_NOTABLE_CHANCE` (6%, measured in the same sample). Identified jewels sell at their lowest ask and unpriced notables count as 0; the unidentified jewel costs its `input`, or its lowest ask without one. Unit tests cover the odds, expected value, input price, buffer and market links; UI tests cover the table, links, buffer and missing asks; HTTP/MCP parity covers success and an invalid buffer. |
 | 5-for-1 Cluster Jewel recipe expected value | `arbitrage/cluster-jewels/calculate` | `calculate_cluster_recipe`; `calculateClusterRecipe`, shared with the PoE 1 page. Equal odds per outcome, unpriced outcomes as 0. Outcomes sell at their lowest ask; inputs cost the lowest `input` price among outcome markets, and `cheapestInputId` names that market; the page links it and every outcome to its Cluster Jewel base market page. Unit tests cover the catalog, expected value, cheapest input, buffer and recycling; UI tests cover the table, market links, buffer and missing asks; HTTP/MCP parity covers success and an invalid buffer. |
+| Ranking price overlays for both games | `market/rankings/chart` | `get_exchange_ranking_chart` and the expandable rows use `getExchangeRankingChart`. Tests cover both endpoints, missing prices, hour alignment, HTTP and MCP. |
 | Both games’ short-term rankings and replays | `market/rankings` | `get_exchange_rankings` and both market loaders call `getExchangeRankings`. Tests cover historical cutoffs, price conversion, incomplete windows, screening, scoring, routes and both transports. |
 | PoE 2 exchange market by category | `market/poe2-exchange` | `get_poe2_season_exchange`; `getPoe2MarketExchange`, sharing `marketExchangeRows` (in exalted) and the season, search and ordering of the PoE 1 exchange rows. Unit tests cover exalted pricing and its divine-then-chaos bridges; UI tests cover the category list, value display, item page, redirects and refusals; HTTP/MCP parity covers success and an invalid category. Not yet covered against MySQL. |
 | Season exchange item price, trend and pair history | `market/exchange-item` | `get_season_exchange_item`; `getMarketExchangeItem`, sharing `marketExchangeRows` with the list's exchange rows and adding the hourly `marketExchangeHistory` over the period (`days`). It reads only the item's markets and the chaos markets of the items it trades against. Unit tests cover latest-hour and earlier-day prices, conversions, 24-hour, 3-day and 7-day trends, volume, pairs and hourly ranges; MySQL tests cover the daily rollup through ingest and the item read; UI tests cover the table, value display and item page; HTTP/MCP parity covers success and an invalid item ID. |

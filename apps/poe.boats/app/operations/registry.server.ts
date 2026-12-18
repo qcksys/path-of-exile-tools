@@ -15,7 +15,7 @@ import {
 import { exchangeRouteOptions, exchangeRouteResult } from "~/lib/exchange-routes";
 import { orbRatesSchema } from "~/lib/poe2-orb-rates";
 import { beastFilters, listTamedBeasts, tamedBeastsSchema } from "~/lib/tamed-beasts";
-import { getExchangeRankings } from "~/operations/exchange-ranking.server";
+import { getExchangeRankingChart, getExchangeRankings } from "~/operations/exchange-ranking.server";
 import {
     ArbitrageGameSchema,
     ClusterRecipeItemLevelSchema,
@@ -25,7 +25,12 @@ import {
     VendorRecipeSchema,
 } from "~/schemas/arbitrage";
 import { bossRotaInputSchema, bossRotaResultSchema } from "~/schemas/boss-rota";
-import { rankingInput, rankingResult } from "~/schemas/exchange-ranking";
+import {
+    rankingChartInput,
+    rankingChartResult,
+    rankingInput,
+    rankingResult,
+} from "~/schemas/exchange-ranking";
 import {
     marketCategorySchema,
     marketExchangeItemInputSchema,
@@ -548,10 +553,22 @@ export const operations = [
         name: "get_exchange_rankings",
         ui: "/1/market/rankings",
         description:
-            "Rank PoE 1 or PoE 2 exchange items by their worst same-age return in up to three earlier leagues. Prices and turnover are in Divine Orbs. Returns are fractions. Check status and passed before using live results. Supply a league hour to replay a past decision with subsequent six-hour entry and exit prices.",
+            "Rank PoE 1 or PoE 2 exchange items by their worst same-age return in up to three earlier leagues. Prices and turnover are in Divine Orbs. Returns are fractions. Check status and passed before using live results. Supply hour and endHour for a custom comparison or a league hour to replay a past decision with subsequent six-hour entry and exit prices.",
         input: rankingInput,
         output: rankingResult,
         execute: (input, context) => getExchangeRankings(context.db, input),
+    }),
+    defineOperation({
+        ...shared,
+        family: "market",
+        path: "/rankings/chart",
+        name: "get_exchange_ranking_chart",
+        ui: "/1/market/rankings",
+        description:
+            "Compare one exchange item in Divine Orbs from hour through endHour across the selected and earlier leagues. Missing prices remain null.",
+        input: rankingChartInput,
+        output: rankingChartResult,
+        execute: (input, context) => getExchangeRankingChart(context.db, input),
     }),
     defineOperation({
         ...shared,
@@ -583,6 +600,7 @@ export const operations = [
                         z.object({
                             hour: z.number(),
                             price: z.number().nullable(),
+                            currencyRates: z.record(z.string(), z.number()).optional(),
                             divineRate: z
                                 .number()
                                 .nullable()
@@ -614,10 +632,15 @@ export const operations = [
                                     units: z.number(),
                                 }),
                             ),
+                            divine: z
+                                .number()
+                                .nullable()
+                                .optional()
+                                .describe("Divine Orbs per item at the newest pair observation"),
                             lowVolume: z
                                 .boolean()
                                 .describe(
-                                    "Traded in under a tenth of the hours of the item's busiest pair over the period. These do not set the item's price, and the item page hides them by default",
+                                    "Below a tenth of the busiest core pair by active hours or traded item units. Hidden by default",
                                 ),
                         }),
                     )

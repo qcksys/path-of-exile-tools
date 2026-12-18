@@ -192,7 +192,7 @@ it("shows exchange-traded items with their value, trend, volume and most traded 
     const cells = [...row.querySelectorAll("td")].map((cell) => cell.textContent);
     expect(cells).toEqual([
         "Scroll of Wisdom",
-        "0.00001333 divine",
+        "75,000 per divinevia Chaos Orb",
         "24h-5%3d—7d+25%",
         // Units traded in the latest 6 hours, day and 7 days, as the stash rows chart likely sales.
         "6h2K1d2K7d6K",
@@ -207,12 +207,12 @@ it("shows exchange-traded items with their value, trend, volume and most traded 
 
 it.each([
     { price: 300, adaptive: "2 divine≈ 300 chaos", chaos: "300 chaos", divine: "2 divine" },
-    { price: 1, adaptive: "1 chaos≈ 150 per divine", chaos: "1 chaos", divine: "0.006667 divine" },
+    { price: 1, adaptive: "1 chaos≈ 150 per divine", chaos: "1 chaos", divine: "150 per divine" },
     {
         price: 1 / 30,
         adaptive: "30 per chaos≈ 4,500 per divine",
         chaos: "30 per chaos",
-        divine: "0.0002222 divine",
+        divine: "4,500 per divine",
     },
 ])(
     "switches exchange values between adaptive, chaos and divine for a $price chaos item",
@@ -295,7 +295,7 @@ it("opens an exchange item's page with its history and returns to the list", asy
         itemId: "Metadata/Items/Currency/CurrencyIdentification",
     });
     expect(page.textContent).toContain("Traded in the latest hour");
-    expect(page.textContent).toContain("0.00001333 divine");
+    expect(page.textContent).toContain("75,000 per divine");
     // The last two trades fall in one six-hour block.
     const change = within(page).getByText("Price change").closest("div")!;
     expect([...change.querySelectorAll("dt")].map((term) => term.textContent)).toEqual([
@@ -321,7 +321,7 @@ it("opens an exchange item's page with its history and returns to the list", asy
         within(pairs)
             .getAllByRole("row")
             .map((row) => (row as HTMLTableRowElement).cells[0]!.textContent),
-    ).toEqual(["Traded against", "Chaos Orb", "Divine Orb"]);
+    ).toEqual(["Traded against", "Chaos OrbValue source", "Divine Orb"]);
     const history = within(page).getByRole("region", { name: "Price history" });
     fireEvent.click(
         within(history).getByRole("button", { name: "Divine Orb per Scroll of Wisdom" }),
@@ -367,11 +367,15 @@ it("hides an exchange item's low volume pairs until asked, leaving their series 
         within(history).getByRole("button", { name }).getAttribute("aria-pressed");
 
     expect(toggle.getAttribute("aria-pressed")).toBe("false");
-    expect(pairNames()).toEqual(["Traded against", "Chaos Orb"]);
+    expect(pairNames()).toEqual(["Traded against", "Chaos OrbValue source"]);
     expect(within(history).queryByRole("button", { name: divineSeries })).toBeNull();
 
     fireEvent.click(toggle);
-    expect(pairNames()).toEqual(["Traded against", "Chaos Orb", "Divine Orb"]);
+    expect(pairNames()).toEqual([
+        "Traded against",
+        "Chaos OrbValue source",
+        "Divine OrbLow volume",
+    ]);
     fireEvent.click(within(history).getByRole("button", { name: divineSeries }));
     expect(pressed(divineSeries)).toBe("true");
 

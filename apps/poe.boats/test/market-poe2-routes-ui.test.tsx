@@ -103,6 +103,7 @@ beforeEach(() => {
                     hour,
                     price: 800,
                     divineRate: 400,
+                    currencyRates: { chaos: 0.25, annul: 20 },
                     low: 760,
                     high: 840,
                     p25: 780,
@@ -119,6 +120,7 @@ beforeEach(() => {
                         { hour, rate: 2, low: 1.9, high: 2.1, p25: 1.95, p75: 2.05, units: 30 },
                     ],
                     lowVolume: false,
+                    divine: 2,
                 },
             ],
         },
@@ -252,6 +254,19 @@ it("lists a category's exchange items valued in fractional Divines, in every PoE
     });
 });
 
+it.each([
+    [0.172, "5.81 per divine"],
+    [0.7244, "0.72 divine"],
+] as const)("shows a %s Divine price in trading units", async (amount, expected) => {
+    vi.mocked(getPoe2MarketExchange).mockImplementation(async (_db, filters) => ({
+        ...exchangeFixture(filters),
+        rows: [{ ...runeRow, price: 400 * amount }],
+    }));
+    showMarket("/2/market/runes?league=Rites");
+    const row = (await screen.findByRole("link", { name: "Desert Rune" })).closest("tr")!;
+    expect(row.cells[1]?.querySelector("p")?.textContent).toBe(expected);
+});
+
 it("says when a category has no exchange items", async () => {
     showMarket("/2/market/breach?league=Rites");
     const section = await screen.findByRole("region", { name: "Breach" });
@@ -289,6 +304,14 @@ it("opens a PoE 2 exchange item's page and returns to its category", async () =>
     });
     expect(screen.getByLabelText("Current URL").textContent).toContain("category=runes");
     expect(within(page).getByRole("button", { name: "Divine value" })).toBeTruthy();
+    expect(within(page).getByText("Value source").closest("tr")?.cells[2]?.textContent).toBe("2");
+    const currency = within(page).getByRole("combobox", { name: "Chart currency" });
+    changeControl(currency, { target: { value: "chaos" } });
+    expect(
+        within(page).getByRole("button", { name: "Chaos value" }).getAttribute("aria-pressed"),
+    ).toBe("true");
+    expect(page.textContent).toContain("3,200 chaos");
+    expect(page.textContent).not.toContain("six-hour blocks");
     fireEvent.click(within(page).getByRole("link", { name: /Back to markets/ }));
     await screen.findByRole("table", { name: "Runes exchange" });
     expect(screen.getByLabelText("Current URL").textContent).toMatch(/^\/2\/market\/runes\?/);

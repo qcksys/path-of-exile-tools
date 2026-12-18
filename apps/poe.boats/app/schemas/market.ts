@@ -227,6 +227,7 @@ export const marketExchangeUnitSchema = z
 
 export const marketExchangeRowSchema = z.object({
     sixHourly: marketPriceTrendSchema.shape.sixHourly,
+    currencyTrends: z.record(z.string(), marketPriceTrendSchema).optional(),
     divineTrend: marketPriceTrendSchema.describe(
         "Prices converted at the Divine Orb rate of each observation before bucketing",
     ),
@@ -237,7 +238,7 @@ export const marketExchangeRowSchema = z.object({
         .number()
         .nullable()
         .describe(
-            "Units of the exchange unit per unit from the latest completed hour's trades, or else from the newest of the last 7 UTC days that traded (`current` false); null without a path through chaos, divine, exalted or another traded item. A pair traded in under a tenth of the hours of the item's busiest pair over those days does not set it",
+            "Units of the exchange unit per unit from the latest completed hour's trades, or else from the newest of the last 7 UTC days that traded (`current` false); cheapest eligible core pair, or null without a representative quote. A pair needs at least 10% of the busiest core pair’s traded hours and item units",
         ),
     via: z
         .object({ itemId: z.string(), name: z.string() })
