@@ -350,6 +350,7 @@ describe("cluster jewel recipe calculator", () => {
         expect(minion.searchParams.get("league")).toBe("Standard");
         // 850 chaos at 200 chaos per divine.
         expect(outcomes.getByText(byText("4.25 divine"))).toBeTruthy();
+        expect(outcomes.getByText(byText("1/100 divine"))).toBeTruthy();
         // Both forms carry the other's parameter, so changing one keeps the other.
         expect(document.querySelector<HTMLInputElement>('input[name="clusterIlvl"]')?.value).toBe(
             "84",
@@ -422,6 +423,7 @@ describe("Forbidden jewel identify calculator", () => {
         expect(row.getByText(byText("12 chaos"))).toBeTruthy();
         expect(row.getByText("Lower quartile of 20 listings")).toBeTruthy();
         expect(row.getByText(byText("20 chaos"))).toBeTruthy();
+        expect(row.getByText(byText("1/10 divine"))).toBeTruthy();
         expect(row.getByText(byText("8 chaos"))).toBeTruthy();
         expect(row.getByText("1 of 158 notables priced (0.79% of rolls)")).toBeTruthy();
         const unidentified = new URL(

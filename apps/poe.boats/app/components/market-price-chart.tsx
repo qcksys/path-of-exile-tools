@@ -118,7 +118,7 @@ function hourPrices(point: Point, game: Game, display: ExchangeDisplay) {
     if (!first) return "";
     const rates = point.priceRates;
     const { currency } = exchangePrice(first.price.median, rates, display, game);
-    const amount = (value: number) => marketCompactNumber(value * (rates[currency] ?? 1));
+    const amount = (value: number) => marketCompactNumber(value * (rates[currency] ?? 1), currency);
     const missing = prices.reduce((total, { price }) => total + price.unconverted, 0);
     const notes = [
         `Prices in ${currency}`,
@@ -364,7 +364,7 @@ export function marketPriceChartOption(
             {
                 type: "value",
                 scale: true,
-                axisLabel: { formatter: (value: number) => marketNumber(value) },
+                axisLabel: { formatter: (value: number) => marketNumber(value, currency) },
             },
             countAxis,
             ...(hasSales
