@@ -553,7 +553,7 @@ export const operations = [
         name: "get_exchange_rankings",
         ui: "/1/market/rankings",
         description:
-            "Rank PoE 1 or PoE 2 exchange items by their worst same-age return in up to three earlier leagues. Prices and turnover are in Divine Orbs. Returns are fractions. Check status and passed before using live results. Supply hour and endHour for a custom comparison or a league hour to replay a past decision with subsequent six-hour entry and exit prices.",
+            "Rank PoE 1 or PoE 2 exchange items by their worst same-age return in up to three earlier leagues. Prices and turnover are in Divine Orbs. Returns are fractions. Check status and passed before using live results. Use days=7 for one week or supply hour and endHour. Weekly holds check direct Divine returns after costs at offsets -12, -6, 0 and +6 hours by default. Use timing=yes or no to override. Set hour to replay with subsequent six-hour entry and exit prices.",
         input: rankingInput,
         output: rankingResult,
         execute: (input, context) => getExchangeRankings(context.db, input),

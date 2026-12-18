@@ -8,7 +8,13 @@ import { Checkbox } from "~/components/ui/checkbox";
 import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
 import { NativeSelect } from "~/components/ui/native-select";
-import { afterCost, HOUR, replayStats, RANKING_RULES as rules } from "~/lib/exchange-ranking";
+import {
+    afterCost,
+    compareRanking,
+    HOUR,
+    replayStats,
+    RANKING_RULES as rules,
+} from "~/lib/exchange-ranking";
 import { MARKET_CATEGORIES, POE2_EXCHANGE_CATEGORIES } from "~/lib/market-categories";
 import { marketCompactNumber, marketNumber } from "~/lib/market-number";
 import type { RankingInput, RankingResult } from "~/schemas/exchange-ranking";
@@ -46,6 +52,64 @@ function Replay({ rows, label }: { rows: Row[]; label: string }) {
                 {stats.wins} profitable · {stats.priced}/{stats.selected} priced
             </p>
         </div>
+    );
+}
+
+function TimingTable({
+    timing,
+    offsets,
+    start,
+    end,
+}: {
+    timing: NonNullable<Row["timing"]>;
+    offsets: number[];
+    start: number;
+    end: number;
+}) {
+    const total = offsets.length * timing.samples.length;
+    return (
+        <section aria-label="Entry timing" className="space-y-1">
+            <div className="flex flex-wrap items-baseline justify-between gap-1">
+                <h3 className="font-semibold">Entry timing · net returns</h3>
+                <span className="text-xs text-muted-foreground">
+                    {timing.wins}/{total} profitable · {timing.priced}/{total} priced
+                </span>
+            </div>
+            <div className="overflow-x-auto">
+                <table className="w-full text-right text-xs tabular-nums">
+                    <thead className="text-muted-foreground">
+                        <tr>
+                            <th className="text-left">Direct Divine pair</th>
+                            {offsets.map((h) => (
+                                <th
+                                    key={h}
+                                    className="whitespace-nowrap px-1"
+                                    title={`H${start + h} → H${end + h}`}
+                                >
+                                    {h === 0 ? "Selected" : h > 0 ? `+${h}h` : `${h}h`}
+                                </th>
+                            ))}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {timing.samples.map((s) => (
+                            <tr className="border-t" key={s.league}>
+                                <th className="py-1.5 text-left font-medium">{s.league}</th>
+                                {s.net.map((v, j) => (
+                                    <td className="px-1" key={offsets[j]}>
+                                        <ReturnValue value={v} />
+                                    </td>
+                                ))}
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+            <p className="text-xs text-muted-foreground">
+                Both endpoints shift together. Returns include 3% selling costs. A dash means no
+                qualifying price.
+            </p>
+        </section>
     );
 }
 
@@ -131,6 +195,7 @@ export function ExchangeRankings({
         const params = new URLSearchParams({ league: target, hold });
         if (backtest === "yes") params.set("backtest", "yes");
         if (game === "poe1") params.set("realm", realm);
+        if (input.timing) params.set("timing", input.timing);
         if (age !== undefined) params.set("hour", String(age));
         if (custom && age !== undefined) params.set("endHour", String(age + duration));
         return `?${params}`;
@@ -146,7 +211,7 @@ export function ExchangeRankings({
         <>
             <Form
                 method="get"
-                key={[league, hour, days, input.endHour, realm].join("/")}
+                key={[league, hour, days, input.endHour, realm, input.timing].join("/")}
                 className="flex flex-wrap items-end gap-3 text-sm"
             >
                 {game === "poe1" && (
@@ -180,6 +245,14 @@ export function ExchangeRankings({
                     </NativeSelect>
                 </Label>
                 <RankingHours input={input} latest={latest} />
+                <Label className="grid gap-1">
+                    Entry timing
+                    <NativeSelect name="timing" defaultValue={input.timing ?? ""} className={field}>
+                        <option value="">Auto (1 week)</option>
+                        <option value="yes">On</option>
+                        <option value="no">Off</option>
+                    </NativeSelect>
+                </Label>
                 <Input type="hidden" name="hold" value={days} />
                 {input.backtest === "yes" && <Input type="hidden" name="backtest" value="yes" />}
                 <Button type="submit" size="lg" disabled={pending}>
@@ -196,7 +269,7 @@ export function ExchangeRankings({
             </Form>
             <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
                 <nav aria-label="Holding period" className="flex gap-1 rounded-xl bg-muted p-1">
-                    {["1", "2", "3"].map((d) => (
+                    {["1", "2", "3", "7"].map((d) => (
                         <Link
                             key={d}
                             to={href(d, hour, input.backtest, league, false)}
@@ -205,7 +278,7 @@ export function ExchangeRankings({
                                 variant: duration === Number(d) * 24 ? "default" : "ghost",
                             })}
                         >
-                            {d} {d === "1" ? "day" : "days"}
+                            {d === "7" ? "1 week" : d === "1" ? "1 day" : `${d} days`}
                         </Link>
                     ))}
                 </nav>
@@ -257,6 +330,13 @@ export function ExchangeRankings({
                                 : result.liquid +
                                   " items met the current turnover threshold. The ranking requires prices at both ends in each earlier league."}
                         </p>
+                        {result.timingOffsets && (
+                            <p className="mt-1 text-sm" data-testid="timing-summary">
+                                Entry timing · {rows.filter((r) => r.timing).length} passed the
+                                initial checks · {passed.length} profitable at all{" "}
+                                {result.timingOffsets.length * rules.comparisons} timings
+                            </p>
+                        )}
                         {settled && rows.length > 0 && (
                             <div className="mt-4 grid gap-4 border-t pt-4 tabular-nums sm:grid-cols-3">
                                 <Replay
@@ -265,7 +345,7 @@ export function ExchangeRankings({
                                 />
                                 <Replay
                                     label="Original top five"
-                                    rows={rows.slice(0, rules.picks)}
+                                    rows={rows.toSorted(compareRanking).slice(0, rules.picks)}
                                 />
                                 <Replay label="Eligible market" rows={rows} />
                                 <p className="text-xs text-muted-foreground sm:col-span-3">
@@ -369,6 +449,14 @@ export function ExchangeRankings({
                                     comparison. Rank by the lowest historical return, then the
                                     median.
                                 </li>
+                                {result.timingOffsets && (
+                                    <li>
+                                        For qualifying items, shift both endpoints by −12, −6, 0 and
+                                        +6 hours. Rank by the lowest net return across direct Divine
+                                        pairs. All 12 returns must be priced and positive. These
+                                        overlapping windows cover three leagues.
+                                    </li>
+                                )}
                                 <li>
                                     Use the busiest qualifying pair’s six-hour volume-weighted price
                                     in Divines. Require trades in at least {rules.activeHours} of
@@ -467,6 +555,11 @@ export function ExchangeRankings({
                                                                         !r.checks.price && "price",
                                                                         !r.checks.margin &&
                                                                             "margin",
+                                                                        r.checks.timing === false &&
+                                                                            (r.timing?.worst ===
+                                                                            null
+                                                                                ? "timing (missing prices)"
+                                                                                : "timing"),
                                                                     ]
                                                                         .filter(Boolean)
                                                                         .join(", ")}
@@ -485,9 +578,17 @@ export function ExchangeRankings({
                                                         <dd>{marketCompactNumber(r.volume)}</dd>
                                                     </div>
                                                     <div>
-                                                        <dt>Prior low</dt>
+                                                        <dt>
+                                                            {r.timing ? "Timing low" : "Prior low"}
+                                                        </dt>
                                                         <dd>
-                                                            <ReturnValue value={r.worst} />
+                                                            <ReturnValue
+                                                                value={
+                                                                    r.timing
+                                                                        ? r.timing.worst
+                                                                        : r.worst
+                                                                }
+                                                            />
                                                         </dd>
                                                     </div>
                                                     <div>
@@ -529,6 +630,14 @@ export function ExchangeRankings({
                                             </div>
                                             {open && (
                                                 <div className="space-y-3 border-t bg-muted/25 p-3 text-sm sm:px-6">
+                                                    {r.timing && result.timingOffsets && (
+                                                        <TimingTable
+                                                            timing={r.timing}
+                                                            offsets={result.timingOffsets}
+                                                            start={start}
+                                                            end={end}
+                                                        />
+                                                    )}
                                                     <ExchangeRankingChart
                                                         key={[
                                                             realm,

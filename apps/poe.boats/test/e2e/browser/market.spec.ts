@@ -182,6 +182,33 @@ test("shows the cheapest active Fracturing Orb pair and its hourly Divine equiva
 });
 
 for (const game of [1, 2]) {
+    test(`checks every weekly entry timing in PoE ${game}`, async ({ page }, testInfo) => {
+        await page.goto(`/${game}/market/rankings?league=Ranked&hour=24`);
+        await page.getByRole("link", { name: "1 week", exact: true }).click();
+        await expect(page).toHaveURL((url) => url.searchParams.get("hold") === "7");
+        await expect(page.getByTestId("timing-summary")).toContainText("1 profitable at all 12");
+        await page.getByRole("button", { name: "Compare Chaos Orb across leagues" }).click();
+        const timing = page.getByRole("region", { name: "Entry timing", exact: true });
+        await expect(timing.getByRole("row")).toHaveCount(4);
+        await expect(timing).toContainText("12/12 profitable");
+        await expect(
+            page.getByRole("img", { name: /League prices from hour 24 to 192/ }).locator("svg"),
+        ).toBeVisible();
+        await page.setViewportSize({ width: 390, height: 844 });
+        await expect
+            .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
+            .toBeLessThanOrEqual(390);
+        await page
+            .locator("article")
+            .filter({ has: timing })
+            .screenshot({ path: testInfo.outputPath("weekly.png") });
+        await page.getByRole("link", { name: "Backtest earlier leagues" }).click();
+        await expect(page.getByText("Earlier selections at hour 24")).toBeVisible();
+        await page.getByRole("combobox", { name: "Entry timing" }).selectOption("no");
+        await page.getByRole("button", { name: "Run ranking" }).click();
+        await expect(page).toHaveURL((url) => url.searchParams.get("timing") === "no");
+        await expect(page.getByTestId("timing-summary")).toHaveCount(0);
+    });
     test(`compares a custom interval across four leagues in PoE ${game}`, async ({
         page,
     }, testInfo) => {

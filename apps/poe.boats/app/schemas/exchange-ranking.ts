@@ -10,7 +10,13 @@ const invalidRange = { message: "Choose an end hour after the start hour", path:
 
 export const rankingInput = leagueScope
     .extend({
-        days: z.enum(["1", "2", "3"]).default("1"),
+        days: z.enum(["1", "2", "3", "7"]).default("1"),
+        timing: z
+            .enum(["yes", "no"])
+            .optional()
+            .describe(
+                "Check historical direct Divine returns at four shifted entry times. Defaults to yes for 168-hour holds, otherwise no.",
+            ),
         backtest: z
             .enum(["yes", "no"])
             .default("no")
@@ -19,7 +25,7 @@ export const rankingInput = leagueScope
             ),
         hour: start
             .optional()
-            .describe("First league hour to compare, starting at 1. Omit for latest."),
+            .describe("First league hour to compare (minimum 24). Omit for latest."),
         endHour: end.optional().describe("Last league hour. Overrides days and requires hour."),
     })
     .refine(validRange, invalidRange);
@@ -53,7 +59,30 @@ const replayStats = z.object({
     wins: z.number(),
     net: z.number().nullable(),
 });
+const entryTiming = z.object({
+    priced: z.number(),
+    wins: z.number(),
+    worst: z
+        .number()
+        .nullable()
+        .describe("Lowest return after costs, or null if any comparison is missing."),
+    samples: z.array(
+        z.object({
+            league: z.string(),
+            net: z
+                .array(z.number().nullable())
+                .describe("Net returns in timingOffsets order. Missing prices are null."),
+        }),
+    ),
+});
+
 export const rankingResult = z.object({
+    timingOffsets: z
+        .array(z.number())
+        .optional()
+        .describe(
+            "Hours added to both endpoints for each historical direct Divine test. Present when timing is enabled.",
+        ),
     seasons: z.array(rankingSeason),
     league: z.string(),
     at: z.number().nullable(),
@@ -92,7 +121,15 @@ export const rankingResult = z.object({
                     change: z.number(),
                 }),
             ),
-            checks: z.object({ history: z.boolean(), price: z.boolean(), margin: z.boolean() }),
+            checks: z.object({
+                history: z.boolean(),
+                price: z.boolean(),
+                margin: z.boolean(),
+                timing: z.boolean().optional(),
+            }),
+            timing: entryTiming
+                .optional()
+                .describe("Tested only after the initial history, price and margin checks pass."),
             passed: z.boolean(),
             actual: z.number().nullable(),
             buy: z.number().nullable(),

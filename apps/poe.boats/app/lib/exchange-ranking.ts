@@ -1,4 +1,5 @@
 export const HOUR = 3600;
+export const ENTRY_OFFSETS = [-12, -6, 0, 6] as const;
 export const RANKING_RULES = {
     comparisons: 3,
     currentVolume: 100,
@@ -127,6 +128,7 @@ export function rankingLine(
     itemId: string,
     divine: string,
     currencies: string[],
+    minimumVolume = 0,
 ) {
     const history = Map.groupBy(rows, (r) => r.hour);
     return times.map((at) => {
@@ -154,8 +156,20 @@ export function rankingLine(
                 pairs.set(marketId, p);
             }
         }
-        return rankingBook([...pairs.values()], at, divine, currencies).get(itemId)?.price ?? null;
+        const point = rankingBook([...pairs.values()], at, divine, currencies).get(itemId);
+        return point && point.volume >= minimumVolume ? point.price : null;
     });
+}
+
+export function entryTiming(samples: { league: string; net: (number | null)[] }[]) {
+    const priced = samples.flatMap((s) => s.net.filter((v) => v !== null));
+    const complete = priced.length === ENTRY_OFFSETS.length * RANKING_RULES.comparisons;
+    return {
+        samples,
+        priced: priced.length,
+        wins: priced.filter((v) => v > 0).length,
+        worst: complete ? Math.min(...priced) : null,
+    };
 }
 
 export interface Comparison {
@@ -209,12 +223,16 @@ export function rankExchange(current: RankingBook, history: Comparison[]) {
             passed: checks.history && checks.price && checks.margin,
         });
     }
-    return rows.sort(
-        (a, b) =>
-            b.worst - a.worst ||
-            b.median - a.median ||
-            b.volume - a.volume ||
-            a.itemId.localeCompare(b.itemId),
+    return rows.sort(compareRanking);
+}
+
+type Ranked = { worst: number; median: number; volume: number; itemId: string };
+export function compareRanking(a: Ranked, b: Ranked) {
+    return (
+        b.worst - a.worst ||
+        b.median - a.median ||
+        b.volume - a.volume ||
+        a.itemId.localeCompare(b.itemId)
     );
 }
 

@@ -3578,10 +3578,10 @@ it.each(["pc", "poe2"])(
         await upsertStashCurrencyHourly(
             database,
             leagues.flatMap((league, index) =>
-                Array.from({ length: 54 }, (_, h) => ({
+                Array.from({ length: 200 }, (_, h) => ({
                     realm,
                     league,
-                    hour: hour - (10000 - index * 100 - h) * 3600,
+                    hour: hour - (10000 - index * 250 - h) * 3600,
                     marketId: `${chaos}|${divine}`,
                     volumeTraded: {
                         [chaos]: 100,
@@ -3606,6 +3606,21 @@ it.each(["pc", "poe2"])(
             sell: 1.32,
         });
         expect(data.rows[0]?.actual).toBeCloseTo(0.2);
+        const weekly = await getExchangeRankings(
+            database,
+            rankingInput.parse({ realm, league: "Rank D", hour: 24, days: "7", backtest: "yes" }),
+        );
+        expect(weekly.timingOffsets).toEqual([-12, -6, 0, 6]);
+        expect(weekly.settled).toBe(true);
+        expect(weekly.rows[0]).toMatchObject({
+            passed: true,
+            checks: { timing: true },
+            timing: { priced: 12, wins: 12 },
+        });
+        expect(weekly.rows[0]?.timing?.worst).toBeCloseTo(0.164);
+        expect(weekly.rows[0]?.timing?.samples.map((s) => s.league)).toEqual(weekly.comparisons);
+        expect(weekly.rows[0]?.timing?.samples[0]?.net[0]).toBeCloseTo(0.2804);
+        expect(weekly.backtests).toHaveLength(3);
         const chart = await getExchangeRankingChart(database, {
             realm: rankingInput.parse({ realm }).realm,
             league: "Rank D",

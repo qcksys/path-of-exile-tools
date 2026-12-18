@@ -197,6 +197,64 @@ describe("short-term exchange rankings", () => {
             ]),
         ).toEqual([null, 1, 1.25, null]);
     });
+    it("checks weekly entry timing before sorting, with missing and losing windows failing", async () => {
+        const input = rankingInput.parse({ league: "Now", hour: 24, days: "7" });
+        const prices = async (_league: string, t: number): Promise<RankingBook> => {
+            const exit = t % (250 * HOUR) > 23 * HOUR;
+            return new Map(
+                ["loss", "gap", "winner", "best"].map((id, i) => [
+                    id,
+                    { price: exit ? 1.5 - i * 0.05 : 1, volume: 200, quote: "div", rate: 1 },
+                ]),
+            );
+        };
+        const loader = vi.fn(
+            async () =>
+                new Map([
+                    ["loss", [0.1, 0.2, 0.3, -0.01]],
+                    ["gap", [0.2, null, 0.3, 0.4]],
+                    ["best", [0.35, 0.3, 0.32, 0.4]],
+                    ["winner", [0.19, 0.17, 0.21, 0.23]],
+                ]),
+        );
+        const result = rankingResult.parse(
+            await evaluateRanking(input, seasons, at, prices, loader),
+        );
+        expect(result.timingOffsets).toEqual([-12, -6, 0, 6]);
+        expect(result.rows.map((r) => r.itemId)).toEqual(["best", "winner", "loss", "gap"]);
+        expect(result.rows.map((r) => r.passed)).toEqual([true, true, false, false]);
+        expect(result.rows[0]?.timing).toMatchObject({ priced: 12, wins: 12, worst: 0.3 });
+        expect(result.rows[2]?.timing).toMatchObject({ priced: 12, wins: 9, worst: -0.01 });
+        expect(result.rows[3]?.timing).toMatchObject({ priced: 9, wins: 9, worst: null });
+        expect(loader).toHaveBeenCalledWith(
+            seasons[3],
+            773 * HOUR,
+            168 * HOUR,
+            at,
+            expect.any(Array),
+        );
+        expect(loader).toHaveBeenCalledTimes(3);
+        const plain = await evaluateRanking(
+            { ...input, timing: "no" },
+            seasons,
+            at,
+            prices,
+            loader,
+        );
+        expect(plain.rows[0]?.itemId).toBe("loss");
+        expect(plain.timingOffsets).toBeUndefined();
+        expect(loader).toHaveBeenCalledTimes(3);
+        const custom = await evaluateRanking(
+            { ...input, days: "1", endHour: 192 },
+            seasons,
+            at,
+            prices,
+            loader,
+        );
+        expect(custom.rows).toEqual(result.rows);
+        expect(rankingInput.safeParse({ days: "6" }).success).toBe(false);
+        expect(rankingInput.safeParse({ timing: "invalid" }).success).toBe(false);
+    });
     it("reports gaps and stale selections without using future data", async () => {
         const input = rankingInput.parse({ league: "Now" });
         const load = vi.fn(async () => book(1));

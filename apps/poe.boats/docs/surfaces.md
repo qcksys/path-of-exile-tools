@@ -182,13 +182,25 @@ league and completed hour. Each rate is units of `to` per one `from`, before rou
 buffers. Missing direct pairs stay empty even when an indirect or older price exists.
 
 Both market sidebars link to `/1/market/rankings` and `/2/market/rankings`.
-The page's `hold` parameter is the operation's `days` (1, 2 or 3). The optional `hour` is
+The page's `hold` parameter is the operation's `days` (1, 2, 3 or 7). The optional `hour` is
 one-based from the first recorded exchange hour of the league. Truncated archives can shift
 that origin. Omit it for the latest snapshot. A custom interval starts at `hour` (at least 24)
 and ends at `endHour` (strictly later), overriding the day preset. `backtest=yes` also evaluates earlier leagues at
 the same age when the exit window was complete at the selected cutoff. Replays buy over the
 next six hours, then sell over the equivalent window one holding period later. Unpriced
 outcomes are reported separately. Prices and turnover are in Divine Orbs. Changes are fractions.
+
+A one-week hold (168 hours, including custom intervals) enables entry timing checks by
+default. `timing=yes` or `timing=no` overrides the default on any hold. Items passing the
+initial checks are tested against direct Divine pairs at both endpoints shifted by
+`timingOffsets` (−12, −6, 0, +6 hours). Each endpoint uses a six-hour volume-weighted price,
+at least three active hours with a trade in the last two and 10 Divines of daily turnover.
+Earlier leagues are cut off at the simulated decision hour. Missing or unfinished observations
+give a null return and incomplete timings cannot pass.
+The row's `timing.samples[].net` contains the returns after selling costs in offset order.
+The lowest of all twelve must be positive. That minimum orders the checked picks, including
+during backtests. The original five retain their baseline ordering. These windows overlap
+within just three leagues.
 
 Expanding a row loads `get_exchange_ranking_chart` for the selected item and hours. It compares
 the target and the same earlier leagues as the ranking. Lines show Divine prices or change

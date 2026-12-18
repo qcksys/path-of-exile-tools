@@ -147,11 +147,11 @@ for (const realm of ["pc", "poe2"]) {
     await upsertStashCurrencyHourly(
         db as unknown as TDatabase,
         ["Past A", "Past B", "Past C", "Ranked"].flatMap((league, i) =>
-            Array.from({ length: 54 }, (_, h) => ({
+            Array.from({ length: 200 }, (_, h) => ({
                 realm,
                 league,
                 marketId: `${chaos}|${divine}`,
-                hour: latestHour - (1000 - i * 100 - h) * 3600,
+                hour: latestHour - (1200 - i * 250 - h) * 3600,
                 volumeTraded: { [chaos]: 100, [divine]: 100 + Math.max(0, h - 23) * (i + 1) },
             })),
         ),
