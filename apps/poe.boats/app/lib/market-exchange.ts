@@ -15,7 +15,7 @@ import {
 import { MARKET_PRICE_CURRENCIES, type MarketPriceRates } from "~/lib/market-price-currencies";
 
 const CHAOS = exchangeCurrencyId("chaos")!;
-const DIVINE = exchangeCurrencyId("divine")!;
+export const DIVINE = exchangeCurrencyId("divine")!;
 const EXALTED = exchangeCurrencyId("exalted")!;
 const DAY = 86400;
 

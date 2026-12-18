@@ -1,7 +1,7 @@
 import { exchangeCurrencyId } from "@poe-tools/market";
 import type { TDatabase } from "~/db/client";
 import {
-    findCraftingRecipeListings,
+    findJewelListings,
     type RecipeMarket,
     recipeMarketKey,
 } from "~/db/queries/crafting-recipes.queries";
@@ -14,6 +14,7 @@ import {
     type ForbiddenJewelName,
     ForbiddenJewelNameSchema,
 } from "~/schemas/arbitrage";
+import type { JewelPricing } from "~/services/arbitrage.server";
 import { traceSpan } from "~/services/tracing.server";
 
 const DIVINE = exchangeCurrencyId("divine")!;
@@ -37,14 +38,22 @@ function recipeMarket(
  * be bought in volume at. Leagues are the PoE 1 PC exchange's, as on the arbitrage page; without
  * one, the league that traded most recently.
  */
-export function loadForbiddenIdentifyMarket(db: TDatabase, requestedLeague: string | null) {
+export function loadForbiddenIdentifyMarket(
+    db: TDatabase,
+    requestedLeague: string | null,
+    shared?: JewelPricing,
+) {
     return traceSpan("arbitrage.forbidden_identify", () =>
-        readForbiddenIdentifyMarket(db, requestedLeague),
+        readForbiddenIdentifyMarket(db, requestedLeague, shared),
     );
 }
 
-async function readForbiddenIdentifyMarket(db: TDatabase, requestedLeague: string | null) {
-    const leagues = await getMarketExchangeLeagues(db, "pc");
+async function readForbiddenIdentifyMarket(
+    db: TDatabase,
+    requestedLeague: string | null,
+    shared?: JewelPricing,
+) {
+    const leagues = shared?.leagues ?? (await getMarketExchangeLeagues(db, "pc"));
     const league = requestedLeague ?? leagues[0] ?? "";
     if (!leagues.includes(league))
         return {
@@ -70,26 +79,19 @@ async function readForbiddenIdentifyMarket(db: TDatabase, requestedLeague: strin
             market: recipeMarket(jewel, { notable }),
         })),
     );
-    const [listings, quartiles, exchange] = await Promise.all([
-        findCraftingRecipeListings(
+    const [{ listings, quartiles }, divine] = await Promise.all([
+        findJewelListings(
             db,
             league,
-            "chaos",
             [...unidentified, ...identified].map(({ market }) => market),
-            undefined,
-            "lowest",
-        ),
-        findCraftingRecipeListings(
-            db,
-            league,
-            "chaos",
             unidentified.map(({ market }) => market),
-            undefined,
-            "lower-quartile",
         ),
-        getMarketExchangePrices(db, { realm: "pc", league, itemIds: [DIVINE] }),
+        shared
+            ? shared.divine
+            : getMarketExchangePrices(db, { realm: "pc", league, itemIds: [DIVINE] }).then(
+                  (result) => result.prices.get(DIVINE)?.price,
+              ),
     ]);
-    const divine = exchange.prices.get(DIVINE)?.price;
     const jewels: ForbiddenIdentifySnapshot["jewels"] = {
         "Forbidden Flame": { unidentified: {}, identified: {} },
         "Forbidden Flesh": { unidentified: {}, identified: {} },

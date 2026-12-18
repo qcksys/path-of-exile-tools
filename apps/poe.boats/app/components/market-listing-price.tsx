@@ -16,21 +16,13 @@ export function marketListingValue(price: ListingPrice, rates: MarketPriceRates,
     return price.chaos === undefined || !perUnit ? undefined : price.chaos / perUnit;
 }
 
-/**
- * A listing currency's ask in the shared value display. Divine equivalents under 0.01 are left
- * out; without an exchange rate, the listed amount alone.
- */
+/** Show the listed amount alone if it cannot be converted. */
 function useShownPrice(listing: ListingPrice, rates: MarketPriceRates, game: Game) {
     const [display] = useMarketDisplay();
     const value = marketListingValue(listing, rates, game);
     if (value === undefined)
         return { amount: listing.ask, currency: listing.currency, equivalent: undefined };
-    const shown = exchangePrice(value, rates, display, game);
-    const equivalent =
-        shown.equivalent?.currency === "divine" && shown.equivalent.amount < 0.01
-            ? undefined
-            : shown.equivalent;
-    return { ...shown, equivalent };
+    return exchangePrice(value, rates, display, game);
 }
 
 function Amount({
@@ -46,7 +38,7 @@ function Amount({
 }) {
     return (
         <>
-            {currency === "divine" ? number(amount) : price(amount)}{" "}
+            {price(amount, currency)}{" "}
             <CurrencyLabel currency={currency} game={game} iconOnly={iconOnly} />
         </>
     );
@@ -71,7 +63,7 @@ function Listed({
         <>
             {merged || shown === listing.currency ? null : (
                 <>
-                    as {number(listing.ask)}{" "}
+                    as {number(listing.ask, listing.currency)}{" "}
                     <CurrencyLabel currency={listing.currency} game={game} iconOnly />
                     {" · "}
                 </>

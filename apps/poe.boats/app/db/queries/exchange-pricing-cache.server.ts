@@ -38,7 +38,7 @@ export function readExchangeValue<T>(cache: ExchangePricingCache, part: string) 
 }
 
 export function writeExchangeValue(cache: ExchangePricingCache, part: string, value: unknown) {
-    // Coverage invalidates growing digests. Bound the age of same-count corrections, too.
+    // Coverage revisions invalidate corrected hours. Also bound the lifetime of orphaned entries.
     return cache.store
         .put(
             partKey(cache, part),

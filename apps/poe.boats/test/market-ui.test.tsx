@@ -94,6 +94,13 @@ function many(price: MergedMarketPrice, count = 9): MergedMarketPrice {
 describe("market browsing", () => {
     it("preserves small fractional prices without rounding them to zero", () => {
         expect(marketNumber(1 / 5000)).toBe("0.0002");
+        expect(marketNumber(1 / 5000, "chaos")).toBe("0.0002");
+        expect(marketNumber(1 / 5000, "divine")).toBe("1/5,000");
+        expect(marketNumber(1 / 160.579, "divine")).toBe("1/160.6");
+        expect(marketNumber(0.9999, "divine")).toBe("1/1.0001");
+        expect(marketNumber(0, "divine")).toBe("0");
+        expect(marketNumber(1, "divine")).toBe("1");
+        expect(marketNumber(1.25, "divine")).toBe("1.25");
         expect(marketNumber(0)).toBe("0");
         expect(marketNumber(12345)).toBe("12,345");
     });
@@ -328,12 +335,12 @@ describe("market browsing", () => {
         );
         // One currency for the whole hour, chosen from its typical price.
         expect(hourTooltip(adaptive, 7200)).toContain(
-            "Ask | 5 | 5 | — | 5 | 1 | Sold | 0.5 | 0.5 | — | 0.5 | 1 | Prices in divine · 1 divine ≈ 100 chaos |",
+            "Ask | 5 | 5 | — | 5 | 1 | Sold | 1/2 | 1/2 | — | 1/2 | 1 | Prices in divine · 1 divine ≈ 100 chaos |",
         );
         expect(hourTooltip(adaptive, 10800)).toContain("Prices in chaos · 1 divine ≈ 200 chaos |");
         const divine = marketPriceChartOption(points, "poe1", "divine")!;
         expect(hourTooltip(divine, 10800)).toContain(
-            "Ask | 0.025 | 0.025 | — | 0.025 | 1 | Prices in divine · 1 divine ≈ 200 chaos |",
+            "Ask | 1/40 | 1/40 | — | 1/40 | 1 | Prices in divine · 1 divine ≈ 200 chaos |",
         );
         // Without a rate to the display, the hour stays in the exchange unit.
         expect(hourTooltip(divine, 3600)).toContain("Prices in chaos |");
@@ -593,6 +600,22 @@ describe("market browsing", () => {
         );
         expect(renderSvg(option)).toContain("<path");
     });
+    it("formats the Divine axis and price ranges as fractions while plotting numeric values", () => {
+        const option = marketExchangeChartOption(
+            [{ hour: 3600, value: 0.25, low: 0.1, high: 0.5, p25: 0.2, p75: 1 / 3, units: 12 }],
+            "Divine per unit",
+            "Units traded",
+            "divine",
+        )!;
+        const all = option.series as LineSeriesOption[];
+        expect(all.at(-1)?.data).toEqual([[3600_000, 0.25]]);
+        expect(tooltipValue(option, all.length - 1, 0.25, 0)).toBe(
+            "1/4 (range 1/10–1/2, estimated interquartile 1/5–1/3)",
+        );
+        expect(tooltipValue(option, all.length - 2, 0.1, 0)).toBe("1/10");
+        expect(tooltipValue(option, 0, 12, 0)).toBe("12");
+        expect(renderSvg(option)).toContain("1/5");
+    });
     it("leaves the estimated IQR out of the legend when no hour has one", () => {
         const option = marketExchangeChartOption(
             [{ hour: 3600, value: 15, low: 10, high: 20, p25: null, p75: null, units: 3 }],
@@ -790,6 +813,8 @@ describe("market browsing", () => {
         expect(exchangePriceText(40, poe2, "annul", "poe2")).toBe("2 annul");
         expect(exchangePriceText(40, poe2, "chaos", "poe2")).toBe("160 chaos");
         expect(exchangePriceText(800, poe2, "adaptive", "poe2")).toBe("2 divine ≈ 800 exalted");
+        expect(exchangePriceText(40, poe2, "adaptive", "poe2")).toBe("40 exalted ≈ 1/10 divine");
+        expect(exchangePriceText(40, poe2, "divine", "poe2")).toBe("1/10 divine");
         // A currency without a rate falls back to the exchange unit.
         expect(exchangePriceText(40, { exalted: 1 }, "annul", "poe2")).toBe("40 exalted");
     });

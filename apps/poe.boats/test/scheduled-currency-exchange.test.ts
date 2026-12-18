@@ -1,6 +1,7 @@
 // biome-ignore-all lint/style/useNamingConvention: The feed uses GGG's public field names.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { openWorkerDatabase } from "~/db/client";
+import { refreshExchangeSummaries } from "~/db/queries/market.queries";
 import {
     countStashCurrencyHour,
     upsertStashCurrencyHourly,
@@ -8,6 +9,7 @@ import {
 import { handleScheduled } from "~/scheduled";
 
 vi.mock("~/db/client", () => ({ openWorkerDatabase: vi.fn() }));
+vi.mock("~/db/queries/market.queries", () => ({ refreshExchangeSummaries: vi.fn() }));
 vi.mock("~/db/queries/stash-ingest.queries", () => ({
     countStashCurrencyHour: vi.fn(),
     upsertStashCurrencyHourly: vi.fn(),
@@ -61,6 +63,17 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("scheduled exchange capture", () => {
+    it("refreshes both summaries after a complete external upload and retries failed summaries", async () => {
+        vi.mocked(countStashCurrencyHour).mockResolvedValue(1);
+        vi.mocked(refreshExchangeSummaries).mockRejectedValueOnce(new Error("Unavailable"));
+        await handleScheduled(controller, env);
+        expect(upsertStashCurrencyHourly).not.toHaveBeenCalled();
+        expect(refreshExchangeSummaries).toHaveBeenCalledWith(database, "pc", hour, ["Allflame"]);
+        expect(refreshExchangeSummaries).toHaveBeenCalledWith(database, "poe2", hour, ["Allflame"]);
+        await handleScheduled(controller, env);
+        expect(refreshExchangeSummaries).toHaveBeenCalledTimes(4);
+    });
+
     it("captures six completed hours for both games with original zero volumes and source hours", async () => {
         await handleScheduled(controller, env);
         expect(fetch).toHaveBeenCalledTimes(12);

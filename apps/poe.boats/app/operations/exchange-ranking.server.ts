@@ -2,6 +2,10 @@ import { listingCurrencyId, marketObservationRange } from "@poe-tools/market";
 import { and, eq, gt, gte, inArray, lte, sql } from "drizzle-orm";
 import type { TDatabase } from "~/db/client";
 import { stashGame } from "~/db/helpers/stash-game";
+import {
+    cachedExchangeValue,
+    exchangePricingCache,
+} from "~/db/queries/exchange-pricing-cache.server";
 import { activeExchangeSeasons } from "~/db/queries/market.queries";
 import { tStashCurrencyHourly } from "~/db/schema/stash.currency-hourly";
 import {
@@ -25,6 +29,8 @@ import type {
     RankingInput,
     RankingResult,
 } from "~/schemas/exchange-ranking";
+
+import { traceSpan } from "~/services/tracing.server";
 
 function pricing(realm: string, league: string) {
     const game = stashGame(realm);
@@ -246,11 +252,28 @@ export async function evaluateRanking(
 
 export async function getExchangeRankings(db: TDatabase, input: RankingInput) {
     const latest = marketObservationRange().latestHour;
-    const seasons = rankingSeasons(await activeExchangeSeasons(db, input.realm, latest));
+    const revisions = new Map<string, string>();
+    const seasons = rankingSeasons(await activeExchangeSeasons(db, input.realm, latest, revisions));
     const books = new Map<string, Promise<RankingBook>>();
     return evaluateRanking(input, seasons, latest, (league, at) => {
         const key = `${league}/${at}`;
-        const book = books.get(key) ?? loadBook(db, input.realm, league, at);
+        const book =
+            books.get(key) ??
+            traceSpan("ranking.book", async (span) => {
+                const revision = pricing(input.realm, league)
+                    .labels.map((name) => revisions.get(name))
+                    .join("|");
+                const cache = await exchangePricingCache(db, input.realm, league, at, revision);
+                const { value, status } = await cachedExchangeValue(cache, "ranking", async () => [
+                    ...(await loadBook(db, input.realm, league, at)),
+                ]);
+                span.setAttributes({
+                    "ranking.cache": status,
+                    "ranking.hour": at,
+                    "ranking.rows": value.length,
+                });
+                return new Map(value);
+            });
         books.set(key, book);
         return book;
     });

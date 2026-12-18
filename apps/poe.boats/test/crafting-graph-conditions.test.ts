@@ -112,7 +112,7 @@ describe("conditional graph steps", () => {
         (game) => {
             const data = workbenchCatalog(game);
             const ruleset = historyIndex.revisions.find(
-                (entry) => entry.game === game && entry.revision === "r21",
+                (entry) => entry.game === game && entry.revision === "r22",
             )!;
             const graph = retainedTransmuteGraph(
                 { ...ruleset, engine: CRAFTING_GRAPH_ENGINE, revision: "r5" },

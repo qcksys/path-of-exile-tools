@@ -507,7 +507,7 @@ describe("transport parity", () => {
     it("preserves r16 extended shield base sources over HTTP and MCP", async () => {
         const presetId = "life-block-shield";
         const ruleset = historyIndex.revisions.find(
-            (entry) => entry.game === "poe1" && entry.revision === "r21",
+            (entry) => entry.game === "poe1" && entry.revision === "r22",
         )!;
         const input = { game: "poe1", ruleset: rulesetReference(ruleset), presetId };
         const expected = projectFromPreset(fixtureEngine, ruleset, presetId);
@@ -3647,16 +3647,15 @@ it("reads and calculates the Cluster Jewel recipe alike over HTTP and MCP", asyn
     const leagues = vi
         .spyOn(marketQueries, "getMarketExchangeLeagues")
         .mockResolvedValue(["Covens", "Standard"]);
-    const listings = vi
-        .spyOn(craftingRecipeQueries, "findCraftingRecipeListings")
-        .mockResolvedValue(
-            new Map([
-                [
-                    "Large Cluster Jewel|Minions deal 10% increased Damage · 12 passives · ilvl 75–83",
-                    { unitPrice: 50, listingCount: 3, hour: 1_792_836_000 },
-                ],
-            ]),
-        );
+    const listings = vi.spyOn(craftingRecipeQueries, "findJewelListings").mockResolvedValue({
+        listings: new Map([
+            [
+                "Large Cluster Jewel|Minions deal 10% increased Damage · 12 passives · ilvl 75–83",
+                { unitPrice: 50, listingCount: 3, hour: 1_792_836_000 },
+            ],
+        ]),
+        quartiles: new Map(),
+    });
     const divine = vi
         .spyOn(marketQueries, "getMarketExchangePrices")
         .mockImplementation(async (_, { itemIds }) => ({
@@ -3709,8 +3708,7 @@ it("reads and calculates the Cluster Jewel recipe alike over HTTP and MCP", asyn
             ).json(),
         );
         expect(CallToolResultSchema.parse(invalidRpc.result).isError).toBe(true);
-        // Each valid request reads lowest and lower-quartile asks; invalid ones read nothing.
-        expect(listings).toHaveBeenCalledTimes(4);
+        expect(listings).toHaveBeenCalledTimes(2);
 
         const { snapshot } = z.object({ snapshot: ClusterRecipeSnapshotSchema }).parse(market);
         const input = { snapshot, options: { buffer: 5 } };
@@ -3768,20 +3766,20 @@ it("reads and calculates the Forbidden jewel identify value alike over HTTP and 
     const leagues = vi
         .spyOn(marketQueries, "getMarketExchangeLeagues")
         .mockResolvedValue(["Covens", "Standard"]);
-    const listings = vi
-        .spyOn(craftingRecipeQueries, "findCraftingRecipeListings")
-        .mockResolvedValue(
-            new Map([
-                [
-                    "unid:2DItems/Jewels/PuzzlePieceJewel_CleansingFire|forbidden-jewel-level|ilvl 86-|false|true",
-                    { unitPrice: 4600, listingCount: 30, hour: 1_792_836_000 },
-                ],
-                [
-                    "Forbidden Flame|forbidden-jewel|Deadeye|true|true",
-                    { unitPrice: 25_000, listingCount: 3, hour: 1_792_836_000 },
-                ],
-            ]),
-        );
+    const unidentified =
+        "unid:2DItems/Jewels/PuzzlePieceJewel_CleansingFire|forbidden-jewel-level|ilvl 86-|false|true";
+    const listings = vi.spyOn(craftingRecipeQueries, "findJewelListings").mockResolvedValue({
+        listings: new Map([
+            [unidentified, { unitPrice: 4600, listingCount: 30, hour: 1_792_836_000 }],
+            [
+                "Forbidden Flame|forbidden-jewel|Deadeye|true|true",
+                { unitPrice: 25_000, listingCount: 3, hour: 1_792_836_000 },
+            ],
+        ]),
+        quartiles: new Map([
+            [unidentified, { unitPrice: 4750, listingCount: 30, hour: 1_792_836_000 }],
+        ]),
+    });
     const divine = vi
         .spyOn(marketQueries, "getMarketExchangePrices")
         .mockImplementation(async (_, { itemIds }) => ({
@@ -3806,9 +3804,8 @@ it("reads and calculates the Forbidden jewel identify value alike over HTTP and 
                 divine: 250,
                 jewels: {
                     "Forbidden Flame": {
-                        // Both reads return the same asks here, so the input is the same price.
                         unidentified: {
-                            "ilvl 86-": { value: 4600, listingCount: 30, input: 4600 },
+                            "ilvl 86-": { value: 4600, listingCount: 30, input: 4750 },
                         },
                         // biome-ignore lint/style/useNamingConvention: Keyed by notable name.
                         identified: { Deadeye: { value: 25_000, listingCount: 3 } },
@@ -3841,8 +3838,7 @@ it("reads and calculates the Forbidden jewel identify value alike over HTTP and 
             ).json(),
         );
         expect(CallToolResultSchema.parse(invalidRpc.result).isError).toBe(true);
-        // Each valid request reads lowest and lower-quartile asks; invalid ones read nothing.
-        expect(listings).toHaveBeenCalledTimes(4);
+        expect(listings).toHaveBeenCalledTimes(2);
 
         const { snapshot } = z.object({ snapshot: ForbiddenIdentifySnapshotSchema }).parse(market);
         const input = { snapshot, options: { buffer: 5 } };

@@ -2,7 +2,7 @@ import { exchangeCurrencyId } from "@poe-tools/market";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import type { TDatabase } from "~/db/client";
 import {
-    findCraftingRecipeListings,
+    findJewelListings,
     type RecipeListing,
     type RecipeMarket,
     recipeMarketKey,
@@ -16,7 +16,7 @@ vi.mock("~/db/queries/market.queries", () => ({
 }));
 vi.mock("~/db/queries/crafting-recipes.queries", async (importOriginal) => ({
     ...(await importOriginal<typeof import("~/db/queries/crafting-recipes.queries")>()),
-    findCraftingRecipeListings: vi.fn(),
+    findJewelListings: vi.fn(),
 }));
 
 const db = {} as TDatabase;
@@ -48,13 +48,13 @@ const deadeyeFlame: RecipeMarket = {
 
 type Entry = [RecipeMarket, RecipeListing];
 
-/** Lowest asks, and lower-quartile asks for the read that asks for them. */
 function mockListings(lowest: Entry[], quartile: Entry[] = []) {
     const listings = (entries: Entry[]) =>
         new Map(entries.map(([market, listing]) => [recipeMarketKey(market), listing]));
-    vi.mocked(findCraftingRecipeListings).mockImplementation(async (...[, , , , , ask]) =>
-        listings(ask === "lower-quartile" ? quartile : lowest),
-    );
+    vi.mocked(findJewelListings).mockResolvedValue({
+        listings: listings(lowest),
+        quartiles: listings(quartile),
+    });
 }
 
 beforeEach(() => {
@@ -83,18 +83,17 @@ describe("Forbidden jewel identify market", () => {
         const result = await loadForbiddenIdentifyMarket(db, null);
         expect(result).toMatchObject({ league: "Covens", error: null });
         expect(getMarketExchangeLeagues).toHaveBeenCalledWith(db, "pc");
-        const calls = vi.mocked(findCraftingRecipeListings).mock.calls;
-        expect(calls.map((call) => call[5])).toEqual(["lowest", "lower-quartile"]);
-        const [, league, currency, markets, at] = calls[0]!;
-        expect([league, currency, at]).toEqual(["Covens", "chaos", undefined]);
+        expect(findJewelListings).toHaveBeenCalledOnce();
+        const [, league, markets, inputs] = vi.mocked(findJewelListings).mock.calls[0]!;
+        expect(league).toBe("Covens");
         // Four unidentified markets and both jewels' 165 notables.
         expect(markets).toHaveLength(4 + 2 * 165);
         expect(markets).toContainEqual(unidentifiedFlame);
         expect(markets).toContainEqual(deadeyeFlame);
         expect(markets.every((market) => market.signature?.corrupted)).toBe(true);
         // Only unidentified jewels are bought, so only they need an input price.
-        expect(calls[1]![3]).toHaveLength(4);
-        expect(calls[1]![3].every((market) => !market.signature?.identified)).toBe(true);
+        expect(inputs).toHaveLength(4);
+        expect(inputs?.every((market) => !market.signature?.identified)).toBe(true);
         expect(result.snapshot).toEqual({
             league: "Covens",
             fetchedAt: "2026-12-09T09:00:00.000Z",
@@ -118,7 +117,7 @@ describe("Forbidden jewel identify market", () => {
         const result = await loadForbiddenIdentifyMarket(db, "not-a-league");
         expect(result).toMatchObject({ league: "", snapshot: null });
         expect(result.error).toContain("not available");
-        expect(findCraftingRecipeListings).not.toHaveBeenCalled();
+        expect(findJewelListings).not.toHaveBeenCalled();
     });
 
     it("explains when no Forbidden jewel ask was captured", async () => {

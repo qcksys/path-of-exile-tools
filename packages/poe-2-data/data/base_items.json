@@ -307109,7 +307109,7 @@
   },
   "Metadata/Items/Armours/Boots/FourBootsDex4VerisiumUnique1": {
     "domain": "item",
-    "drop_level": 40,
+    "drop_level": 48,
     "implicits": [],
     "inventory_height": 2,
     "inventory_width": 2,
@@ -307120,8 +307120,8 @@
       "armour": null,
       "energy_shield": null,
       "evasion": {
-        "min": 113,
-        "max": 113
+        "min": 133,
+        "max": 133
       },
       "ward": null,
       "movement_speed": null,
@@ -307163,9 +307163,9 @@
     },
     "requirements": {
       "strength": 0,
-      "dexterity": 54,
+      "dexterity": 65,
       "intelligence": 0,
-      "level": 40
+      "level": 48
     },
     "grants_buff": null,
     "skills_granted": null
@@ -320438,7 +320438,7 @@
     "inventory_width": 1,
     "inherits_from": "Metadata/Items/Currency/StackableCurrency",
     "item_class": "StackableCurrency",
-    "name": "Crimson Copper",
+    "name": "Sanguar Resin",
     "properties": {
       "armour": null,
       "energy_shield": null,
@@ -320474,7 +320474,7 @@
       "default"
     ],
     "visual_identity": {
-      "dds_file": "Art/2DItems/Currency/ConquerorsofWraeclast/CrimsonCopper.dds",
+      "dds_file": "Art/2DItems/Currency/ConquerorsofWraeclast/SanguarResin.dds",
       "id": "ConquerorsReforgeWeaponModTier_"
     },
     "requirements": null,
@@ -320642,7 +320642,7 @@
     "inventory_width": 1,
     "inherits_from": "Metadata/Items/Currency/StackableCurrency",
     "item_class": "StackableCurrency",
-    "name": "Crimson Leather",
+    "name": "Sanguar Thread",
     "properties": {
       "armour": null,
       "energy_shield": null,
@@ -320678,7 +320678,7 @@
       "default"
     ],
     "visual_identity": {
-      "dds_file": "Art/2DItems/Currency/ConquerorsofWraeclast/CrimsonLeather.dds",
+      "dds_file": "Art/2DItems/Currency/ConquerorsofWraeclast/SanguarThread.dds",
       "id": "ConquerorsReforgeArmourModTier"
     },
     "requirements": null,
@@ -320846,7 +320846,7 @@
     "inventory_width": 1,
     "inherits_from": "Metadata/Items/Currency/StackableCurrency",
     "item_class": "StackableCurrency",
-    "name": "Crimson Silver",
+    "name": "Sanguar Oil",
     "properties": {
       "armour": null,
       "energy_shield": null,
@@ -320882,7 +320882,7 @@
       "default"
     ],
     "visual_identity": {
-      "dds_file": "Art/2DItems/Currency/ConquerorsofWraeclast/CrimsonSilver.dds",
+      "dds_file": "Art/2DItems/Currency/ConquerorsofWraeclast/SanguarOil.dds",
       "id": "ConquerorsReforgeJewelleryModTier"
     },
     "requirements": null,
@@ -321558,7 +321558,7 @@
     "inventory_width": 1,
     "inherits_from": "Metadata/Items/QuestItems/AbstractQuestItem",
     "item_class": "QuestItem",
-    "name": "Crimson Copper",
+    "name": "Sanguar Resin",
     "properties": {
       "armour": null,
       "energy_shield": null,
@@ -321595,7 +321595,7 @@
       "default"
     ],
     "visual_identity": {
-      "dds_file": "Art/2DItems/Currency/ConquerorsofWraeclast/CrimsonCopper.dds",
+      "dds_file": "Art/2DItems/Currency/ConquerorsofWraeclast/SanguarResin.dds",
       "id": "ConquerorsReforgeWeaponModTier_"
     },
     "requirements": null,
@@ -321610,7 +321610,7 @@
     "inventory_width": 1,
     "inherits_from": "Metadata/Items/Currency/StackableCurrency",
     "item_class": "StackableCurrency",
-    "name": "Crimson Copper",
+    "name": "Sanguar Resin",
     "properties": {
       "armour": null,
       "energy_shield": null,
@@ -321646,7 +321646,7 @@
       "default"
     ],
     "visual_identity": {
-      "dds_file": "Art/2DItems/Currency/ConquerorsofWraeclast/CrimsonCopper.dds",
+      "dds_file": "Art/2DItems/Currency/ConquerorsofWraeclast/SanguarResin.dds",
       "id": "ConquerorsReforgeWeaponModTier_"
     },
     "requirements": null,

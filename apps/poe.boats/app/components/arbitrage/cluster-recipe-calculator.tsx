@@ -37,6 +37,7 @@ import {
 import { usePendingSearchParams } from "~/hooks/use-pending-search-params";
 import type { calculateClusterRecipe } from "~/lib/cluster-recipe";
 import { MARKET_IQR_MIN_COUNT } from "~/lib/market-exchange";
+import { formatRate } from "~/lib/market-number";
 import type { ClusterJewelSize, ClusterRecipeSizeResult } from "~/schemas/arbitrage";
 import type { ClusterRecipeMarketData } from "~/services/cluster-recipe.server";
 
@@ -99,7 +100,7 @@ export function ClusterRecipeCalculator({
     const inDivines = (amount: number) =>
         snapshot?.divine ? (
             <div className="text-xs text-muted-foreground">
-                {formatDivine.format(amount / snapshot.divine)}{" "}
+                {formatRate(amount / snapshot.divine, formatDivine)}{" "}
                 <CurrencyLabel currency="divine" game="poe1" />
             </div>
         ) : null;
@@ -118,6 +119,7 @@ export function ClusterRecipeCalculator({
                 <div className="flex flex-wrap items-end gap-4">
                     <Form method="get" className="flex flex-wrap items-end gap-3">
                         <VolumeQueryFields />
+                        <Input type="hidden" name="tab" value="clusters" />
                         {league ? (
                             <Input
                                 type="hidden"

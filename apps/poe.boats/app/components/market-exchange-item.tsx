@@ -17,7 +17,7 @@ import { Button } from "~/components/ui/button";
 import { NativeSelect } from "~/components/ui/native-select";
 import { WatchButton } from "~/components/watch-lists";
 import type { getMarketExchangeItem } from "~/db/queries/market.queries";
-import { MARKET_EXCHANGE_DAYS, type MarketExchangeRow } from "~/lib/market-exchange";
+import { DIVINE, MARKET_EXCHANGE_DAYS, type MarketExchangeRow } from "~/lib/market-exchange";
 import { marketCompactNumber as compact, marketNumber as number } from "~/lib/market-number";
 import {
     MARKET_PRICE_CURRENCIES,
@@ -196,7 +196,7 @@ export function MarketExchangeItem({
                             </NativeSelect>
                         </span>,
                         <section aria-label="Price change">
-                            <MarketPriceTrends trend={trend} />
+                            <MarketPriceTrends trend={trend} currency={currency} />
                         </section>,
                     )}
                     {summary(
@@ -243,6 +243,11 @@ export function MarketExchangeItem({
                     </div>
                     <MarketExchangeChart
                         points={points}
+                        currency={
+                            (pair ? pair.quoteId === DIVINE : currency === "divine")
+                                ? "divine"
+                                : undefined
+                        }
                         valueName={pair ? `${pair.name} per unit` : `${comparison} per unit`}
                         unitsName="Units traded"
                     />

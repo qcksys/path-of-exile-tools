@@ -165,7 +165,7 @@ it("shows the spike-protected ask across currencies and folds each currency's ow
     expect(lines()).toEqual([
         "1.2 divine",
         "9 listed",
-        "0.06667 divine as 10 chaos · 4 listed",
+        "1/15 divine as 10 chaos · 4 listed",
         "1 divine 5 listed",
     ]);
     const details = cell.querySelector("details")!;
@@ -424,15 +424,17 @@ it("shows fractions of a divine below 0.01 and keeps the original listing", asyn
     showMarket();
     const cell = (await screen.findByText("34 listed")).closest("td")!;
     expect([...cell.querySelectorAll("p")].map((price) => price.textContent)).toEqual([
-        "0.006667 divine",
+        "1/150 divine",
         "34 listed",
-        "0.000331 divine as 1 alch · 1 listed",
-        "0.006667 divine as 1 chaos · 32 listed",
+        "1/3,021 divine as 1 alch · 1 listed",
+        "1/150 divine as 1 chaos · 32 listed",
         "6 divine 1 listed",
     ]);
     expect(cell.querySelector("summary")!.textContent).toBe("3 currencies");
+    fireEvent.click(screen.getByRole("button", { name: "Adaptive" }));
+    expect(cell.querySelector("p")!.textContent).toBe("1 chaos≈ 1/150 divine");
     fireEvent.click(screen.getByRole("button", { name: "Divine Orb" }));
-    expect(cell.querySelector("p")!.textContent).toBe("0.006667 divine");
+    expect(cell.querySelector("p")!.textContent).toBe("1/150 divine");
 });
 
 it("applies search and filters after a pause, resets pagination, and keeps filters but not the search on category navigation", async () => {
@@ -754,7 +756,7 @@ it("lists many variants as their best sellers, with prices, until all are shown"
     expect(cells(rows()[0]!)).toEqual([
         "Templar · Inquisitor",
         "Pious Path",
-        "0.04 divine",
+        "1/25 divine",
         "3",
         "30",
     ]);
@@ -820,8 +822,8 @@ it("prices tier 3 temple rooms alone and with the Apex at each area level", asyn
             .map((row) => [...row.children].map((cell) => cell.textContent)),
     ).toEqual([
         ["Tier 3 room", "Room open", "With Apex, area level 83", "With Apex, area level 84"],
-        ["Locus of Corruption", "0.06667 divine2 listings", "—", "0.2667 divine2 listings"],
-        ["Doryani's Institute", "—", "0.2 divine2 listings", "—"],
+        ["Locus of Corruption", "1/15 divine2 listings", "—", "1/3.75 divine2 listings"],
+        ["Doryani's Institute", "—", "1/5 divine2 listings", "—"],
     ]);
     expect(
         within(matrix)
@@ -840,11 +842,11 @@ it("prices tier 3 temple rooms alone and with the Apex at each area level", asyn
     ).toEqual([
         ["Increased Soul Core chance", "Apex, area level 83", "Apex, area level 84"],
         ["0–99%", "—", "—"],
-        ["100–199%", "0.1667 divine2 listings", "—"],
+        ["100–199%", "1/6 divine2 listings", "—"],
         ["200–299%", "—", "—"],
         ["300–399%", "—", "—"],
         ["400–499%", "—", "—"],
-        ["500%+", "—", "0.4 divine2 listings"],
+        ["500%+", "—", "1/2.5 divine2 listings"],
     ]);
 });
 
@@ -1182,11 +1184,11 @@ it("lists every temple market as the Chronicle's page does, each linking to its 
         cells(within(temples).getByRole("table", { name: "Tier 3 room prices with the Apex" })),
     ).toEqual([
         ["Tier 3 room", "Room open", "With Apex, area level 83", "With Apex, area level 84"],
-        ["Locus of Corruption", "0.06667 divine2 listings", "—", "0.2667 divine2 listings"],
+        ["Locus of Corruption", "1/15 divine2 listings", "—", "1/3.75 divine2 listings"],
     ]);
     expect(
         cells(within(temples).getByRole("table", { name: "Apex prices by Soul Core chance" }))[2],
-    ).toEqual(["100–199%", "0.1667 divine2 listings", "—"]);
+    ).toEqual(["100–199%", "1/6 divine2 listings", "—"]);
     // Markets outside both tables, such as tier 2 rooms, list with every other market.
     const list = within(temples).getByRole("table", { name: "Item variants" });
     expect(
@@ -1490,7 +1492,7 @@ it("prices each variant link", async () => {
     showMarket("/1/market/items/Abberath's%20Hooves?league=Allflame&category=armour");
     const variants = await screen.findByRole("navigation", { name: "Item variants" });
     const link = within(variants).getByRole("link", { name: /Corrupted/ });
-    expect(link.textContent).toBe("Corrupted0.04 divine · 1 sales");
+    expect(link.textContent).toBe("Corrupted1/25 divine · 1 sales");
 });
 
 it("links an identified unique to its unidentified market", async () => {
@@ -1761,11 +1763,11 @@ it("shows one merged price history in the value display at each hour's rate", as
             .slice(1)
             .map((tableRow) => within(tableRow).getAllByRole("cell")[1]!.textContent);
     // The newest hour has no divine rate, so it shows chaos only.
-    expect(asks()).toEqual(["2 chaos", "0.02 divine"]);
+    expect(asks()).toEqual(["2 chaos", "1/50 divine"]);
     fireEvent.click(screen.getByRole("button", { name: "Adaptive" }));
-    expect(asks()).toEqual(["2 chaos", "2 chaos≈ 0.02 divine"]);
+    expect(asks()).toEqual(["2 chaos", "2 chaos≈ 1/50 divine"]);
     fireEvent.click(within(history).getByRole("button", { name: "Divine Orb" }));
-    expect(asks()).toEqual(["2 chaos", "0.02 divine"]);
+    expect(asks()).toEqual(["2 chaos", "1/50 divine"]);
     expect(within(history).getByRole("img", { name: /likely sale prices in divine/ })).toBeTruthy();
 
     // The value display carries from the item page back to the list.

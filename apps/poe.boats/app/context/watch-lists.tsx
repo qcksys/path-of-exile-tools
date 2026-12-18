@@ -9,7 +9,7 @@ import {
 } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
-import { authClient } from "~/lib/auth.client";
+import { useBrowserSession } from "~/hooks/use-browser-session";
 import {
     addWatchEntry,
     createWatchList,
@@ -80,15 +80,6 @@ function loadLocal(): WatchLists {
     }
 }
 
-/**
- * The browser's session. `auth.client.ts` is left out of the server bundle, so a server render
- * sees a pending session, as the browser's first render does.
- */
-const useSession: () => {
-    data: { user: { id: string } } | null;
-    isPending: boolean;
-} = authClient?.useSession ?? (() => ({ data: null, isPending: true }));
-
 function report(error: unknown) {
     toast.error(error instanceof Error ? error.message : String(error));
     return false;
@@ -100,7 +91,7 @@ function report(error: unknown) {
  * with the same rules. Signing in does not copy browser lists to the account.
  */
 export function WatchListsProvider({ children }: { children: ReactNode }) {
-    const session = useSession();
+    const session = useBrowserSession();
     const userId = session.data?.user.id;
     const [mode, setMode] = useState<WatchListsMode>("loading");
     const [lists, setLists] = useState<WatchLists>(EMPTY_WATCH_LISTS);

@@ -24,7 +24,8 @@ export function MarketModValues({
                 "—"
             ) : (
                 <>
-                    {number(value)} <CurrencyLabel currency={filters.currency} game={game} />
+                    {number(value, filters.currency)}{" "}
+                    <CurrencyLabel currency={filters.currency} game={game} />
                 </>
             );
         return modColumn.columns([

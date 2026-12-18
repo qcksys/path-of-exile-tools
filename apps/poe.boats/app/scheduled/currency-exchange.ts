@@ -6,6 +6,7 @@ import {
 } from "@poe-tools/market";
 import { z } from "zod";
 import type { TDatabase } from "~/db/client";
+import { refreshExchangeSummaries } from "~/db/queries/market.queries";
 import {
     countStashCurrencyHour,
     upsertStashCurrencyHourly,
@@ -61,6 +62,7 @@ async function readFeed(response: Response) {
 export async function updateCurrencyExchange(db: TDatabase, scheduledTime = Date.now()) {
     const { latestHour } = marketObservationRange(undefined, scheduledTime / 1000);
     const failures: Error[] = [];
+    const complete = new Map<string, string[]>();
     let hours = 0;
     let skipped = 0;
     let rows = 0;
@@ -104,15 +106,15 @@ export async function updateCurrencyExchange(db: TDatabase, scheduledTime = Date
                     };
                 });
                 // The ingest route also writes these rows in chunks, so only skip a complete hour.
-                const stored = await countStashCurrencyHour(db, realm, hour, [
-                    ...new Set(captured.map((row) => row.league)),
-                ]);
+                const leagues = [...new Set(captured.map((row) => row.league))];
+                const stored = await countStashCurrencyHour(db, realm, hour, leagues);
                 if (stored === captured.length) {
                     skipped++;
-                    continue;
+                } else {
+                    rows += await upsertStashCurrencyHourly(db, captured);
+                    hours++;
                 }
-                rows += await upsertStashCurrencyHourly(db, captured);
-                hours++;
+                if (offset === 0 && leagues.length) complete.set(realm, leagues);
             } catch (cause) {
                 const error = new Error(
                     `Currency exchange capture failed for ${realm} at ${hour}.`,
@@ -124,6 +126,21 @@ export async function updateCurrencyExchange(db: TDatabase, scheduledTime = Date
                     error.message,
                 );
             }
+        }
+    }
+    // Finish both captures first so an expensive summary cannot delay the other game's writes.
+    for (const [realm, leagues] of complete) {
+        try {
+            await refreshExchangeSummaries(db, realm, latestHour, leagues);
+        } catch (cause) {
+            logger.error(
+                {
+                    realm,
+                    hour: latestHour,
+                    error: cause instanceof Error ? cause.message : String(cause),
+                },
+                "Currency exchange summary failed",
+            );
         }
     }
     logger.info(

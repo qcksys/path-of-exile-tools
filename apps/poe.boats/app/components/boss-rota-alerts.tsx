@@ -5,7 +5,7 @@ import { Button } from "~/components/ui/button";
 import { FormSelect, FormSelectItem } from "~/components/ui/form-select";
 import { Input } from "~/components/ui/input";
 import { BOSS_ENCOUNTERS } from "~/data/boss-encounters";
-import { authClient } from "~/lib/auth.client";
+import { useBrowserSession } from "~/hooks/use-browser-session";
 import { marketNumber } from "~/lib/market-number";
 import {
     type BossAlertMetric,
@@ -74,7 +74,7 @@ export function BossRotaAlerts({
     quantities: BossAlertQuantities;
     publicKey: string;
 }) {
-    const session = authClient.useSession();
+    const session = useBrowserSession();
     const userId = session.data?.user.id;
     const [state, setState] = useState<BossRotaAlertState>();
     const [subscribed, setSubscribed] = useState(false);

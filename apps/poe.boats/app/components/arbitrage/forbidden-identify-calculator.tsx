@@ -25,6 +25,7 @@ import {
     HIDDEN_NOTABLE_CHANCE,
 } from "~/lib/forbidden-identify";
 import { MARKET_IQR_MIN_COUNT } from "~/lib/market-exchange";
+import { formatRate } from "~/lib/market-number";
 import type { ForbiddenIdentifyResult } from "~/schemas/arbitrage";
 import type { ForbiddenIdentifyMarketData } from "~/services/forbidden-identify.server";
 
@@ -71,7 +72,7 @@ export function ForbiddenIdentifyCalculator({
     const inDivines = (amount: number | null) =>
         amount !== null && snapshot?.divine ? (
             <div className="text-xs text-muted-foreground">
-                {formatDivine.format(amount / snapshot.divine)}{" "}
+                {formatRate(amount / snapshot.divine, formatDivine)}{" "}
                 <CurrencyLabel currency="divine" game="poe1" />
             </div>
         ) : null;

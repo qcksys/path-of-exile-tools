@@ -649,7 +649,10 @@ export default function MarketItem({ loaderData }: Pick<Route.ComponentProps, "l
                                         Lowest asking price in{" "}
                                         <CurrencyLabel currency={filters.currency} game={game} />
                                     </p>
-                                    <MarketPriceTrends trend={priceTrend} />
+                                    <MarketPriceTrends
+                                        trend={priceTrend}
+                                        currency={filters.currency}
+                                    />
                                 </section>
                             ) : null}
                             <div className="text-right">

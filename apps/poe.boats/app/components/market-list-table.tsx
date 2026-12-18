@@ -139,6 +139,7 @@ export function marketListColumns<Row extends MarketListRow>(
                 cell: ({ row }) => (
                     <MarketPriceTrends
                         trend={row.original.priceTrend}
+                        currency={filters.currency}
                         selected={filters.changeWindow}
                     />
                 ),

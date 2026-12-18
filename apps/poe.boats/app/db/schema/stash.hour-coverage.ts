@@ -16,6 +16,7 @@ function stashHourCoverage(game: StashGame) {
             league: varchar({ length: 100 }).notNull(),
             hour: bigint({ mode: "number" }).notNull(),
             rowCount: int().notNull(),
+            revision: int({ unsigned: true }).notNull().default(0),
             ...timestampCols,
         },
         (table) => [primaryKey({ columns: [table.stream, table.realm, table.league, table.hour] })],

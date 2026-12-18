@@ -175,6 +175,28 @@ function showMarket(path: string) {
     return render(<Routes initialEntries={[path]} />);
 }
 
+it("renders the first 20 exchange rows and filters across the full set", async () => {
+    vi.mocked(getPoe2MarketExchange).mockImplementationOnce(async (_db, filters) => ({
+        ...exchangeFixture(filters),
+        rows: Array.from({ length: 23 }, (_, i) => ({
+            ...runeRow,
+            name: `Rune ${i}`,
+            itemId: `rune-${i}`,
+        })),
+    }));
+    showMarket("/2/market/runes?league=Rites");
+    const table = await screen.findByRole("table", { name: "Runes exchange" });
+    const rows = () => table.querySelectorAll("tbody tr");
+    expect(rows()).toHaveLength(20);
+    expect(rows()[0]?.querySelectorAll('dl svg[width="56"] path')).toHaveLength(3);
+    fireEvent.click(screen.getByRole("button", { name: "Show all 23" }));
+    expect(rows()).toHaveLength(23);
+    fireEvent.click(screen.getByRole("button", { name: "Show top 20" }));
+    fireEvent.change(within(table).getByLabelText("Filter Item"), { target: { value: "Rune 22" } });
+    await waitFor(() => expect(rows()).toHaveLength(1));
+    expect(rows()[0]?.textContent).toContain("Rune 22");
+});
+
 it("shows inverse ratios below one and keeps missing pairs separate from filtered items", async () => {
     showMarket("/2/market/currency?league=Rites&q=unlisted");
     const table = await screen.findByRole("table", { name: "Orb exchange rates" });
@@ -187,6 +209,27 @@ it("shows inverse ratios below one and keeps missing pairs separate from filtere
     expect(row("Divine").cells[2]?.textContent).toBe("160.6");
     expect(row("Chaos").cells[1]?.textContent).toBe("1");
     expect(row("Chaos").cells[2]?.textContent).toBe("—");
+});
+
+it("shows sub-Divine PoE 2 prices and trend ranges as inverse ratios", async () => {
+    vi.mocked(getPoe2MarketExchange).mockImplementationOnce(async (_db, filters) => ({
+        ...exchangeFixture(filters),
+        rows: [
+            {
+                ...runeRow,
+                price: 100,
+                divineTrend: marketPriceTrend([0.1, 0.25], [0.1, 0.25]),
+                pair: { quoteId: divine, name: "Divine Orb", rate: 0.25 },
+            },
+        ],
+    }));
+    showMarket("/2/market/runes?league=Rites");
+    const row = (await screen.findByRole("link", { name: "Desert Rune" })).closest("tr")!;
+    expect(row.cells[1]?.querySelector("p")?.textContent).toBe("4 per divine");
+    expect(within(row).getByTitle("1/4 Divine Orb per Desert Rune")).toBeTruthy();
+    expect(within(row).getAllByTitle(/Low 1\/10 · High 1\/4/).length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole("button", { name: "Adaptive" }));
+    expect(row.cells[1]?.querySelector("p")?.textContent).toBe("100 exalted≈ 4 per divine");
 });
 
 it("reapplies the current sort and signed bounds when switching price change periods", async () => {

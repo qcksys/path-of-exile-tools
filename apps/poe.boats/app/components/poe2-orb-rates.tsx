@@ -8,6 +8,7 @@ import {
     TableHeader,
     TableRow,
 } from "~/components/ui/table";
+import { formatRate } from "~/lib/market-number";
 import { MARKET_PRICE_CURRENCY_NAMES } from "~/lib/market-price-currencies";
 import type { OrbRates } from "~/lib/poe2-orb-rates";
 
@@ -17,11 +18,6 @@ const orbs = [
     ["divine", "Divine"],
     ["annul", "Annul"],
 ] as const;
-const format = new Intl.NumberFormat("en", { maximumSignificantDigits: 4 });
-
-export function formatRate(rate: number) {
-    return rate < 1 ? `1/${format.format(1 / rate)}` : format.format(rate);
-}
 
 export function Poe2OrbRates({ data }: { data: OrbRates }) {
     const { hour, rates } = data;
