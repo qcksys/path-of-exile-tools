@@ -1,13 +1,13 @@
 {
   "format": 1,
   "game": "poe1",
-  "version": "3.30.0-build.4.3",
-  "client_build": "3.30.0.4.3",
-  "source_manifest_sha256": "b7ac9432debe0f3a5cb6145e25e112eacf3b36095eca9a979b7245589b09704b",
-  "dat_schema_sha256": "5d598f4c57fae1ae3d92be9046fe3f7702ee77180eb6c1e2e518efc79d29c137",
-  "extractor_sha256": "b852ab5d2b5f11d65959df055329c1e53dbfb7e8fc19efd79622dd06ba4bd578",
+  "version": "3.30.0-build.9.2",
+  "client_build": "3.30.0.9.2",
+  "source_manifest_sha256": "e362f314e558d6054dfcf833e62ecb275388781b30847ba4981dc4d9ea62baf0",
+  "dat_schema_sha256": "dcb5091a2ce1b23fd54658c2ae78b588c7cb502151581e567002657edbe18643",
+  "extractor_sha256": "903bd9c0efd88f3b5469632f1c2c558f64e1c3a5efbb191f4bf87cbbc17ec4eb",
   "zod_schema_sha256": "cde47ccdd4124d2af6eed075a5ccdf737a0e49d7a05c885c814c851938de4451",
-  "crafting_data_sha256": "dde9c5bce0b8b347487f56964e03af48b27fc1fb5d43ef196b96fa778719e325",
+  "crafting_data_sha256": "77bae1c41aad3ddb9462c47d3db6d7dbc78020e5226423a0b902c6cbe0aa0bc7",
   "weight_provenance": "client-extracted; PoE 2 values are not Craft of Exile empirical weights",
   "files": {
     "Metadata/Items/Amulets/AbstractAmulet.json": {
@@ -446,8 +446,8 @@
       "schema": "json-schema/item_metadata.schema.json"
     },
     "base_items.json": {
-      "sha256": "aaaf5d3048c1a7dcbb984e1fd9f673812bba60f322d032f2a5db752260dd8217",
-      "bytes": 8471917,
+      "sha256": "85b355ec021403e9860b28540dcf4ecb15211d3e40a7963431a306c1e81d2af4",
+      "bytes": 8471929,
       "schema": "json-schema/base_items.schema.json"
     },
     "base_items/AbyssJewel.json": {
@@ -556,8 +556,8 @@
       "schema": "json-schema/base_items.schema.json"
     },
     "base_items/DivinationCard.json": {
-      "sha256": "6c4cdd06aff4e2f72bfa6cf48cc371c681444098d05038695c9f7316d612140b",
-      "bytes": 730135,
+      "sha256": "6c7081c7c732d462a997acafbfdbfd0b4bff5c6574ab8d946f02a6e84ecd7371",
+      "bytes": 730147,
       "schema": "json-schema/base_items.schema.json"
     },
     "base_items/ExpeditionLogbook.json": {
@@ -896,13 +896,13 @@
       "schema": "json-schema/item_classes.schema.json"
     },
     "mods.json": {
-      "sha256": "e1dd955e52dd8bfd6cff247d6f5236206cb976f95053a017af78dea83c7e6ab6",
-      "bytes": 36139810,
+      "sha256": "a25f8dc715449cc8bc8760b34dfd69be2d676a8689b1c13256a7d6db5d5ca6b4",
+      "bytes": 36145319,
       "schema": "json-schema/mods.schema.json"
     },
     "stats.json": {
-      "sha256": "091c609c6551c1f08104299eab30a300ac30f12f931013c6f8bdf0d22bbad0ae",
-      "bytes": 4428551,
+      "sha256": "fdb09b3182f9d2b130c2c05b3010d2dea5f3e9e9b6d12bcbd34b335f0557acf9",
+      "bytes": 4430442,
       "schema": "json-schema/stats.schema.json"
     },
     "tag_details.json": {

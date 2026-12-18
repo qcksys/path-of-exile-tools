@@ -636704,7 +636704,7 @@
         "id": "sacrifice_%_maximum_life_to_gain_as_es_on_spell_cast"
       }
     ],
-    "text": "Sacrifice (5-25)% of Life to gain that much Energy Shield when you Cast a Spell",
+    "text": "[Sacrifice] (5-25)% of Life to gain that much Energy Shield when you Cast a Spell",
     "type": "SacrificeLifeToGainES",
     "gold_value": null
   },
@@ -807091,7 +807091,7 @@
         "id": "sacrifice_%_life_on_spell_skill"
       }
     ],
-    "text": "Sacrifice 10% of your Life when you Use or Trigger a Spell Skill",
+    "text": "[Sacrifice] 10% of your Life when you Use or Trigger a Spell Skill",
     "type": "SacrificeLifeOnSpellSkill",
     "gold_value": null
   },
@@ -821979,7 +821979,7 @@
         "id": "on_cast_lose_all_mana_gain_%_as_maximum_lightning_damage_for_4_seconds"
       }
     ],
-    "text": "When you Cast a Spell, Sacrifice all Mana to gain Added Maximum Lightning Damage\nequal to 50% of Sacrificed Mana for 4 seconds",
+    "text": "When you Cast a Spell, [Sacrifice] all Mana to gain Added Maximum Lightning Damage\nequal to 50% of [Sacrifice|Sacrificed] Mana for 4 seconds",
     "type": "DrainAllManaLightningDamage",
     "gold_value": null
   },
@@ -1025767,7 +1025767,7 @@
         "id": "map_expedition_extra_relic_suffix_chance_%"
       }
     ],
-    "text": "+(10-40)% [SurpassChance|Surpassing Chance] for Remnants to have an additional Suffix Modifier",
+    "text": "+(10-40)% [SurpassChance|Surpassing Chance] for Remnants in your Maps to have an additional Suffix Modifier",
     "type": "MapExpeditionExtraRelicSuffixChance",
     "gold_value": null
   },
@@ -1277359,7 +1277359,7 @@
         "id": "display_item_quantity_increases_rewards_from_boss_by_x_percent_of_its_value"
       }
     ],
-    "text": "Modifiers to Item Quantity affect the amount of rewards dropped by the boss",
+    "text": null,
     "type": "ChampionsFragment",
     "gold_value": null
   },
@@ -1283047,7 +1283047,7 @@
       {
         "min": 2,
         "max": 4,
-        "id": "monster_drops_X_additional_scarabs_breach"
+        "id": "map_boss_drops_X_additional_scarabs_breach"
       }
     ],
     "text": "Final Boss drops (2-4) additional [BreachThread|Breach Threads]",
@@ -1283125,7 +1283125,7 @@
       {
         "min": 2,
         "max": 4,
-        "id": "monster_drops_X_additional_scarabs_legion"
+        "id": "map_boss_drops_X_additional_scarabs_legion"
       }
     ],
     "text": "Final Boss drops (2-4) additional [LegionThread|Legion Threads]",
@@ -1283203,7 +1283203,7 @@
       {
         "min": 2,
         "max": 4,
-        "id": "monster_drops_X_additional_scarabs_blight"
+        "id": "map_boss_drops_X_additional_scarabs_blight"
       }
     ],
     "text": "Final Boss drops (2-4) additional [BlightThread|Blight Threads]",
@@ -1283281,7 +1283281,7 @@
       {
         "min": 2,
         "max": 4,
-        "id": "monster_drops_X_additional_scarabs_ritual"
+        "id": "map_boss_drops_X_additional_scarabs_ritual"
       }
     ],
     "text": "Final Boss drops (2-4) additional [RitualThread|Ritual Threads]",
@@ -1283359,7 +1283359,7 @@
       {
         "min": 2,
         "max": 4,
-        "id": "monster_drops_X_additional_scarabs_incursion"
+        "id": "map_boss_drops_X_additional_scarabs_incursion"
       }
     ],
     "text": "Final Boss drops (2-4) additional [IncursionThread|Incursion Threads]",
@@ -1285738,7 +1285738,7 @@
       {
         "min": 2,
         "max": 4,
-        "id": "monster_drops_X_additional_scarabs_abyss"
+        "id": "map_boss_drops_X_additional_scarabs_abyss"
       }
     ],
     "text": "Final Boss drops (2-4) additional [AbyssThread|Abyss Threads]",
@@ -1285816,7 +1285816,7 @@
       {
         "min": 2,
         "max": 4,
-        "id": "monster_drops_X_additional_scarabs_expedition"
+        "id": "map_boss_drops_X_additional_scarabs_expedition"
       }
     ],
     "text": "Final Boss drops (2-4) additional [ExpeditionThread|Expedition Threads]",
@@ -1285894,7 +1285894,7 @@
       {
         "min": 2,
         "max": 4,
-        "id": "monster_drops_X_additional_scarabs_betrayal"
+        "id": "map_boss_drops_X_additional_scarabs_betrayal"
       }
     ],
     "text": "Final Boss drops (2-4) additional [BetrayalThread|Betrayal Threads]",
@@ -1285972,7 +1285972,7 @@
       {
         "min": 2,
         "max": 4,
-        "id": "monster_drops_X_additional_scarabs_beasts"
+        "id": "map_boss_drops_X_additional_scarabs_beasts"
       }
     ],
     "text": "Final Boss drops (2-4) additional [BestiaryThread|Bestiary Threads]",
@@ -1286050,7 +1286050,7 @@
       {
         "min": 2,
         "max": 4,
-        "id": "monster_drops_X_additional_scarabs_ultimatum"
+        "id": "map_boss_drops_X_additional_scarabs_ultimatum"
       }
     ],
     "text": "Final Boss drops (2-4) additional [UltimatumThread|Ultimatum Threads]",
@@ -1290926,7 +1290926,7 @@
         "id": "map_expedition_extra_relic_suffix_chance_%"
       }
     ],
-    "text": "+(15-25)% [SurpassChance|Surpassing Chance] for Remnants to have an additional Suffix Modifier",
+    "text": "+(15-25)% [SurpassChance|Surpassing Chance] for Remnants in your Maps to have an additional Suffix Modifier",
     "type": "EagonMissionMapExpeditionExtraRelicSuffixChance",
     "gold_value": null
   },
@@ -1291468,7 +1291468,7 @@
         "id": "display_item_quantity_increases_rewards_from_encounter_by_x_percent_of_its_value"
       }
     ],
-    "text": "Modifiers to Item Quantity will affect the number of encounter rewards dropped",
+    "text": null,
     "type": "MavenInvitation",
     "gold_value": null
   },
@@ -1529824,7 +1529824,7 @@
         "id": "skip_life_sacrifice_chance_%"
       }
     ],
-    "text": "(20-40)% chance on Skill use to not Sacrifice Life but\nstill gain benefits as though you had",
+    "text": "(20-40)% chance on Skill use to not [Sacrifice] Life but\nstill gain benefits as though you had",
     "type": "SkipSacrifice",
     "gold_value": null
   },
@@ -1541558,10 +1541558,10 @@
       {
         "min": 1,
         "max": 1,
-        "id": "gain_x_rage_on_hit_with_axes_swords_1s_cooldown"
+        "id": "gain_x_rage_on_hit_with_axes_swords"
       }
     ],
-    "text": "Attacks with Axes or Swords grant 1 Rage on Hit",
+    "text": "Gain 1 Rage on Hit with Axes or Swords",
     "type": "RageOnHitAxeSwordForJewel",
     "gold_value": null
   },
@@ -1580118,7 +1580118,7 @@
         "id": "sacrifice_%_maximum_life_to_gain_as_es_on_spell_cast"
       }
     ],
-    "text": "Sacrifice 20% of Life to gain that much Energy Shield when you Cast a Spell",
+    "text": "[Sacrifice] 20% of Life to gain that much Energy Shield when you Cast a Spell",
     "type": "SacrificeLifeToGainES",
     "gold_value": null
   },
@@ -1589669,7 +1589669,7 @@
         "id": "on_cast_lose_all_mana_gain_%_as_maximum_lightning_damage_for_4_seconds"
       }
     ],
-    "text": "When you Cast a Spell, Sacrifice all Mana to gain Added Maximum Lightning Damage\nequal to 25% of Sacrificed Mana for 4 seconds",
+    "text": "When you Cast a Spell, [Sacrifice] all Mana to gain Added Maximum Lightning Damage\nequal to 25% of [Sacrifice|Sacrificed] Mana for 4 seconds",
     "type": "DrainAllManaLightningDamage",
     "gold_value": null
   },
@@ -1602687,7 +1602687,68 @@
     "type": "MonsterModAbyssMeteors",
     "gold_value": null
   },
+  "MonsterModAbyssMeteorsPlayer": {
+    "adds_tags": [],
+    "domain": "monster",
+    "generation_type": "prefix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "MonsterModAbyssMeteors"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "Abyssal Meteors",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [],
+    "text": null,
+    "type": "MonsterModAbyssMeteors",
+    "gold_value": null
+  },
   "MonsterModKurgalsGasp": {
+    "adds_tags": [],
+    "domain": "monster",
+    "generation_type": "prefix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "MonsterModKurgalsGasp"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "Kurgal's Gasp",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [
+      {
+        "min": 0,
+        "max": 0,
+        "id": "corpse_cannot_be_destroyed"
+      },
+      {
+        "min": 0,
+        "max": 0,
+        "id": "cannot_be_dominated"
+      }
+    ],
+    "text": null,
+    "type": "MonsterModKurgalsGasp",
+    "gold_value": null
+  },
+  "MonsterModKurgalsGaspPlayer": {
     "adds_tags": [],
     "domain": "monster",
     "generation_type": "prefix",
@@ -1602773,7 +1602834,57 @@
     "type": "MonsterModAbyssalDonut",
     "gold_value": null
   },
+  "MonsterModAbyssalDonutPlayer": {
+    "adds_tags": [],
+    "domain": "monster",
+    "generation_type": "prefix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "MonsterModAbyssalDonut"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "Abyssal Siphoner",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [],
+    "text": null,
+    "type": "MonsterModAbyssalDonut",
+    "gold_value": null
+  },
   "MonsterModAbyssalVolcano": {
+    "adds_tags": [],
+    "domain": "monster",
+    "generation_type": "prefix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "MonsterModAbyssalVolcano"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "Abyssal Eruption",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [],
+    "text": null,
+    "type": "MonsterModAbyssalVolcano",
+    "gold_value": null
+  },
+  "MonsterModAbyssalVolcanoPlayer": {
     "adds_tags": [],
     "domain": "monster",
     "generation_type": "prefix",
@@ -1602823,7 +1602934,63 @@
     "type": "MonsterModAbyssalGround",
     "gold_value": null
   },
+  "MonsterModAbyssalGroundPlayer": {
+    "adds_tags": [],
+    "domain": "monster",
+    "generation_type": "prefix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "MonsterModAbyssalGround"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "Wasting Well",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [],
+    "text": null,
+    "type": "MonsterModAbyssalGround",
+    "gold_value": null
+  },
   "MonsterModXophBlessed": {
+    "adds_tags": [],
+    "domain": "monster",
+    "generation_type": "prefix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "MonsterModXophBlessed"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "Xoph's Chosen",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [
+      {
+        "min": 20,
+        "max": 20,
+        "id": "physical_damage_%_to_add_as_fire"
+      }
+    ],
+    "text": null,
+    "type": "MonsterModXophBlessed",
+    "gold_value": null
+  },
+  "MonsterModXophBlessedPlayer": {
     "adds_tags": [],
     "domain": "monster",
     "generation_type": "prefix",
@@ -1602885,6 +1603052,37 @@
     "type": "MonsterModTulBlessed",
     "gold_value": null
   },
+  "MonsterModTulBlessedPlayer": {
+    "adds_tags": [],
+    "domain": "monster",
+    "generation_type": "prefix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "MonsterModTulBlessed"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "Tul's Chosen",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [
+      {
+        "min": 20,
+        "max": 20,
+        "id": "physical_damage_%_to_add_as_cold"
+      }
+    ],
+    "text": null,
+    "type": "MonsterModTulBlessed",
+    "gold_value": null
+  },
   "MonsterModUulNetolBlessed": {
     "adds_tags": [],
     "domain": "monster",
@@ -1602916,7 +1603114,69 @@
     "type": "MonsterModUulNetolBlessed",
     "gold_value": null
   },
+  "MonsterModUulNetolBlessedPlayer": {
+    "adds_tags": [],
+    "domain": "monster",
+    "generation_type": "prefix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "MonsterModUulNetolBlessed"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "Uul-Netol's Chosen",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [
+      {
+        "min": 100,
+        "max": 100,
+        "id": "chance_to_crush_on_hit_%"
+      }
+    ],
+    "text": null,
+    "type": "MonsterModUulNetolBlessed",
+    "gold_value": null
+  },
   "MonsterModEshBlessed": {
+    "adds_tags": [],
+    "domain": "monster",
+    "generation_type": "prefix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "MonsterModEshBlessed"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "Esh's Chosen",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [
+      {
+        "min": 20,
+        "max": 20,
+        "id": "physical_damage_%_to_add_as_lightning"
+      }
+    ],
+    "text": null,
+    "type": "MonsterModEshBlessed",
+    "gold_value": null
+  },
+  "MonsterModEshBlessedPlayer": {
     "adds_tags": [],
     "domain": "monster",
     "generation_type": "prefix",
