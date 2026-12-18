@@ -48,6 +48,11 @@ it("exports PoE 2 skill gem identities without adding equipment to the exchange 
         expect(names["Metadata/Items/Weapons/TwoHandWeapons/Bows/FourBow1"]).toBeUndefined();
         const items: Record<string, { art: string; description?: string; directions?: string }> =
             JSON.parse(await readFile(join(directory, "items-poe2.json"), "utf8"));
+        for (const slot of ["Weapon", "Armour", "Jewellery"]) {
+            const id = `Metadata/Items/Currency/ConquerorsReforge${slot}ModTier`;
+            const file = bases[id]!.visual_identity.dds_file.split("/").at(-1)!;
+            expect(items[id]!.art).toContain(`/${file.replace(".dds", ".png")}`);
+        }
         expect(items["Metadata/Items/Currency/CurrencyRerollRare"]).toMatchObject({
             description:
                 "Removes a random modifier and augments a Rare item with a new random modifier",

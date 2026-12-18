@@ -5,6 +5,13 @@ import poe2 from "../public/game-data/market-unique-mods-poe2.json";
 import { parseUniqueRolls, uniqueBaseNames } from "../scripts/market-unique-rolls";
 
 describe("market unique modifiers", () => {
+    it("shows the current regeneration threshold for Igniferis", () => {
+        const lines = uniqueModifierLines(poe2.items.igniferis, "Crimson Amulet", undefined, false);
+        expect(lines.explicit).toContain(
+            "Every 4 seconds, Recover 4 Life for every 0.5 Life Recovery per second from Regeneration",
+        );
+    });
+
     it("keeps the two games' Headhunters separate and includes PoE 2 current variant names", () => {
         const belt = uniqueModifierLines(poe2.items.headhunter, "Heavy Belt", undefined, false);
         expect(belt.implicit).toEqual([

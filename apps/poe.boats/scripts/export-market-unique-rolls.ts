@@ -1,7 +1,7 @@
 import { fileURLToPath } from "node:url";
 import { gameSchema } from "../../../packages/poe-game-data/src/config";
 import { readJson, writeJson } from "../../../packages/poe-game-data/src/io";
-import { baseItemsSchema } from "../../../packages/poe-game-data/src/model";
+import { baseItemsSchema, modsSchema } from "../../../packages/poe-game-data/src/model";
 import { type UniqueRolls, uniqueNameKey } from "../app/lib/market-unique-modifiers";
 import { parseUniqueRolls, uniqueBaseNames } from "./market-unique-rolls";
 
@@ -84,6 +84,20 @@ for (const { name, rolls } of definitions.flat()) {
     names[key] = name;
     items[key] ??= [];
     items[key].push(rolls);
+}
+// The pinned PoB definition still uses the pre-1.0.0.5 regeneration threshold.
+if (game === "poe2") {
+    const mods = modsSchema.parse(
+        await readJson(
+            fileURLToPath(new URL("../../../packages/poe-2-data/data/mods.json", import.meta.url)),
+        ),
+    );
+    const recovery = mods.UniqueRecoverLifeBasedOnRegen1?.text;
+    if (!recovery) throw new Error("Missing Igniferis recovery modifier");
+    for (const rolls of items.igniferis!)
+        rolls.explicit = rolls.explicit.map((line) =>
+            line.startsWith("Every 4 seconds, Recover 4 Life") ? recovery : line,
+        );
 }
 await writeJson(
     fileURLToPath(new URL(`../public/game-data/market-unique-mods-${game}.json`, import.meta.url)),
