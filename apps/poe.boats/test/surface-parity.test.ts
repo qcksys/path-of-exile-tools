@@ -507,7 +507,7 @@ describe("transport parity", () => {
     it("preserves r16 extended shield base sources over HTTP and MCP", async () => {
         const presetId = "life-block-shield";
         const ruleset = historyIndex.revisions.find(
-            (entry) => entry.game === "poe1" && entry.revision === "r21",
+            (entry) => entry.game === "poe1" && entry.revision === "r22",
         )!;
         const input = { game: "poe1", ruleset: rulesetReference(ruleset), presetId };
         const expected = projectFromPreset(fixtureEngine, ruleset, presetId);

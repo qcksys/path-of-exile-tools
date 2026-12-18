@@ -1,85 +1,69 @@
 {
   "format": 1,
   "game": "poe2",
-  "patch": "1.0.0.3.3",
+  "patch": "1.0.0.5.2",
   "source": {
-    "basesSha256": "489f91a24f9d1508bc14b8b23cf61605f30bf61f429a21f6349310247475b36a",
-    "modsSha256": "56eb7583704c58beb0aca001be1dcb26bf27aff56fcdb8de75bfb833e9c38282",
-    "schemaSha256": "d01ae5ec57be65d3358132a2af4d8fb8e2c2ae6cf67e4d6706a7f069aa7533a0",
+    "basesSha256": "c0628b0649650b7177619b22fd92390e4e3f359c27e9303247bdf2c49b1e626d",
+    "modsSha256": "83bf8200c92c035055c45e184d64b406fc83088d58131d5c291d3d84b3b2b88e",
+    "schemaSha256": "232de549d8cc2851cd1d96be8591c9316722b0f517d765c6a949d35465ec1623",
     "tables": {
-      "Data/Balance/Tags.datc64": "b3a457d99b81f9a170823166010d94a0716c1c6ad87096d1f5648a9129b99f4e",
-      "Data/Balance/Stats.datc64": "6081a3933d128b9f87033231096690cd598701c89b2527a250fae111c7f3975d",
-      "Data/Balance/Mods.datc64": "49386a9f3129337a35799679e6e4943b0d75468fbaa419d736c40b9e96a8c13e",
-      "Data/Balance/ModType.datc64": "e368b287b50042fe439fb44ded7fa5d7680bc8bb2c9182b731d93e0bea514f8c",
-      "Data/Balance/ModFamily.datc64": "6a2d6da2f4ea497fabbadae036767021c950900b312ba26750c0ff7a59d82db6",
-      "Data/Balance/GrantedEffectsPerLevel.datc64": "634f9750b603ab2db5a4966cc87f44df57962ee68953208f7bd135064fd1b6cd",
-      "Data/Balance/GrantedEffects.datc64": "16ee731c55e1234b457a8256565d191a50c7bd06921b297a2b853278b47e41b8",
-      "Data/Balance/BaseItemTypes.datc64": "97c20ec978a1ae67864b4cfa4755a0e60de1d043f2dad906b5f06e966874dee0",
+      "Data/Balance/BaseItemTypes.datc64": "337b191557a8be6e67de7689d766a6f716d82329bf0657d50fda2b6e37c299e2",
+      "Data/Balance/Mods.datc64": "f46a2eeaa13b4d2faedbf2fec1f61fd052c1081d86d7cf69cb446b1801b3129a",
+      "Data/Balance/Stats.datc64": "2b4fa19b6a51eb1f2d4611fb33e295c07810be9a64fe1a1edd211cd0b5705091",
       "Data/Balance/ItemClasses.datc64": "87cd719f63272ac07c4924da93a3f1a39aec791f015f301277ad50c9be8d6f05",
-      "Data/Balance/ItemClassCategories.datc64": "b9edc2806f6e5fe5b54ef76f7c18849a4068839ee6703e6a12102a77407bfb10",
-      "Data/Balance/ItemVisualIdentity.datc64": "94cddbf9fb739bb1aa9e8e8bc23247e1719a6aec8ee19cb4be46fff87687ea52",
-      "Data/Balance/ArmourTypes.datc64": "80d24e312321a31eaa147f372891e410955ef6e69334268b1dc5e4bc3f45d731",
-      "Data/Balance/ShieldTypes.datc64": "723a07ea8983e3f8de8e1c13e3839d777b54b32d55800e85b9d860b8f6fadcc4",
-      "Data/Balance/Flasks.datc64": "c4070370340b4963aff79f8821a698dd3cf1fb357e41c3c5529f1188ef280db1",
-      "Data/Balance/ComponentCharges.datc64": "97a3db535b9b768a8b754e84a0cfcce00b62bb4cb67a217c317ed807001809b1",
-      "Data/Balance/WeaponTypes.datc64": "1d348783047a24b26c1264c3c7abc19ec9af543ddf3e5714da153e3dcb9e6a5b",
+      "Data/Balance/Tags.datc64": "b3a457d99b81f9a170823166010d94a0716c1c6ad87096d1f5648a9129b99f4e",
       "Data/Balance/CurrencyItems.datc64": "19bf169e881be6c626d0e6ba91e3788e02cbf26fd01f9d7e69b73ca2bed0b55a",
-      "Data/Balance/BuffDefinitions.datc64": "3b75ef4b83a77c08b2ab94724a355cf015d6c8784a9fb30270122e9e86e81c1f",
-      "Data/Balance/AttributeRequirements.datc64": "279cf312f7b072ae06c2fd4870287362bf96deecc5f727c71a4c4b29cc142871",
-      "Data/Balance/ItemInherentSkills.datc64": "44899cb7aa517d48373836f8170801235295e6169537d4d68127ebe483a7389f",
-      "Data/Balance/SkillGems.datc64": "8a46b76719886ffc5ad0cdc3a3ef2d441e47530abca0bededf43728f70dbe7c0",
-      "Data/Balance/GoldModPrices.datc64": "d2a4a86a765bdfd699adde4b08683f3a93a819d678c4c487c0148e289b5c4284",
-      "Data/Balance/EssenceMods.datc64": "a85fb3bbb5e738fcdf43b970227528bf0628b7c42d9f2f58b5038bdd150fd431",
-      "Data/StatDescriptions/stat_descriptions.csd": "281224b2d0404192545660995f2413b09ba69ca7d31ecf87f147be46251fb76d",
-      "Data/Balance/PassiveKeystoneList.datc64": "5acf5d0168e37319a624143c466a3454d0baf970c0a4ebe31a8fefe447dfbea2",
-      "Data/StatDescriptions/monster_stat_descriptions.csd": "155931caaf5366c607796e79edf353f9926ac544027594f9f0388ab6cc88560c",
-      "Data/StatDescriptions/map_stat_descriptions.csd": "9baf4e4229e01cf9766ce2cae6b29371e0d75e8c028630c6d342c3ebd4efd4d2",
-      "Data/StatDescriptions/chest_stat_descriptions.csd": "d9f9d8fad6fcd6ead6e417be8be387d5cead80c53e091214cfde3bc338e84c34",
-      "Data/StatDescriptions/sentinel_stat_descriptions.csd": "7bcfc4008d13c16777eb8230b492458685bf9934a50cb5c88fbf74e77fc639c2",
-      "Data/StatDescriptions/atlas_stat_descriptions.csd": "17c24764a4669ad97b6af1dc9845c5d5a1a5ec34dda5817b66f446dc2ac603ee",
-      "Data/StatDescriptions/leaguestone_stat_descriptions.csd": "6ef4cd7b992ccaaff6ed8115e3d0bcdbb28e5f5d891e856b0d50160fd9557217",
-      "Data/StatDescriptions/heist_equipment_stat_descriptions.csd": "c048884deb73651066e11cdde29a1a0df83ec33a7e2b6daf6ab296b92aadc86b",
-      "Data/StatDescriptions/tablet_stat_descriptions.csd": "53c567809a52011a9dc20b0d2411bfd69b537f8d25de40c6a4404d214b89367e",
-      "Data/StatDescriptions/sanctum_relic_stat_descriptions.csd": "a5d49dbd8f8d31a2708a674f1c614276a2f95a05a062918a9ef6648859456013",
-      "Data/Balance/UltimatumWagerTypes.datc64": "0dda23404ea79830f6274128f3866d7e6d1151bc32bfe78cf6b99f9310889b29",
-      "Data/Balance/SkillGemsForUniqueStat.datc64": "4a20d930e6ad46ee6e6ee48e8354d31a793da84685fdc0714aeadc1153709e43",
-      "Data/Balance/UniqueMagesLegacy.datc64": "7448e64a84c9906a47059182207a0cd2e8deaca5c0f3f955cf08fd1dd07fd757",
-      "Data/Balance/UtilityFlaskBuffs.datc64": "7dd3c1fc82fd9ad72e062cad6743d769f9372258d905d8242521f5447686f6f2",
       "Data/Balance/Rarity.datc64": "470f3e116a4aaf69df2b52d06d52a845f5e699c9ff38c48e161f90958633860d",
       "Data/Balance/ModEquivalencies.datc64": "69a467c8d2674f1a6c245a1303dae2abd7715b644297d61b7a883f3ffc445dc5",
       "Data/Balance/AlternateQualityTypes.datc64": "5582415c67d6814f31112a4326203de2a85ba5fafcce40d03a192146f37fcde0",
       "Data/Balance/ModEffectStats.datc64": "c4e58ad44b5224217c50636a910464abe3978eeaed7c077c950568c02d13ad3f",
       "Data/Balance/RecombinableClasses.datc64": "482ca70f9c2b81752aa60ca2c14de3b6fa4b57c76b7e7068d998b21432ad60dc",
-      "Data/Balance/BlightCraftingItems.datc64": "85871c6ca4059394711abe46dc942d650964d1b04ad2f3b1cf2ddd5f5d0f4524",
+      "Data/Balance/BlightCraftingItems.datc64": "eda2420b6d5fc2313d70fe5593e829775d8468aa25b0726471a8ad0a46a757fb",
       "Data/Balance/BlightCraftingRecipes.datc64": "55ec8c8282f78ae49382d2c2bda06ded46017fcfcc78dd1fe6f06aaee6ae3cc9",
       "Data/Balance/BlightCraftingResults.datc64": "ff8ffbc046c92a198106ddfc2e5adc6f02b8bb1c0e10a307d663bb57aaaf8ae4",
-      "Data/Balance/PassiveSkills.datc64": "3ece6afe59f5b29835404d2a99b1ad4e5c05d8883b43882626976eb57dfb5837",
+      "Data/Balance/PassiveSkills.datc64": "509a587a1ae1fafeddc4668d322230de682ce0e6562a41937ba0ea6651f99967",
       "Data/Balance/Strongboxes.datc64": "c78ce6ae306d75c7126813bd68764ecc62625ee1649cb1a6cf46930161970621",
-      "Data/Balance/Chests.datc64": "c7b08a3a627296758ceee61c5d55a3405aa250edc6e4940455d0c8629b2de44c",
+      "Data/Balance/Chests.datc64": "cb31a1ccc7fdaca78634b7494bac97e5165052424d6ae3a58cdeadda60f3bee4",
       "Data/Balance/TieredCurrency.datc64": "c558554464e75ef2b335784f6344ab2449922a18ca297287a8d73c586e3cee76",
-      "Data/Balance/Essences.datc64": "85b292f79e0e3a662874896496b601de33ef6681f00a15d68fffd917dc0ab134",
-      "Data/Balance/EssenceTargetItemCategories.datc64": "4d1eb17eee55662f218431faca22c071f6e43c3d7d44ee6af363ac1a9e275424",
+      "Data/Balance/Essences.datc64": "035bd37afce6f64fec4ac6196d055cf317b3225d7608e7156b78141340495028",
+      "Data/Balance/EssenceMods.datc64": "da4585cfd1ed970cd90b4da040053688cdf30fd14c6ca68924de5173fdd55f7b",
+      "Data/Balance/EssenceTargetItemCategories.datc64": "60d4692d4fb21e3b1a7cb633a8a61b830c32b42909418b03c4d1719bd04ec13f",
       "Data/Balance/EssenceReplacementType.datc64": "c37ff49399e7caaad3a9801543465a985a4acb2c975f4e722b97cb86a0c8eb02",
       "Data/Balance/CraftableModTypes.datc64": "ef13e115986b23e6cbb17eec4dc33a1dd871dcda3db3fa836c25f902384694eb",
+      "Data/Balance/ModType.datc64": "5f921a7b76c5c76f0089b5b35834ea2cd1cba80d4648f1eaa336d1ae98654de8",
       "Data/Balance/AbyssBenchTicketTypes.datc64": "753f7582c7d3fa5f4c4173687cf458f1767caca6c802c180a9c6963e7c12a724",
       "Data/Balance/LiquidEmotionOutcomes.datc64": "1db326e13376314b2308f4c15dc68374ca2d558cba684669967b36dc012fb4ae",
-      "Data/Balance/KeywordPopups.datc64": "0e77c9e3020cf6f19261076325eba9dbe3f244b0e38ddf8dbb9e9a0682ce467a",
+      "Data/Balance/KeywordPopups.datc64": "37a4916835214a09dbbec4568c62bdbfc367a571ce0520b9461a1e126ea29f2c",
       "Data/Balance/PassiveSkillTrees.datc64": "5953c5287c6eedc3d2e1ba0b2a17794d30d2c89f1683249678ca4c5fefd159f5",
       "Data/Balance/Ascendancy.datc64": "44c27567b5dd8f763cabf1b74631d69bc098454d089cdfc7b7d1d0f0a2fabb4f",
       "Data/Balance/Maps.datc64": "9cf1ad93076b725e5eb6f93f60c589a7cc81763ee8bca1348161a46cfe362791",
       "Data/Balance/MapTiers.datc64": "e825896dacb5310c77984001d5d1284e68c27a9a03d5bbf4942928d8f0e7f4d3",
       "Data/Balance/Incursion2CorruptionCurrencies.datc64": "5749ae7d1464bf7704b0036dad3da6dec5b1751710d10bab146f4a168de6b08d",
-      "Data/Balance/ClientStrings.datc64": "70eb9086138c62dec566f958bec55b23383c0d5f5ed53bb8d237aac7a63ae254",
+      "Data/Balance/ClientStrings.datc64": "c1f13c6e98b00f4bb902d343f53f175f4c475f2255a744682c478e8b2eb8f9d6",
       "Data/Balance/SoulCores.datc64": "1c30e3ba9657809efe0b311230e346aa691dc319b2e8b208b80e0f1ac5e1ea6b",
       "Data/Balance/SoulCoreStats.datc64": "1e0fe9b04c33032f14ff60fd2f28b6d5a779232475e5b90bfae9c181cfed5e43",
       "Data/Balance/SoulCoreLimits.datc64": "6d90e881c8664117f2dbe1fad23cb39d5b1855a03fe688f4c174b6e8757b878c",
       "Data/Balance/SoulCoreTypes.datc64": "2e565c0e9390350b7ac7864db57631d3bea6002b39a5bc6cdef4a899b2e86fb9",
       "Data/Balance/SoulCoreStatCategories.datc64": "5517ee0de8ae6622a1ae358e6621ba6fd05191d4d93c4ec716e705cb3d510d93",
-      "Data/Balance/ClientStrings2.datc64": "78b8274325d42ca88700adfa3dd96529c0c3b7962274522120b08ac5401afd3d",
+      "Data/Balance/ClientStrings2.datc64": "ec8f66a9ebecbeb1cf722e1772f5d62c4dfce23301cd62e2778a174c7076ef14",
       "Data/Balance/Expedition2WarpingRuneStatToTag.datc64": "81d8e72041d89686a0077024c1946f17e6b9895b20ec07dca9978391f44ad954",
-      "Data/Balance/Expedition2ElementalModConversions.datc64": "b467bafac85a3c0d7b664484a44110ee075ecce5f328b615fdba66bf08894bef",
-      "Metadata/PassiveSkillGraph.psg": "c333607a0435c3f88f27f940c52976a270d0c0d81df325dea90ebd8ba6675636",
-      "Data/StatDescriptions/passive_skill_stat_descriptions.csd": "7da630a0bdbfa6399cbc928805e09813a747e70a9dbefbab95dfa9af845954f0"
+      "Data/Balance/Expedition2ElementalModConversions.datc64": "4d66dc514bbfb5df742202d15d4143322428bee7ea79c167f8554a4a40db244c",
+      "Metadata/PassiveSkillGraph.psg": "69b9dfd4c0cf0c912e34b05c5a9a77aeb99c37bee2bef6479fe00835e8804960",
+      "Data/StatDescriptions/passive_skill_stat_descriptions.csd": "5685bb4ebb591f597fd4fc4f0f1b087e2300a6ca9d49fae09bddd98bd8b12f86",
+      "Data/StatDescriptions/stat_descriptions.csd": "343c97b6f3a1deb658b66b627711dd594d9306d70c6947367d40465d927974f4",
+      "Data/Balance/PassiveKeystoneList.datc64": "5acf5d0168e37319a624143c466a3454d0baf970c0a4ebe31a8fefe447dfbea2",
+      "Data/StatDescriptions/monster_stat_descriptions.csd": "155931caaf5366c607796e79edf353f9926ac544027594f9f0388ab6cc88560c",
+      "Data/StatDescriptions/map_stat_descriptions.csd": "9baf4e4229e01cf9766ce2cae6b29371e0d75e8c028630c6d342c3ebd4efd4d2",
+      "Data/StatDescriptions/chest_stat_descriptions.csd": "d9f9d8fad6fcd6ead6e417be8be387d5cead80c53e091214cfde3bc338e84c34",
+      "Data/StatDescriptions/sentinel_stat_descriptions.csd": "7bcfc4008d13c16777eb8230b492458685bf9934a50cb5c88fbf74e77fc639c2",
+      "Data/StatDescriptions/atlas_stat_descriptions.csd": "0ef4398f6eaab97b48483bc14720bff284cff5fa9df0b575f4d4b2868b12b90a",
+      "Data/StatDescriptions/leaguestone_stat_descriptions.csd": "6ef4cd7b992ccaaff6ed8115e3d0bcdbb28e5f5d891e856b0d50160fd9557217",
+      "Data/StatDescriptions/heist_equipment_stat_descriptions.csd": "c048884deb73651066e11cdde29a1a0df83ec33a7e2b6daf6ab296b92aadc86b",
+      "Data/StatDescriptions/tablet_stat_descriptions.csd": "53c567809a52011a9dc20b0d2411bfd69b537f8d25de40c6a4404d214b89367e",
+      "Data/StatDescriptions/sanctum_relic_stat_descriptions.csd": "a5d49dbd8f8d31a2708a674f1c614276a2f95a05a062918a9ef6648859456013",
+      "Data/Balance/UltimatumWagerTypes.datc64": "0dda23404ea79830f6274128f3866d7e6d1151bc32bfe78cf6b99f9310889b29",
+      "Data/Balance/SkillGemsForUniqueStat.datc64": "e6882ddcd8a38d72c632ee5a1e4f3a4b40d404e59a460ca16d1236477f9c9612",
+      "Data/Balance/UniqueMagesLegacy.datc64": "7448e64a84c9906a47059182207a0cd2e8deaca5c0f3f955cf08fd1dd07fd757"
     }
   },
   "currencies": [
@@ -11082,7 +11066,7 @@
     },
     {
       "id": "Metadata/Items/Currency/ConquerorsReforgeWeaponModTier",
-      "name": "Crimson Copper",
+      "name": "Sanguar Resin",
       "action": "conquerors_reforge_weapon_mod_tier",
       "description": "Apply an [UpgradingForgemark|Upgrading Forgemark] to a modifier of your choice on a Weapon or [Quiver], allowing you to upgrade the tier of the modifier at the Reforging Bench",
       "directions": "Right click this item then left click a weapon or quiver to apply it."
@@ -11110,7 +11094,7 @@
     },
     {
       "id": "Metadata/Items/Currency/ConquerorsReforgeArmourModTier",
-      "name": "Crimson Leather",
+      "name": "Sanguar Thread",
       "action": "conquerors_reforge_armour_mod_tier",
       "description": "Apply an [UpgradingForgemark|Upgrading Forgemark] to a modifier of your choice on an [EquipArmour|Armour] or Belt, allowing you to upgrade the tier of the modifier at the Reforging Bench",
       "directions": "Right click this item then left click an armour or belt to apply it."
@@ -11138,7 +11122,7 @@
     },
     {
       "id": "Metadata/Items/Currency/ConquerorsReforgeJewelleryModTier",
-      "name": "Crimson Silver",
+      "name": "Sanguar Oil",
       "action": "conquerors_reforge_jewellery_mod_tier",
       "description": "Apply an [UpgradingForgemark|Upgrading Forgemark] to a modifier of your choice on an Amulet or Ring, allowing you to upgrade the tier of the modifier at the Reforging Bench",
       "directions": "Right click this item then left click an amulet or ring to apply it."
@@ -11208,7 +11192,7 @@
     },
     {
       "id": "Metadata/Items/Currency/ConquerorsReforgeWeaponLowQuest",
-      "name": "Crimson Copper",
+      "name": "Sanguar Resin",
       "action": "conquerors_reforge_weapon_mod_tier",
       "description": "Apply an [UpgradingForgemark|Upgrading Forgemark] to a modifier of your choice on a Weapon or [Quiver], allowing you to upgrade the tier of the modifier at the Reforging Bench",
       "directions": "Right click this item then left click a weapon or quiver to apply it."
@@ -17442,7 +17426,7 @@
           "text": "+50 to [StunThreshold|Stun] and [AilmentThreshold|Ailment Threshold]",
           "bondedText": "+20 to maximum Life\n+20 to maximum Mana",
           "statDescriptions": [
-            4457
+            4458
           ],
           "bondedDescriptions": [
             10,
@@ -17584,7 +17568,7 @@
           "text": "+80 to [StunThreshold|Stun] and [AilmentThreshold|Ailment Threshold]",
           "bondedText": "+20 to maximum Life\n+20 to maximum Mana",
           "statDescriptions": [
-            4457
+            4458
           ],
           "bondedDescriptions": [
             10,
@@ -17726,7 +17710,7 @@
           "text": "+110 to [StunThreshold|Stun] and [AilmentThreshold|Ailment Threshold]",
           "bondedText": "+20 to maximum Life\n+20 to maximum Mana",
           "statDescriptions": [
-            4457
+            4458
           ],
           "bondedDescriptions": [
             10,
@@ -17868,7 +17852,7 @@
           "text": "+140 to [StunThreshold|Stun] and [AilmentThreshold|Ailment Threshold]",
           "bondedText": "+20 to maximum Life\n+20 to maximum Mana",
           "statDescriptions": [
-            4457
+            4458
           ],
           "bondedDescriptions": [
             10,
@@ -17939,7 +17923,7 @@
             48
           ],
           "bondedDescriptions": [
-            4609
+            4614
           ]
         },
         {
@@ -18081,7 +18065,7 @@
             48
           ],
           "bondedDescriptions": [
-            4609
+            4614
           ]
         },
         {
@@ -18223,7 +18207,7 @@
             48
           ],
           "bondedDescriptions": [
-            4609
+            4614
           ]
         },
         {
@@ -18365,7 +18349,7 @@
             48
           ],
           "bondedDescriptions": [
-            4609
+            4614
           ]
         },
         {
@@ -18699,7 +18683,7 @@
           "text": "25% increased [Pinned|Pin] Duration",
           "bondedText": null,
           "statDescriptions": [
-            4531
+            4532
           ],
           "bondedDescriptions": []
         }
@@ -19633,7 +19617,7 @@
           "text": "[StatConversion|Convert] 40% of Requirements to [Strength|Strength]",
           "bondedText": null,
           "statDescriptions": [
-            4610
+            4615
           ],
           "bondedDescriptions": []
         },
@@ -19663,7 +19647,7 @@
           "text": "[StatConversion|Convert] 40% of Requirements to [Strength|Strength]",
           "bondedText": null,
           "statDescriptions": [
-            4610
+            4615
           ],
           "bondedDescriptions": []
         }
@@ -19722,7 +19706,7 @@
           "text": "[StatConversion|Convert] 40% of Requirements to [Dexterity|Dexterity]",
           "bondedText": null,
           "statDescriptions": [
-            4611
+            4616
           ],
           "bondedDescriptions": []
         },
@@ -19752,7 +19736,7 @@
           "text": "[StatConversion|Convert] 40% of Requirements to [Dexterity|Dexterity]",
           "bondedText": null,
           "statDescriptions": [
-            4611
+            4616
           ],
           "bondedDescriptions": []
         }
@@ -19811,7 +19795,7 @@
           "text": "[StatConversion|Convert] 40% of Requirements to [Intelligence|Intelligence]",
           "bondedText": null,
           "statDescriptions": [
-            4612
+            4617
           ],
           "bondedDescriptions": []
         },
@@ -19841,7 +19825,7 @@
           "text": "[StatConversion|Convert] 40% of Requirements to [Intelligence|Intelligence]",
           "bondedText": null,
           "statDescriptions": [
-            4612
+            4617
           ],
           "bondedDescriptions": []
         }
@@ -19906,7 +19890,7 @@
           "text": "[Minion|Minions] [Gain] 10% of their [Physical] Damage as Extra [Lightning] Damage",
           "bondedText": "[Minion|Minions] deal 20% increased Damage",
           "statDescriptions": [
-            4613
+            4618
           ],
           "bondedDescriptions": [
             307
@@ -19944,7 +19928,7 @@
           "text": "Minions take 10% of [Physical|Physical] Damage as [Lightning|Lightning] Damage",
           "bondedText": "[Minion|Minions] have +10% to all Elemental [Resistances]",
           "statDescriptions": [
-            4614
+            4619
           ],
           "bondedDescriptions": [
             431
@@ -20054,7 +20038,7 @@
           "text": "1 to 100 [Lightning|Lightning] [Thorns|Thorns] damage",
           "bondedText": "15% increased [Thorns|Thorns] damage",
           "statDescriptions": [
-            4615
+            4620
           ],
           "bondedDescriptions": [
             456
@@ -23124,7 +23108,7 @@
             95
           ],
           "bondedDescriptions": [
-            4616
+            4621
           ]
         }
       ]
@@ -23176,7 +23160,7 @@
             453
           ],
           "bondedDescriptions": [
-            4617
+            4622
           ]
         },
         {
@@ -23206,7 +23190,7 @@
             100
           ],
           "bondedDescriptions": [
-            4616
+            4621
           ]
         }
       ]
@@ -23259,7 +23243,7 @@
           "text": "[Projectile|Projectiles] have 15% chance to [Fork]",
           "bondedText": "Projectiles have 25% chance for an additional Projectile when [Fork|Forking]",
           "statDescriptions": [
-            4245
+            4246
           ],
           "bondedDescriptions": [
             407
@@ -23297,7 +23281,7 @@
             45
           ],
           "bondedDescriptions": [
-            4618
+            4623
           ]
         }
       ]
@@ -23376,10 +23360,10 @@
           "text": "[Allies] in your [Presence] Regenerate 0.5% of your Maximum Life per second",
           "bondedText": "25% increased Life Regeneration rate while [Shapeshift|Shapeshifted]",
           "statDescriptions": [
-            4619
+            4624
           ],
           "bondedDescriptions": [
-            4620
+            4625
           ]
         }
       ]
@@ -23466,7 +23450,7 @@
             42
           ],
           "bondedDescriptions": [
-            4618
+            4623
           ]
         }
       ]
@@ -23521,7 +23505,7 @@
             103
           ],
           "bondedDescriptions": [
-            4621
+            4626
           ]
         },
         {
@@ -23551,7 +23535,7 @@
             8
           ],
           "bondedDescriptions": [
-            4622
+            4627
           ]
         }
       ]
@@ -23637,7 +23621,7 @@
             105
           ],
           "bondedDescriptions": [
-            4623
+            4628
           ]
         }
       ]
@@ -23695,7 +23679,7 @@
           "text": "Other [Idol|Idols] socketed in this item gain the benefits of their [ShamanOnlyMods|Bonded] modifiers",
           "bondedText": "+5% to [Quality] of all Skills",
           "statDescriptions": [
-            4624
+            4629
           ],
           "bondedDescriptions": [
             608
@@ -23853,7 +23837,7 @@
           "text": "[Gain] 5% of Damage as Extra Damage of all [ElementalDamage|Elements]",
           "bondedText": "8% chance to gain an additional random [Charges|Charge] when you gain a Charge",
           "statDescriptions": [
-            4625
+            4630
           ],
           "bondedDescriptions": [
             4045
@@ -23884,7 +23868,7 @@
           "text": "[Gain] 7% of Damage as Extra Damage of all [ElementalDamage|Elements]",
           "bondedText": "12% chance when collecting an [ElementalInfusion|Elemental Infusion] to gain an\nadditional [ElementalInfusion|Elemental Infusion] of the same type",
           "statDescriptions": [
-            4625
+            4630
           ],
           "bondedDescriptions": [
             3925
@@ -24337,7 +24321,7 @@
           "text": "50% increased [Attack] Damage against [Rarity|Rare or Unique] Enemies",
           "bondedText": "+1 to Level of all [Attack] Skills",
           "statDescriptions": [
-            4626
+            4631
           ],
           "bondedDescriptions": [
             3801
@@ -24570,7 +24554,7 @@
             86
           ],
           "bondedDescriptions": [
-            4627
+            4632
           ]
         }
       ]
@@ -24683,7 +24667,7 @@
             176
           ],
           "bondedDescriptions": [
-            4628
+            4633
           ]
         }
       ]
@@ -24888,7 +24872,7 @@
           "text": "Adds 19 to 28 Cold Damage against Chilled Enemies",
           "bondedText": "+2% to [MaximumResistances|Maximum Cold Resistance]",
           "statDescriptions": [
-            4629
+            4634
           ],
           "bondedDescriptions": [
             115
@@ -24964,7 +24948,7 @@
           "text": "Adds 1 to 60 Lightning Damage against Shocked Enemies",
           "bondedText": "+2% to [MaximumResistances|Maximum Lightning Resistance]",
           "statDescriptions": [
-            4630
+            4635
           ],
           "bondedDescriptions": [
             116
@@ -25028,7 +25012,7 @@
             34
           ],
           "bondedDescriptions": [
-            4631
+            4636
           ]
         }
       ]
@@ -25167,7 +25151,7 @@
           "text": "[Allies|Allies] in your [Presence|Presence] have 8% increased Movement Speed",
           "bondedText": "4% increased Movement Speed",
           "statDescriptions": [
-            4632
+            4637
           ],
           "bondedDescriptions": [
             32
@@ -25244,7 +25228,7 @@
           "bondedText": "[Gain] 13% of [Physical|Physical] Damage as extra [Chaos|Chaos] Damage",
           "statDescriptions": [
             346,
-            4633
+            4638
           ],
           "bondedDescriptions": [
             1940
@@ -25335,7 +25319,7 @@
           "text": "50% increased total Power counted by Warcries",
           "bondedText": "30% increased [Glory] generation",
           "statDescriptions": [
-            4329
+            4330
           ],
           "bondedDescriptions": [
             3904
@@ -25365,7 +25349,7 @@
           "text": "15% increased Damage per each different [Companion] in your [Presence]",
           "bondedText": "15% increased [Reservation] [Efficiency] of [Companion] Skills",
           "statDescriptions": [
-            4634
+            4639
           ],
           "bondedDescriptions": [
             3915
@@ -25451,10 +25435,10 @@
           "text": "15% increased Mana Recovery rate while your [Companion] is in your [Presence]",
           "bondedText": "8% increased Life Recovery Rate while your [Companion] is in your [Presence]",
           "statDescriptions": [
-            4635
+            4640
           ],
           "bondedDescriptions": [
-            4636
+            4641
           ]
         }
       ]
@@ -25540,7 +25524,7 @@
             389
           ],
           "bondedDescriptions": [
-            4637
+            4642
           ]
         }
       ]
@@ -25709,7 +25693,7 @@
           "text": "40% increased [Armour], [Evasion] and [EnergyShield|Energy Shield] while your [Companion] is in your [Presence]",
           "bondedText": "[Companion|Companions] have 25% increased maximum Life",
           "statDescriptions": [
-            4638
+            4643
           ],
           "bondedDescriptions": [
             476
@@ -25827,10 +25811,10 @@
           "text": "[Companion|Companions] deal 10% more Damage for each different type of dead Companion you have",
           "bondedText": "Recover 3% of maximum Life when one of your [Minion|Minions] is [Reviving|Revived]",
           "statDescriptions": [
-            4639
+            4644
           ],
           "bondedDescriptions": [
-            4640
+            4645
           ]
         }
       ]
@@ -25883,10 +25867,10 @@
           "text": "30% increased Skill Effect Duration for [Plant|Plant] Skills",
           "bondedText": "[Plant|Plants] have a 25% chance to immediately [Plant|Overgrow] when they enter your [Presence] for the first time",
           "statDescriptions": [
-            4641
+            4646
           ],
           "bondedDescriptions": [
-            4642
+            4647
           ]
         },
         {
@@ -25913,10 +25897,10 @@
           "text": "[Plant|Plants] have a 25% chance to immediately [Plant|Overgrow] when they enter your [Presence] for the first time",
           "bondedText": "30% increased Skill Effect Duration for [Plant|Plant] Skills",
           "statDescriptions": [
-            4642
+            4647
           ],
           "bondedDescriptions": [
-            4641
+            4646
           ]
         }
       ]
@@ -25999,7 +25983,7 @@
           "text": "[Allies] in your [Presence] share [Charges] with you",
           "bondedText": "25% increased [Charges|Endurance, Frenzy and Power Charge] Duration",
           "statDescriptions": [
-            4643
+            4648
           ],
           "bondedDescriptions": [
             2104
@@ -26088,7 +26072,7 @@
             1716
           ],
           "bondedDescriptions": [
-            4644
+            4649
           ]
         }
       ]
@@ -26171,10 +26155,10 @@
           "text": "If you would gain a [Charges|Power Charge], [Allies] in your [Presence] gain that [Charges|Charge] instead",
           "bondedText": "40% increased maximum [EnergyShield|Energy Shield] if you've consumed a [Charges|Power Charge] [Recently|Recently]",
           "statDescriptions": [
-            4645
+            4650
           ],
           "bondedDescriptions": [
-            4646
+            4651
           ]
         }
       ]
@@ -26257,10 +26241,10 @@
           "text": "If you would gain a [Charges|Frenzy Charge], [Allies] in your [Presence] gain that [Charges|Charge] instead",
           "bondedText": "40% increased [Evasion|Evasion Rating] if you've consumed a [Charges|Frenzy Charge] [Recently|Recently]",
           "statDescriptions": [
-            4647
+            4652
           ],
           "bondedDescriptions": [
-            4648
+            4653
           ]
         }
       ]
@@ -26316,7 +26300,7 @@
           "text": "15% increased [Block] chance while your [Companion] is in your [Presence]",
           "bondedText": "+3% to maximum [Block] chance",
           "statDescriptions": [
-            4649
+            4654
           ],
           "bondedDescriptions": [
             514
@@ -26347,7 +26331,7 @@
           "bondedText": "30% increased [Parry] Range",
           "statDescriptions": [],
           "bondedDescriptions": [
-            4650
+            4655
           ]
         },
         {
@@ -26374,10 +26358,10 @@
           "text": "[Companion|Companions] in your [Presence] gain 1 [Rage] on hit",
           "bondedText": "[Companion|Companions] have 30% increased Area of Effect",
           "statDescriptions": [
-            4651
+            4656
           ],
           "bondedDescriptions": [
-            4652
+            4657
           ]
         }
       ]
@@ -26457,7 +26441,7 @@
           "text": "[Gain] 20% of Damage as Extra Damage of a random [ElementalDamage|Element]\n-20% to all [ElementalDamage|Elemental] [Resistances]",
           "bondedText": "[Gain] 20% of Damage as Extra [Chaos] Damage\n-20% to [Resistances|Chaos Resistance]",
           "statDescriptions": [
-            4653,
+            4658,
             7
           ],
           "bondedDescriptions": [
@@ -26499,12 +26483,12 @@
           "text": "[Companion|Companions] in your [Presence] [Gain] 20% of Damage as Extra Damage of a random [ElementalDamage|Element]\n[Companion|Companions] in your [Presence] have -20% to all [ElementalDamage|Elemental] [Resistances]",
           "bondedText": "[Allies|Allies] in your [Presence|Presence] [Gain] 20% of Damage as Extra [Chaos] Damage\n[Companion|Companions] in your [Presence] have -20% to [Resistances|Chaos Resistance]",
           "statDescriptions": [
-            4654,
-            4655
+            4659,
+            4660
           ],
           "bondedDescriptions": [
             633,
-            4656
+            4661
           ]
         }
       ]
@@ -26630,7 +26614,7 @@
             153
           ],
           "bondedDescriptions": [
-            4619,
+            4624,
             210
           ]
         }
@@ -26711,11 +26695,11 @@
           "text": "[Gain] 2% of Damage as Extra [Physical] Damage per ten percent missing Mana\n30% reduced maximum Mana",
           "bondedText": "12% increased [SkillSpeed|Skill Speed] while on [LowMana|Low Mana]\n30% reduced Mana Cost [Efficiency]",
           "statDescriptions": [
-            4657,
+            4662,
             13
           ],
           "bondedDescriptions": [
-            4658,
+            4663,
             1326
           ]
         },
@@ -26753,8 +26737,8 @@
           "text": "[Minion|Minions] deal 60% increased Damage with [Command] Skills\n30% reduced Mana Cost [Efficiency] of [Command] Skills",
           "bondedText": "[TemporaryMinion|Temporary Minion] Skills have +2 to [Limit] of [Minion|Minions] summoned\n25% reduced [Reservation] [Efficiency] of [Minion] Skills",
           "statDescriptions": [
-            4312,
-            4659
+            4313,
+            4664
           ],
           "bondedDescriptions": [
             268,
@@ -27063,7 +27047,7 @@
           "text": "+40% of [Armour] also applies to [Cold|Cold Damage]",
           "bondedText": null,
           "statDescriptions": [
-            4660
+            4665
           ],
           "bondedDescriptions": []
         }
@@ -27111,7 +27095,7 @@
           "text": "+40% of [Armour] also applies to [Lightning|Lightning Damage]",
           "bondedText": null,
           "statDescriptions": [
-            4661
+            4666
           ],
           "bondedDescriptions": []
         }
@@ -27926,7 +27910,7 @@
           "text": "[Minion|Minions] deal 40% increased Damage with [Command] Skills",
           "bondedText": null,
           "statDescriptions": [
-            4312
+            4313
           ],
           "bondedDescriptions": []
         },
@@ -27948,7 +27932,7 @@
           "text": "[Minion|Minions] deal 40% increased Damage with [Command] Skills",
           "bondedText": null,
           "statDescriptions": [
-            4312
+            4313
           ],
           "bondedDescriptions": []
         }
@@ -28014,7 +27998,7 @@
           "text": "+1 to Level of all [Totem] Skill Gems",
           "bondedText": null,
           "statDescriptions": [
-            4662
+            4667
           ],
           "bondedDescriptions": []
         }
@@ -28146,7 +28130,7 @@
           "text": "+1 to Level of all [Mark] Skills",
           "bondedText": null,
           "statDescriptions": [
-            4342
+            4343
           ],
           "bondedDescriptions": []
         }
@@ -28212,7 +28196,7 @@
           "text": "+1 to Level of all [Warcry] Skill Gems",
           "bondedText": null,
           "statDescriptions": [
-            4474
+            4475
           ],
           "bondedDescriptions": []
         }
@@ -28278,7 +28262,7 @@
           "text": "+1 to Level of all [Herald] Skill Gems",
           "bondedText": null,
           "statDescriptions": [
-            4663
+            4668
           ],
           "bondedDescriptions": []
         }
@@ -28344,7 +28328,7 @@
           "text": "+1 to Level of all [Strike] Skill Gems",
           "bondedText": null,
           "statDescriptions": [
-            4664
+            4669
           ],
           "bondedDescriptions": []
         }
@@ -28410,7 +28394,7 @@
           "text": "+1 to Level of all [Nova] Skill Gems",
           "bondedText": null,
           "statDescriptions": [
-            4665
+            4670
           ],
           "bondedDescriptions": []
         }
@@ -28476,7 +28460,7 @@
           "text": "+1 to Level of all [Slam] Skill Gems",
           "bondedText": null,
           "statDescriptions": [
-            4666
+            4671
           ],
           "bondedDescriptions": []
         }
@@ -28542,7 +28526,7 @@
           "text": "+1 to Level of all [Grenade] Skill Gems",
           "bondedText": null,
           "statDescriptions": [
-            4667
+            4672
           ],
           "bondedDescriptions": []
         }
@@ -28608,7 +28592,7 @@
           "text": "+1 to Level of all [Hazard] Skill Gems",
           "bondedText": null,
           "statDescriptions": [
-            4668
+            4673
           ],
           "bondedDescriptions": []
         }
@@ -28674,7 +28658,7 @@
           "text": "+1 to Level of all [Plant] Skill Gems",
           "bondedText": null,
           "statDescriptions": [
-            4669
+            4674
           ],
           "bondedDescriptions": []
         }
@@ -28740,7 +28724,7 @@
           "text": "+1 to Level of all [Wind] Skill Gems",
           "bondedText": null,
           "statDescriptions": [
-            4463
+            4464
           ],
           "bondedDescriptions": []
         }
@@ -28806,7 +28790,7 @@
           "text": "+1 to Level of all [Storm] Skill Gems",
           "bondedText": null,
           "statDescriptions": [
-            4670
+            4675
           ],
           "bondedDescriptions": []
         }
@@ -28859,8 +28843,8 @@
           "text": "[Corrupted|Corrupting] will always result in change\n1% increased [Spirit] for each Corrupted Item [Equipped]",
           "bondedText": null,
           "statDescriptions": [
-            4671,
-            4672
+            4676,
+            4677
           ],
           "bondedDescriptions": []
         }
@@ -28913,8 +28897,8 @@
           "text": "[Corrupted|Corrupting] will always result in change\n1% increased Maximum Life for each Corrupted Item [Equipped]",
           "bondedText": null,
           "statDescriptions": [
-            4671,
-            4325
+            4676,
+            4326
           ],
           "bondedDescriptions": []
         }
@@ -28967,8 +28951,8 @@
           "text": "[Corrupted|Corrupting] will always result in change\n1% increased [SkillSpeed|Skill Speed] for each Corrupted Item [Equipped]",
           "bondedText": null,
           "statDescriptions": [
-            4671,
-            4673
+            4676,
+            4678
           ],
           "bondedDescriptions": []
         }
@@ -29021,8 +29005,8 @@
           "text": "[Corrupted|Corrupting] will always result in change\n+2% to [Resistances|Chaos Resistance] for each Corrupted Item [Equipped]",
           "bondedText": null,
           "statDescriptions": [
-            4671,
-            4674
+            4676,
+            4679
           ],
           "bondedDescriptions": []
         }
@@ -29070,7 +29054,7 @@
           "text": "Remove a [DamagingAilments|Damaging Ailment] when you use a [Command] Skill",
           "bondedText": null,
           "statDescriptions": [
-            4675
+            4680
           ],
           "bondedDescriptions": []
         },
@@ -29092,7 +29076,7 @@
           "text": "+2 to [Armour] per 1 [Spirit]",
           "bondedText": null,
           "statDescriptions": [
-            4676
+            4681
           ],
           "bondedDescriptions": []
         },
@@ -29114,7 +29098,7 @@
           "text": "1% increased Movement Speed per 15 [Spirit], up to a maximum of 40%\nOther Modifiers to Movement Speed except for [Sprint|Sprinting] do not apply",
           "bondedText": null,
           "statDescriptions": [
-            4677
+            4682
           ],
           "bondedDescriptions": []
         }
@@ -29254,7 +29238,7 @@
           "text": "Increases and Reductions to Life Regeneration Rate also apply to Mana Regeneration Rate",
           "bondedText": null,
           "statDescriptions": [
-            4678
+            4683
           ],
           "bondedDescriptions": []
         },
@@ -29298,7 +29282,7 @@
           "text": "15% increased Mana Cost [Efficiency] if you haven't Dodge Rolled [Recently]",
           "bondedText": null,
           "statDescriptions": [
-            4679
+            4684
           ],
           "bondedDescriptions": []
         }
@@ -29346,7 +29330,7 @@
           "text": "+1 to [Accuracy] Rating per 1 [ItemEvasion|Item Evasion Rating] on Equipped Helmet",
           "bondedText": null,
           "statDescriptions": [
-            4680
+            4685
           ],
           "bondedDescriptions": []
         },
@@ -29368,7 +29352,7 @@
           "text": "[Critical|Critical Hit] chance is [Lucky] against [ParriedDebuff|Parried] enemies",
           "bondedText": null,
           "statDescriptions": [
-            4681
+            4686
           ],
           "bondedDescriptions": []
         },
@@ -29438,7 +29422,7 @@
           "text": "Gain [Armour] equal to 35% of Life Lost from [Hit|Hits] in the past 8 seconds",
           "bondedText": null,
           "statDescriptions": [
-            4682
+            4687
           ],
           "bondedDescriptions": []
         },
@@ -29487,7 +29471,7 @@
           "text": "Lose 5% of maximum Life per second while [Sprint|Sprinting]\n25% increased Movement Speed while [Sprint|Sprinting]",
           "bondedText": null,
           "statDescriptions": [
-            4683,
+            4688,
             1358
           ],
           "bondedDescriptions": []
@@ -29536,7 +29520,7 @@
           "text": "You [Recoup] 50% of Damage taken by your [Offering|Offerings] as Life",
           "bondedText": null,
           "statDescriptions": [
-            4684
+            4689
           ],
           "bondedDescriptions": []
         },
@@ -29558,7 +29542,7 @@
           "text": "One of your [Persistent] [Minion|Minions] revives when an [Offering] expires",
           "bondedText": null,
           "statDescriptions": [
-            4685
+            4690
           ],
           "bondedDescriptions": []
         },
@@ -29580,7 +29564,7 @@
           "text": "[Sacrifice] 10% of maximum Life to gain that much [Guard] when you Dodge Roll",
           "bondedText": null,
           "statDescriptions": [
-            4686
+            4691
           ],
           "bondedDescriptions": []
         }
@@ -29628,7 +29612,7 @@
           "text": "+1 to maximum Mana per 3 [ItemArmour|Item Armour] on [Equipped] Helmet",
           "bondedText": null,
           "statDescriptions": [
-            4687
+            4692
           ],
           "bondedDescriptions": []
         },
@@ -29650,7 +29634,7 @@
           "text": "[ESRecharge|Energy Shield Recharge] starts after spending a total of\n 2000 Mana, no more than once every 2 seconds",
           "bondedText": null,
           "statDescriptions": [
-            4688
+            4693
           ],
           "bondedDescriptions": []
         },
@@ -29672,7 +29656,7 @@
           "text": "Increases and Reductions to Movement Speed also\n apply to [ESRechargeRate|Energy Shield Recharge Rate]",
           "bondedText": null,
           "statDescriptions": [
-            4689
+            4694
           ],
           "bondedDescriptions": []
         }
@@ -29720,7 +29704,7 @@
           "text": "A random Skill that requires Glory generates 50% of its maximum Glory when your [Mark|Marks] [MarkActivate|Activate]",
           "bondedText": null,
           "statDescriptions": [
-            4690
+            4695
           ],
           "bondedDescriptions": []
         },
@@ -29742,7 +29726,7 @@
           "text": "Your [ESRecharge|Energy Shield Recharge] starts when your [Minion|Minions] are [Reviving|Revived] by the timer",
           "bondedText": null,
           "statDescriptions": [
-            4691
+            4696
           ],
           "bondedDescriptions": []
         },
@@ -29764,7 +29748,7 @@
           "text": "+75% of [Armour|Armour] also applies to [Chaos|Chaos Damage] while on full [EnergyShield|Energy Shield]",
           "bondedText": null,
           "statDescriptions": [
-            4692
+            4697
           ],
           "bondedDescriptions": []
         }
@@ -29818,7 +29802,7 @@
           "text": "+1 to maximum Life per 8 [ItemArmour|Armour] on [Equipped] Helmet",
           "bondedText": "+20 to [Spirit|Spirit]",
           "statDescriptions": [
-            4693
+            4698
           ],
           "bondedDescriptions": [
             501
@@ -29848,7 +29832,7 @@
           "text": "Gain [EnergyShield|Maximum Energy Shield] equal to 50% of total\n[Strength] Requirements of [EquipArmour|Equipped Armour Items]",
           "bondedText": "+20 to [Strength|Strength]",
           "statDescriptions": [
-            4694
+            4699
           ],
           "bondedDescriptions": [
             0
@@ -29878,10 +29862,10 @@
           "text": "[Hit|Hits] against you have no [CriticalDamageBonus|Critical Damage Bonus] while on [ConsecratedGround|Consecrated Ground]",
           "bondedText": "20% increased Effect of [ConsecratedGround|Consecrated Ground] you create",
           "statDescriptions": [
-            4695
+            4700
           ],
           "bondedDescriptions": [
-            4696
+            4701
           ]
         }
       ]
@@ -29964,7 +29948,7 @@
           "text": "[Gain] 1% of Damage as [Gain|Extra] Damage of a random [ElementalDamage|Element] per\n[Rune] Socketed in [Equipped] Items",
           "bondedText": "20% increased [ElementalDamage|Elemental Damage]",
           "statDescriptions": [
-            4697
+            4702
           ],
           "bondedDescriptions": [
             398
@@ -29994,10 +29978,10 @@
           "text": "50% increased [Ward|Runic Ward] Regeneration Rate while [Sprint|Sprinting]",
           "bondedText": "15% increased [Ward|Runic Ward] Cost [Efficiency]",
           "statDescriptions": [
-            4698
+            4703
           ],
           "bondedDescriptions": [
-            4699
+            4704
           ]
         }
       ]
@@ -30050,7 +30034,7 @@
           "text": "Gain 1 [Charges|Endurance Charge] on reaching [LowLife|Low Life], only once every 2 seconds",
           "bondedText": "40% increased [Charges|Endurance Charge] Duration",
           "statDescriptions": [
-            4700
+            4705
           ],
           "bondedDescriptions": [
             882
@@ -30080,7 +30064,7 @@
           "text": "[Banner|Banners] also grant 2% of Life Regenerated per second to affected targets",
           "bondedText": "Regenerate 0.5% of maximum Life per second",
           "statDescriptions": [
-            4701
+            4706
           ],
           "bondedDescriptions": [
             244
@@ -30110,10 +30094,10 @@
           "text": "When you stop [Sprint|Sprinting], gain [Guard] equal to 4% of maximum Life per second spent [Sprint|Sprinting], up to a maximum of 20%, for 4 seconds",
           "bondedText": "20% increased [Guard] gained",
           "statDescriptions": [
-            4702
+            4707
           ],
           "bondedDescriptions": [
-            4703
+            4708
           ]
         }
       ]
@@ -30166,7 +30150,7 @@
           "text": "Targets that are [Blind|Blinded], [Maim|Maimed], and [Bleeding] cannot [Evasion|Evade] your [Hit|Hits]",
           "bondedText": "30% increased [Immobilised|Immobilisation] Buildup",
           "statDescriptions": [
-            4704
+            4709
           ],
           "bondedDescriptions": [
             285
@@ -30196,7 +30180,7 @@
           "text": "Regenerate 5% of maximum Life per Second if you have used a [Command] Skill [Recently]",
           "bondedText": "20% increased Life Regeneration rate",
           "statDescriptions": [
-            4705
+            4710
           ],
           "bondedDescriptions": [
             210
@@ -30226,7 +30210,7 @@
           "text": "[Thorns] Damage is [Lucky] against targets with [ArmourBreak|Fully Broken Armour]",
           "bondedText": "30% increased [Thorns|Thorns] damage",
           "statDescriptions": [
-            4706
+            4711
           ],
           "bondedDescriptions": [
             456
@@ -30282,7 +30266,7 @@
           "text": "Enemies which are on Full Life cannot [Evasion|Evade] your [Hit|Hits]",
           "bondedText": "30% increased [Accuracy] Rating",
           "statDescriptions": [
-            4707
+            4712
           ],
           "bondedDescriptions": [
             202
@@ -30312,7 +30296,7 @@
           "text": "Prevent +5% of Damage from [Deflect|Deflected] [Hit|Hits] if you've\n[Deflect|Deflected] no [Hit|Hits] [Recently]",
           "bondedText": "8% increased [Deflect|Deflection Rating]",
           "statDescriptions": [
-            4708
+            4713
           ],
           "bondedDescriptions": [
             3938
@@ -30342,10 +30326,10 @@
           "text": "Gain [Onslaught|Onslaught] for 4 seconds when your [Mark|Marks] [MarkActivate|Activate]",
           "bondedText": "[Buff|Buffs] on you expire 10% slower",
           "statDescriptions": [
-            4709
+            4714
           ],
           "bondedDescriptions": [
-            4710
+            4715
           ]
         }
       ]
@@ -30398,7 +30382,7 @@
           "text": "+3 to [Spirit] per [Idol] socketed in your [Equipment]",
           "bondedText": "5% increased [Spirit]",
           "statDescriptions": [
-            4711
+            4716
           ],
           "bondedDescriptions": [
             341
@@ -30428,7 +30412,7 @@
           "text": "[Companion|Companions] gain [Onslaught] for 4 seconds on [Hit|Hitting] your [Mark|Marked] targets",
           "bondedText": "[Companion|Companions] deal 30% increased Damage",
           "statDescriptions": [
-            4712
+            4717
           ],
           "bondedDescriptions": [
             475
@@ -30458,7 +30442,7 @@
           "text": "1% increased Movement Speed while [Sprint|Sprinting] per [Persistent] [Minion]",
           "bondedText": "[Minion|Minions] have 12% increased maximum Life",
           "statDescriptions": [
-            4713
+            4718
           ],
           "bondedDescriptions": [
             154
@@ -30514,10 +30498,10 @@
           "text": "Gain [Guard] equal to 10% of maximum Life for 4 seconds on taking [SavageHit|Savage Hit]",
           "bondedText": "[Buff|Buffs] on you expire 10% slower",
           "statDescriptions": [
-            4714
+            4719
           ],
           "bondedDescriptions": [
-            4710
+            4715
           ]
         },
         {
@@ -30544,7 +30528,7 @@
           "text": "+5% to maximum [Block] chance if you've [Block|Blocked] a [Hit] with a [ActiveBlocking|Blocking] Skill [Recently]",
           "bondedText": "20% increased [Block] chance",
           "statDescriptions": [
-            4715
+            4720
           ],
           "bondedDescriptions": [
             373
@@ -30574,7 +30558,7 @@
           "text": "200% increased [StunThreshold|Stun Threshold] if you've been [Stun|Stunned] [Recently]",
           "bondedText": "25% increased [StunThreshold|Stun Threshold]",
           "statDescriptions": [
-            4716
+            4721
           ],
           "bondedDescriptions": [
             225
@@ -30630,7 +30614,7 @@
           "text": "Enemies have no [CriticalDamageBonus|Critical Damage Bonus] for 4 seconds after you Blind them",
           "bondedText": "20% increased [Blind] Effect",
           "statDescriptions": [
-            4717
+            4722
           ],
           "bondedDescriptions": [
             371
@@ -30660,7 +30644,7 @@
           "text": "Enemies you [Critical|Critically] [Hit] get 100% reduced Life Regeneration Rate for 4 seconds",
           "bondedText": "15% increased [Critical|Critical Hit] Chance",
           "statDescriptions": [
-            4718
+            4723
           ],
           "bondedDescriptions": [
             90
@@ -30814,7 +30798,7 @@
           "text": "Upgrades a socketed [Rune]",
           "bondedText": null,
           "statDescriptions": [
-            4719
+            4724
           ],
           "bondedDescriptions": []
         }
@@ -31115,7 +31099,7 @@
             253
           ],
           "bondedDescriptions": [
-            4720
+            4725
           ]
         }
       ]
@@ -31175,7 +31159,7 @@
             253
           ],
           "bondedDescriptions": [
-            4720
+            4725
           ]
         }
       ]
@@ -31235,7 +31219,7 @@
             253
           ],
           "bondedDescriptions": [
-            4720
+            4725
           ]
         }
       ]
@@ -31295,7 +31279,7 @@
             253
           ],
           "bondedDescriptions": [
-            4720
+            4725
           ]
         }
       ]
@@ -31416,10 +31400,10 @@
           "text": "Every 4 seconds, gain [Guard] equal to 20% of maximum [Ward|Runic Ward] for 2 seconds",
           "bondedText": "8% increased [Guard] gained",
           "statDescriptions": [
-            4721
+            4726
           ],
           "bondedDescriptions": [
-            4703
+            4708
           ]
         }
       ]
@@ -31483,7 +31467,7 @@
           "text": "[Attack|Attacks] [ArmourBreak|Break Armour] equal to 15% of maximum [Ward|Runic Ward]",
           "bondedText": "[ArmourBreak|Break] 10% increased [Armour|Armour]",
           "statDescriptions": [
-            4722
+            4727
           ],
           "bondedDescriptions": [
             161
@@ -31536,7 +31520,7 @@
           "text": "Spell damage [Penetration|Penetrates] 25% of enemy [ElementalDamage|Elemental] [Resistances] while on [LowWard|Low Runic Ward]",
           "bondedText": "12% increased [ElementalDamage|Elemental Damage]",
           "statDescriptions": [
-            4723
+            4728
           ],
           "bondedDescriptions": [
             398
@@ -31592,7 +31576,7 @@
           "text": "1% increased [ESRechargeRate|Energy Shield Recharge Rate] per 30 maximum [Ward|Runic Ward]",
           "bondedText": "Regenerate 1% of maximum [EnergyShield|Energy Shield] per second",
           "statDescriptions": [
-            4724
+            4729
           ],
           "bondedDescriptions": [
             1861
@@ -31644,10 +31628,10 @@
           "text": "25% increased [Armour] and [Evasion] Rating while on [LowWard|Low Runic Ward]",
           "bondedText": "20% increased [Armour] and [Evasion] Rating when on [LowLife|Low Life]",
           "statDescriptions": [
-            4725
+            4730
           ],
           "bondedDescriptions": [
-            4726
+            4731
           ]
         }
       ]
@@ -31699,10 +31683,10 @@
           "text": "+4 to [StunThreshold|Stun Threshold] per 10 maximum [Ward|Runic Ward]",
           "bondedText": "15% increased [Stun] buildup while [Shapeshift|Shapeshifted]",
           "statDescriptions": [
-            4727
+            4732
           ],
           "bondedDescriptions": [
-            4728
+            4733
           ]
         }
       ]
@@ -31751,7 +31735,7 @@
           "text": "+3 to [Deflect|Deflection Rating] per 10 maximum [Ward|Runic Ward]",
           "bondedText": "Prevent +1% of Damage from [Deflect|Deflected] [Hit|Hits]",
           "statDescriptions": [
-            4729
+            4734
           ],
           "bondedDescriptions": [
             125
@@ -31810,7 +31794,7 @@
             3857
           ],
           "bondedDescriptions": [
-            4730
+            4735
           ]
         }
       ]
@@ -31871,7 +31855,7 @@
           "text": "15% Life Recovery from [Flask|Flasks] also applies to [Ward|Runic Ward]",
           "bondedText": "15% increased Life Recovery from [Flask|Flasks]",
           "statDescriptions": [
-            4347
+            4348
           ],
           "bondedDescriptions": [
             223
@@ -31945,7 +31929,7 @@
             3858
           ],
           "bondedDescriptions": [
-            4699
+            4704
           ]
         }
       ]
@@ -32013,7 +31997,7 @@
           "text": "Gain maximum [Ward|Runic Ward] equal to 15% of this Weapon's maximum damage",
           "bondedText": "5% increased [Attack] Speed while missing [Ward|Runic Ward]",
           "statDescriptions": [
-            4731
+            4736
           ],
           "bondedDescriptions": [
             4162
@@ -32074,8 +32058,8 @@
           "text": "All damage taken bypasses [Ward|Runic Ward]\n[Ward|Runic Ward] Regeneration Rate is doubled",
           "bondedText": "12% increased maximum [Ward|Runic Ward]",
           "statDescriptions": [
-            4732,
-            4733
+            4737,
+            4738
           ],
           "bondedDescriptions": [
             4159
@@ -32138,11 +32122,11 @@
           "text": "Mana Recovery from Regeneration is also applied to [Ward|Runic Ward]\n60% less Mana Regeneration Rate",
           "bondedText": "20% increased [Ward|Runic Ward] Regeneration Rate if you've dealt a [Critical|Critical Hit] [Recently]",
           "statDescriptions": [
-            4734,
-            4735
+            4739,
+            4740
           ],
           "bondedDescriptions": [
-            4736
+            4741
           ]
         }
       ]
@@ -32195,10 +32179,10 @@
           "text": "Recover 3% of maximum [Ward|Runic Ward] when one of your [Reviving] [Minion|Minions] is [MinionDeath|Killed]",
           "bondedText": "Recover 3% of maximum Life when one of your [Minion|Minions] is [Reviving|Revived]",
           "statDescriptions": [
-            4737
+            4742
           ],
           "bondedDescriptions": [
-            4640
+            4645
           ]
         }
       ]
@@ -32251,10 +32235,10 @@
           "text": "[Minion|Minions] in your [Presence] have [Onslaught] while you are on [LowWard|Low Runic Ward]",
           "bondedText": "Damage of Enemies [Hit|Hitting] you is [Unlucky] if\nyour [Ward|Runic Ward] has been damaged [Recently]",
           "statDescriptions": [
-            4738
+            4743
           ],
           "bondedDescriptions": [
-            4739
+            4744
           ]
         }
       ]
@@ -32314,11 +32298,11 @@
           "text": "15% less maximum Life\n[StatGain|Gain] 15% of maximum Life as Extra maximum [Ward|Runic Ward]",
           "bondedText": "+1% to all [MaximumResistances|Maximum Elemental Resistances] while on full [Ward|Runic Ward]",
           "statDescriptions": [
-            4740,
+            4745,
             3857
           ],
           "bondedDescriptions": [
-            4741
+            4746
           ]
         }
       ]
@@ -32385,7 +32369,7 @@
           "text": "Transforms all [Cold] and [Lightning] modifiers on the item into equivalent [Fire] modifiers",
           "bondedText": "25% increased [Fire] Damage",
           "statDescriptions": [
-            4742
+            4747
           ],
           "bondedDescriptions": [
             52
@@ -32455,7 +32439,7 @@
           "text": "When socketed, transforms all [Fire] and [Lightning] modifiers to equivalent [Cold] modifiers",
           "bondedText": "25% increased [Cold] Damage",
           "statDescriptions": [
-            4743
+            4748
           ],
           "bondedDescriptions": [
             53
@@ -32525,7 +32509,7 @@
           "text": "Transforms all [Fire] and [Cold] modifiers on the item into equivalent [Lightning] modifiers",
           "bondedText": "25% increased [Lightning] Damage",
           "statDescriptions": [
-            4744
+            4749
           ],
           "bondedDescriptions": [
             54
@@ -32595,7 +32579,7 @@
           "text": "Transforms all [Fire], [Cold] and [Lightning] modifiers on the item into equivalent [Chaos] modifiers",
           "bondedText": "25% increased [Chaos] Damage",
           "statDescriptions": [
-            4745
+            4750
           ],
           "bondedDescriptions": [
             55
@@ -33159,7 +33143,7 @@
             426
           ],
           "bondedDescriptions": [
-            4311
+            4312
           ]
         }
       ]
@@ -33212,7 +33196,7 @@
           "text": "Gain 2 [DruidicProwess|Druidic Prowess] when you [HeavyStun|Heavy Stun] a [Rarity|Rare or Unique] Enemy",
           "bondedText": "40% increased [Stun] Buildup",
           "statDescriptions": [
-            4746
+            4751
           ],
           "bondedDescriptions": [
             203
@@ -33523,7 +33507,7 @@
             475
           ],
           "bondedDescriptions": [
-            4635
+            4640
           ]
         }
       ]
@@ -33627,7 +33611,7 @@
             989
           ],
           "bondedDescriptions": [
-            4747
+            4752
           ]
         }
       ]
@@ -33711,7 +33695,7 @@
           "text": "[BooleanDamageRoll|Rolls only the minimum or maximum Damage value] for [Physical] Damage",
           "bondedText": "20% increased [Bleeding] Duration",
           "statDescriptions": [
-            4748
+            4753
           ],
           "bondedDescriptions": [
             370
@@ -33899,7 +33883,7 @@
           "text": "On [Hit|Hitting] an enemy, gains maximum added [Cold] damage equal to the enemy's [Power] for 20 seconds, up to a total of 32",
           "bondedText": "30% increased [Freeze|Freeze] Buildup",
           "statDescriptions": [
-            4749
+            4754
           ],
           "bondedDescriptions": [
             141
@@ -34097,7 +34081,7 @@
           "bondedText": "5% increased [Spirit] [Reservation] [Efficiency] of Skills",
           "statDescriptions": [
             501,
-            4750
+            4755
           ],
           "bondedDescriptions": [
             547
@@ -34191,10 +34175,10 @@
           "text": "50% increased [Spell] Damage while your [Companion] is in your [Presence]",
           "bondedText": "8% increased Mana Recovery rate while your [Companion] is in your [Presence]",
           "statDescriptions": [
-            4751
+            4756
           ],
           "bondedDescriptions": [
-            4635
+            4640
           ]
         }
       ]
@@ -34250,7 +34234,7 @@
             3932
           ],
           "bondedDescriptions": [
-            4752
+            4757
           ]
         },
         {
@@ -34419,7 +34403,7 @@
             156
           ],
           "bondedDescriptions": [
-            4753
+            4758
           ]
         }
       ]
@@ -34718,7 +34702,7 @@
           "text": "Destroys all [Augment] Sockets on the item to create a [Jewel] Socket",
           "bondedText": null,
           "statDescriptions": [
-            4754
+            4759
           ],
           "bondedDescriptions": []
         }
@@ -34796,7 +34780,7 @@
           "text": "Can have 1 additional Crafted Modifier",
           "bondedText": null,
           "statDescriptions": [
-            4755
+            4760
           ],
           "bondedDescriptions": []
         }
@@ -34850,7 +34834,7 @@
           "text": "Can roll Chronomancy modifiers",
           "bondedText": "10% increased [CooldownRecovery|Cooldown Recovery Rate]",
           "statDescriptions": [
-            4756
+            4761
           ],
           "bondedDescriptions": [
             265
@@ -34906,7 +34890,7 @@
           "text": "Can roll Marksman modifiers",
           "bondedText": "20% increased [Projectile] Damage",
           "statDescriptions": [
-            4757
+            4762
           ],
           "bondedDescriptions": [
             439
@@ -34962,7 +34946,7 @@
           "text": "Can roll Berserking modifiers",
           "bondedText": "Gain 2 [Rage|Rage] on [Melee] [Hit]",
           "statDescriptions": [
-            4758
+            4763
           ],
           "bondedDescriptions": [
             308
@@ -35036,7 +35020,7 @@
           "text": "Can roll Destruction modifiers",
           "bondedText": "+5% to all [ElementalDamage|Elemental] [Resistances]",
           "statDescriptions": [
-            4759
+            4764
           ],
           "bondedDescriptions": [
             7
@@ -35097,7 +35081,7 @@
           "text": "Can roll Soul modifiers",
           "bondedText": "3% increased maximum Life\n3% increased maximum Mana",
           "statDescriptions": [
-            4760
+            4765
           ],
           "bondedDescriptions": [
             11,
@@ -35154,7 +35138,7 @@
           "text": "Can roll Decay modifiers",
           "bondedText": "25% reduced Effect of [NonDamagingAilments|Non-Damaging Ailments] on you",
           "statDescriptions": [
-            4761
+            4766
           ],
           "bondedDescriptions": [
             267
@@ -35230,7 +35214,7 @@
           "text": "When socketed into a [Rarity|Unique] Kalguuran or Ezomyte item, destroys the item to create a [Rune] imbued with that item's power",
           "bondedText": null,
           "statDescriptions": [
-            4762
+            4767
           ],
           "bondedDescriptions": []
         }
@@ -35758,7 +35742,7 @@
             4011
           ],
           "bondedDescriptions": [
-            4763
+            4768
           ]
         }
       ]
@@ -35882,7 +35866,7 @@
             308
           ],
           "bondedDescriptions": [
-            4764
+            4769
           ]
         }
       ]
@@ -37203,7 +37187,7 @@
           "text": "[Gain] 1% of damage as [Fire] damage per 2% [ChanceToBlock|Chance to Block]",
           "bondedText": "+30% to [Resistances|Chaos Resistance]",
           "statDescriptions": [
-            4765
+            4770
           ],
           "bondedDescriptions": [
             9
@@ -37738,7 +37722,7 @@
             842
           ],
           "bondedDescriptions": [
-            4766
+            4771
           ]
         }
       ]
@@ -38018,7 +38002,7 @@
             304
           ],
           "bondedDescriptions": [
-            4767
+            4772
           ]
         }
       ]
@@ -38434,7 +38418,7 @@
           "text": "Hits with this weapon have 1 to 3 Added [Physical|Physical] Damage per 1% [ChanceToBlock|Block Chance]",
           "bondedText": "3% increased [Block] chance per 100 total [ItemArmour|Item Armour] on [EquipArmour|Equipped Armour Items]",
           "statDescriptions": [
-            4257
+            4258
           ],
           "bondedDescriptions": [
             1324
@@ -38953,7 +38937,7 @@
             672
           ],
           "bondedDescriptions": [
-            4768
+            4773
           ]
         }
       ]
@@ -39121,7 +39105,7 @@
             271
           ],
           "bondedDescriptions": [
-            4769
+            4774
           ]
         }
       ]
@@ -96572,7 +96556,7 @@
     "low_life_threshold_%_override",
     "base_skill_cost_life_instead_of_mana_%",
     "consume_nearby_corpse_every_3_seconds_to_recover_%_maximum_life",
-    "recover_4_life_per_x_life_regeneration_per_minute_every_4_seconds",
+    "recover_4_life_per_30_life_regeneration_per_minute_every_4_seconds",
     "leech_%_is_instant",
     "cast_speed_+%_per_num_unique_spells_cast_recently",
     "deadeye_projectile_damage_+%_final_max_as_distance_travelled_increases",
@@ -130537,7 +130521,8 @@
             "Dagger",
             "Crossbow",
             "Flail",
-            "Talisman"
+            "Talisman",
+            "TrapTool"
           ],
           "mod": "LocalIncreasedAccuracy3",
           "text": "",
@@ -130983,7 +130968,8 @@
             "Dagger",
             "Crossbow",
             "Flail",
-            "Talisman"
+            "Talisman",
+            "TrapTool"
           ],
           "mod": "LocalIncreasedAccuracy5",
           "text": "",
@@ -131430,7 +131416,8 @@
             "Dagger",
             "Crossbow",
             "Flail",
-            "Talisman"
+            "Talisman",
+            "TrapTool"
           ],
           "mod": null,
           "text": "",
@@ -131874,7 +131861,8 @@
             "Dagger",
             "Crossbow",
             "Flail",
-            "Talisman"
+            "Talisman",
+            "TrapTool"
           ],
           "mod": "EssenceOnslaughtonKill1",
           "text": "",
@@ -132077,7 +132065,8 @@
             "Dagger",
             "Crossbow",
             "Flail",
-            "Talisman"
+            "Talisman",
+            "TrapTool"
           ],
           "mod": "LocalIncreasedCriticalStrikeChance2",
           "text": "",
@@ -132123,7 +132112,8 @@
             "Dagger",
             "Crossbow",
             "Flail",
-            "Talisman"
+            "Talisman",
+            "TrapTool"
           ],
           "mod": "LocalIncreasedCriticalStrikeChance3",
           "text": "",
@@ -132169,7 +132159,8 @@
             "Dagger",
             "Crossbow",
             "Flail",
-            "Talisman"
+            "Talisman",
+            "TrapTool"
           ],
           "mod": "LocalIncreasedCriticalStrikeChance4",
           "text": "",
@@ -132946,7 +132937,8 @@
             "Talisman",
             "Sceptre",
             "Staff",
-            "Wand"
+            "Wand",
+            "TrapTool"
           ],
           "mod": "AlloyMaximumRunicWardWeapon1",
           "text": "",
@@ -133113,7 +133105,8 @@
             "Dagger",
             "Crossbow",
             "Flail",
-            "Talisman"
+            "Talisman",
+            "TrapTool"
           ],
           "mod": "AlloyAilmentMagnitude1",
           "text": "",
@@ -133214,7 +133207,8 @@
             "Talisman",
             "Sceptre",
             "Staff",
-            "Wand"
+            "Wand",
+            "TrapTool"
           ],
           "mod": "AlloyEffectOfSocketedAugments1",
           "text": "",
@@ -133278,7 +133272,8 @@
             "Dagger",
             "Crossbow",
             "Flail",
-            "Talisman"
+            "Talisman",
+            "TrapTool"
           ],
           "mod": "AlloyAccuracyCritChanceHybrid1",
           "text": "",
@@ -133324,7 +133319,8 @@
             "Dagger",
             "Crossbow",
             "Flail",
-            "Talisman"
+            "Talisman",
+            "TrapTool"
           ],
           "mod": "AlloyAttributeIncreasedLocalPhysicalDamageHybrid1",
           "text": "",
@@ -155918,6 +155914,12 @@
       "gameMode": null
     },
     "UniqueFireDamageOnWeapon1": {
+      "itemClasses": [],
+      "influence": null,
+      "spawnLevel": null,
+      "gameMode": null
+    },
+    "UniqueColdDamageOnWeapon1": {
       "itemClasses": [],
       "influence": null,
       "spawnLevel": null,
@@ -245578,7 +245580,7 @@
     "AssassinCoinReaper1": {
       "itemClasses": [],
       "influence": null,
-      "spawnLevel": 79,
+      "spawnLevel": 76,
       "gameMode": null
     },
     "AssassinCoinPointBlank1": {
@@ -245704,19 +245706,19 @@
     "AssassinThaumaturgicalInfusion1": {
       "itemClasses": [],
       "influence": null,
-      "spawnLevel": null,
+      "spawnLevel": 76,
       "gameMode": null
     },
     "AssassinThaumaturgicalInfusion2": {
       "itemClasses": [],
       "influence": null,
-      "spawnLevel": null,
+      "spawnLevel": 76,
       "gameMode": null
     },
     "AssassinThaumaturgicalInfusion3": {
       "itemClasses": [],
       "influence": null,
-      "spawnLevel": null,
+      "spawnLevel": 76,
       "gameMode": null
     },
     "AssassinAdaptiveCapability1": {
@@ -245788,13 +245790,13 @@
     "AssassinCoinWeaponMasteryConviction3": {
       "itemClasses": [],
       "influence": null,
-      "spawnLevel": null,
+      "spawnLevel": 76,
       "gameMode": null
     },
     "AssassinCoinWeaponMasteryBombardment1": {
       "itemClasses": [],
       "influence": null,
-      "spawnLevel": null,
+      "spawnLevel": 76,
       "gameMode": null
     },
     "AssassinCoinWeaponMasteryBombardment2": {
@@ -245824,7 +245826,7 @@
     "AssassinCoinWeaponMasteryConsideration2": {
       "itemClasses": [],
       "influence": null,
-      "spawnLevel": null,
+      "spawnLevel": 79,
       "gameMode": null
     },
     "AssassinCoinWeaponMasteryConsideration3": {
@@ -245836,19 +245838,19 @@
     "AssassinCoinDefensiveStyles1": {
       "itemClasses": [],
       "influence": null,
-      "spawnLevel": null,
+      "spawnLevel": 76,
       "gameMode": null
     },
     "AssassinCoinTheStormLord1": {
       "itemClasses": [],
       "influence": null,
-      "spawnLevel": null,
+      "spawnLevel": 76,
       "gameMode": null
     },
     "AssassinCoinFromtheAshes1": {
       "itemClasses": [],
       "influence": null,
-      "spawnLevel": null,
+      "spawnLevel": 76,
       "gameMode": null
     },
     "AssassinCoinOnewithWinter1": {
@@ -246142,7 +246144,7 @@
     "AssassinCoinUnnammedHeartwoodCombined1": {
       "itemClasses": [],
       "influence": null,
-      "spawnLevel": null,
+      "spawnLevel": 76,
       "gameMode": null
     },
     "AssassinCoinSacredFlow1": {
@@ -246184,7 +246186,7 @@
     "AssassinCoinTurningoftheSeasonsExposure1": {
       "itemClasses": [],
       "influence": null,
-      "spawnLevel": null,
+      "spawnLevel": 76,
       "gameMode": null
     },
     "AssassinCoinForceofWill1": {
@@ -246232,7 +246234,7 @@
     "AssassinCoinStormsRecollectionRemnantEffect1": {
       "itemClasses": [],
       "influence": null,
-      "spawnLevel": null,
+      "spawnLevel": 76,
       "gameMode": null
     },
     "AssassinCoinMuliplyingSquallsFireLimit1": {
@@ -246268,7 +246270,7 @@
     "AssassinCoinNowandAgainRepeat1": {
       "itemClasses": [],
       "influence": null,
-      "spawnLevel": null,
+      "spawnLevel": 76,
       "gameMode": null
     },
     "AssassinCoinQuicksandHourglass1": {
@@ -246508,13 +246510,13 @@
     "AssassinCoinMartialMaster1": {
       "itemClasses": [],
       "influence": null,
-      "spawnLevel": null,
+      "spawnLevel": 78,
       "gameMode": null
     },
     "AssassinCoinMartialMaster2": {
       "itemClasses": [],
       "influence": null,
-      "spawnLevel": null,
+      "spawnLevel": 78,
       "gameMode": null
     },
     "AssassinCoinMartialAdept1": {
@@ -246676,7 +246678,7 @@
     "AssassinCoinHulkingForm1": {
       "itemClasses": [],
       "influence": null,
-      "spawnLevel": null,
+      "spawnLevel": 79,
       "gameMode": null
     },
     "AssassinCoinCrushingImpacts1": {
@@ -246742,7 +246744,7 @@
     "AssassinCoinTurtleCharm1": {
       "itemClasses": [],
       "influence": null,
-      "spawnLevel": null,
+      "spawnLevel": 75,
       "gameMode": null
     },
     "AssassinCoinWarcallersBellow1": {
@@ -262201,14 +262203,14 @@
     },
     {
       "ids": [
-        "poison_on_critical_strike"
+        "poison_on_ambushing_hit"
       ],
       "rules": [
         {
           "conditions": [
-            "1|#"
+            "#"
           ],
-          "text": "[Critical|Critical Hits] [Poison] the enemy",
+          "text": "[Ambushing] [Hit|Hits] inflict [Poison]",
           "handlers": []
         }
       ]
@@ -265530,18 +265532,15 @@
     },
     {
       "ids": [
-        "recover_4_life_per_x_life_regeneration_per_minute_every_4_seconds"
+        "recover_4_life_per_30_life_regeneration_per_minute_every_4_seconds"
       ],
       "rules": [
         {
           "conditions": [
             "1|#"
           ],
-          "text": "Every 4 seconds, Recover 4 Life for every {0} Life Recovery per second from Regeneration",
-          "handlers": [
-            "per_minute_to_per_second",
-            "1"
-          ]
+          "text": "Every 4 seconds, Recover 4 Life for every 0.5 Life Recovery per second from Regeneration",
+          "handlers": []
         }
       ]
     },
@@ -323787,6 +323786,20 @@
     },
     {
       "ids": [
+        "poison_on_critical_strike"
+      ],
+      "rules": [
+        {
+          "conditions": [
+            "1|#"
+          ],
+          "text": "[Critical|Critical Hits] [Poison] the enemy",
+          "handlers": []
+        }
+      ]
+    },
+    {
+      "ids": [
         "mana_leech_applies_recovery_to_energy_shield_also"
       ],
       "rules": [
@@ -329655,6 +329668,30 @@
     },
     {
       "ids": [
+        "ascendancy_lich_spells_consume_power_charges_for_spell_damage_+%_final"
+      ],
+      "rules": [
+        {
+          "conditions": [
+            "1|#"
+          ],
+          "text": "[Spell|Spells] which do not already consume [Charges|Power Charges] consume a [Charges|Power Charge] if able to deal {0}% more Damage",
+          "handlers": []
+        },
+        {
+          "conditions": [
+            "#|-1"
+          ],
+          "text": "[Spell|Spells] which do not already consume [Charges|Power Charges] consume a [Charges|Power Charge] if able to deal {0}% less Damage",
+          "handlers": [
+            "negate",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "ids": [
         "regenerate_mana_equal_to_x%_of_life_per_minute"
       ],
       "rules": [
@@ -329667,6 +329704,20 @@
             "per_minute_to_per_second",
             "1"
           ]
+        }
+      ]
+    },
+    {
+      "ids": [
+        "critical_chance_vs_self_is_unlucky"
+      ],
+      "rules": [
+        {
+          "conditions": [
+            "#"
+          ],
+          "text": "Enemy [Critical|Critical Hit Chance] against you is [Unlucky]",
+          "handlers": []
         }
       ]
     },
@@ -329791,6 +329842,20 @@
             "1|#"
           ],
           "text": "{0}% more Damage taken of each [ElementalDamage|Elemental Damage Type] per matching [Adaptation]",
+          "handlers": []
+        }
+      ]
+    },
+    {
+      "ids": [
+        "arcane_surge_effect_on_self_+%_per_10%_missing_mana"
+      ],
+      "rules": [
+        {
+          "conditions": [
+            "1|#"
+          ],
+          "text": "{0}% increased [BuffEffect|Effect] of [ArcaneSurge|Arcane Surge] on you per ten percent missing Mana",
           "handlers": []
         }
       ]
@@ -329985,6 +330050,20 @@
             "#"
           ],
           "text": "{0}% of your current [EnergyShield|Energy Shield] is added to your [Armour] for\ndetermining your Physical Damage Reduction from [Armour]",
+          "handlers": []
+        }
+      ]
+    },
+    {
+      "ids": [
+        "elemental_damage_removed_from_mana_before_life_%"
+      ],
+      "rules": [
+        {
+          "conditions": [
+            "#"
+          ],
+          "text": "{0}% of [ElementalDamage|Elemental Damage] is taken from Mana before Life",
           "handlers": []
         }
       ]
@@ -343974,6 +344053,9 @@
     ],
     "UniqueFireDamageOnWeapon1": [
       52
+    ],
+    "UniqueColdDamageOnWeapon1": [
+      53
     ],
     "UniqueLightningDamageOnWeapon1": [
       54
@@ -378581,7 +378663,7 @@
       4221
     ],
     "HandWrapsUniqueBaseChanceToPoison2": [
-      809
+      4222
     ],
     "HandWrapsUniqueLocalIncreasedEvasionAndEnergyShield2": [
       254
@@ -378615,7 +378697,7 @@
       265
     ],
     "HandWrapsUniqueLeechEnergyShieldInsteadofLife1": [
-      4222
+      4223
     ],
     "HandWrapsUniqueLocalIncreasedEvasionAndEnergyShield19": [
       4176
@@ -378628,13 +378710,13 @@
       115
     ],
     "HandWrapsAddedLightningDamageWhileUnarmedUniqueGloves_1": [
-      4223
+      4224
     ],
     "HandWrapsBaseUnarmedCriticalStrikeChanceUnique__2": [
       2359
     ],
     "HandWrapsUniqueIncreasedSkillSpeed5": [
-      4224
+      4225
     ],
     "HandWrapsUniqueLocalArmourAndEvasionAndEnergyShield3": [
       4176
@@ -378643,7 +378725,7 @@
       1068
     ],
     "HandWrapsUniqueImmobiliseIncreasedDamageTaken1": [
-      4225
+      4226
     ],
     "HandWrapsUniqueLocalIncreasedPhysicalDamageReductionRatingPercent23": [
       254
@@ -378652,7 +378734,7 @@
       1009
     ],
     "HandWrapsUniqueGainChargesOnMaximumRage1": [
-      4226
+      4227
     ],
     "HandWrapsUniqueLoseRageOnMaximumRage1": [
       1008
@@ -378667,17 +378749,17 @@
       499
     ],
     "HandWrapsUniqueLightningDamageToAttacksPerIntelligence1": [
-      4227
+      4228
     ],
     "HandWrapsUniqueIncreasedAttackSpeedPerDexterity1": [
-      4228
+      4229
     ],
     "HandWrapsUniqueChaosResist35": [
       9,
       117
     ],
     "HandWrapsUniqueLifeDegenerationPercentGracePeriod3": [
-      4229
+      4230
     ],
     "HandWrapsUniqueLocalIncreasedArmourAndEvasion30": [
       4176
@@ -378692,16 +378774,16 @@
       1256
     ],
     "HandWrapsDemigodIncreasedSkillSpeed1": [
-      4224
+      4225
     ],
     "HandWrapsUniqueBaseDamageOverrideForMaceAttacks1": [
       671
     ],
     "HandWrapsUniqueUnarmedAttackDamagePerXStrength1": [
-      4230
+      4231
     ],
     "HandWrapsUniqueGainArmourEqualToStrength1": [
-      4231
+      4232
     ],
     "HandWrapsUniqueIntelligence51": [
       265
@@ -378713,7 +378795,7 @@
       4176
     ],
     "HandWrapsUniqueRecoupLifeEnergyShieldOpenWeakness1": [
-      4232
+      4233
     ],
     "HandWrapsUniqueIncreasedCastSpeed23": [
       83
@@ -378722,7 +378804,7 @@
       4176
     ],
     "HandWrapsUniqueReducedLocalAttributeRequirements7": [
-      4233
+      4234
     ],
     "HandWrapsUniqueCurseDuration1": [
       553
@@ -378731,7 +378813,7 @@
       2287
     ],
     "HandWrapsUniqueChayulasGraspSkill1": [
-      4234
+      4235
     ],
     "HandWrapsDecayInfluenceIgniteMagnitude1": [
       2750,
@@ -378742,10 +378824,10 @@
       4067
     ],
     "HandWrapsDecayInfluenceBleedMagnitude1": [
-      4235
+      4236
     ],
     "HandWrapsDecayInfluenceBleedMagnitude2": [
-      4235
+      4236
     ],
     "HandWrapsDecayInfluencePoisonMagnitude1": [
       3986
@@ -378777,16 +378859,16 @@
       2260
     ],
     "HandWrapsDecayInfluenceSlowerLeech1": [
-      4236
+      4237
     ],
     "HandWrapsDecayInfluenceLeechAmount1": [
       75
     ],
     "HandWrapsDecayInfluenceWitherMagnitude1": [
-      4237
+      4238
     ],
     "HandWrapsDecayInfluenceWitherMagnitude2": [
-      4237
+      4238
     ],
     "HandWrapsDecayInfluenceCurseMagnitude1": [
       343
@@ -378802,19 +378884,19 @@
       1248
     ],
     "HandWrapsDecayInfluenceIncreasedCurseDuration1": [
-      4238
-    ],
-    "HandWrapsDecayInfluenceFasterCurseActivation1": [
       4239
     ],
-    "HandWrapsMarksmanInfluenceProjectileDamage1": [
+    "HandWrapsDecayInfluenceFasterCurseActivation1": [
       4240
+    ],
+    "HandWrapsMarksmanInfluenceProjectileDamage1": [
+      4241
     ],
     "HandWrapsMarksmanInfluenceProjectileDamage2": [
-      4240
+      4241
     ],
     "HandWrapsMarksmanInfluenceProjectileDamage3": [
-      4240
+      4241
     ],
     "HandWrapsMarksmanInfluenceMarkEffect1": [
       3971
@@ -378841,21 +378923,21 @@
       112
     ],
     "HandWrapsMarksmanInfluenceChanceToPierce1": [
-      4241
+      4242
     ],
     "HandWrapsMarksmanInfluenceChanceToPierce2": [
-      4241
+      4242
     ],
     "HandWrapsMarksmanInfluenceSurpassingChanceAdditionalProjectiles1": [
-      4242,
+      4243,
       143
     ],
     "HandWrapsMarksmanInfluenceSurpassingChanceAdditionalProjectiles2": [
-      4242,
+      4243,
       143
     ],
     "HandWrapsMarksmanInfluenceSurpassingChanceAdditionalProjectiles3": [
-      4242,
+      4243,
       143
     ],
     "HandWrapsMarksmanInfluenceChainToChainOffTerrain1": [
@@ -378871,16 +378953,16 @@
       4060
     ],
     "HandWrapsMarksmanInfluenceIncreasedMarkDuration1": [
-      4243
+      4244
     ],
     "HandWrapsMarksmanInfluenceIncreasedMarkDuration2": [
-      4243
+      4244
     ],
     "HandWrapsMarksmanInfluenceMarkSkillUseSpeed1": [
-      4244
+      4245
     ],
     "HandWrapsMarksmanInfluenceMarkSkillUseSpeed2": [
-      4244
+      4245
     ],
     "HandWrapsMarksmanInfluenceMarkSkillLevels1": [
       3902
@@ -378889,13 +378971,13 @@
       3902
     ],
     "HandWrapsMarksmanInfluenceProjectileSkills1": [
-      4245
+      4246
     ],
     "HandWrapsMarksmanInfluenceProjectileSkills2": [
-      4245
+      4246
     ],
     "HandWrapsAlloyRemnantPickupRange1": [
-      4246
+      4247
     ],
     "HandWrapsAlloyCastSpeedGloves1": [
       2156
@@ -378920,7 +379002,7 @@
       521
     ],
     "HandWrapsReapersTouchOnHitWhileUnarmed1": [
-      4247
+      4248
     ],
     "HandWrapsUniqueMutatedVaalMaximumManaIncreasePercent": [
       365,
@@ -378933,10 +379015,10 @@
       145
     ],
     "HandWrapsUniqueMutatedVaalManaCostEfficiency": [
-      4248
+      4249
     ],
     "HandWrapsUniqueMutatedVaalSkillCostEfficiency": [
-      4249
+      4250
     ],
     "HandWrapsUniqueMutatedVaalSpellLifeCostPercent": [
       642
@@ -378957,7 +379039,7 @@
       1257
     ],
     "HandWrapsUniqueMutatedVaalPoisonEffect": [
-      809
+      4222
     ],
     "HandWrapsUniqueMutatedVaalIncreasedLifePercent": [
       10
@@ -379011,25 +379093,25 @@
       3825
     ],
     "HandWrapsUniqueMutatedVaalIncreasedAttackSpeed": [
-      4250
+      4251
     ],
     "HandWrapsUniqueBlockChanceIncrease2": [
       310
     ],
     "UniqueMagesLegacy01": [
-      4251
-    ],
-    "UniqueMagesLegacy02": [
       4252
     ],
-    "UniqueMagesLegacy03": [
+    "UniqueMagesLegacy02": [
       4253
     ],
-    "UniqueMagesLegacy04": [
+    "UniqueMagesLegacy03": [
       4254
     ],
-    "UniqueIncreasedMagesLegacyEffectPerDuplicateMagesLegacy": [
+    "UniqueMagesLegacy04": [
       4255
+    ],
+    "UniqueIncreasedMagesLegacyEffectPerDuplicateMagesLegacy": [
+      4256
     ],
     "LevelDesignTestingMissionRoomStoneCircle8": [
       1476
@@ -379041,214 +379123,214 @@
       1476
     ],
     "UniqueAddedThornsPerRune": [
-      4256
-    ],
-    "UniqueAddedPhysicalDamagePerGlobalBlockChance1": [
       4257
     ],
-    "RitualRiteOtherMapsIncreasedTribute": [
+    "UniqueAddedPhysicalDamagePerGlobalBlockChance1": [
       4258
     ],
-    "RitualRiteOtherMapsFreeRerolls": [
+    "RitualRiteOtherMapsIncreasedTribute": [
       4259
     ],
-    "RitualRiteOtherMapsRerollCost": [
+    "RitualRiteOtherMapsFreeRerolls": [
       4260
     ],
-    "RitualRiteOtherMapsAdditionalRerolls": [
+    "RitualRiteOtherMapsRerollCost": [
       4261
     ],
-    "RitualRiteOtherMapsAdditionalPacks": [
+    "RitualRiteOtherMapsAdditionalRerolls": [
       4262
     ],
-    "RitualRiteOtherMapsRewardsAmount": [
+    "RitualRiteOtherMapsAdditionalPacks": [
       4263
     ],
-    "RitualRiteContainsMageblood": [
+    "RitualRiteOtherMapsRewardsAmount": [
       4264
     ],
-    "RitualRiteContainsHeadhunter": [
+    "RitualRiteContainsMageblood": [
       4265
     ],
-    "RitualRiteContainsKalandrasTouch": [
+    "RitualRiteContainsHeadhunter": [
       4266
     ],
-    "RitualRiteContainsQueenOfTheForest": [
+    "RitualRiteContainsKalandrasTouch": [
       4267
     ],
-    "RitualRiteContainsAlphasHowl": [
+    "RitualRiteContainsQueenOfTheForest": [
       4268
     ],
-    "RitualRiteContainsDefianceOfDestiny": [
+    "RitualRiteContainsAlphasHowl": [
       4269
     ],
-    "RitualRiteContainsYokeOfSuffering": [
+    "RitualRiteContainsDefianceOfDestiny": [
       4270
     ],
-    "RitualRiteContainsAstramentis": [
+    "RitualRiteContainsYokeOfSuffering": [
       4271
     ],
-    "RitualRiteContainsDreamFragments": [
+    "RitualRiteContainsAstramentis": [
       4272
     ],
-    "RitualRiteContainsOriginalSin": [
+    "RitualRiteContainsDreamFragments": [
       4273
     ],
-    "RitualRiteContainsOmenGreaterAnnulment": [
+    "RitualRiteContainsOriginalSin": [
       4274
     ],
-    "RitualRiteContainsOmenAmelioration": [
+    "RitualRiteContainsOmenGreaterAnnulment": [
       4275
     ],
-    "RitualRiteContainsOmenWhittling": [
+    "RitualRiteContainsOmenAmelioration": [
       4276
     ],
-    "RitualRiteContainsOmenSinistralErasure": [
+    "RitualRiteContainsOmenWhittling": [
       4277
     ],
-    "RitualRiteContainsOmenDextralErasure": [
+    "RitualRiteContainsOmenSinistralErasure": [
       4278
     ],
-    "RitualRiteContainsOmenCorruption": [
+    "RitualRiteContainsOmenDextralErasure": [
       4279
     ],
-    "RitualRiteContainsOmenSinistralExaltation": [
+    "RitualRiteContainsOmenCorruption": [
       4280
     ],
-    "RitualRiteContainsOmenDextralExaltation": [
+    "RitualRiteContainsOmenSinistralExaltation": [
       4281
     ],
-    "RitualRiteContainsOmenSinistralAnnulment": [
+    "RitualRiteContainsOmenDextralExaltation": [
       4282
     ],
-    "RitualRiteContainsOmenDextralAnnulment": [
+    "RitualRiteContainsOmenSinistralAnnulment": [
       4283
     ],
-    "RitualRiteContainsOmenBlessed": [
+    "RitualRiteContainsOmenDextralAnnulment": [
       4284
     ],
-    "RitualRiteContainsOmenChance": [
+    "RitualRiteContainsOmenBlessed": [
       4285
     ],
-    "RitualRiteContainsOmenSanctification": [
+    "RitualRiteContainsOmenChance": [
       4286
     ],
-    "RitualRiteContainsOmenDextralCrystallisation": [
+    "RitualRiteContainsOmenSanctification": [
       4287
     ],
-    "RitualRiteContainsOmenSinistralCrystallisation": [
+    "RitualRiteContainsOmenDextralCrystallisation": [
       4288
     ],
-    "RitualRiteContainsDivineOrbs": [
+    "RitualRiteContainsOmenSinistralCrystallisation": [
       4289
+    ],
+    "RitualRiteContainsDivineOrbs": [
+      4290
     ],
     "RitualRiteContainsDivineOrbs2": [
-      4289
+      4290
     ],
     "RitualRiteContainsDivineOrbs5": [
-      4289
+      4290
     ],
     "RitualRiteContainsChaosOrbs2": [
-      4290
+      4291
     ],
     "RitualRiteContainsChaosOrbs4": [
-      4290
+      4291
     ],
     "RitualRiteContainsChaosOrbs8": [
-      4290
+      4291
     ],
     "RitualRiteContainsExaltedOrbs2": [
-      4291
+      4292
     ],
     "RitualRiteContainsExaltedOrbs4": [
-      4291
+      4292
     ],
     "RitualRiteContainsExaltedOrbs8": [
-      4291
+      4292
     ],
     "RitualRiteContainsOrbsOfAnnulment": [
-      4292
+      4293
     ],
     "RitualRiteContainsOrbsOfAnnulment2": [
-      4292
+      4293
     ],
     "RitualRiteContainsOrbsOfChance": [
-      4293
+      4294
     ],
     "RitualRiteContainsOrbsOfChance2": [
-      4293
+      4294
     ],
     "RitualRiteContainsGreaterAugmentation2": [
-      4294
+      4295
     ],
     "RitualRiteContainsGreaterAugmentation4": [
-      4294
+      4295
     ],
     "RitualRiteContainsGreaterAugmentation8": [
-      4294
+      4295
     ],
     "RitualRiteContainsGreaterTransmutation2": [
-      4295
+      4296
     ],
     "RitualRiteContainsGreaterTransmutation4": [
-      4295
+      4296
     ],
     "RitualRiteContainsGreaterTransmutation8": [
-      4295
+      4296
     ],
     "RitualRiteContainsGreaterChaos": [
-      4296
+      4297
     ],
     "RitualRiteContainsGreaterChaos2": [
-      4296
+      4297
     ],
     "RitualRiteContainsGreaterChaos5": [
-      4296
+      4297
     ],
     "RitualRiteContainsGreaterRegal": [
-      4297
+      4298
     ],
     "RitualRiteContainsGreaterRegal2": [
-      4297
+      4298
     ],
     "RitualRiteContainsGreaterRegal5": [
-      4297
+      4298
     ],
     "RitualRiteContainsGreaterExalt": [
-      4298
+      4299
     ],
     "RitualRiteContainsGreaterExalt2": [
-      4298
+      4299
     ],
     "RitualRiteContainsGreaterExalt5": [
-      4298
+      4299
     ],
     "RitualRiteContainsPerfectAugmentation": [
-      4299
+      4300
     ],
     "RitualRiteContainsPerfectAugmentation2": [
-      4299
+      4300
     ],
     "RitualRiteContainsPerfectTransmutation": [
-      4300
-    ],
-    "RitualRiteContainsPerfectTransmutation2": [
-      4300
-    ],
-    "RitualRiteContainsPerfectChaos": [
       4301
     ],
-    "RitualRiteContainsPerfectRegal": [
+    "RitualRiteContainsPerfectTransmutation2": [
+      4301
+    ],
+    "RitualRiteContainsPerfectChaos": [
       4302
     ],
-    "RitualRiteContainsPerfectExalt": [
+    "RitualRiteContainsPerfectRegal": [
       4303
+    ],
+    "RitualRiteContainsPerfectExalt": [
+      4304
     ],
     "RitualRiteIncreasedTribute": [
       1503
     ],
     "RitualRiteFreeRerolls": [
-      4304
+      4305
     ],
     "RitualRiteRerollCost": [
       1504
@@ -379257,7 +379339,7 @@
       1507
     ],
     "PercentOfPhysicalHitDamageAsAdditionalBloodLoss": [
-      4305
+      4306
     ],
     "HandWrapsImplicitLocalBaseEvasionAndEnergyShieldPerLevel": [
       4174,
@@ -379266,19 +379348,19 @@
     "HandWrapsImplicitLocalBaseEvasionEnergyShieldAndWardPerLevel": [
       4174,
       4175,
-      4306
-    ],
-    "UniqueMoltenShowerSkill1": [
       4307
     ],
-    "UniqueBowAttackIgniteProliferation1": [
+    "UniqueMoltenShowerSkill1": [
       4308
     ],
-    "IgniteSpeedAppliesToProliferationDelay1": [
+    "UniqueBowAttackIgniteProliferation1": [
       4309
     ],
-    "UniqueIgnitesDealLessDamage1UNUSED": [
+    "IgniteSpeedAppliesToProliferationDelay1": [
       4310
+    ],
+    "UniqueIgnitesDealLessDamage1UNUSED": [
+      4311
     ],
     "MinionDamage1": [
       307
@@ -379305,16 +379387,16 @@
       307
     ],
     "MinionMovementSpeed1": [
-      4311
+      4312
     ],
     "MinionMovementSpeed2": [
-      4311
+      4312
     ],
     "MinionMovementSpeed3": [
-      4311
+      4312
     ],
     "MinionMovementSpeed4": [
-      4311
+      4312
     ],
     "MinionElementalResistance1": [
       431
@@ -379413,22 +379495,22 @@
       432
     ],
     "MinionCommandSkillDamage1": [
-      4312
+      4313
     ],
     "MinionCommandSkillDamage2": [
-      4312
+      4313
     ],
     "MinionCommandSkillDamage3": [
-      4312
+      4313
     ],
     "MinionCommandSkillDamage4": [
-      4312
+      4313
     ],
     "MinionCommandSkillDamage5": [
-      4312
+      4313
     ],
     "MinionCommandSkillDamage6": [
-      4312
+      4313
     ],
     "MinionGemLevelBelt1": [
       68
@@ -379437,22 +379519,22 @@
       68
     ],
     "MinionImmobilisationBuildup1": [
-      4313
+      4314
     ],
     "MinionImmobilisationBuildup2": [
-      4313
+      4314
     ],
     "MinionImmobilisationBuildup3": [
-      4313
+      4314
     ],
     "MinionImmobilisationBuildup4": [
-      4313
+      4314
     ],
     "MinionImmobilisationBuildup5": [
-      4313
+      4314
     ],
     "MinionImmobilisationBuildup6": [
-      4313
+      4314
     ],
     "OfferingDuration1": [
       433
@@ -379509,22 +379591,22 @@
       51
     ],
     "SpellCostEfficiency1": [
-      4314
+      4315
     ],
     "SpellCostEfficiency2": [
-      4314
+      4315
     ],
     "SpellCostEfficiency3": [
-      4314
+      4315
     ],
     "SpellCostEfficiency4": [
-      4314
+      4315
     ],
     "SpellCostEfficiency5": [
-      4314
+      4315
     ],
     "SpellCostEfficiency6": [
-      4314
+      4315
     ],
     "ArcaneSurgeEffect1": [
       264
@@ -379575,22 +379657,22 @@
       98
     ],
     "SpellDamageDuringManaFlaskEffect1": [
-      4315
+      4316
     ],
     "SpellDamageDuringManaFlaskEffect2": [
-      4315
+      4316
     ],
     "SpellDamageDuringManaFlaskEffect3": [
-      4315
+      4316
     ],
     "SpellDamageDuringManaFlaskEffect4": [
-      4315
+      4316
     ],
     "SpellDamageDuringManaFlaskEffect5": [
-      4315
+      4316
     ],
     "SpellDamageDuringManaFlaskEffect6": [
-      4315
+      4316
     ],
     "DamageRemovedFromManaBeforeLife1": [
       250
@@ -379605,31 +379687,31 @@
       250
     ],
     "RemnantGrantEffectTwiceChance1": [
-      4246
+      4247
     ],
     "RemnantGrantEffectTwiceChance2": [
-      4246
+      4247
     ],
     "RemnantGrantEffectTwiceChance3": [
-      4246
+      4247
     ],
     "RemnantGrantEffectTwiceChance4": [
-      4246
+      4247
     ],
     "RemnantGrantEffectTwiceChance5": [
-      4246
+      4247
     ],
     "CastSpeedDuringManaFlaskEffect1": [
-      4316
+      4317
     ],
     "CastSpeedDuringManaFlaskEffect2": [
-      4316
+      4317
     ],
     "CastSpeedDuringManaFlaskEffect3": [
-      4316
+      4317
     ],
     "CastSpeedDuringManaFlaskEffect4": [
-      4316
+      4317
     ],
     "CurseEffectiveness1": [
       171
@@ -379671,22 +379753,22 @@
       3933
     ],
     "SpellCooldownRecovery1": [
-      4317
+      4318
     ],
     "SpellCooldownRecovery2": [
-      4317
+      4318
     ],
     "SpellCooldownRecovery3": [
-      4317
+      4318
     ],
     "SpellCooldownRecovery4": [
-      4317
+      4318
     ],
     "SpellCooldownRecovery5": [
-      4317
+      4318
     ],
     "UniqueAddedFireDamageToAttacksPer25Strength": [
-      4318
+      4319
     ],
     "CastSpeedJewellery1": [
       86
@@ -379707,10 +379789,10 @@
       86
     ],
     "UniqueLightningDamageToBleedingEnemiesCanElectrocute1": [
-      4319
+      4320
     ],
     "UniqueBleedingInflictedOnShockedEnemiesIsAggravated1": [
-      4320
+      4321
     ],
     "ConvertedSpellDamageGainedAsChaos1": [
       502
@@ -379846,37 +379928,37 @@
       362
     ],
     "ConvertedAbyssChaosPenetration": [
-      4321
+      4322
     ],
     "ConvertedSoulHybridResistance1": [
       9
     ],
     "ConvertedAlloyDamageAsExtraColdWhileMissingRunicWard1": [
-      4322
+      4323
     ],
     "ConvertedAlloyDamageAsExtraColdTwoHandWhileMissingRunicWard1": [
-      4322
+      4323
     ],
     "ConvertedAlloyDamageAsExtraLightningWhileMissingRunicWard1": [
-      4323
+      4324
     ],
     "ConvertedAlloyDamageAsExtraLightningTwoHandWhileMissingRunicWard1": [
-      4323
+      4324
     ],
     "ConvertedAlloyDamageAsExtraChaosWhileMissingRunicWard1": [
-      4324
-    ],
-    "ConvertedAlloyDamageAsExtraChaosTwoHandWhileMissingRunicWard1": [
-      4324
-    ],
-    "VerisiumSacrificialGarbImplicitLifePerCorruptedItem1": [
       4325
     ],
-    "VerisiumSacrificialGarbImplicitAllResistancePerCorruptedItem1": [
+    "ConvertedAlloyDamageAsExtraChaosTwoHandWhileMissingRunicWard1": [
+      4325
+    ],
+    "VerisiumSacrificialGarbImplicitLifePerCorruptedItem1": [
       4326
     ],
-    "VerisiumSacrificialGarbImplicitChaosDamagePerCorruptedItem1": [
+    "VerisiumSacrificialGarbImplicitAllResistancePerCorruptedItem1": [
       4327
+    ],
+    "VerisiumSacrificialGarbImplicitChaosDamagePerCorruptedItem1": [
+      4328
     ],
     "TimeInfluenceIncreasedDuration1": [
       410
@@ -379942,7 +380024,7 @@
       341
     ],
     "SoulInfluenceReducedAilmentDurationAgainstYou": [
-      4328
+      4329
     ],
     "SoulInfluenceReducedCriticalDamageAgainstYou": [
       112
@@ -380027,10 +380109,10 @@
       465
     ],
     "BerserkInfluencePowerWithWarcries1": [
-      4329
+      4330
     ],
     "BerserkInfluencePowerWithWarcries2": [
-      4329
+      4330
     ],
     "BerserkInfluenceArmourBreakMagnitude1": [
       3832
@@ -380048,16 +380130,16 @@
       3904
     ],
     "BerserkInfluenceRageCostEfficiency1": [
-      4330
+      4331
     ],
     "BerserkInfluenceRageCostEfficiency2": [
-      4330
+      4331
     ],
     "BerserkInfluenceRageLossDelay1": [
-      4331
+      4332
     ],
     "BerserkInfluenceRageLossDelay2": [
-      4331
+      4332
     ],
     "BerserkInfluenceRageWhenHit1": [
       444
@@ -380084,10 +380166,10 @@
       931
     ],
     "BerserkInfluenceWarcryLifeRecovery1": [
-      4332
+      4333
     ],
     "BerserkInfluenceWarcryLifeRecovery2": [
-      4332
+      4333
     ],
     "BerserkInfluenceArmourBreakDuration1": [
       364
@@ -380102,31 +380184,31 @@
       3820
     ],
     "DestructionInfluencePhysicalModifierEffect": [
-      4333
-    ],
-    "DestructionInfluenceFireModifierEffect": [
       4334
     ],
-    "DestructionInfluenceLightningModifierEffect": [
+    "DestructionInfluenceFireModifierEffect": [
       4335
     ],
-    "DestructionInfluenceColdModifierEffect": [
+    "DestructionInfluenceLightningModifierEffect": [
       4336
     ],
-    "DestructionInfluenceElementalModifierEffect": [
+    "DestructionInfluenceColdModifierEffect": [
       4337
     ],
-    "DestructionInfluenceChaosModifierEffect": [
+    "DestructionInfluenceElementalModifierEffect": [
       4338
     ],
-    "DestructionInfluenceManaModifierEffect": [
+    "DestructionInfluenceChaosModifierEffect": [
       4339
     ],
-    "DestructionInfluenceSpeedModifierEffect": [
+    "DestructionInfluenceManaModifierEffect": [
       4340
     ],
-    "DestructionInfluenceCriticalModifierEffect": [
+    "DestructionInfluenceSpeedModifierEffect": [
       4341
+    ],
+    "DestructionInfluenceCriticalModifierEffect": [
+      4342
     ],
     "DecayInfluenceIgniteMagnitude1": [
       270
@@ -380272,10 +380354,10 @@
       421
     ],
     "MarksmanInfluenceMarkSkillLevels1": [
-      4342
+      4343
     ],
     "MarksmanInfluenceMarkSkillLevels2": [
-      4342
+      4343
     ],
     "MarksmanInfluenceProjectileSkills1": [
       71
@@ -380305,11 +380387,11 @@
       307
     ],
     "AgnarVerisiumImplicitColdBleed1": [
-      4343,
+      4344,
       753
     ],
     "AgnarVerisiumImplicitSandDiskAgainstFrozen1": [
-      4344
+      4345
     ],
     "KeeperOfTheArcVerisiumImplicit3Sockets1": [
       3778
@@ -380324,7 +380406,7 @@
       632
     ],
     "KeeperOfTheArcVerisiumImplicitVerisiumCharges1": [
-      4345
+      4346
     ],
     "SvalinnVerisiumImplicitRunicWardOnBlock1": [
       4160
@@ -380336,19 +380418,19 @@
       624
     ],
     "OlrovasaraVerisiumImplicitDamageAsExtraLightningPerRunicWard1": [
-      4346
+      4347
     ],
     "OlrovasaraVerisiumImplicitWeaponRange1": [
       1846
     ],
     "WaistgateVerisiumImplicitLifeFlaskToRunicWard1": [
-      4347
+      4348
     ],
     "WaistgateVerisiumImplicitRunicWardRegeneration1": [
       253
     ],
     "WaistgateVerisiumImplicitRunicWardCanOverflow1": [
-      4348
+      4349
     ],
     "WaistgateVerisiumImplicitFlaskChargeGeneration1": [
       134
@@ -380357,7 +380439,7 @@
       54
     ],
     "MjolnerVerisiumImplicitLightningChain1": [
-      4349
+      4350
     ],
     "TwistedEmpyreanVerisiumImplicitAdditionalFissures1": [
       158
@@ -380390,182 +380472,182 @@
       209
     ],
     "UniqueJewelGrantsVoicesJewelSockets1": [
-      4350
-    ],
-    "UniqueJewelGrantsVoicesJewelSockets2": [
-      4350
-    ],
-    "UniqueJewelGrantsVoicesJewelSockets3": [
-      4350
-    ],
-    "UniqueJewelSplitPersonalityClassStart1": [
       4351
     ],
-    "UniqueJewelSplitPersonalityClassStart2": [
+    "UniqueJewelGrantsVoicesJewelSockets2": [
+      4351
+    ],
+    "UniqueJewelGrantsVoicesJewelSockets3": [
+      4351
+    ],
+    "UniqueJewelSplitPersonalityClassStart1": [
       4352
     ],
-    "UniqueJewelSplitPersonalityClassStart3": [
+    "UniqueJewelSplitPersonalityClassStart2": [
       4353
     ],
-    "UniqueJewelSplitPersonalityClassStart4": [
+    "UniqueJewelSplitPersonalityClassStart3": [
       4354
     ],
-    "UniqueJewelSplitPersonalityClassStart5": [
+    "UniqueJewelSplitPersonalityClassStart4": [
       4355
     ],
-    "UniqueJewelSplitPersonalityClassStart6": [
+    "UniqueJewelSplitPersonalityClassStart5": [
       4356
     ],
-    "UniqueMaximumEnergyShieldIsPercentOfStrength1": [
+    "UniqueJewelSplitPersonalityClassStart6": [
       4357
     ],
-    "UniqueEnergyShieldCannotBeConverted1": [
+    "UniqueMaximumEnergyShieldIsPercentOfStrength1": [
       4358
     ],
-    "UniqueLifeRegenerationPer10Intelligence1": [
+    "UniqueEnergyShieldCannotBeConverted1": [
       4359
     ],
-    "AreaCountsAsWaterBiome": [
+    "UniqueLifeRegenerationPer10Intelligence1": [
       4360
     ],
-    "AreaCountsAsMountainBiome": [
+    "AreaCountsAsWaterBiome": [
       4361
     ],
-    "AreaCountsAsGrassBiome": [
+    "AreaCountsAsMountainBiome": [
       4362
     ],
-    "AreaCountsAsForestBiome": [
+    "AreaCountsAsGrassBiome": [
       4363
     ],
-    "AreaCountsAsSwampBiome": [
+    "AreaCountsAsForestBiome": [
       4364
     ],
-    "AreaCountsAsDesertBiome": [
+    "AreaCountsAsSwampBiome": [
       4365
     ],
-    "ChestDropReliquaryKey": [
+    "AreaCountsAsDesertBiome": [
       4366
+    ],
+    "ChestDropReliquaryKey": [
+      4367
     ],
     "BreachStrongholdModBreachMonsterQuantity": [
       1482
     ],
     "BreachStrongholdModBreachMonsterEffectiveness": [
-      4367
-    ],
-    "BreachHiveMonsterPotencySkill": [
       4368
     ],
-    "BreachHiveRareSpawnerSkill": [
+    "BreachHiveMonsterPotencySkill": [
       4369
     ],
-    "BreachHiveUpgradeZoneSkill": [
+    "BreachHiveRareSpawnerSkill": [
       4370
     ],
-    "BreachHiveAdditionalRareModSkill": [
+    "BreachHiveUpgradeZoneSkill": [
       4371
     ],
-    "BreachHiveSacrificeForRaritySkill": [
+    "BreachHiveAdditionalRareModSkill": [
       4372
     ],
-    "BreachHiveSacrificeForBuffSkill": [
+    "BreachHiveSacrificeForRaritySkill": [
       4373
     ],
-    "Obliterated": [
+    "BreachHiveSacrificeForBuffSkill": [
       4374
     ],
+    "Obliterated": [
+      4375
+    ],
     "UniqueMountainsWake1": [
-      4375,
-      4376
+      4376,
+      4377
     ],
     "UniqueCannotBeKnockedBack1": [
       2025
     ],
     "UniqueTotalCastTime1": [
-      4377
-    ],
-    "StrongboxDropsConvertedToFireImplicitCasterWeapon": [
       4378
     ],
-    "StrongboxDropsConvertedToColdImplicitCasterWeapon": [
+    "StrongboxDropsConvertedToFireImplicitCasterWeapon": [
       4379
     ],
-    "StrongboxDropsConvertedToLightningImplicitCasterWeapon": [
+    "StrongboxDropsConvertedToColdImplicitCasterWeapon": [
       4380
     ],
-    "StrongboxDropsConvertedToPhysicalImplicitCasterWeapon": [
+    "StrongboxDropsConvertedToLightningImplicitCasterWeapon": [
       4381
     ],
-    "StrongboxDropsConvertedToChaosImplicitCasterWeapon": [
+    "StrongboxDropsConvertedToPhysicalImplicitCasterWeapon": [
       4382
     ],
-    "StrongboxDropsConvertedToGenericImplicitCasterWeapon": [
+    "StrongboxDropsConvertedToChaosImplicitCasterWeapon": [
       4383
     ],
-    "StrongboxDropsConvertedToMaces": [
+    "StrongboxDropsConvertedToGenericImplicitCasterWeapon": [
       4384
     ],
-    "StrongboxDropsConvertedToSwords": [
+    "StrongboxDropsConvertedToMaces": [
       4385
     ],
-    "StrongboxDropsConvertedToBows": [
+    "StrongboxDropsConvertedToSwords": [
       4386
     ],
-    "StrongboxDropsConvertedToCrossbows": [
+    "StrongboxDropsConvertedToBows": [
       4387
     ],
-    "StrongboxDropsConvertedToQuarterstaves": [
+    "StrongboxDropsConvertedToCrossbows": [
       4388
     ],
-    "StrongboxDropsConvertedToSpears": [
+    "StrongboxDropsConvertedToQuarterstaves": [
       4389
     ],
-    "StrongboxDropsConvertedToTalismans": [
+    "StrongboxDropsConvertedToSpears": [
       4390
     ],
-    "StrongboxDropsConvertedToQuivers": [
+    "StrongboxDropsConvertedToTalismans": [
       4391
     ],
-    "StrongboxDropsConvertedToBodyarmours": [
+    "StrongboxDropsConvertedToQuivers": [
       4392
     ],
-    "StrongboxDropsConvertedToHelmets": [
+    "StrongboxDropsConvertedToBodyarmours": [
       4393
     ],
-    "StrongboxDropsConvertedToGloves": [
+    "StrongboxDropsConvertedToHelmets": [
       4394
     ],
-    "StrongboxDropsConvertedToBoots": [
+    "StrongboxDropsConvertedToGloves": [
       4395
     ],
-    "StrongboxDropsConvertedToShields": [
+    "StrongboxDropsConvertedToBoots": [
       4396
     ],
-    "StrongboxDropsConvertedToBelts": [
+    "StrongboxDropsConvertedToShields": [
       4397
     ],
-    "UniqueFreezeBuildupAgainstParriedEnemies1": [
+    "StrongboxDropsConvertedToBelts": [
       4398
     ],
-    "UniqueDamageAsExtraColdAgainstFrozenEnemies1": [
+    "UniqueFreezeBuildupAgainstParriedEnemies1": [
       4399
     ],
-    "UniqueTriggerThunderousImpactOnLeap1": [
+    "UniqueDamageAsExtraColdAgainstFrozenEnemies1": [
       4400
     ],
-    "UniquePlaceAllTotems1": [
+    "UniqueTriggerThunderousImpactOnLeap1": [
       4401
     ],
-    "UniqueLocalAddedPhysicalPerSpirit1": [
+    "UniquePlaceAllTotems1": [
       4402
     ],
-    "UniqueAncestralBond1": [
+    "UniqueLocalAddedPhysicalPerSpirit1": [
       4403
     ],
-    "UniqueTotemReservationEfficiency1": [
+    "UniqueAncestralBond1": [
       4404
     ],
-    "UniqueReapersTouchOnKill1": [
+    "UniqueTotemReservationEfficiency1": [
       4405
+    ],
+    "UniqueReapersTouchOnKill1": [
+      4406
     ],
     "UniqueHatchedSerpentsEggGlobalFireGemLevel1": [
       62
@@ -380583,13 +380665,13 @@
       65
     ],
     "UniqueLocalIgniteOnFullLife1": [
-      4406
-    ],
-    "UniqueFrenzyChargePerSecondAtMaximumSacrificialFlame1": [
       4407
     ],
-    "UniqueDamageAsExtraFirePerSacrificialFlame1": [
+    "UniqueFrenzyChargePerSecondAtMaximumSacrificialFlame1": [
       4408
+    ],
+    "UniqueDamageAsExtraFirePerSacrificialFlame1": [
+      4409
     ],
     "AtlasAbyssCrackBlackBlood2": [
       1444
@@ -380602,7 +380684,7 @@
     ],
     "AtlasAbyssCrackBlackBlood6": [
       1448,
-      4409
+      4410
     ],
     "AtlasAbyssCrackLightless3": [
       1444
@@ -380611,7 +380693,7 @@
       1444
     ],
     "AtlasAbyssCrackLightless5": [
-      4409
+      4410
     ],
     "AtlasAbyssCrackLightless6": [
       1448,
@@ -380624,76 +380706,76 @@
       1445
     ],
     "AtlasAbyssCrackOfThePit5": [
-      4409
+      4410
     ],
     "AtlasAbyssCrackOfThePit6": [
       1448
     ],
     "UniqueSocketedAugmentsHaveNoEffect1UNUSED": [
-      4410
-    ],
-    "UniquePercentEvasionRatingAppliesToChaosDamage1": [
       4411
     ],
-    "UniqueAddedPhysicalAttackDamageWhileHoldingShield1UNUSED": [
+    "UniquePercentEvasionRatingAppliesToChaosDamage1": [
       4412
     ],
-    "UniqueGainFortifiedOnBlockWhileShieldRaised1": [
+    "UniqueAddedPhysicalAttackDamageWhileHoldingShield1UNUSED": [
       4413
     ],
-    "UniqueCannotBeArmourBroken1": [
+    "UniqueGainFortifiedOnBlockWhileShieldRaised1": [
       4414
     ],
-    "UniqueLifeandManaRegenerationRate1": [
+    "UniqueCannotBeArmourBroken1": [
       4415
     ],
-    "UniqueConsumeManaFlaskChargesForChaosDamageOverTimeFinalOnSpellCast1": [
+    "UniqueLifeandManaRegenerationRate1": [
       4416
     ],
-    "UniqueManaFlaskChargeGainFromPowerCharges1": [
+    "UniqueConsumeManaFlaskChargesForChaosDamageOverTimeFinalOnSpellCast1": [
       4417
     ],
-    "UniqueBlindedEnemiesCannotInflictDamagingAilments1": [
+    "UniqueManaFlaskChargeGainFromPowerCharges1": [
       4418
     ],
-    "IgnitesOnBlindedTargetsDealDamageFasterUnique_1": [
+    "UniqueBlindedEnemiesCannotInflictDamagingAilments1": [
       4419
     ],
-    "UniqueShieldRedbladeFerocity1": [
+    "IgnitesOnBlindedTargetsDealDamageFasterUnique_1": [
       4420
     ],
-    "UniqueAncestralBoostEffectPerAncestralSpirit1": [
+    "UniqueShieldRedbladeFerocity1": [
       4421
     ],
-    "UniqueBoostXFireSpellsOnCollectingFireInfusion1": [
+    "UniqueAncestralBoostEffectPerAncestralSpirit1": [
       4422
     ],
-    "UniqueLifeLeechPhysicalAgainstIgnitedEnemies1": [
+    "UniqueBoostXFireSpellsOnCollectingFireInfusion1": [
       4423
     ],
-    "UniqueLifeLeechAlsoBasedOnFireDamage1": [
+    "UniqueLifeLeechPhysicalAgainstIgnitedEnemies1": [
       4424
     ],
-    "UniqueLifeManaRecoupSpeedChance1": [
+    "UniqueLifeLeechAlsoBasedOnFireDamage1": [
       4425
     ],
-    "UniqueChanceToAvoidCooldown1": [
+    "UniqueLifeManaRecoupSpeedChance1": [
       4426
     ],
-    "UniqueGainAgilityOnLanding1": [
+    "UniqueChanceToAvoidCooldown1": [
       4427
     ],
-    "UniquePowerChargeRemnantChance1": [
+    "UniqueGainAgilityOnLanding1": [
       4428
     ],
-    "UniqueChanceForNoBoltCostAfterEmptyReload1": [
+    "UniquePowerChargeRemnantChance1": [
       4429
+    ],
+    "UniqueChanceForNoBoltCostAfterEmptyReload1": [
+      4430
     ],
     "UniqueIncreasedNumberOfCrossbowBolts1": [
       229
     ],
     "UniqueBaseArmourAndEvasionRating1": [
-      4430
+      4431
     ],
     "UniqueCrossbowReloadSpeed1": [
       385
@@ -380702,10 +380784,10 @@
       529
     ],
     "UniqueJaggedGroundOnAftershockChance1": [
-      4431
+      4432
     ],
     "UniqueSkillDetonationTime1": [
-      4432
+      4433
     ],
     "UniqueGloryGeneration1": [
       3904
@@ -380714,28 +380796,28 @@
       32
     ],
     "UniqueMovementSpeedWhileStealth1": [
-      4433
-    ],
-    "UniqueGainStealthOnTravelSkill1UNUSED": [
       4434
     ],
-    "UniqueTriggerSuspendInTimeOnSpellCast1": [
+    "UniqueGainStealthOnTravelSkill1UNUSED": [
       4435
+    ],
+    "UniqueTriggerSuspendInTimeOnSpellCast1": [
+      4436
     ],
     "UniqueSandsOfTimeCastSpeedPerUniqueSpell1": [
       3955
     ],
     "UniqueSandsOfTimeSpellDamagePerUnreservedSpirit1": [
-      4436
+      4437
     ],
     "UniqueSandsOfTimeManaRegenPerReservedSpirit1": [
-      4437
+      4438
     ],
     "HandWrapsUniqueLightningDamageIgnites1": [
       4170
     ],
     "UniqueMinionResummonTimeBunkerbuster1": [
-      4438
+      4439
     ],
     "UniqueMinionLifeRegeneration1": [
       3880
@@ -380747,19 +380829,19 @@
       530
     ],
     "UniqueSurpriseEnemiesOnStealthLost1": [
-      4439
-    ],
-    "UniqueCannotGainStealthIfBrokenRecently1UNUSED": [
       4440
     ],
-    "UniqueLuckyEvasionIfBrokenStealthRecently1": [
+    "UniqueCannotGainStealthIfBrokenRecently1UNUSED": [
       4441
     ],
-    "UniqueLuckyDeflectionIfBrokenStealthRecently1": [
+    "UniqueLuckyEvasionIfBrokenStealthRecently1": [
       4442
     ],
-    "UniqueProjectileAttacksAdvanceDeathsChords1": [
+    "UniqueLuckyDeflectionIfBrokenStealthRecently1": [
       4443
+    ],
+    "UniqueProjectileAttacksAdvanceDeathsChords1": [
+      4444
     ],
     "UniqueLocalIncreasedAttackSpeed43": [
       84
@@ -380771,16 +380853,16 @@
       484
     ],
     "UniqueLocalExplodeOnKillPerImpale1": [
-      4444
-    ],
-    "UniqueGainFortifiedOnBlockWhileUsingRedirection1": [
       4445
     ],
-    "UniqueSpellsRemoveLifeFromNearbyMinion1": [
+    "UniqueGainFortifiedOnBlockWhileUsingRedirection1": [
       4446
     ],
-    "UniqueSpellsTriggerRaiseHuskOnKillingNearbyMinion1": [
+    "UniqueSpellsRemoveLifeFromNearbyMinion1": [
       4447
+    ],
+    "UniqueSpellsTriggerRaiseHuskOnKillingNearbyMinion1": [
+      4448
     ],
     "UniqueGlobalSpellGemsLevel4": [
       61
@@ -380789,16 +380871,16 @@
       86
     ],
     "GreentuskUnique": [
-      4448
-    ],
-    "UniqueAdditionalParryDebuffDurationSeconds1": [
       4449
     ],
-    "UniqueShadesDoNotExpire1": [
+    "UniqueAdditionalParryDebuffDurationSeconds1": [
       4450
     ],
-    "UniqueShadesCannotBeDamagedWhileNoHelmet1": [
+    "UniqueShadesDoNotExpire1": [
       4451
+    ],
+    "UniqueShadesCannotBeDamagedWhileNoHelmet1": [
+      4452
     ],
     "UniqueIncreasedCriticalStrikeChanceForAmbushingHits1": [
       3817
@@ -380807,34 +380889,34 @@
       3817
     ],
     "UniqueRecoverXManaOnCriticalKillingBlow1": [
-      4452
+      4453
     ],
     "UniqueUnwaveringStanceBuffs1": [
       1302
     ],
     "UniqueInactiveCrossbowAmmoOverload1": [
-      4453
+      4454
     ],
     "UniqueCannotUseCharms1": [
-      4454
+      4455
     ],
     "UniqueGlobalAdditionalCharm2": [
       1107
     ],
     "UniqueWildwoodEmpowerment1": [
-      4455
-    ],
-    "UniqueQuarterstaffSkillAddedPhysicalDamagePerBlockChance1": [
       4456
     ],
-    "UniqueStunAndAilmentThreshold1": [
+    "UniqueQuarterstaffSkillAddedPhysicalDamagePerBlockChance1": [
       4457
     ],
-    "UniqueGainValourPerMetreTravelled1": [
+    "UniqueStunAndAilmentThreshold1": [
       4458
     ],
-    "UniqueAlternatingArmourAndEvasion1": [
+    "UniqueGainValourPerMetreTravelled1": [
       4459
+    ],
+    "UniqueAlternatingArmourAndEvasion1": [
+      4460
     ],
     "UniqueBloodwellFlask": [
       187,
@@ -380843,25 +380925,25 @@
       188
     ],
     "UniqueSandDisksApplyWindBlades1": [
-      4460
-    ],
-    "UniqueSandIngrainedAfterApplyingWindBlades1": [
       4461
     ],
-    "UniqueAdditionalWindBladeAgainstUniqueEnemies1": [
+    "UniqueSandIngrainedAfterApplyingWindBlades1": [
       4462
+    ],
+    "UniqueAdditionalWindBladeAgainstUniqueEnemies1": [
+      4463
     ],
     "ConquerorsTrapExtractAdditionalImpale1": [
       483
     ],
     "ConquerorsMarakethRingWindSkillLevel1": [
-      4463
-    ],
-    "ConquerorsMarakethRingEnemyStormElementalResistance1": [
       4464
     ],
-    "ConquerorsMarakethRingSkillSpeedInStorm1": [
+    "ConquerorsMarakethRingEnemyStormElementalResistance1": [
       4465
+    ],
+    "ConquerorsMarakethRingSkillSpeedInStorm1": [
+      4466
     ],
     "ConquerorsMarakethRingBreakArmourOnStun1": [
       4195
@@ -380870,34 +380952,34 @@
       1800
     ],
     "ConquerorsAmuletUnleash1": [
-      4466
-    ],
-    "ConquerorsAmuletImpurty1": [
       4467
     ],
-    "ConquerorsAmuletSpellslinger1": [
+    "ConquerorsAmuletImpurty1": [
       4468
     ],
-    "ConquerorsAmuletSigilOfPower1": [
+    "ConquerorsAmuletSpellslinger1": [
       4469
     ],
-    "ConquerorsAmuletBloodGroundBoost1": [
+    "ConquerorsAmuletSigilOfPower1": [
       4470
     ],
-    "ConquerorsAmuletOpeningStrikeLeech1": [
+    "ConquerorsAmuletBloodGroundBoost1": [
       4471
     ],
-    "ConquerorsAmuletBlindOnWarcry1": [
+    "ConquerorsAmuletOpeningStrikeLeech1": [
       4472
     ],
-    "ConquerorsAmuletGainDarknessChaosSkills1": [
+    "ConquerorsAmuletBlindOnWarcry1": [
       4473
     ],
-    "ConquerorsAmuletWarcrySkillLevels1": [
+    "ConquerorsAmuletGainDarknessChaosSkills1": [
       4474
     ],
-    "ConquerorsHelmetVampireShrines1": [
+    "ConquerorsAmuletWarcrySkillLevels1": [
       4475
+    ],
+    "ConquerorsHelmetVampireShrines1": [
+      4476
     ],
     "ConquerorsHelmetReducedCurseDuration1": [
       1025
@@ -380906,38 +380988,38 @@
       257
     ],
     "ConquerorsDaggerEngulfInDarknessChaosSkills1": [
-      4476
-    ],
-    "ConquerorsDaggerAmbushingCorruptedBlood1": [
       4477
     ],
-    "ConquerorsSwordVampiricSandDisks1": [
-      4478,
-      4479
+    "ConquerorsDaggerAmbushingCorruptedBlood1": [
+      4478
     ],
-    "ConquerorsSpearCorruptedBlood1": [
+    "ConquerorsSwordVampiricSandDisks1": [
+      4479,
       4480
     ],
-    "ConquerorsCasterPhysicalSpellsInflictBleed1": [
+    "ConquerorsSpearCorruptedBlood1": [
       4481
     ],
-    "ConquerorsTalismanAllFormsLunarBlessing1": [
+    "ConquerorsCasterPhysicalSpellsInflictBleed1": [
       4482
     ],
-    "ConquerorsTalismanAllFormsWalkingCalamity1": [
+    "ConquerorsTalismanAllFormsLunarBlessing1": [
       4483
+    ],
+    "ConquerorsTalismanAllFormsWalkingCalamity1": [
+      4484
     ],
     "ConquerorsMeleeStrikesSplash1": [
       304
     ],
     "ConquerorsMaceSlamsInflictImpales1": [
-      4484
+      4485
     ],
     "ConquerorsCrossbowMergingProjectiles1": [
       357
     ],
     "ConquerorsCrossbowLastBoltBleeds1": [
-      4485
+      4486
     ],
     "ConquerorsBowPoisonOnHit1": [
       204
@@ -380955,58 +381037,58 @@
       395
     ],
     "ConquerorsBodyArmourWitheringPresence1": [
-      4486
+      4487
     ],
     "ConquerorsBodyArmourHeartOfIce1": [
-      4487
+      4488
     ],
     "ConquerorsBodyArmourImmuneToCorruptedBlood1": [
       526
     ],
     "ConquerorsBodyArmourAvoidArmourBreak1": [
-      4488
-    ],
-    "ConquerorsBodyArmourDexAppliesToEle1": [
       4489
     ],
-    "ConquerorsBodyArmourManaRecoupFromEle1": [
+    "ConquerorsBodyArmourDexAppliesToEle1": [
       4490
+    ],
+    "ConquerorsBodyArmourManaRecoupFromEle1": [
+      4491
     ],
     "ConquerorsBodyArmourGainLifeAsEnergyShield1": [
       954
     ],
     "ConquerorsGlovesPinConsumption1": [
-      4491
+      4492
     ],
     "ConquerorsGlovesCriticalCullingStrike1": [
       1953
     ],
     "ConquerorsGlovesApplyHauntedOnBlind1": [
-      4492
+      4493
     ],
     "ConquerorsGlovesBlindEffect1": [
       371
     ],
     "ConquerorsBootsDecompose1": [
-      4493
+      4494
     ],
     "ConquerorsBootsImmuneToChill1": [
-      4494
+      4495
     ],
     "ConquerorsBootsImmuneToFreeze1": [
       1362
     ],
     "ConquerorsSceptrePuppetMasterEffect1": [
-      4495
-    ],
-    "ConquerorsBeltPurityOfFire1": [
       4496
     ],
-    "ConquerorsBeltPurityOfIce1": [
+    "ConquerorsBeltPurityOfFire1": [
       4497
     ],
-    "ConquerorsBeltPurityOfLightning1": [
+    "ConquerorsBeltPurityOfIce1": [
       4498
+    ],
+    "ConquerorsBeltPurityOfLightning1": [
+      4499
     ],
     "ConquerorsBeltLeftRingEffect1": [
       1090
@@ -381015,49 +381097,49 @@
       1091
     ],
     "ConquerorsBeltMagebloodLegacy1": [
-      4251
+      4252
     ],
     "ConquerorsBeltGrantsTriggerBloodNovaOnUsingLifeFlask1": [
-      4499
+      4500
     ],
     "ConquerorsBeltAdditionalCharmSlot1": [
       1107
     ],
     "ConquerorsGrantsTriggerToxicPustuleOnPoison1": [
-      4500
-    ],
-    "ConquerorsGrantsTriggerFleshChunksOnKill1": [
       4501
     ],
-    "ConquerorsGrantsTriggerImpalingBladeOnHeavyStun1": [
+    "ConquerorsGrantsTriggerFleshChunksOnKill1": [
       4502
     ],
-    "ConquerorsGrantsTriggerIceFragmentsOnHitVsFrozenEnemy1": [
+    "ConquerorsGrantsTriggerImpalingBladeOnHeavyStun1": [
       4503
     ],
-    "ConquerorsGrantsTriggerElementalDischargeOnConsumeIgnite1": [
+    "ConquerorsGrantsTriggerIceFragmentsOnHitVsFrozenEnemy1": [
       4504
     ],
-    "ConquerorsGrantsTriggerBoneShrapnelOnPin1": [
+    "ConquerorsGrantsTriggerElementalDischargeOnConsumeIgnite1": [
       4505
     ],
-    "ConquerorsGrantsTriggerAcceleratedGrowthOnDrench1": [
+    "ConquerorsGrantsTriggerBoneShrapnelOnPin1": [
       4506
     ],
-    "ConquerorsGrantsSpendPowerChargeToTriggerMoonbeamOnHit1": [
+    "ConquerorsGrantsTriggerAcceleratedGrowthOnDrench1": [
       4507
     ],
-    "ConquerorsGrantsSpendEnduranceChargeToTriggerCraterOnSlamLanding1": [
+    "ConquerorsGrantsSpendPowerChargeToTriggerMoonbeamOnHit1": [
       4508
     ],
-    "ConquerorsGrantsSpendFrenzyChargeToTriggerBuriedBladeOnHit1": [
+    "ConquerorsGrantsSpendEnduranceChargeToTriggerCraterOnSlamLanding1": [
       4509
     ],
-    "ConquerorsGrantsTriggerSkitteringStoneOnSlam1": [
+    "ConquerorsGrantsSpendFrenzyChargeToTriggerBuriedBladeOnHit1": [
       4510
     ],
-    "EndgamePlayerHideoutGenericMonsterEffectiveness1": [
+    "ConquerorsGrantsTriggerSkitteringStoneOnSlam1": [
       4511
+    ],
+    "EndgamePlayerHideoutGenericMonsterEffectiveness1": [
+      4512
     ],
     "EndgamePlayerHideoutGenericDroppedItemRarityIncrease1": [
       1372
@@ -381072,7 +381154,7 @@
       1378
     ],
     "EndgamePlayerHideoutGenericMonsterRarityIncrease1": [
-      4512
+      4513
     ],
     "EndgamePlayerHideoutGenericDroppedGoldIncrease1": [
       1373
@@ -381196,7 +381278,7 @@
       1515
     ],
     "EndgamePlayerHideoutMapBossWaystoneChance": [
-      4513
+      4514
     ],
     "EndgamePlayerHideoutMapBossExperience": [
       1516
@@ -381366,31 +381448,31 @@
       1389
     ],
     "UniqueDaggerProjectilesChainFromBleedingEnemies1": [
-      4514
-    ],
-    "UniqueLifeRegenerationPerCorruptedBloodRemovedRecently1": [
       4515
     ],
-    "UniqueIgnitesFasterBurnPerRecentIgnite1": [
+    "UniqueLifeRegenerationPerCorruptedBloodRemovedRecently1": [
       4516
+    ],
+    "UniqueIgnitesFasterBurnPerRecentIgnite1": [
+      4517
     ],
     "UniqueMinionReservationEfficiency1": [
       4095
     ],
     "UniqueSacrificeMinionToFireAdditionalArrows1": [
-      4517
-    ],
-    "UniqueSacrificedMinionBowAttacksGainPhysical1": [
       4518
     ],
-    "UniqueSacrificedMinionBowAttacksArePinning1": [
+    "UniqueSacrificedMinionBowAttacksGainPhysical1": [
       4519
     ],
-    "UniqueInflictXImpalesOnHitAgainstFrozenEnemies1": [
+    "UniqueSacrificedMinionBowAttacksArePinning1": [
       4520
     ],
-    "UniqueLocalSoulCoreAlsoGainBenefitsFromSceptre1": [
+    "UniqueInflictXImpalesOnHitAgainstFrozenEnemies1": [
       4521
+    ],
+    "UniqueLocalSoulCoreAlsoGainBenefitsFromSceptre1": [
+      4522
     ],
     "UniqueSpellDamage4": [
       51
@@ -381405,13 +381487,13 @@
       5
     ],
     "UniqueCurtainCall1": [
-      4522
+      4523
     ],
     "HandWrapsUniqueLightningPenetration1": [
       415
     ],
     "HandWrapsUniqueDivineStrikesWhileOnLowEnergyShield1": [
-      4523
+      4524
     ],
     "HandWrapsUniqueSacrificingEnergyShieldDoesNotInterruptRecharge1": [
       733
@@ -381420,7 +381502,7 @@
       3995
     ],
     "HandWrapsUniqueAttacksSacrificeEnergyShield1": [
-      4524
+      4525
     ],
     "MapContainsVampireBeyond": [
       1654
@@ -381432,13 +381514,13 @@
     ],
     "UniqueMutatedVaalMinionDamageAndCritPerLife1": [
       1253,
-      4525,
-      4526
+      4526,
+      4527
     ],
     "UniqueMutatedVaalDamageOverTimeAndDecayPerLife1": [
       1253,
-      4527,
-      4528
+      4528,
+      4529
     ],
     "IterExsiliumPhysicalDamagePercent": [
       47
@@ -381687,10 +381769,10 @@
       120
     ],
     "AssassinCoinPrefixElectrocuteDamageIncrease1": [
-      4529
+      4530
     ],
     "AssassinCoinPrefixElectrocuteDamageIncrease2": [
-      4529
+      4530
     ],
     "AssassinCoinPrefixFreezeDamageIncrease1": [
       141
@@ -381777,10 +381859,10 @@
       170
     ],
     "AssassinCoinPrefixMovementSpeedWhileStealth1": [
-      4433
+      4434
     ],
     "AssassinCoinPrefixMovementSpeedWhileStealth2": [
-      4433
+      4434
     ],
     "AssassinCoinPrefixMovementVelocity1": [
       32
@@ -381831,16 +381913,16 @@
       2107
     ],
     "AssassinCoinPrefixElectrocuteDuration1": [
-      4530
+      4531
     ],
     "AssassinCoinPrefixElectrocuteDuration2": [
-      4530
+      4531
     ],
     "AssassinCoinPrefixPinDuration1": [
-      4531
+      4532
     ],
     "AssassinCoinPrefixPinDuration2": [
-      4531
+      4532
     ],
     "AssassinCoinPrefixEvasionAppliesToDeflection1": [
       124
@@ -381897,16 +381979,16 @@
       3904
     ],
     "AssassinCoinEnterTheDark1": [
-      4532
+      4533
     ],
     "AssassinCoinStrikeTrue1": [
-      4533
+      4534
     ],
     "AssassinCoinNoMercy1": [
       3819
     ],
     "AssassinCoinBackStabs1": [
-      4534
+      4535
     ],
     "AssassinCoinSlinkAway1": [
       124,
@@ -381919,10 +382001,10 @@
       168
     ],
     "AssassinCoinReaper1": [
-      4535
+      4536
     ],
     "AssassinCoinPointBlank1": [
-      4536
+      4537
     ],
     "AssassinCoinWatchHowIDoIt1": [
       3990
@@ -381931,31 +382013,31 @@
       1800
     ],
     "AssassinWhoeverPaysBest1": [
-      4537
+      4538
     ],
     "AssassinSuppressingFire1": [
-      4538
+      4539
     ],
     "AssassinRightWhereWeWantThem1": [
       330
     ],
     "AssassinRightWhereWeWantThem2": [
-      4539
+      4540
     ],
     "AssassinPolishThatGear1": [
       123
     ],
     "AssassinPolishThatGear2": [
-      4540
-    ],
-    "AssassinBolsteringImplants1": [
       4541
     ],
-    "AssassinNeurologicalImplants1": [
+    "AssassinBolsteringImplants1": [
       4542
     ],
-    "AssassinMotoricImplants1": [
+    "AssassinNeurologicalImplants1": [
       4543
+    ],
+    "AssassinMotoricImplants1": [
+      4544
     ],
     "AssassinAdvancedThaumaturgy1": [
       608
@@ -381970,13 +382052,13 @@
       3843
     ],
     "AssassinThaumaturgicalInfusion1": [
-      4544
-    ],
-    "AssassinThaumaturgicalInfusion2": [
       4545
     ],
-    "AssassinThaumaturgicalInfusion3": [
+    "AssassinThaumaturgicalInfusion2": [
       4546
+    ],
+    "AssassinThaumaturgicalInfusion3": [
+      4547
     ],
     "AssassinAdaptiveCapability1": [
       813
@@ -381997,10 +382079,10 @@
       271
     ],
     "AssassinCoinWeaponMasteryDetermination3": [
-      4547
+      4548
     ],
     "AssassinCoinWeaponMasteryPinpoint1": [
-      4548
+      4549
     ],
     "AssassinCoinWeaponMasteryPinpoint2": [
       265
@@ -382021,10 +382103,10 @@
       4100
     ],
     "AssassinCoinWeaponMasteryMalice1": [
-      4549
+      4550
     ],
     "AssassinCoinWeaponMasteryMalice2": [
-      4477
+      4478
     ],
     "AssassinCoinWeaponMasteryConsideration1": [
       310
@@ -382036,26 +382118,26 @@
       344
     ],
     "AssassinCoinDefensiveStyles1": [
-      4550
+      4551
     ],
     "AssassinCoinTheStormLord1": [
-      4551,
+      4552,
       717
     ],
     "AssassinCoinFromtheAshes1": [
       331
     ],
     "AssassinCoinOnewithWinter1": [
-      4552
+      4553
     ],
     "AssassinCoinRighteousBastion1": [
-      4553
+      4554
     ],
     "AssassinCoinLeadTheCrusade1": [
       2112
     ],
     "AssassinCoinFarShot1": [
-      4554
+      4555
     ],
     "AssassinCoinEndlessMunitions1": [
       4171
@@ -382067,20 +382149,20 @@
       259
     ],
     "AssassinCoinBullseye1": [
-      4555
+      4556
     ],
     "AssassinCoinAvidiy1": [
       163
     ],
     "AssassinCoinThrillingChase1": [
-      4556
+      4557
     ],
     "AssassinCoinSustainablePractices1": [
-      4489
+      4490
     ],
     "AssassinCoinOverwhelmingToxicity1": [
       346,
-      4557
+      4558
     ],
     "AssassinCoinRelentlessPursuit1": [
       246
@@ -382095,14 +382177,14 @@
       1749
     ],
     "AssassinCoinAlteredFleshLightningToFire1": [
-      4558
-    ],
-    "AssassinCoinAlteredFleshColdToFire1": [
       4559
     ],
+    "AssassinCoinAlteredFleshColdToFire1": [
+      4560
+    ],
     "AssassinCoinSundertheFlesh1": [
-      4560,
-      4561
+      4561,
+      4562
     ],
     "AssassinCoinVitalitySiphon1": [
       859
@@ -382111,35 +382193,41 @@
       211
     ],
     "AssassinCoinWhispersoftheFlesh1": [
-      4562
-    ],
-    "AssassinCoinGraspingWounds1": [
       4563
     ],
-    "AssassinCoinCrimsonPower1": [
+    "AssassinCoinGraspingWounds1": [
       4564
+    ],
+    "AssassinCoinCrimsonPower1": [
+      4565
     ],
     "AssassinCoinSanguineTides1": [
       413,
       2045
     ],
     "AssassinCoinBlackenedHeart1": [
-      4565
+      4566
     ],
     "AssassinCoinRupturetheSoul1": [
-      4566
+      4567
     ],
     "AssassinCoinIncessantCacophony1": [
       1025
+    ],
+    "AssassinCoinPriceofPower1": [
+      4568
     ],
     "AssassinCoinSoullessFormDamageBypassEnergyShield1": [
       955
     ],
     "AssassinCoinSoullessFormManaRecoveryBasedOnLife1": [
-      4567
+      4569
+    ],
+    "AssassinCoinTheLesserHarmDamage1": [
+      4570
     ],
     "AssassinCoinForcedOutcome1": [
-      4568
+      4571
     ],
     "AssassinCoinHarmonyWithin1": [
       250
@@ -382148,21 +382236,21 @@
       928
     ],
     "AssassinCoinUnnammedHeartwoodTotemCostEfficiency1": [
-      4569
+      4572
     ],
     "AssassinCoinUnnammedHeartwoodCombined1": [
       928,
-      4570
+      4573
     ],
     "AssassinCoinSacredFlow1": [
-      4571
+      4574
     ],
     "AssassinCoinFuriousWellspring1": [
       156
     ],
     "AssassinCoinReactiveGrowth1": [
-      4572,
-      4573
+      4575,
+      4576
     ],
     "AssassinCoinTurningoftheSeasonsDamageAsRandomElement1": [
       3824
@@ -382171,8 +382259,11 @@
       3824,
       174
     ],
+    "AssassinCoinForceofWill1": [
+      4577
+    ],
     "AssassinCoinRefractedInfusion1": [
-      4574
+      4578
     ],
     "AssassinCoinStrikeTwice1": [
       309
@@ -382194,29 +382285,29 @@
       3932
     ],
     "AssassinCoinMuliplyingSquallsFireLimit1": [
-      4575
-    ],
-    "AssassinCoinMuliplyingSquallsColdLimit1": [
-      4576
-    ],
-    "AssassinCoinMuliplyingSquallsLightningLimit1": [
-      4577
-    ],
-    "AssassinCoinApexoftheMoment1": [
-      4578
-    ],
-    "AssassinCoinNowandAgainEcho1": [
       4579
     ],
-    "AssassinCoinNowandAgainRepeat1": [
-      4579,
+    "AssassinCoinMuliplyingSquallsColdLimit1": [
       4580
+    ],
+    "AssassinCoinMuliplyingSquallsLightningLimit1": [
+      4581
+    ],
+    "AssassinCoinApexoftheMoment1": [
+      4582
+    ],
+    "AssassinCoinNowandAgainEcho1": [
+      4583
+    ],
+    "AssassinCoinNowandAgainRepeat1": [
+      4583,
+      4584
     ],
     "AssassinCoinKelarisMalediction1": [
       371
     ],
     "AssassinCoinKelarisJudgement1": [
-      4581
+      4585
     ],
     "AssassinCoinNavirasWell1": [
       2402
@@ -382225,55 +382316,58 @@
       134
     ],
     "AssassinCoinTheFourthTeachingRechargeRate1": [
-      4582
-    ],
-    "AssassinCoinTheFourthTeachingBaseRechargeTime1": [
-      4583
-    ],
-    "AssassinCoinSacredRituals1": [
-      4584
-    ],
-    "AssassinCoinAzmeriBrew1": [
-      4585
-    ],
-    "AssassinCoinAzmeriBrew2": [
       4586
     ],
+    "AssassinCoinTheFourthTeachingBaseRechargeTime1": [
+      4587
+    ],
+    "AssassinCoinSacredRituals1": [
+      4588
+    ],
+    "AssassinCoinVarashtasIntuition1": [
+      4589
+    ],
+    "AssassinCoinAzmeriBrew1": [
+      4590
+    ],
+    "AssassinCoinAzmeriBrew2": [
+      4591
+    ],
     "AssassinCoinIntricateSigils1": [
-      228
+      1107
     ],
     "AssassinCoinWildwoodPersistence1": [
-      4587
+      4592
     ],
     "AssassinCoinWildwoodPersistence2": [
       526
     ],
     "AssassinCoinMysticAttunement1": [
-      4588
+      4593
     ],
     "AssassinCoinIdolatry1": [
-      4589
+      4594
     ],
     "AssassinCoinIdolatry2": [
-      4590
+      4595
     ],
     "AssassinCoinCathasBalance1": [
-      4591
+      4596
     ],
     "AssassinCoinPenetrate1": [
-      4592
+      4597
     ],
     "AssassinCoinThreadsOfChaos1": [
       1333
     ],
     "AssassinCoinIntoTheBreach1": [
-      4246
+      4247
     ],
     "AssassinCoinLucidDreaming1": [
       3932
     ],
     "AssassinCoinChayulasGift1": [
-      4593
+      4598
     ],
     "AssassinCoinChayulasGift2": [
       117
@@ -382291,7 +382385,7 @@
       475
     ],
     "AssassinCoinDreamersPath1": [
-      4594
+      4599
     ],
     "AssassinCoinGraspOfTheVoid1": [
       3854
@@ -382303,10 +382397,10 @@
       462
     ],
     "AssassinCoinMartialMaster1": [
-      4595
+      4600
     ],
     "AssassinCoinMartialMaster2": [
-      4596
+      4601
     ],
     "AssassinCoinMartialAdept1": [
       3820
@@ -382315,7 +382409,7 @@
       285
     ],
     "AssassinCoinRunicMeridians1": [
-      4597
+      4602
     ],
     "AssassinCoinHollowFocus1": [
       410
@@ -382324,19 +382418,19 @@
       164
     ],
     "AssassinCoinHollowForm2": [
-      4598
+      4603
     ],
     "AssassinCoinIAmTheThunder1": [
       151
     ],
     "AssassinCoinIAmTheThunder2": [
-      4599
+      4604
     ],
     "AssassinCoinIAmTheBlizzard1": [
       150
     ],
     "AssassinCoinIAmTheBlizzard2": [
-      4600
+      4605
     ],
     "AssassinCoinUnboundAvatar1": [
       398
@@ -382360,7 +382454,7 @@
       400
     ],
     "AssassinCoinSunderMyEnemies1": [
-      4601
+      4606
     ],
     "AssassinCoinElementalExpression1": [
       498
@@ -382375,25 +382469,25 @@
       461
     ],
     "AssassinCoinStoneSkin1": [
-      4602
+      4607
     ],
     "AssassinCoinMysteriousLineage1": [
       11
     ],
     "AssassinCoinHulkingForm1": [
-      4603
+      4608
     ],
     "AssassinCoinCrushingImpacts1": [
-      4604
+      4609
     ],
     "AssassinCoinMountainsplitter1": [
-      4605
+      4610
     ],
     "AssassinCoinEarthbreaker1": [
       159
     ],
     "AssassinCoinAncestralEmpowerment1": [
-      4606
+      4611
     ],
     "AssassinCoinAnvilsWeight1": [
       161
@@ -382402,7 +382496,7 @@
       3832
     ],
     "AssassinCoinWoodenWall1": [
-      4607
+      4612
     ],
     "AssassinCoinJadeHeritage1": [
       113
@@ -382444,7 +382538,7 @@
       90
     ],
     "ChestStrongboxRaresAreBloodbound": [
-      4608
+      4613
     ],
     "CastleNoMonsters": [
       3613

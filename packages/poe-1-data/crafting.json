@@ -1,17 +1,17 @@
 {
   "format": 1,
   "game": "poe1",
-  "patch": "3.30.0.4.3",
+  "patch": "3.30.0.9.2",
   "source": {
-    "basesSha256": "aaaf5d3048c1a7dcbb984e1fd9f673812bba60f322d032f2a5db752260dd8217",
-    "modsSha256": "e1dd955e52dd8bfd6cff247d6f5236206cb976f95053a017af78dea83c7e6ab6",
-    "schemaSha256": "5d598f4c57fae1ae3d92be9046fe3f7702ee77180eb6c1e2e518efc79d29c137",
+    "basesSha256": "85b355ec021403e9860b28540dcf4ecb15211d3e40a7963431a306c1e81d2af4",
+    "modsSha256": "a25f8dc715449cc8bc8760b34dfd69be2d676a8689b1c13256a7d6db5d5ca6b4",
+    "schemaSha256": "dcb5091a2ce1b23fd54658c2ae78b588c7cb502151581e567002657edbe18643",
     "tables": {
       "Data/Essences.datc64": "9844eae9150f70953b24e51f8f7f431b00bf5a61d86d9406380bd72cf3b6c411",
-      "Data/CraftingBenchOptions.datc64": "ed881f46dca4d9252220a6967e136163b8e7d12d70f32038e1ad1ed763c3c211",
+      "Data/CraftingBenchOptions.datc64": "c7d4978bd8f4c26d158937f86b0d15cbd881f85858460c25d7b17d665f421e02",
       "Data/CraftingItemClassCategories.datc64": "2e36ddd886a34b9faaa7334d9e8132e2418f824024ebbeaeb078382dee880e83",
       "Data/BaseItemTypes.datc64": "27145fd67fa256cfde688786bd4c503364d42cbeaf61662c2e37d64892b53974",
-      "Data/Mods.datc64": "38eec5eac3c12011777e6a6b14f66f4dcbd5ba9a8eb08c44b85e0e570d065064",
+      "Data/Mods.datc64": "40cb577ee65c1fdc47d8f014b83d8d1d3d09109a509ef06354f45a80b5d9dd7b",
       "Data/ItemClasses.datc64": "aa63d34e43ed7dbf0fbad5272bc5a235a70bdd6246bd8234fe2c62ec542b0038"
     }
   },

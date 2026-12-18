@@ -15,7 +15,7 @@ import { graphFixture, quote, runGraphTrial } from "./crafting-graph-fixtures";
 import { historyIndex } from "./crafting-history-fixtures";
 
 const ruleset = historyIndex.revisions.find(
-    (entry) => entry.game === "poe1" && entry.revision === "r21",
+    (entry) => entry.game === "poe1" && entry.revision === "r22",
 )!;
 
 describe("common crafting project presets", () => {
