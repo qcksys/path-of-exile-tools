@@ -1,6 +1,6 @@
-import { LoaderCircleIcon, Star } from "lucide-react";
+import { ChartNoAxesCombined, LoaderCircleIcon, Star } from "lucide-react";
 import { type ReactNode, useState } from "react";
-import { Link, useNavigation } from "react-router";
+import { Link, useLocation, useNavigation } from "react-router";
 import { ItemArt } from "~/components/item-art";
 import { Button } from "~/components/ui/button";
 import { useItemPresentations } from "~/hooks/use-item-presentations";
@@ -44,6 +44,12 @@ export function MarketCategoryNav<Category extends string>({
 }) {
     const [open, setOpen] = useState(false);
     const pendingPath = usePendingPath();
+    const { pathname, search } = useLocation();
+    const rankingPath = `/${game === "poe2" ? "2" : "1"}/market/rankings`;
+    const rankings = pathname === rankingPath;
+    const scope = new URLSearchParams();
+    for (const [key, value] of new URLSearchParams(search))
+        if (key === "realm" || key === "league") scope.set(key, value);
     const items = useItemPresentations(game);
     const art = (name: string) => findItemPresentation(items, undefined, name)?.art;
     const entries = Object.entries(categories) as [Category, CategoryDefinition][];
@@ -51,11 +57,14 @@ export function MarketCategoryNav<Category extends string>({
     const listsPending =
         myLists !== undefined && !myLists.current && myLists.to.split("?")[0] === pendingPath;
     const pending = entries.find(
-        ([id]) => (id !== current || myLists?.current) && link(id).split("?")[0] === pendingPath,
+        ([id]) =>
+            (id !== current || myLists?.current || rankings) &&
+            link(id).split("?")[0] === pendingPath,
     )?.[0];
-    const selected = listsPending
-        ? undefined
-        : (pending ?? (myLists?.current ? undefined : current));
+    const selected =
+        listsPending || pendingPath === rankingPath
+            ? undefined
+            : (pending ?? (myLists?.current || rankings ? undefined : current));
     const linkClass = (active: boolean) =>
         cn(
             "flex items-center gap-2 rounded-md px-2 py-1 text-sm transition-colors",
@@ -73,10 +82,27 @@ export function MarketCategoryNav<Category extends string>({
                 aria-controls="market-category-links"
                 onClick={() => setOpen(!open)}
             >
-                Categories: {selected ? categories[selected].label : "My lists"}
+                Categories:{" "}
+                {selected
+                    ? categories[selected].label
+                    : rankings || pendingPath === rankingPath
+                      ? "Rankings"
+                      : "My lists"}
                 <span aria-hidden="true">{open ? "−" : "+"}</span>
             </Button>
             <div id="market-category-links" className={open ? "block" : "hidden lg:block"}>
+                <Link
+                    to={{ pathname: rankingPath, search: scope.toString() }}
+                    className={linkClass(rankings || pendingPath === rankingPath)}
+                    aria-current={rankings ? "page" : undefined}
+                    onClick={() => setOpen(false)}
+                >
+                    <ChartNoAxesCombined aria-hidden className="size-6 p-0.5" />
+                    <span>Rankings</span>
+                    {pendingPath === rankingPath && (
+                        <LoaderCircleIcon className="size-4 animate-spin" aria-label="Loading" />
+                    )}
+                </Link>
                 {myLists ? (
                     <Link
                         to={myLists.to}

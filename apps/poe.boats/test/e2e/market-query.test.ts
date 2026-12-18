@@ -38,8 +38,10 @@ import {
 import { yellowBeastMarket } from "~/lib/crafting-yellow-beasts";
 import { marketExchangeItemId } from "~/lib/market-exchange.server";
 import { marketProtectedAsk, mergeMarketPrices } from "~/lib/market-price-merge";
+import { getExchangeRankings } from "~/operations/exchange-ranking.server";
 import { getServerStatus } from "~/operations/server-status.server";
 import { bossRotaInputSchema } from "~/schemas/boss-rota";
+import { rankingInput } from "~/schemas/exchange-ranking";
 import { marketFiltersSchema } from "~/schemas/market";
 import { watchListPricesInputSchema } from "~/schemas/watch-lists";
 import { loadBossRota } from "~/services/boss-rota.server";
@@ -3529,3 +3531,44 @@ it("lists no season for Ruthless, solo self-found or private leagues stored befo
         seasons.filter((season) => (leagues as readonly string[]).includes(season.league)),
     ).toEqual([expect.objectContaining({ league: "Tracked Narrow" })]);
 });
+
+it.each(["pc", "poe2"])(
+    "replays settled short-term exchange rankings on MySQL for %s",
+    async (realm) => {
+        const database = db as unknown as TDatabase;
+        const chaos = "Metadata/Items/Currency/CurrencyRerollRare";
+        const divine = "Metadata/Items/Currency/CurrencyModValues";
+        const leagues = ["Rank A", "Rank B", "Rank C", "Rank D"];
+        await upsertStashCurrencyHourly(
+            database,
+            leagues.flatMap((league, index) =>
+                Array.from({ length: 54 }, (_, h) => ({
+                    realm,
+                    league,
+                    hour: hour - (10000 - index * 100 - h) * 3600,
+                    marketId: `${chaos}|${divine}`,
+                    volumeTraded: {
+                        [chaos]: 100,
+                        [divine]: h < 24 ? 100 : h < 42 ? 110 : h < 48 ? 125 : 132,
+                    },
+                })),
+            ),
+        );
+        const data = await getExchangeRankings(
+            database,
+            rankingInput.parse({ realm, league: "Rank D", hour: 24, days: "1", backtest: "yes" }),
+        );
+        expect(data.comparisons).toEqual(["Rank C", "Rank B", "Rank A"]);
+        expect(data.rows).toHaveLength(1);
+        expect(data.rows[0]).toMatchObject({
+            itemId: chaos,
+            passed: true,
+            price: 1,
+            volume: 2400,
+            median: 0.25,
+            buy: 1.1,
+            sell: 1.32,
+        });
+        expect(data.rows[0]?.actual).toBeCloseTo(0.2);
+    },
+);

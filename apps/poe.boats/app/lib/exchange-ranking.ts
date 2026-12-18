@@ -1,0 +1,196 @@
+export const HOUR = 3600;
+export const RANKING_RULES = {
+    comparisons: 3,
+    currentVolume: 100,
+    priorVolume: 10,
+    activeHours: 3,
+    priceFactor: 2,
+    cost: 0.03,
+    picks: 5,
+} as const;
+
+export interface RankingSeason {
+    league: string;
+    firstHour: number;
+    latestHour: number;
+}
+
+export function rankingMode(league: string) {
+    return /^(?:Hardcore|HC)\b|\b(?:Hardcore|HC)$/i.test(league) ? "hardcore" : "softcore";
+}
+
+export function comparisonSeasons(
+    seasons: RankingSeason[],
+    target: RankingSeason,
+    at: number,
+    hold: number,
+) {
+    const age = at - target.firstHour;
+    return seasons
+        .filter(
+            (s) =>
+                s.firstHour < target.firstHour &&
+                rankingMode(s.league) === rankingMode(target.league) &&
+                s.firstHour + age + hold <= Math.min(at, s.latestHour),
+        )
+        .sort((a, b) => b.firstHour - a.firstHour || a.league.localeCompare(b.league))
+        .slice(0, RANKING_RULES.comparisons);
+}
+
+export interface RankingPair {
+    marketId: string;
+    first: number;
+    second: number;
+    dayFirst: number;
+    daySecond: number;
+    lastFirst?: number;
+    lastSecond?: number;
+    hours: number;
+    latest: number;
+}
+
+export interface RankingPrice {
+    price: number;
+    volume: number;
+    quote: string;
+    rate: number;
+    lastRate?: number | null;
+}
+
+export type RankingBook = Map<string, RankingPrice>;
+
+// Six-hour volume-weighted prices. Convert both sides of each pair using the
+// same window. Choose one liquid route per item to avoid summing duplicate legs.
+export function rankingBook(
+    rows: RankingPair[],
+    at: number,
+    divine: string,
+    currencies: string[],
+): RankingBook {
+    const pairs = rows
+        .filter(
+            (p) =>
+                p.first > 0 &&
+                p.second > 0 &&
+                p.hours >= RANKING_RULES.activeHours &&
+                p.latest <= at &&
+                p.latest >= at - HOUR,
+        )
+        .map((p) => {
+            const [a, b] = p.marketId.split("|");
+            return { ...p, a: a!, b: b! };
+        });
+    const direct = new Map<string, number>([[divine, 1]]);
+    for (const p of pairs) {
+        if (p.a === divine && currencies.includes(p.b) && p.dayFirst >= RANKING_RULES.priorVolume)
+            direct.set(p.b, p.first / p.second);
+        if (p.b === divine && currencies.includes(p.a) && p.daySecond >= RANKING_RULES.priorVolume)
+            direct.set(p.a, p.second / p.first);
+    }
+    const book: RankingBook = new Map();
+    function offer(
+        item: string,
+        quote: string,
+        units: number,
+        paid: number,
+        daily: number,
+        lastRate: number | null,
+    ) {
+        const conversion = direct.get(quote);
+        if (item === divine || !conversion || daily <= 0) return;
+        const volume = daily * conversion;
+        const prior = book.get(item);
+        if (prior && (prior.volume > volume || (prior.volume === volume && prior.quote <= quote)))
+            return;
+        const rate = paid / units;
+        book.set(item, { price: rate * conversion, volume, quote, rate, lastRate });
+    }
+    for (const p of pairs) {
+        const last =
+            p.latest === at && p.lastFirst && p.lastSecond ? p.lastSecond / p.lastFirst : null;
+        offer(p.a, p.b, p.first, p.second, p.daySecond, last);
+        offer(p.b, p.a, p.second, p.first, p.dayFirst, last ? 1 / last : null);
+    }
+    return book;
+}
+
+export interface Comparison {
+    league: string;
+    entry: RankingBook;
+    exit: RankingBook;
+}
+
+function median(values: number[]) {
+    const sorted = values.toSorted((a, b) => a - b);
+    return (
+        (sorted[Math.floor(sorted.length / 2)]! + sorted[Math.floor((sorted.length - 1) / 2)]!) / 2
+    );
+}
+
+export function rankExchange(current: RankingBook, history: Comparison[]) {
+    if (!history.length) return [];
+    const rules = RANKING_RULES;
+    const rows = [];
+    for (const [itemId, now] of current) {
+        if (now.volume < rules.currentVolume) continue;
+        const samples = [];
+        for (const { league, entry, exit } of history) {
+            const start = entry.get(itemId);
+            const end = exit.get(itemId);
+            if (!start || !end || Math.min(start.volume, end.volume) < rules.priorVolume) break;
+            samples.push({
+                league,
+                entry: start.price,
+                exit: end.price,
+                change: end.price / start.price - 1,
+            });
+        }
+        if (samples.length !== history.length) continue;
+        const returns = samples.map((s) => s.change);
+        const worst = Math.min(...returns);
+        const relative = now.price / median(samples.map((s) => s.entry));
+        const checks = {
+            history: samples.length === rules.comparisons,
+            price: relative >= 1 / rules.priceFactor && relative <= rules.priceFactor,
+            margin: afterCost(worst) > 0,
+        };
+        rows.push({
+            itemId,
+            ...now,
+            samples,
+            worst,
+            median: median(returns),
+            relative,
+            checks,
+            passed: checks.history && checks.price && checks.margin,
+        });
+    }
+    return rows.sort(
+        (a, b) =>
+            b.worst - a.worst ||
+            b.median - a.median ||
+            b.volume - a.volume ||
+            a.itemId.localeCompare(b.itemId),
+    );
+}
+
+export function replayReturn(itemId: string, entry: RankingBook, exit: RankingBook) {
+    const buy = entry.get(itemId)?.price;
+    const sell = exit.get(itemId)?.price;
+    if (!buy || !sell) return null;
+    return sell / buy - 1;
+}
+
+export function afterCost(gross: number) {
+    return (1 + gross) * (1 - RANKING_RULES.cost) - 1;
+}
+
+export function replayStats(rows: { actual: number | null }[]) {
+    const returns = rows.flatMap((r) => (r.actual === null ? [] : [afterCost(r.actual)]));
+    return {
+        selected: rows.length,
+        priced: returns.length,
+        wins: returns.filter((x) => x > 0).length,
+        net: returns.length ? returns.reduce((a, b) => a + b, 0) / returns.length : null,
+    };
+}

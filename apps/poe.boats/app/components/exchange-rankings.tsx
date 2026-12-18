@@ -1,0 +1,515 @@
+import { useState } from "react";
+import { Form, Link, useNavigate, useNavigation } from "react-router";
+import { ExchangeItemName } from "~/components/market-exchange";
+import { Button, buttonVariants } from "~/components/ui/button";
+import { Checkbox } from "~/components/ui/checkbox";
+import { Input } from "~/components/ui/input";
+import { Label } from "~/components/ui/label";
+import { NativeSelect } from "~/components/ui/native-select";
+import { afterCost, HOUR, replayStats, RANKING_RULES as rules } from "~/lib/exchange-ranking";
+import { MARKET_CATEGORIES, POE2_EXCHANGE_CATEGORIES } from "~/lib/market-categories";
+import { marketCompactNumber, marketNumber } from "~/lib/market-number";
+import type { RankingInput, RankingResult } from "~/schemas/exchange-ranking";
+import { marketExchangeLink, marketFiltersSchema, poe2MarketExchangeLink } from "~/schemas/market";
+
+type Row = RankingResult["rows"][number];
+const field = "h-9 rounded-lg border border-input bg-background px-2 text-sm text-foreground";
+const pct = (x: number) => `${x > 0 ? "+" : ""}${(x * 100).toFixed(1)}%`;
+function ReturnValue({ value }: { value: number | null }) {
+    if (value === null) return <span className="text-muted-foreground">—</span>;
+    return (
+        <span
+            className={
+                value > 0
+                    ? "text-emerald-700 dark:text-emerald-400"
+                    : value < 0
+                      ? "text-destructive"
+                      : ""
+            }
+        >
+            {pct(value)}
+        </span>
+    );
+}
+
+function Replay({ rows, label }: { rows: Row[]; label: string }) {
+    const stats = replayStats(rows);
+    return (
+        <div>
+            <p className="text-muted-foreground">{label}</p>
+            <strong className="text-xl">
+                <ReturnValue value={stats.net} />
+            </strong>
+            <p className="text-xs">
+                {stats.wins} profitable · {stats.priced}/{stats.selected} priced
+            </p>
+        </div>
+    );
+}
+
+export function ExchangeRankings({
+    input,
+    result,
+}: {
+    input: RankingInput;
+    result: RankingResult;
+}) {
+    const { league, realm, days, hour } = input;
+    const { at, rows, seasons, comparisons, status, settled } = result;
+    const game = realm === "poe2" ? "poe2" : "poe1";
+    const pending = useNavigation().state === "loading";
+    const navigate = useNavigate();
+    const season = seasons.find((s) => s.league === league);
+    const latest = season ? 1 + (season.latestHour - season.firstHour) / HOUR : 0;
+    const [category, setCategory] = useState("");
+    const [includeFailed, setIncludeFailed] = useState(false);
+    const passed = rows.filter((row) => row.passed);
+    const categoryNames: Record<string, { label: string }> =
+        game === "poe2" ? POE2_EXCHANGE_CATEGORIES : MARKET_CATEGORIES;
+    const categoryName = (id: string) => categoryNames[id]?.label ?? "Other";
+    const categories = [...new Set(rows.map((r) => r.category))].sort((a, b) =>
+        categoryName(a).localeCompare(categoryName(b)),
+    );
+    const activeCategory = categories.includes(category) ? category : "";
+    const showAll = includeFailed || !passed.length;
+    const visible = (showAll ? rows : passed).filter(
+        (row) => !activeCategory || row.category === activeCategory,
+    );
+    const href = (hold: string, age?: number, backtest = input.backtest, target = league) => {
+        const params = new URLSearchParams({ league: target, hold });
+        if (backtest === "yes") params.set("backtest", "yes");
+        if (game === "poe1") params.set("realm", realm);
+        if (age !== undefined) params.set("hour", String(age));
+        return `?${params}`;
+    };
+    const itemLink = (itemId: string) =>
+        game === "poe2"
+            ? poe2MarketExchangeLink({ league, days: "7", q: "", category: "all" }, itemId)
+            : marketExchangeLink(
+                  marketFiltersSchema.parse({ realm, league, category: "currency" }),
+                  itemId,
+              );
+    return (
+        <>
+            <Form
+                method="get"
+                key={[league, hour, days, realm].join("/")}
+                className="flex flex-wrap items-end gap-3 text-sm"
+            >
+                {game === "poe1" && (
+                    <Label className="grid gap-1">
+                        Realm
+                        <NativeSelect
+                            name="realm"
+                            className={field}
+                            defaultValue={realm}
+                            onChange={(e) => navigate(`?realm=${e.target.value}&hold=${days}`)}
+                        >
+                            <option value="pc">PC</option>
+                            <option value="xbox">Xbox</option>
+                            <option value="sony">PlayStation</option>
+                        </NativeSelect>
+                    </Label>
+                )}
+                <Label className="grid min-w-0 gap-1">
+                    League
+                    <NativeSelect
+                        name="league"
+                        className={field}
+                        defaultValue={season ? league : ""}
+                    >
+                        <option value="">Default league</option>
+                        {seasons.map((s) => (
+                            <option key={s.league} value={s.league}>
+                                {s.league}
+                            </option>
+                        ))}
+                    </NativeSelect>
+                </Label>
+                <Label className="grid gap-1">
+                    League hour
+                    <Input
+                        name="hour"
+                        type="number"
+                        min={24}
+                        max={87600}
+                        className={`${field} w-28`}
+                        placeholder="Latest"
+                        defaultValue={hour}
+                    />
+                </Label>
+                <Input type="hidden" name="hold" value={days} />
+                {input.backtest === "yes" && <Input type="hidden" name="backtest" value="yes" />}
+                <Button type="submit" size="lg" disabled={pending}>
+                    {pending ? "Loading…" : "Run ranking"}
+                </Button>
+                {hour !== undefined && (
+                    <Link
+                        to={href(days)}
+                        className={buttonVariants({ variant: "outline", size: "lg" })}
+                    >
+                        Latest
+                    </Link>
+                )}
+            </Form>
+            <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
+                <nav aria-label="Holding period" className="flex gap-1 rounded-xl bg-muted p-1">
+                    {["1", "2", "3"].map((d) => (
+                        <Link
+                            key={d}
+                            to={href(d, hour)}
+                            aria-current={days === d ? "page" : undefined}
+                            className={buttonVariants({
+                                variant: days === d ? "default" : "ghost",
+                            })}
+                        >
+                            {d} {d === "1" ? "day" : "days"}
+                        </Link>
+                    ))}
+                </nav>
+                {at !== null && (
+                    <p className="text-muted-foreground">
+                        {status === "live"
+                            ? "Latest"
+                            : status === "replay"
+                              ? "Replay"
+                              : "Historical"}{" "}
+                        · Hour {hour ?? latest} ·{" "}
+                        {new Date(at * 1000).toISOString().slice(0, 16).replace("T", " ")} UTC
+                    </p>
+                )}
+                {latest > Number(days) * 24 + 29 && (
+                    <Link
+                        className="text-primary underline-offset-4 hover:underline"
+                        to={href(days, latest - 24 * Number(days) - 6)}
+                    >
+                        Replay last settled pick →
+                    </Link>
+                )}
+            </div>
+            {status === "stale" && (
+                <p role="status" className="rounded-lg border border-amber-500/50 p-3 text-sm">
+                    The latest observation is over two hours old. These are historical results.
+                    Check the league and current exchange before trading.
+                </p>
+            )}
+            {status === "unavailable" ? (
+                <p role="status">
+                    No data for that selection.{" "}
+                    {latest >= 24
+                        ? `Choose a league hour from 24 to ${latest}.`
+                        : "A full day of exchange observations is required."}
+                </p>
+            ) : (
+                <>
+                    <section className="rounded-xl border border-border bg-card p-4 text-sm">
+                        <h2 className="text-base font-semibold">
+                            {comparisons.length < rules.comparisons
+                                ? "Insufficient league history"
+                                : `${passed.length} of ${rows.length} ranked items passed`}
+                        </h2>
+                        <p className="mt-1 text-muted-foreground">
+                            {comparisons.length ? `Compared with ${comparisons.join(", ")}. ` : ""}
+                            {comparisons.length < rules.comparisons
+                                ? "Three earlier leagues in the same mode must have reached the exit hour. Any available comparisons are exploratory."
+                                : result.liquid +
+                                  " items met the current turnover threshold. The ranking requires prices at both ends in each earlier league."}
+                        </p>
+                        {settled && rows.length > 0 && (
+                            <div className="mt-4 grid gap-4 border-t pt-4 tabular-nums sm:grid-cols-3">
+                                <Replay
+                                    label="Top five · after checks"
+                                    rows={passed.slice(0, rules.picks)}
+                                />
+                                <Replay
+                                    label="Original top five"
+                                    rows={rows.slice(0, rules.picks)}
+                                />
+                                <Replay label="Eligible market" rows={rows} />
+                                <p className="text-xs text-muted-foreground sm:col-span-3">
+                                    Equal weights across priced picks after a 3% cost allowance.
+                                    Missing entries or exits are excluded.
+                                </p>
+                            </div>
+                        )}
+                        {status === "replay" && !settled && (
+                            <p className="mt-2">
+                                The six-hour exit window has not completed in this league.
+                            </p>
+                        )}
+                        {comparisons.length > 0 && (
+                            <Link
+                                to={href(days, hour, input.backtest === "yes" ? "no" : "yes")}
+                                className={buttonVariants({
+                                    variant: "outline",
+                                    className: "mt-4",
+                                })}
+                            >
+                                {input.backtest === "yes"
+                                    ? "Hide backtest"
+                                    : "Backtest earlier leagues"}
+                            </Link>
+                        )}
+                        {input.backtest === "yes" && (
+                            <div className="mt-4 space-y-2">
+                                <h3 className="font-medium">
+                                    Earlier selections at hour {hour ?? latest}
+                                </h3>
+                                {result.backtests.length ? (
+                                    <div className="overflow-x-auto">
+                                        <table className="w-full whitespace-nowrap text-right tabular-nums [&_td]:py-2 [&_th]:pr-4">
+                                            <thead className="text-xs text-muted-foreground">
+                                                <tr>
+                                                    <th className="text-left">League</th>
+                                                    <th>Prior leagues</th>
+                                                    <th>Original five</th>
+                                                    <th>After checks</th>
+                                                    <th>Priced / picks</th>
+                                                    <th>Eligible market</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {result.backtests.map((b) => (
+                                                    <tr
+                                                        key={b.league}
+                                                        className="border-t [&_td]:pr-4"
+                                                    >
+                                                        <th className="text-left">
+                                                            <Link
+                                                                className="text-primary hover:underline"
+                                                                to={href(
+                                                                    days,
+                                                                    hour ?? latest,
+                                                                    "no",
+                                                                    b.league,
+                                                                )}
+                                                            >
+                                                                {b.league}
+                                                            </Link>
+                                                        </th>
+                                                        <td>{b.comparisons}</td>
+                                                        <td>
+                                                            <ReturnValue value={b.original.net} />
+                                                        </td>
+                                                        <td>
+                                                            <ReturnValue value={b.checked.net} />
+                                                        </td>
+                                                        <td>
+                                                            {b.checked.priced} /{" "}
+                                                            {b.checked.selected}
+                                                        </td>
+                                                        <td>
+                                                            <ReturnValue value={b.market.net} />
+                                                        </td>
+                                                    </tr>
+                                                ))}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                ) : (
+                                    <p>No earlier league has completed this exit window yet.</p>
+                                )}
+                                <p className="text-xs text-muted-foreground">
+                                    Each row uses only earlier prices available at that point.
+                                    Returns average priced picks after 3% costs. A dash means no
+                                    priced picks. Select a league to inspect its replay.
+                                </p>
+                            </div>
+                        )}
+                        <details className="mt-3 text-muted-foreground">
+                            <summary className="cursor-pointer font-medium text-foreground">
+                                Rules and checks
+                            </summary>
+                            <ul className="mt-2 list-disc space-y-1 pl-5">
+                                <li>
+                                    Match hours since the first stored exchange observation in up to
+                                    three earlier leagues. A partial archive can shift this
+                                    comparison. Rank by the lowest historical return, then the
+                                    median.
+                                </li>
+                                <li>
+                                    Use the busiest qualifying pair’s six-hour volume-weighted price
+                                    in Divines. Require trades in at least {rules.activeHours} of
+                                    six hours, including one of the last two.
+                                </li>
+                                <li>
+                                    Require {rules.currentVolume} Div of turnover over 24 hours now
+                                    and {rules.priorVolume} Div at each earlier entry and exit.
+                                    Turnover uses six-hour conversion rates.
+                                </li>
+                                <li>
+                                    Pass only with three comparisons, a price between half and twice
+                                    the historical median entry, and a positive worst return after a
+                                    3% selling cost assumption.
+                                </li>
+                                <li>
+                                    Replay buys over the next six hours and sells over the same
+                                    window after the selected hold. Gold, order size and fill
+                                    probability are unknown. Historical gains are not forecasts.
+                                </li>
+                            </ul>
+                        </details>
+                    </section>
+                    {rows.length > 0 && (
+                        <section className="space-y-3">
+                            <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
+                                <NativeSelect
+                                    aria-label="Exchange category"
+                                    className={field}
+                                    value={activeCategory}
+                                    onChange={(e) => setCategory(e.target.value)}
+                                >
+                                    <option value="">All categories</option>
+                                    {categories.map((id) => (
+                                        <option key={id} value={id}>
+                                            {categoryName(id)}
+                                        </option>
+                                    ))}
+                                </NativeSelect>
+                                {passed.length ? (
+                                    <Label className="flex items-center gap-2">
+                                        <Checkbox
+                                            checked={includeFailed}
+                                            onCheckedChange={setIncludeFailed}
+                                        />{" "}
+                                        Include failed checks
+                                    </Label>
+                                ) : (
+                                    <span>No items passed. Showing the original ranking.</span>
+                                )}
+                            </div>
+                            {!visible.length && (
+                                <p>
+                                    No items passed in this category. Include failed checks to
+                                    inspect the results.
+                                </p>
+                            )}
+                            <div className="divide-y overflow-hidden rounded-xl border bg-card text-sm tabular-nums">
+                                {visible.map((r, i) => (
+                                    <article key={r.itemId} className="p-4">
+                                        <div className="grid items-center gap-3 xl:grid-cols-[minmax(14rem,1fr)_1.4fr]">
+                                            <div className="flex items-center gap-3">
+                                                <span className="text-lg font-medium text-muted-foreground">
+                                                    {i + 1}
+                                                </span>
+                                                <div className="min-w-0">
+                                                    <ExchangeItemName
+                                                        game={game}
+                                                        name={r.name}
+                                                        itemId={r.itemId}
+                                                        to={itemLink(r.itemId)}
+                                                        className="font-semibold wrap-anywhere hover:underline"
+                                                    />
+                                                    <p className="mt-1 text-xs text-muted-foreground">
+                                                        {categoryName(r.category)} · {r.quoteName}{" "}
+                                                        each · 6h {marketNumber(r.rate)} · 1h{" "}
+                                                        {r.lastRate === null
+                                                            ? "—"
+                                                            : marketNumber(r.lastRate)}
+                                                    </p>
+                                                    {r.lastRate !== null &&
+                                                        r.lastRate > r.rate * 1.1 && (
+                                                            <p className="mt-1 text-xs text-amber-700 dark:text-amber-400">
+                                                                Latest rate{" "}
+                                                                {pct(r.lastRate / r.rate - 1)} above
+                                                                the six-hour price
+                                                            </p>
+                                                        )}
+                                                </div>
+                                            </div>
+                                            <dl className="flex flex-wrap justify-between gap-3">
+                                                <div>
+                                                    <dt className="text-xs text-muted-foreground">
+                                                        Price · Div
+                                                    </dt>
+                                                    <dd>{marketNumber(r.price)}</dd>
+                                                </div>
+                                                <div>
+                                                    <dt className="text-xs text-muted-foreground">
+                                                        24h · Div
+                                                    </dt>
+                                                    <dd>{marketCompactNumber(r.volume)}</dd>
+                                                </div>
+                                                <div>
+                                                    <dt className="text-xs text-muted-foreground">
+                                                        Prior low
+                                                    </dt>
+                                                    <dd className="font-semibold">
+                                                        <ReturnValue value={r.worst} />
+                                                    </dd>
+                                                </div>
+                                                <div>
+                                                    <dt className="text-xs text-muted-foreground">
+                                                        Prior median
+                                                    </dt>
+                                                    <dd>
+                                                        <ReturnValue value={r.median} />
+                                                    </dd>
+                                                </div>
+                                                {settled && (
+                                                    <div>
+                                                        <dt className="text-xs text-muted-foreground">
+                                                            Replay net
+                                                        </dt>
+                                                        <dd>
+                                                            <ReturnValue
+                                                                value={
+                                                                    r.actual === null
+                                                                        ? null
+                                                                        : afterCost(r.actual)
+                                                                }
+                                                            />
+                                                        </dd>
+                                                    </div>
+                                                )}
+                                            </dl>
+                                        </div>
+                                        <details className="mt-2 text-xs text-muted-foreground">
+                                            <summary className="cursor-pointer">
+                                                {r.passed
+                                                    ? "Passed all checks"
+                                                    : "Failed " +
+                                                      [
+                                                          !r.checks.history && "history",
+                                                          !r.checks.price && "price",
+                                                          !r.checks.margin && "margin",
+                                                      ]
+                                                          .filter(Boolean)
+                                                          .join(", ")}{" "}
+                                                · {marketNumber(r.relative)}× median entry
+                                            </summary>
+                                            {r.samples.map((s) => (
+                                                <div
+                                                    key={s.league}
+                                                    className="mt-2 flex flex-wrap justify-between gap-x-3"
+                                                >
+                                                    <span>{s.league}</span>
+                                                    <span>
+                                                        {marketNumber(s.entry)} →{" "}
+                                                        {marketNumber(s.exit)} Div ·{" "}
+                                                        <ReturnValue value={s.change} />
+                                                    </span>
+                                                </div>
+                                            ))}
+                                            {settled && (
+                                                <p className="mt-2">
+                                                    {r.buy && r.sell
+                                                        ? "Replay " +
+                                                          marketNumber(r.buy) +
+                                                          " → " +
+                                                          marketNumber(r.sell) +
+                                                          " Div"
+                                                        : "No qualifying price at entry or exit"}
+                                                </p>
+                                            )}
+                                        </details>
+                                    </article>
+                                ))}
+                            </div>
+                        </section>
+                    )}
+                </>
+            )}
+        </>
+    );
+}
