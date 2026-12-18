@@ -6,9 +6,6 @@ settings:
 
 catalogs:
   default:
-    '@agents-dev/cli':
-      specifier: 0.9.4
-      version: 0.9.4
     '@base-ui/react':
       specifier: ^1.9.0
       version: 1.9.0
@@ -48,6 +45,9 @@ catalogs:
     '@playwright/test':
       specifier: ^1.65.1
       version: 1.65.1
+    '@qcksys/agent-cli':
+      specifier: 0.10.0
+      version: 0.10.0
     '@qcksys/drizzle-extensions':
       specifier: ^0.3.0
       version: 0.3.0
@@ -251,15 +251,15 @@ importers:
 
   .:
     devDependencies:
-      '@agents-dev/cli':
-        specifier: 'catalog:'
-        version: 0.9.4
       '@biomejs/biome':
         specifier: 'catalog:'
         version: 2.6.9
       '@changesets/cli':
         specifier: 'catalog:'
         version: 3.0.3
+      '@qcksys/agent-cli':
+        specifier: 'catalog:'
+        version: 0.10.0
       vite-plus:
         specifier: 'catalog:'
         version: 1.8.0(@opentelemetry/api@1.9.0)(@types/node@26.6.10)(@vitest/ui@5.1.1(vitest@5.1.1))(esbuild@0.28.2)(jiti@2.7.0)(jsdom@31.0.1(@noble/hashes@2.4.0))(msw@2.13.5(@types/node@26.6.10)(typescript@7.0.2))(playwright@1.65.1)(tsx@4.23.15)(typescript@7.0.2)(yaml@2.9.1)
@@ -746,11 +746,6 @@ packages:
 
   '@adobe/css-tools@4.5.0':
     resolution: {integrity: sha512-6OzddxPio9UiWTCemp4N8cYLV2ZN1ncRnV1cVGtve7dhPOtRkleRyx32GQCYSwDYgaHU3USMm84tNsvKzRCa1Q==}
-
-  '@agents-dev/cli@0.9.4':
-    resolution: {integrity: sha512-aYNMqbpTNgXWyZCPgx/mHSS+ZMaya1HKXZDjOdHL4CsAP0++eeVpXXp+iIb/Tm6QZnyyEjAnb9OMvz8Rwk7aOA==}
-    engines: {node: '>=20.12.0'}
-    hasBin: true
 
   '@aklinker1/rollup-plugin-visualizer@5.12.0':
     resolution: {integrity: sha512-X24LvEGw6UFmy0lpGJDmXsMyBD58XmX1bbwsaMLhNoM+UMQfQ3b2RtC+nz4b/NoRK5r6QJSKJHBNVeUdwqybaQ==}
@@ -1616,9 +1611,6 @@ packages:
       hono: '>=4.11.2'
       zod: ^3.25.0 || ^4.0.0
 
-  '@iarna/toml@2.2.5':
-    resolution: {integrity: sha512-trnsAYxU3xnS1gPHPyU961coFyLkh4gAD/0zQ5mymY4yOZ+CYvsPqUbOFSw0aDM4y0tV7tiFxL/1XfXPNC6IPg==}
-
   '@imagemagick/magick-wasm@0.0.46':
     resolution: {integrity: sha512-0HKJmmqUTFwXm6Z/1lGtOx7JE/FpZiJg8sXBnAho1NgzunEOkgUILU7rskUnYbtdG/hJiFe9viVatWuWDZ9S0g==}
 
@@ -2254,6 +2246,11 @@ packages:
 
   '@protobufjs/utf8@1.1.2':
     resolution: {integrity: sha512-b1UQwcEZ4yCnMCD8DAL1VlbvBJE9/IX4FTIp7BG1xYpf29SLazLSrqUkj4w7Y5y7cCVP6E5tcqqcI0xemPkHug==}
+
+  '@qcksys/agent-cli@0.10.0':
+    resolution: {integrity: sha512-v+2pTqHXBcxWM1a7zgynPFpGlMHBE2Or6T3Owmak7Lxi2bLZoLQ7gfSCV225nFMtl1fYCPenNkmDzYVsor18EA==}
+    engines: {node: '>=26.0.0'}
+    hasBin: true
 
   '@qcksys/drizzle-extensions@0.3.0':
     resolution: {integrity: sha512-e7D9j/LLTaS42Bir7UphyMuzYpSgdUPC5vFr9MOqxsALwPPrfmEuKb6kpzMA8a5cCtItI/x1TrFlhhxuDkmzHQ==}
@@ -6777,15 +6774,6 @@ snapshots:
 
   '@adobe/css-tools@4.5.0': {}
 
-  '@agents-dev/cli@0.9.4':
-    dependencies:
-      '@clack/prompts': 1.9.0
-      '@iarna/toml': 2.2.5
-      commander: 14.0.3
-      jsonc-parser: 3.3.1
-      picocolors: 1.1.1
-      yaml: 2.9.1
-
   '@aklinker1/rollup-plugin-visualizer@5.12.0':
     dependencies:
       open: 8.4.2
@@ -7692,8 +7680,6 @@ snapshots:
       hono: 4.13.22
       zod: 4.6.7
 
-  '@iarna/toml@2.2.5': {}
-
   '@imagemagick/magick-wasm@0.0.46': {}
 
   '@img/colour@1.1.0': {}
@@ -8153,6 +8139,8 @@ snapshots:
   '@protobufjs/pool@1.1.0': {}
 
   '@protobufjs/utf8@1.1.2': {}
+
+  '@qcksys/agent-cli@0.10.0': {}
 
   '@qcksys/drizzle-extensions@0.3.0(drizzle-orm@1.0.0-rc.5(@opentelemetry/api@1.9.0)(@planetscale/database@1.20.2)(@types/better-sqlite3@9.6.0)(@types/mssql@9.1.9)(@types/pg@8.15.6)(better-sqlite3@13.2.0)(bun-types@1.3.11)(mssql@11.0.1)(mysql2@3.24.6(@types/node@26.6.10))(valibot@1.5.0(typescript@7.0.2))(zod@4.6.7))(react@19.3.1)':
     dependencies:

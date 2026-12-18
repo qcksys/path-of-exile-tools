@@ -4,9 +4,7 @@
 //
 // This exists because the failure is otherwise silent. Claude Code reads MCP
 // configuration once, at session start, and a server it never loaded is not an
-// error anywhere — its tools are simply not in the list. The file is generated
-// and gitignored, so a fresh clone, a main checkout nobody re-synced, and a
-// worktree older than its `.worktreeinclude` entry all start without it.
+// error anywhere — its tools are simply not in the list.
 //
 // It reports and never repairs: generating the file takes an install a fresh
 // worktree does not have, and the session that needed it has already started.
@@ -72,7 +70,7 @@ export function describeMcpConfigGap(gap: McpConfigGap): string {
         ? "This checkout has no .mcp.json, so none of the project's MCP servers loaded"
         : "This checkout's .mcp.json is older than .agents/agents.json, so some of the project's MCP servers did not load";
 
-    return `${what}: ${gap.missing.join(", ")}. Their tools are absent from this session, not broken. Claude Code reads MCP configuration once, at session start, so tell the user: run \`vp install\` (its prepare step runs \`vp run agents:sync\`) in this checkout and start a new session — and in the main checkout too, which is where new worktrees copy the file from. See docs/worktrees.md.`;
+    return `${what}: ${gap.missing.join(", ")}. Claude Code reads MCP configuration at session start. Run \`vp install\` in this checkout (its prepare step runs \`vp run agents:sync\`) and start a new session. See docs/worktrees.md.`;
 }
 
 async function main(): Promise<void> {

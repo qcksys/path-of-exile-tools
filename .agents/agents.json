@@ -11,7 +11,13 @@
     },
     "syncMode": "commit-generated",
     "mcp": {
-        "servers": {}
+        "servers": {
+            "poe-boats-dev": {
+                "transport": "http",
+                "enabled": true,
+                "url": "https://dev.poe.boats/mcp"
+            }
+        }
     },
     "workspace": {
         "vscode": {

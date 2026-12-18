@@ -10,7 +10,6 @@ allowBuilds:
   workerd: true
 
 catalog:
-  '@agents-dev/cli': 0.9.4
   "@base-ui/react": ^1.9.0
   '@better-auth/drizzle-adapter': ^1.7.28
   "@biomejs/biome": 2.6.9
@@ -24,6 +23,7 @@ catalog:
   '@modelcontextprotocol/sdk': ^1.32.2
   '@planetscale/database': ^1.20.2
   '@playwright/test': ^1.65.1
+  '@qcksys/agent-cli': 0.10.0
   '@qcksys/drizzle-extensions': ^0.3.0
   '@qcksys/pino-cloudflare': ^0.1.0
   '@react-router/dev': ^8.5.3

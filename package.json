@@ -14,9 +14,9 @@
         "prepare": "node scripts/prepare-worktree.ts && vp config && vp run agents:sync"
     },
     "devDependencies": {
-        "@agents-dev/cli": "catalog:",
         "@biomejs/biome": "catalog:",
         "@changesets/cli": "catalog:",
+        "@qcksys/agent-cli": "catalog:",
         "vite-plus": "catalog:"
     },
     "engines": {

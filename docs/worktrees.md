@@ -7,7 +7,7 @@ when the repair does not run.
 | Symptom | Cause | Repaired by |
 | --- | --- | --- |
 | Commits in a worktree run the main checkout's hooks, or none | An absolute `core.hooksPath` written per worktree | `prepare`, plus the `PreToolUse` hook on `git commit` |
-| The session has none of the project's MCP servers | `.mcp.json` is generated and gitignored, and Claude Code reads it once, at session start | [`.worktreeinclude`](../.worktreeinclude); the `SessionStart` hook says so when it did not arrive |
+| Claude Code is missing a project MCP server | `.mcp.json` was missing or stale at session start | Run `vp install` in the worktree and start a new session |
 | A package runs without the main checkout's local env overrides | `.env` and `.env.local` are gitignored | [`.worktreeinclude`](../.worktreeinclude) |
 | Builds, type checks and tests fail with errors that look like source bugs | The worktree has no `node_modules` | By hand: `vp install` |
 
@@ -57,16 +57,18 @@ Two mistakes to avoid when diagnosing this:
   the hook runs on every shell call. Its value uses permission-rule syntax (`Bash(git commit *)`),
   not the matcher's regex.
 
+## Project MCP servers
+
+Each checkout includes `.mcp.json` for Claude Code and `.codex/config.toml` for Codex.
+After changing `.agents/agents.json`, run `vp run agents:sync` and `vp run agents:check`
+and commit both generated files with the source. Claude Code reads `.mcp.json` at session
+start. The [session hook](../scripts/check-claude-mcp.ts) reports missing servers.
+
 ## Gitignored files a worktree needs
 
 [`.worktreeinclude`](../.worktreeinclude) lists files Claude Code and Codex copy from the main
 checkout into each worktree they create, provided the files are also gitignored.
 
-- `/.mcp.json` and `/.codex/config.toml` are the MCP configuration `vp run agents:sync` generates
-  from `.agents/agents.json`. `.mcp.json` has to be copied rather than generated in the worktree,
-  because Claude Code reads it once, at session start, before a fresh worktree has been installed.
-  [`scripts/check-claude-mcp.ts`](../scripts/check-claude-mcp.ts) runs at `SessionStart` and names
-  any declared server the file lacks, because a server Claude Code never loaded produces no error.
 - `/.agents/local.json` holds optional MCP credentials the sync reads.
 - `apps/*/.env`, `apps/*/.env.local`, `packages/*/.env` and `packages/*/.env.local` are local env
   overrides. Each package's committed `.env.schema` resolves its credentials from 1Password, but an
@@ -76,12 +78,8 @@ checkout into each worktree they create, provided the files are also gitignored.
 
 Deployment credentials and local databases (`data.db`, `data.duckdb`) are deliberately left out.
 
-Three mechanics to know:
-
-- **The copy comes from the main checkout.** Run `vp install` there (its `prepare` step runs
-  `vp run agents:sync`), or a new worktree receives no MCP configuration.
-- **It applies only to worktrees created after the entry was added.** Copy the file into an existing
-  worktree by hand, or run `vp install` there and start a new session.
+- **The copy comes from the main checkout when the worktree is created.** Copy any later
+  changes to local overrides into an existing worktree by hand.
 - **The file is read from the repository root**, so a `.worktreeinclude` inside a worktree does
   nothing.
 

@@ -138,18 +138,18 @@ Playwright builds and previews the app on `127.0.0.1:4173` using the inert test 
 
 ## Agent configuration
 
-[agents](https://github.com/amtiYo/agents) manages repository MCP configuration from `.agents/agents.json`. PlanetScale is enabled for Codex and Claude Code. Dependency installation runs the sync automatically; after editing the shared configuration, run:
+[@qcksys/agent-cli](https://www.npmjs.com/package/@qcksys/agent-cli) configures the `poe-boats-dev` MCP server for Codex and Claude Code. It connects to `https://dev.poe.boats/mcp` over Streamable HTTP. Public tools work without credentials.
+
+`vp install` syncs the configuration automatically. After editing `.agents/agents.json`, run both commands below.
 
 ```sh
 vp run agents:sync
 vp run agents:check
 ```
 
-Sync generates `.codex/config.toml` and `.mcp.json` locally. These files, `.agents/generated/`, and optional secrets in `.agents/local.json` are gitignored. Commit `.agents/agents.json` as the shared MCP source. Keep repository instructions in `AGENTS.md`; the root `CLAUDE.md` imports it.
+Commit the generated `.codex/config.toml` and `.mcp.json` alongside `.agents/agents.json`. Keep credentials out of all three files. Keep repository instructions in `AGENTS.md`, which the root `CLAUDE.md` imports.
 
-Restart the client's MCP servers after syncing and complete PlanetScale authentication when prompted.
-
-New agent worktrees copy the generated MCP files and local env overrides from the main checkout through [`.worktreeinclude`](.worktreeinclude), so keep the main checkout synced. See [working in a git worktree](docs/worktrees.md) for that and for the `core.hooksPath` repair.
+Start a new client session after syncing. See [working in a git worktree](docs/worktrees.md) for local overrides and the `core.hooksPath` repair.
 
 ## Local game data
 
