@@ -211,7 +211,10 @@ while replay fills use the subsequent six hours.
 Each ranking uses the most liquid qualifying pair over 24 hours and the last six hours'
 volume-weighted exchange rates. It requires three traded hours out of six, one in the last
 two, 100 Div turnover at selection and 10 Div at each historical endpoint. Earlier leagues
-must match the mode and already have reached the comparison exit. The lowest return sorts
+must match the mode and already have reached the comparison exit. Rankings and charts use
+the three most recent such leagues with at least one item meeting the turnover and trading
+requirements at both endpoints. This skips market-wide gaps. Missing prices for an individual
+item never change its comparison leagues. The lowest return sorts
 first in descending order, with the median breaking ties. The additional checks require
 three comparisons, an entry within a factor of two of the historical median, and a gain
 at the weakest endpoint after an assumed 3% cost. The same allowance applies to replay

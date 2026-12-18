@@ -65,9 +65,9 @@ describe("short-term exchange rankings", () => {
         });
         expect(prices.get("chaos")?.price).toBe(0.05);
     });
-    it("omits permanent leagues and keeps mode, age and prior outcomes separate", () => {
+    it("omits permanent leagues and keeps mode, age and prior outcomes separate", async () => {
         const target = seasons[4]!;
-        const prior = comparisonSeasons(
+        const prior = await comparisonSeasons(
             [
                 ...seasons,
                 season("Hardcore Side", 890),
@@ -78,6 +78,7 @@ describe("short-term exchange rankings", () => {
             target,
             at,
             24 * HOUR,
+            async () => book(1),
         );
         expect(prior.map((s) => s.league)).toEqual(["Three", "Two", "One"]);
         expect(
@@ -88,6 +89,24 @@ describe("short-term exchange rankings", () => {
                 season("First", 100),
             ])[0]?.latestHour,
         ).toBe(99 * HOUR);
+    });
+    it("skips market-wide gaps without replacing losing or missing individual items", async () => {
+        const input = rankingInput.parse({ league: "Now", hour: 24, days: "7", timing: "no" });
+        const load = async (league: string, t: number) => {
+            const entry = (t / HOUR) % 250 === 23;
+            if (league === "Three" && !entry) return book(2, 9);
+            return book(league === "Two" && !entry ? 0.7 : 1);
+        };
+        const result = await evaluateRanking(input, seasons, at, load);
+        expect(result.comparisons).toEqual(["Two", "One", "Seed"]);
+        expect(result.rows[0]?.worst).toBeCloseTo(-0.3);
+        expect(result.rows[0]?.passed).toBe(false);
+        const other = new Map([["other", book(1).get("gem")!]]);
+        const missing = await evaluateRanking(input, seasons, at, async (league, t) =>
+            league === "Three" ? other : load(league, t),
+        );
+        expect(missing.comparisons).toEqual(["Three", "Two", "One"]);
+        expect(missing.rows).toHaveLength(0);
     });
     it("requires liquidity at every endpoint, checks entry price and the weakest return", () => {
         const histories = [1.08, 1.3, 1.15].map((r, i) => ({

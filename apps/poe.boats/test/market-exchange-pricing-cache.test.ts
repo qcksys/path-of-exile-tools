@@ -96,7 +96,8 @@ it("reuses ranking books by league and hour and invalidates only a corrected lea
             };
         if (sql.includes("currency_hourly")) {
             selectBook(params);
-            return { rows: [[`${chaos}|${divine}`, 2000, 10, 8000, 40, 200, 1, 6, hour]] };
+            const at = Math.max(...params.filter((p): p is number => typeof p === "number"));
+            return { rows: [[`${chaos}|${divine}`, 2000, 10, 8000, 40, 200, 1, 6, at]] };
         }
         return { rows: [] };
     }) as unknown as TDatabase;

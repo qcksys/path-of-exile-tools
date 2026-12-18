@@ -20,22 +20,46 @@ export function rankingMode(league: string) {
     return /^(?:Hardcore|HC)\b|\b(?:Hardcore|HC)$/i.test(league) ? "hardcore" : "softcore";
 }
 
-export function comparisonSeasons(
+export async function comparisonSeasons(
     seasons: RankingSeason[],
     target: RankingSeason,
     at: number,
     hold: number,
+    load: (league: string, at: number) => Promise<RankingBook>,
 ) {
     const age = at - target.firstHour;
-    return seasons
+    const candidates = seasons
         .filter(
             (s) =>
                 s.firstHour < target.firstHour &&
                 rankingMode(s.league) === rankingMode(target.league) &&
                 s.firstHour + age + hold <= Math.min(at, s.latestHour),
         )
-        .sort((a, b) => b.firstHour - a.firstHour || a.league.localeCompare(b.league))
-        .slice(0, RANKING_RULES.comparisons);
+        .sort((a, b) => b.firstHour - a.firstHour || a.league.localeCompare(b.league));
+    const history: (Comparison & { season: RankingSeason })[] = [];
+    const { comparisons, priorVolume } = RANKING_RULES;
+    // A league may keep publishing empty snapshots after trading ends. Test coverage
+    // across the whole market before considering any individual item's performance.
+    while (candidates.length && history.length < comparisons) {
+        const batch = candidates.splice(0, comparisons - history.length);
+        const windows = await Promise.all(
+            batch.map(async (season) => {
+                const hour = season.firstHour + age;
+                const entry = await load(season.league, hour);
+                const exit = await load(season.league, hour + hold);
+                return { season, league: season.league, entry, exit };
+            }),
+        );
+        for (const window of windows) {
+            for (const [item, start] of window.entry) {
+                const end = window.exit.get(item);
+                if (!end || Math.min(start.volume, end.volume) < priorVolume) continue;
+                history.push(window);
+                break;
+            }
+        }
+    }
+    return history;
 }
 
 export interface RankingPair {
