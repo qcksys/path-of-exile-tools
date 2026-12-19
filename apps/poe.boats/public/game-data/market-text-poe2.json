@@ -1,5 +1,5 @@
 {
-  "build": "1.0.0.5.2",
+  "build": "1.0.0.5.3",
   "schemaSha256": "232de549d8cc2851cd1d96be8591c9316722b0f517d765c6a949d35465ec1623",
   "skills": {
     "Ice Nova": "Conjure a wave of ice in all directions, Knocking Back enemies based on how close they are to you. Casting Ice Nova targeting near a Frostbolt Projectile will cause it to originate from the Frostbolt instead of you. Consumes a Cold Infusion if possible to leave a patch of Chilled Ground.",

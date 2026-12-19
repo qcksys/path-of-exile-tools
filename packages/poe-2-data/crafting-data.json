@@ -1,7 +1,7 @@
 {
   "format": 1,
   "game": "poe2",
-  "patch": "1.0.0.5.2",
+  "patch": "1.0.0.5.3",
   "source": {
     "basesSha256": "c0628b0649650b7177619b22fd92390e4e3f359c27e9303247bdf2c49b1e626d",
     "modsSha256": "83bf8200c92c035055c45e184d64b406fc83088d58131d5c291d3d84b3b2b88e",
