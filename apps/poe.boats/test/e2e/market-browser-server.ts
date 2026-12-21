@@ -79,6 +79,20 @@ await upsertStashCurrencyHourly(
         })),
     ),
 );
+// Exchange items are priced in divines, so each hour's chaos pairs need the Divine Orb market.
+const divine = "Metadata/Items/Currency/CurrencyModValues";
+await upsertStashCurrencyHourly(
+    db as unknown as TDatabase,
+    ["Exchange One", "Exchange Two"].flatMap((league) =>
+        Array.from({ length: 72 }, (_, index) => ({
+            realm: "pc",
+            league,
+            marketId: `${divine}|${chaos}`,
+            hour: latestHour - index * 3600,
+            volumeTraded: { [divine]: 10, [chaos]: 2000 },
+        })),
+    ),
+);
 const portal = "Metadata/Items/Currency/CurrencyPortal";
 const exalted = "Metadata/Items/Currency/CurrencyAddModToRare";
 const doctor = "Metadata/Items/DivinationCards/DivinationCardTheDoctor";
@@ -117,7 +131,6 @@ await upsertStashCurrencyHourly(db as unknown as TDatabase, [
         highestStock: null,
     },
 ]);
-const divine = "Metadata/Items/Currency/CurrencyModValues";
 const annul = "Metadata/Items/Currency/CurrencyRemoveMod";
 const fracture = "Metadata/Items/Currency/CurrencyFractureRare";
 const perfect = "Metadata/Items/Currency/CurrencyAddSkillGemSocket5";

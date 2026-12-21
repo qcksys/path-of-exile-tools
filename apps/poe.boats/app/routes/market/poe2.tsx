@@ -82,7 +82,7 @@ function UniqueSearchResults({ matches }: { matches: { name: string; base: strin
 }
 
 export default function Poe2MarketIndex({ loaderData }: Pick<Route.ComponentProps, "loaderData">) {
-    const { filters, seasons, season, rows, unit, priceRates } = loaderData;
+    const { filters, seasons, season, rows, priceRates } = loaderData;
     const pending = usePendingSearchParams();
     const category = filters.category === "all" ? null : POE2_EXCHANGE_CATEGORIES[filters.category];
     const itemLink = useCallback(
@@ -133,7 +133,6 @@ export default function Poe2MarketIndex({ loaderData }: Pick<Route.ComponentProp
                         label={`${category?.label ?? "All items"} exchange`}
                         rows={rows}
                         game="poe2"
-                        unit={unit}
                         rates={priceRates}
                         itemLink={itemLink}
                     />

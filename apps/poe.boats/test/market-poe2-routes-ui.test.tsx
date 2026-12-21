@@ -7,7 +7,7 @@ import { dbContext } from "~/context";
 import { createDbConnection } from "~/db/client";
 import { getMarketExchangeItem, getPoe2MarketExchange } from "~/db/queries/market.queries";
 import type { MarketExchangeListRow } from "~/lib/market-exchange";
-import { marketPriceTrend } from "~/lib/market-price-change";
+import { type MarketPriceTrend, marketPriceTrend } from "~/lib/market-price-change";
 import Poe2MarketIndex, { loader as listLoader } from "~/routes/market/poe2";
 import Poe2MarketExchangeItem, { loader as exchangeLoader } from "~/routes/market/poe2-exchange";
 import Poe2Market from "~/routes/market-poe2";
@@ -32,33 +32,49 @@ const divine = "Metadata/Items/Currency/CurrencyModValues";
 const rune = "Metadata/Items/SoulCores/RuneFire";
 const season = { league: "Rites", firstHour: hour - 86400, latestHour: hour };
 
+/** A price trend as an exchange row's own fields, which hold its trend in divines. */
+function divineTrend(trend: MarketPriceTrend) {
+    return {
+        hourly: trend.hourly,
+        sixHourly: trend.sixHourly,
+        history: trend.daily,
+        change24h: trend.change24h,
+        change3d: trend.change3d,
+        change: trend.change7d,
+    };
+}
+
+// 800 exalted at 400 exalted per divine.
 const runeRow: MarketExchangeListRow = {
     itemId: rune,
     name: "Desert Rune",
     category: "runes",
-    price: 800,
+    price: 800 / 400,
     via: { itemId: divine, name: "Divine Orb" },
     hour,
     current: true,
-    volume: 12_000,
-    history: [600, null, null, null, null, null, 800],
-    change: 1 / 3,
-    hourly: Array<number | null>(24).fill(800),
-    sixHourly: Array<number>(12).fill(800),
-    divineTrend: marketPriceTrend(Array<number>(72).fill(2), [
-        1.5,
-        null,
-        null,
-        null,
-        null,
-        null,
-        2,
-    ]),
-    change24h: 0,
-    change3d: null,
+    volume: 12_000 / 400,
+    ...divineTrend(
+        marketPriceTrend(Array<number>(72).fill(2), [1.5, null, null, null, null, null, 2]),
+    ),
     pair: { quoteId: divine, name: "Divine Orb", rate: 2 },
     recentVolume: { hourly: Array<number>(24).fill(1), daily: Array<number>(7).fill(30) },
 };
+/** An item page's own item also has its trend in the other price currencies. */
+const runeItem = {
+    ...runeRow,
+    currencyTrends: {
+        exalted: {
+            hourly: Array<number | null>(24).fill(800),
+            sixHourly: Array<number>(12).fill(800),
+            daily: [600, null, null, null, null, null, 800],
+            change24h: 0,
+            change3d: null,
+            change7d: 1 / 3,
+        },
+    },
+};
+const priceRates = { divine: 1, exalted: 400, chaos: 1600, annul: 20 };
 
 function exchangeFixture(filters: Poe2MarketFilters) {
     const league = filters.league || season.league;
@@ -66,9 +82,8 @@ function exchangeFixture(filters: Poe2MarketFilters) {
         filters: { ...filters, league },
         seasons: [season],
         season,
-        unit: "exalted" as const,
-        divine: 400,
-        priceRates: { exalted: 1, chaos: 4, annul: 1 / 20, divine: 1 / 400 },
+        unit: "divine" as const,
+        priceRates,
         orbRates: {
             hour,
             rates: [
@@ -93,21 +108,19 @@ beforeEach(() => {
         seasons: [season],
         latestHour: hour,
         historyStart: hour - Number(input.days) * 86400 + 3600,
-        unit: "exalted",
-        item: input.itemId === rune ? runeRow : null,
-        divine: 400,
-        priceRates: { exalted: 1, chaos: 4, annul: 1 / 20, divine: 1 / 400 },
+        unit: "divine",
+        item: input.itemId === rune ? runeItem : null,
+        priceRates,
         history: {
             prices: [
                 {
                     hour,
-                    price: 800,
-                    divineRate: 400,
-                    currencyRates: { chaos: 0.25, annul: 20 },
-                    low: 760,
-                    high: 840,
-                    p25: 780,
-                    p75: 820,
+                    price: 800 / 400,
+                    currencyRates: { exalted: 1 / 400, chaos: 1 / 1600, annul: 1 / 20 },
+                    low: 760 / 400,
+                    high: 840 / 400,
+                    p25: 780 / 400,
+                    p75: 820 / 400,
                     via: divine,
                     units: 30,
                 },
@@ -217,8 +230,8 @@ it("shows sub-Divine PoE 2 prices and trend ranges as inverse ratios", async () 
         rows: [
             {
                 ...runeRow,
-                price: 100,
-                divineTrend: marketPriceTrend([0.1, 0.25], [0.1, 0.25]),
+                price: 100 / 400,
+                ...divineTrend(marketPriceTrend([0.1, 0.25], [0.1, 0.25])),
                 pair: { quoteId: divine, name: "Divine Orb", rate: 0.25 },
             },
         ],
@@ -240,14 +253,14 @@ it("reapplies the current sort and signed bounds when switching price change per
                 ...runeRow,
                 name: "Unknown",
                 itemId: "unknown",
-                divineTrend: marketPriceTrend([], []),
+                ...divineTrend(marketPriceTrend([], [])),
             },
             runeRow,
             {
                 ...runeRow,
                 name: "Rising",
                 itemId: "rising",
-                divineTrend: marketPriceTrend([1, ...Array<number>(23).fill(4), 2], [4, 2]),
+                ...divineTrend(marketPriceTrend([1, ...Array<number>(23).fill(4), 2], [4, 2])),
             },
         ],
     }));
@@ -284,6 +297,11 @@ it("lists a category's exchange items valued in fractional Divines, in every PoE
     expect(row.cells[1]!.textContent).toContain("via Divine Orb");
     fireEvent.click(screen.getByRole("button", { name: "Exalted Orb" }));
     expect(value()).toBe("800 exalted");
+    // The change column stays in divines whatever the value display.
+    expect(screen.getByRole("group", { name: "Price change period" }).textContent).toContain(
+        "Sort and filter change in Divine Orbs over",
+    );
+    expect(row.cells[2]!.innerHTML).toContain("Low 1.5 ");
     fireEvent.click(screen.getByRole("button", { name: "Chaos Orb" }));
     expect(value()).toBe("3,200 chaos");
     fireEvent.click(screen.getByRole("button", { name: "Orb of Annulment" }));
@@ -303,7 +321,7 @@ it.each([
 ] as const)("shows a %s Divine price in trading units", async (amount, expected) => {
     vi.mocked(getPoe2MarketExchange).mockImplementation(async (_db, filters) => ({
         ...exchangeFixture(filters),
-        rows: [{ ...runeRow, price: 400 * amount }],
+        rows: [{ ...runeRow, price: amount }],
     }));
     showMarket("/2/market/runes?league=Rites");
     const row = (await screen.findByRole("link", { name: "Desert Rune" })).closest("tr")!;
@@ -331,7 +349,7 @@ it("opens a PoE 2 exchange item's page and returns to its category", async () =>
         itemId: rune,
     });
     expect(page.textContent).toContain("Runes · Rites · Currency exchange");
-    expect(page.textContent).toContain("Exalted value, averaged over 7 days");
+    expect(page.textContent).toContain("Value traded, averaged over 7 days");
     // PoE 2 has one realm, so the page offers only its season and period.
     expect(screen.queryByRole("combobox", { name: "Realm" })).toBeNull();
     expect(screen.getByRole("combobox", { name: "Season" })).toBeTruthy();

@@ -3,10 +3,10 @@ import { Link } from "react-router";
 import { CurrencyLabel } from "~/components/currency-label";
 import { LocalTime } from "~/components/local-time";
 import {
-    EXCHANGE_UNIT_NAMES,
     ExchangeItemName,
     ExchangePair,
     ExchangePrice,
+    exchangePrice,
     exchangeTrend,
     MarketPriceTrends,
     useMarketDisplay,
@@ -55,17 +55,15 @@ export function MarketExchangeItem({
     );
     const [series, setSeries] = useState(PRICE_SERIES);
     const [showLowVolume, setShowLowVolume] = useState(false);
-    const unitName = EXCHANGE_UNIT_NAMES[unit].replace(/ Orb$/, "");
     const [display, setDisplay] = useMarketDisplay();
     const available = MARKET_PRICE_CURRENCIES[game].filter(
-        (c) =>
-            c === unit ||
-            priceRates[c] ||
-            history.prices.some((p) => (c === "divine" ? p.divineRate : p.currencyRates?.[c])),
+        (c) => c === unit || priceRates[c] || history.prices.some((p) => p.currencyRates[c]),
     );
     const currency = display === "adaptive" || !available.includes(display) ? unit : display;
     const comparison = MARKET_PRICE_CURRENCY_NAMES[currency].replace(/ Orb$/, "");
-    const trend = item.currencyTrends?.[currency] ?? exchangeTrend(item, currency === "divine");
+    const trend = exchangeTrend(item, currency);
+    const volume =
+        item.volume === null ? null : exchangePrice(item.volume, priceRates, currency, game);
     const activePairs = history.pairs.filter(
         (entry) => !entry.lowVolume || entry.quoteId === item.via?.itemId,
     );
@@ -75,13 +73,8 @@ export function MarketExchangeItem({
     const shownSeries = pair?.quoteId ?? PRICE_SERIES;
     const points = pair
         ? pair.hours.map(({ rate, ...point }) => ({ ...point, value: rate }))
-        : history.prices.map(({ price, divineRate, currencyRates, ...point }) => {
-              const rate =
-                  currency === unit
-                      ? 1
-                      : currency === "divine"
-                        ? divineRate
-                        : currencyRates?.[currency];
+        : history.prices.map(({ price, currencyRates, ...point }) => {
+              const rate = currency === unit ? 1 : currencyRates[currency];
               const convert = (value: number | null) =>
                   rate && value !== null ? value / rate : null;
               return {
@@ -201,15 +194,15 @@ export function MarketExchangeItem({
                     )}
                     {summary(
                         "Volume / hour",
-                        item.volume === null ? (
-                            "—"
-                        ) : (
+                        volume ? (
                             <>
-                                {compact(item.volume)}{" "}
-                                <CurrencyLabel currency={unit} game={game} iconOnly />
+                                {compact(volume.amount)}{" "}
+                                <CurrencyLabel currency={volume.currency} game={game} iconOnly />
                             </>
+                        ) : (
+                            "—"
                         ),
-                        `${unitName} value, averaged over ${MARKET_EXCHANGE_DAYS} days`,
+                        `Value traded, averaged over ${MARKET_EXCHANGE_DAYS} days`,
                     )}
                     {summary("Most traded", <ExchangePair row={item} game={game} />)}
                 </div>

@@ -197,7 +197,7 @@ it("reuses the league's pairs for other items and a finished price across histor
     const first = database();
     const input = { realm: "pc" as const, league, itemId: divine, days: "7" as const };
     const seven = await getMarketExchangeItem(first.db, input);
-    expect(seven.item?.price).toBe(12);
+    expect(seven.item?.price).toBe(1);
     const priceQueries = first.query.mock.calls.map(([sql]) => sql);
     const dailyPricing = priceQueries.filter(
         (sql) => sql.includes("_currency_daily`") && sql.includes("json_arrayagg("),
@@ -205,7 +205,7 @@ it("reuses the league's pairs for other items and a finished price across histor
     expect(dailyPricing).toHaveLength(1);
     expect(dailyPricing[0]).toContain("group by");
     expect(recorder.spans.filter((span) => span.name === "market.exchange_recent")).toHaveLength(1);
-    expect(seven.priceRates.divine).toBe(1 / 12);
+    expect(seven.priceRates).toEqual({ divine: 1, chaos: 12 });
     expect(
         recorder.spans.findLast((s) => s.name === "market.exchange_item")?.attributes,
     ).toMatchObject({
@@ -216,7 +216,8 @@ it("reuses the league's pairs for other items and a finished price across histor
     const second = database();
     recorder.spans.length = 0;
     const other = await getMarketExchangeItem(second.db, { ...input, itemId: alchemy });
-    expect(other.item?.price).toBe(12);
+    // 12 chaos at 12 chaos per divine; its own divine pair asks 12 divine.
+    expect(other.item).toMatchObject({ price: 1, via: { itemId: chaos } });
     expect(
         recorder.spans.findLast((s) => s.name === "market.exchange_item")?.attributes,
     ).toMatchObject({
@@ -278,7 +279,8 @@ it("returns the database price when edge cache reads and writes are unavailable"
         itemId: divine,
         days: "7",
     });
-    expect(result.item?.price).toBe(12);
+    expect(result.item?.price).toBe(1);
+    expect(result.priceRates).toEqual({ divine: 1, chaos: 12 });
     expect(
         recorder.spans.find((s) => s.name === "market.exchange_item")?.attributes[
             "market.price_cache"
@@ -371,7 +373,7 @@ it("preserves scoped thin-bridge prices and conflicting inverse quotes on both c
     const fresh = await Promise.all(
         [mirror, alchemy].map((itemId) => getMarketExchangeItem(db, { ...input, itemId })),
     );
-    expect(fresh[0]!.item).toMatchObject({ price: 400000, via: { itemId: divine } });
+    expect(fresh[0]!.item).toMatchObject({ price: 1000, via: { itemId: divine } });
     expect(fresh[1]!.item?.current).toBe(false);
     workerDatabaseCacheScopes.set(db, { host: "market.example", source: "thin" });
     await getMarketExchangeItem(db, { ...input, itemId: divine });

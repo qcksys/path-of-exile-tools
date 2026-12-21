@@ -88,16 +88,19 @@ describe("arbitrage calculations", () => {
             hours.flatMap((age) => [
                 trade(violet, 300, 150, age),
                 age ? trade(crimson, 900, 1350, age) : trade(crimson, 407, 4318, age),
+                trade(exchangeCurrencyId("divine")!, 1, 200, age),
             ]),
             [],
             latestHour,
-            [violet, crimson],
+            [violet, crimson, chaos],
         );
+        // Divine Orb prices restated in chaos, as the arbitrage market reads them.
+        const inChaos = (itemId: string) => recent.get(itemId)! / recent.get(chaos)!;
         const quotes = {
             ...snapshot.quotes,
-            [upgrade.input.id]: { value: recent.get(violet)!, latestValue: 0.5, units24h: 7200 },
+            [upgrade.input.id]: { value: inChaos(violet), latestValue: 0.5, units24h: 7200 },
             [upgrade.output.id]: {
-                value: recent.get(crimson)!,
+                value: inChaos(crimson),
                 latestValue: 4318 / 407,
                 units24h: 21_107,
             },

@@ -14,24 +14,16 @@ import {
 } from "~/lib/market-price-change";
 import { MARKET_PRICE_CURRENCIES, type MarketPriceRates } from "~/lib/market-price-currencies";
 
-const CHAOS = exchangeCurrencyId("chaos")!;
 export const DIVINE = exchangeCurrencyId("divine")!;
-const EXALTED = exchangeCurrencyId("exalted")!;
 const DAY = 86400;
+
+type Game = "poe1" | "poe2";
 
 /** Days of exchange trades behind the list's trend, volume, most traded pair and stale prices. */
 export const MARKET_EXCHANGE_DAYS = 7;
 
-/** The currency exchange prices are given in: chaos for PoE 1, exalted for PoE 2. */
-export type MarketExchangeUnit = "chaos" | "exalted";
-
-export function marketExchangeUnit(realm: string): MarketExchangeUnit {
-    return realm === "poe2" ? "exalted" : "chaos";
-}
-
-export function marketExchangeUnitId(unit: MarketExchangeUnit) {
-    return unit === "exalted" ? EXALTED : CHAOS;
-}
+/** The currency exchange prices are given in, in both games. Every item is priced through it. */
+export const MARKET_EXCHANGE_UNIT = "divine" as const;
 
 /** The exchange item IDs of a game's price currencies. */
 export function marketPriceCurrencyIds(realm: string) {
@@ -45,11 +37,10 @@ export function marketExchangePriceRates(
     realm: string,
 ): MarketPriceRates {
     const game = realm === "poe2" ? "poe2" : "poe1";
-    const unit = marketExchangeUnitId(marketExchangeUnit(realm));
     return Object.fromEntries(
         MARKET_PRICE_CURRENCIES[game].flatMap((currency) => {
             const id = listingCurrencyId(currency, game);
-            if (id === unit) return [[currency, 1]];
+            if (id === DIVINE) return [[currency, 1]];
             const price = rows.find((row) => row.itemId === id)?.price;
             return price ? [[currency, 1 / price]] : [];
         }),
@@ -74,15 +65,10 @@ type IsLowVolume = (itemId: string, otherId: string) => boolean;
 /** Compare the same item's units across markets, never units of different currencies. */
 export const MARKET_EXCHANGE_LOW_VOLUME_SHARE = 0.1;
 
-const poe1Core = marketPriceCurrencyIds("pc");
-const poe2Core = marketPriceCurrencyIds("poe2");
+const CORE = { poe1: marketPriceCurrencyIds("pc"), poe2: marketPriceCurrencyIds("poe2") };
 
-function coreIds(anchor: string) {
-    return anchor === CHAOS ? poe1Core : poe2Core;
-}
-
-function liquidity(anchor: string) {
-    const core = coreIds(anchor);
+function liquidity(game: Game) {
+    const core = CORE[game];
     const items = new Map<string, Map<string, { hours: number; units: number }>>();
     function record(item: string, quote: string, units: number, hours: number) {
         if (!core.includes(quote) || !units) return;
@@ -143,21 +129,24 @@ function dailyQuote(pairs: Map<string, MarketExchangeDaily>): Quote {
     };
 }
 
-/** Each candidate must have an observed core pair and a conversion in this same period. */
+/**
+ * Divine Orbs per unit of each item. Each candidate must have an observed core pair and a
+ * conversion in this same period.
+ */
 function anchorRates(
     pairs: ReadonlyMap<string, unknown>,
     quote: Quote,
-    anchor: string,
+    game: Game,
     isLowVolume: IsLowVolume,
     requested?: string[],
 ) {
     const rates = new Map<string, AnchorRate>();
-    const core = coreIds(anchor);
-    const direct = new Map<string, number>([[anchor, 1]]);
+    const core = CORE[game];
+    const direct = new Map<string, number>([[DIVINE, 1]]);
     for (const id of core) {
-        if (id === anchor) continue;
-        const value = quote(id, anchor);
-        if (value && !isLowVolume(id, anchor)) direct.set(id, value);
+        if (id === DIVINE) continue;
+        const value = quote(id, DIVINE);
+        if (value && !isLowVolume(id, DIVINE)) direct.set(id, value);
     }
     function cheapest(item: string, conversions: ReadonlyMap<string, number>) {
         for (const [via, conversion] of conversions) {
@@ -169,12 +158,18 @@ function anchorRates(
         }
     }
     // Freeze core values before pricing other items so the displayed conversion and pair costs agree.
-    const conversions = new Map<string, number>([[anchor, 1]]);
+    const conversions = new Map<string, number>([[DIVINE, 1]]);
     for (const id of core) {
-        if (id === anchor) continue;
-        const reference = direct.get(id);
-        if (id === DIVINE && reference) rates.set(id, { price: reference, via: anchor });
+        if (id === DIVINE) continue;
+        // The second price currency reads its own Divine Orb pair, the main market between the
+        // two, rather than a cheaper route through another currency.
+        const reference = id === core[1] ? direct.get(id) : undefined;
+        if (reference) rates.set(id, { price: reference, via: DIVINE });
         else cheapest(id, direct);
+        // Every item priced through a core currency needs its rate, so one left without a
+        // qualifying route keeps its own Divine Orb pair even when that is low volume.
+        const fallback = rates.has(id) ? undefined : quote(id, DIVINE);
+        if (fallback) rates.set(id, { price: fallback, via: DIVINE });
         const rate = rates.get(id);
         if (rate) conversions.set(id, rate.price);
     }
@@ -190,7 +185,7 @@ function anchorRates(
 function hourRates(
     snapshots: ExchangeSnapshot[],
     hour: number,
-    anchor: string,
+    game: Game,
     isLowVolume: IsLowVolume,
     requested?: string[],
 ) {
@@ -216,12 +211,12 @@ function hourRates(
             : null;
     };
     const quote: Quote = (itemId, quoteId) => full(itemId, quoteId)?.amount;
-    const thin = hourlyLiquidity(snapshots, anchor, isLowVolume);
+    const thin = hourlyLiquidity(snapshots, game, isLowVolume);
     return {
         rates: anchorRates(
             pairs,
             quote,
-            anchor,
+            game,
             (a, b) => thin(a, b) || isLowVolume(a, b),
             requested,
         ),
@@ -236,18 +231,18 @@ function hourRates(
 /** Each day's anchor rates from that day's volume-weighted pair prices. */
 function exchangeDailyRates(
     days: Map<number, Map<string, MarketExchangeDaily>>,
-    anchor: string,
+    game: Game,
     isLowVolume: IsLowVolume,
     requested?: string[],
 ) {
     const result = new Map<number, Map<string, AnchorRate>>();
     for (const [day, pairs] of days)
-        result.set(day, anchorRates(pairs, dailyQuote(pairs), anchor, isLowVolume, requested));
+        result.set(day, anchorRates(pairs, dailyQuote(pairs), game, isLowVolume, requested));
     return result;
 }
 
-function dailyLiquidity(days: ReturnType<typeof tradedDays>, anchor: string) {
-    const stats = liquidity(anchor);
+function dailyLiquidity(days: ReturnType<typeof tradedDays>, game: Game) {
+    const stats = liquidity(game);
     for (const pairs of days.values())
         for (const row of pairs.values()) {
             const [a, b] = row.marketId.split("|");
@@ -257,8 +252,8 @@ function dailyLiquidity(days: ReturnType<typeof tradedDays>, anchor: string) {
     return stats.finish();
 }
 
-function hourlyLiquidity(snapshots: ExchangeSnapshot[], anchor: string, exclude?: IsLowVolume) {
-    const stats = liquidity(anchor);
+function hourlyLiquidity(snapshots: ExchangeSnapshot[], game: Game, exclude?: IsLowVolume) {
+    const stats = liquidity(game);
     const seen = new Set<string>();
     for (const row of snapshots) {
         const ids = row.marketId.split("|");
@@ -345,7 +340,10 @@ export type MarketExchangeRow = {
     /** Price in each of the MARKET_EXCHANGE_RECENT_HOURS hours to the latest, oldest first. */
     hourly: (number | null)[];
     sixHourly: (number | null)[];
-    divineTrend: MarketPriceTrend;
+    /**
+     * For the item a detail page requests: the same prices and changes in each of the game's
+     * other price currencies, converted at each hour's or day's rate.
+     */
     currencyTrends?: Record<string, MarketPriceTrend>;
     /** Change from the first to the last priced hour in `hourly`, as a fraction. */
     change24h: number | null;
@@ -361,8 +359,8 @@ export type MarketExchangeListRow = MarketExchangeRow & {
 };
 
 /**
- * One row per `listed` item and per item traded in the latest hour, priced in `unit`. `snapshots`
- * are the latest hour's markets plus the preceding hours needed for the 72-hour trend.
+ * One row per `listed` item and per item traded in the latest hour, priced in Divine Orbs.
+ * `snapshots` are the latest hour's markets plus the preceding hours needed for the 72-hour trend.
  * `daily` holds the last MARKET_EXCHANGE_DAYS days of daily totals.
  * Items without trades get a row without a price. Volumes average over the hours since the
  * window's first day, or since `leagueStart` (the league's first exchange hour) when that is later.
@@ -376,22 +374,21 @@ export function marketExchangeRows(
     describe: Describe,
     listed: string[] = [],
     leagueStart = 0,
-    unit: MarketExchangeUnit = "chaos",
+    game: Game = "poe1",
     output: "listed" | "listed-and-traded" = "listed-and-traded",
     detailId?: string,
 ): MarketExchangeRow[] {
-    const anchor = marketExchangeUnitId(unit);
+    const [, ...currencies] = MARKET_PRICE_CURRENCIES[game];
     const days = tradedDays(daily);
-    const isLowVolume = dailyLiquidity(days, anchor);
+    const isLowVolume = dailyLiquidity(days, game);
     const byHour = Map.groupBy(snapshots, (snapshot) => snapshot.hour);
-    const requested =
-        output === "listed" ? [...new Set([...listed, ...coreIds(anchor)])] : undefined;
+    const requested = output === "listed" ? [...new Set([...listed, ...CORE[game]])] : undefined;
     const recentHours = Array.from(
         { length: MARKET_TREND_HOURS },
         (_, index) => latestHour - (MARKET_TREND_HOURS - 1 - index) * 3600,
-    ).map((hour) => hourRates(byHour.get(hour) ?? [], hour, anchor, isLowVolume, requested));
+    ).map((hour) => hourRates(byHour.get(hour) ?? [], hour, game, isLowVolume, requested));
     const current = recentHours.at(-1)!;
-    const dayRates = exchangeDailyRates(days, anchor, isLowVolume, requested);
+    const dayRates = exchangeDailyRates(days, game, isLowVolume, requested);
     const lastDay = Math.floor(latestHour / DAY) * DAY;
     const window = Array.from(
         { length: MARKET_EXCHANGE_DAYS },
@@ -419,33 +416,34 @@ export function marketExchangeRows(
         const item = describe(itemId);
         if (!item) return [];
         const history = window.map((day) =>
-            itemId === anchor && days.has(day)
+            itemId === DIVINE && days.has(day)
                 ? 1
                 : (dayRates.get(day)?.get(itemId)?.price ?? null),
         );
         const fresh =
-            itemId === anchor
-                ? current.traded.has(anchor)
-                    ? { price: 1, via: anchor }
+            itemId === DIVINE
+                ? current.traded.has(DIVINE)
+                    ? { price: 1, via: DIVINE }
                     : undefined
                 : current.rates.get(itemId);
         const staleDay = window.findLast((_, index) => history[index] !== null);
         const stale =
             staleDay === undefined
                 ? undefined
-                : itemId === anchor
-                  ? { price: 1, via: anchor }
+                : itemId === DIVINE
+                  ? { price: 1, via: DIVINE }
                   : dayRates.get(staleDay)!.get(itemId)!;
         const price = fresh ?? stale ?? null;
         const hourly = recentHours.map(({ rates, traded }) =>
-            itemId === anchor
-                ? traded.has(anchor)
+            itemId === DIVINE
+                ? traded.has(DIVINE)
                     ? 1
                     : null
                 : (rates.get(itemId)?.price ?? null),
         );
         const trend = marketPriceTrend(hourly, history);
-        const trendIn = (id: string) => {
+        const trendIn = (currency: string) => {
+            const id = listingCurrencyId(currency, game)!;
             const convert = (price: number | null, rates: Map<string, AnchorRate> | undefined) => {
                 const rate = rates?.get(id)?.price;
                 return price !== null && rate ? price / rate : null;
@@ -455,10 +453,9 @@ export function marketExchangeRows(
                 history.map((price, i) => convert(price, dayRates.get(window[i]!))),
             );
         };
-        const divineTrend = trendIn(DIVINE);
         const currencyTrends =
-            itemId === detailId && unit === "exalted"
-                ? { chaos: trendIn(CHAOS), annul: trendIn(listingCurrencyId("annul", "poe2")!) }
+            itemId === detailId
+                ? Object.fromEntries(currencies.map((currency) => [currency, trendIn(currency)]))
                 : undefined;
         const top = [...pairs.values()].sort((a, b) => b.units - a.units)[0];
         const topRate = top && pairRate(itemId, top.quoteId, current.quote, days, window);
@@ -481,7 +478,6 @@ export function marketExchangeRows(
                 change: trend.change7d,
                 hourly: trend.hourly,
                 sixHourly: trend.sixHourly,
-                divineTrend,
                 ...(currencyTrends && { currencyTrends }),
                 change24h: trend.change24h,
                 change3d: trend.change3d,
@@ -495,7 +491,7 @@ export function marketExchangeRows(
 }
 
 /**
- * Units of `unit` per unit of each of `itemIds` over the MARKET_EXCHANGE_RECENT_HOURS hours to
+ * Divine Orbs per unit of each of `itemIds` over the MARKET_EXCHANGE_RECENT_HOURS hours to
  * `latestHour`, so one hour's outlying trades cannot set the price alone. Each pair's units are
  * summed with the latest hour counting MARKET_EXCHANGE_RECENT_HOURS times and each earlier hour
  * once less, which makes the rate a volume-weighted harmonic mean of the hourly rates that favours
@@ -507,7 +503,7 @@ export function marketExchangeRecentPrices(
     daily: MarketExchangeDaily[],
     latestHour: number,
     itemIds: string[],
-    unit: MarketExchangeUnit = "chaos",
+    game: Game = "poe1",
 ) {
     const firstHour = latestHour - (MARKET_EXCHANGE_RECENT_HOURS - 1) * 3600;
     const units = new Map<string, Map<string, number>>();
@@ -533,8 +529,7 @@ export function marketExchangeRecentPrices(
         const other = pair?.get(quoteId);
         return item && other ? other / item : undefined;
     };
-    const isLowVolume = dailyLiquidity(tradedDays(daily), marketExchangeUnitId(unit));
-    const rates = anchorRates(units, quote, marketExchangeUnitId(unit), isLowVolume, itemIds);
+    const rates = anchorRates(units, quote, game, dailyLiquidity(tradedDays(daily), game), itemIds);
     return new Map(
         itemIds.flatMap((id) => {
             const rate = rates.get(id);
@@ -627,24 +622,25 @@ export type MarketExchangePairHistory = {
 };
 
 /**
- * An item's hourly history: its price in `unit` (directly or through another item, whose own price
- * scales the pair's lowest and highest rates) and units traded per hour, and each pair's hourly
- * rates. `snapshots` hold the item's markets and the `unit` markets of the items it trades against.
- * Pairs low volume for the item over `snapshots` keep their rates but do not price it.
+ * An item's hourly history: its price in Divine Orbs (directly or through another item, whose own
+ * price scales the pair's lowest and highest rates) and units traded per hour, and each pair's
+ * hourly rates. `snapshots` hold the item's markets and the Divine Orb markets of the items it
+ * trades against. Pairs low volume for the item over `snapshots` keep their rates but do not price it.
  */
 export function marketExchangeHistory(
     snapshots: ExchangeSnapshot[],
     itemId: string,
     describe: Describe,
-    unit: MarketExchangeUnit = "chaos",
+    game: Game = "poe1",
 ) {
-    const anchor = marketExchangeUnitId(unit);
-    const isLowVolume = hourlyLiquidity(snapshots, anchor);
+    const core = CORE[game];
+    const [, ...currencies] = MARKET_PRICE_CURRENCIES[game];
+    const isLowVolume = hourlyLiquidity(snapshots, game);
     const pairs = new Map<string, MarketExchangePairHistory>();
     const prices: (Omit<MarketExchangePoint, "rate"> & {
         price: number | null;
-        divineRate: number | null;
-        currencyRates?: Record<string, number>;
+        /** Divine Orbs per unit of each of the game's other price currencies that hour. */
+        currencyRates: Record<string, number>;
         via: string | null;
     })[] = [];
     const hours = Map.groupBy(snapshots, (snapshot) => snapshot.hour);
@@ -655,9 +651,15 @@ export function marketExchangeHistory(
             pairKeys,
             thin,
             quote: rawQuote,
-        } = hourRates(rows, hour, anchor, isLowVolume, [itemId, ...coreIds(anchor)]);
-        const divineRate = rates.get(DIVINE)?.price;
-        const rate = itemId === anchor ? { price: 1, via: anchor } : rates.get(itemId);
+        } = hourRates(rows, hour, game, isLowVolume, [itemId, ...core]);
+        const rate = itemId === DIVINE ? { price: 1, via: DIVINE } : rates.get(itemId);
+        // A quote item's divine value from its own Divine Orb pair, else through the second
+        // price currency.
+        const second = rates.get(core[1]!)?.price;
+        const direct = (id: string) => {
+            const viaSecond = rawQuote(id, core[1]!);
+            return rawQuote(id, DIVINE) ?? (viaSecond && second ? viaSecond * second : undefined);
+        };
         let leg: ReturnType<typeof full> = null;
         let units = 0;
         for (const key of pairKeys) {
@@ -679,19 +681,12 @@ export function marketExchangeHistory(
             };
             pair.lowVolume = isLowVolume(itemId, quoteId) || thin(itemId, quoteId);
             const scale =
-                quoteId === anchor
-                    ? 1
-                    : coreIds(anchor).includes(itemId)
-                      ? rawQuote(quoteId, anchor)
-                      : (rates.get(quoteId)?.price ?? rawQuote(quoteId, anchor));
-            pair.divine =
                 quoteId === DIVINE
-                    ? quote.amount
-                    : scale && divineRate
-                      ? (quote.amount * scale) / divineRate
-                      : rawQuote(quoteId, DIVINE)
-                        ? quote.amount * rawQuote(quoteId, DIVINE)!
-                        : null;
+                    ? 1
+                    : core.includes(itemId)
+                      ? direct(quoteId)
+                      : (rates.get(quoteId)?.price ?? direct(quoteId));
+            pair.divine = scale ? quote.amount * scale : null;
             pair.hours.push({
                 hour,
                 rate: quote.amount,
@@ -709,15 +704,12 @@ export function marketExchangeHistory(
         prices.push({
             hour,
             price: rate?.price ?? null,
-            divineRate: divineRate ?? null,
-            ...(unit === "exalted" && {
-                currencyRates: Object.fromEntries(
-                    ["chaos", "annul"].flatMap((c) => {
-                        const value = rates.get(listingCurrencyId(c, "poe2")!)?.price;
-                        return value ? [[c, value]] : [];
-                    }),
-                ),
-            }),
+            currencyRates: Object.fromEntries(
+                currencies.flatMap((currency) => {
+                    const value = rates.get(listingCurrencyId(currency, game)!)?.price;
+                    return value ? [[currency, value]] : [];
+                }),
+            ),
             low,
             high,
             ...marketExchangeIqr(low, high, rate?.price ?? null, leg?.itemVolume ?? 0),

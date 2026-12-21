@@ -196,7 +196,7 @@ it("shows exchange-traded items with their value, trend, volume and most traded 
         "24h-5%3d—7d+25%",
         // Units traded in the latest 6 hours, day and 7 days, as the stash rows chart likely sales.
         "6h2K1d2K7d6K",
-        "1.5K chaos",
+        "10 divine",
         "1Chaos Orb⇄for500Scroll of Wisdom",
     ]);
     expect(screen.getByText("1 on the exchange · 1 variants")).toBeTruthy();
@@ -221,7 +221,10 @@ it.each([
             const fixture = marketFixture(filters);
             return {
                 ...fixture,
-                exchange: fixture.exchange.map((row) => ({ ...row, price })),
+                exchange: fixture.exchange.map((row) => ({
+                    ...row,
+                    price: price / fixture.priceRates.chaos!,
+                })),
             };
         });
         showMarket("/1/market?league=Allflame&category=armour");
@@ -1732,13 +1735,13 @@ it("shows one merged price history in the value display at each hour's rate", as
         if (!row) return fixture;
         return {
             ...fixture,
-            history: (
-                [{ chaos: 1, divine: 1 / 100 }, { chaos: 1 }] as Record<string, number>[]
-            ).map((priceRates, index) => ({
-                ...row!,
-                hour: row!.hour + index * 3600,
-                priceRates,
-            })),
+            history: ([{ divine: 1, chaos: 100 }, { divine: 1 }] as Record<string, number>[]).map(
+                (priceRates, index) => ({
+                    ...row!,
+                    hour: row!.hour + index * 3600,
+                    priceRates,
+                }),
+            ),
         };
     });
     showMarket("/1/market/items/Abberath's%20Hooves?league=Allflame&currency=divine");
@@ -1762,12 +1765,14 @@ it("shows one merged price history in the value display at each hour's rate", as
             .getAllByRole("row")
             .slice(1)
             .map((tableRow) => within(tableRow).getAllByRole("cell")[1]!.textContent);
-    // The newest hour has no divine rate, so it shows chaos only.
-    expect(asks()).toEqual(["2 chaos", "1/50 divine"]);
+    expect(asks()).toEqual(["1/75 divine", "1/75 divine"]);
+    // The newest hour has no chaos rate, so it shows divine only; the older one is 100 chaos per divine.
     fireEvent.click(screen.getByRole("button", { name: "Adaptive" }));
-    expect(asks()).toEqual(["2 chaos", "2 chaos≈ 1/50 divine"]);
+    expect(asks()).toEqual(["1/75 divine", "1.33 chaos≈ 1/75 divine"]);
+    fireEvent.click(within(history).getByRole("button", { name: "Chaos Orb" }));
+    expect(asks()).toEqual(["1/75 divine", "1.33 chaos"]);
     fireEvent.click(within(history).getByRole("button", { name: "Divine Orb" }));
-    expect(asks()).toEqual(["2 chaos", "1/50 divine"]);
+    expect(asks()).toEqual(["1/75 divine", "1/75 divine"]);
     expect(within(history).getByRole("img", { name: /likely sale prices in divine/ })).toBeTruthy();
 
     // The value display carries from the item page back to the list.

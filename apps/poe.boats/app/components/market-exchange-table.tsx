@@ -3,9 +3,11 @@ import { CurrencyLabel } from "~/components/currency-label";
 import { DataTable, dataTableColumns } from "~/components/data-table";
 import { LocalTime } from "~/components/local-time";
 import {
+    type ExchangeDisplay,
     ExchangeItemName,
     ExchangePair,
     ExchangePrice,
+    exchangePrice,
     exchangeTrend,
     MarketPriceTrends,
     useMarketDisplay,
@@ -13,11 +15,7 @@ import {
 import { MarketRecentSales } from "~/components/market-recent-sales";
 import { Button } from "~/components/ui/button";
 import { WatchButton } from "~/components/watch-lists";
-import {
-    MARKET_EXCHANGE_DAYS,
-    type MarketExchangeListRow,
-    type MarketExchangeUnit,
-} from "~/lib/market-exchange";
+import { MARKET_EXCHANGE_DAYS, type MarketExchangeListRow } from "~/lib/market-exchange";
 import { marketCompactNumber as compact } from "~/lib/market-number";
 import {
     type ChangeWindow,
@@ -33,11 +31,10 @@ const column = dataTableColumns<MarketExchangeListRow & { trend: MarketPriceTren
 
 function exchangeColumns(
     game: Game,
-    unit: MarketExchangeUnit,
+    display: ExchangeDisplay,
     rates: MarketPriceRates,
     itemLink: (itemId: string) => string,
     selected: ChangeWindow,
-    trendCurrency: string,
 ) {
     return column.columns([
         column.accessor("name", {
@@ -127,7 +124,7 @@ function exchangeColumns(
                     <MarketPriceTrends
                         trend={row.original.trend}
                         selected={selected}
-                        currency={trendCurrency}
+                        currency="divine"
                     />
                 ),
             },
@@ -149,11 +146,12 @@ function exchangeColumns(
             meta: { filter: "range", className: "tabular-nums" },
             cell: ({ getValue }) => {
                 const volume = getValue();
-                return volume === undefined ? (
-                    "—"
-                ) : (
+                if (volume === undefined) return "—";
+                const shown = exchangePrice(volume, rates, display, game);
+                return (
                     <>
-                        {compact(volume)} <CurrencyLabel currency={unit} game={game} iconOnly />
+                        {compact(shown.amount)}{" "}
+                        <CurrencyLabel currency={shown.currency} game={game} iconOnly />
                     </>
                 );
             },
@@ -174,40 +172,30 @@ export function MarketExchangeTable({
     label,
     rows,
     game,
-    unit,
     rates,
     itemLink,
 }: {
     label: string;
     rows: MarketExchangeListRow[];
     game: Game;
-    unit: MarketExchangeUnit;
     rates: MarketPriceRates;
     itemLink: (itemId: string) => string;
 }) {
     const [selected, setSelected] = useState<ChangeWindow>("3d");
     const [expanded, setExpanded] = useState(false);
     const [display] = useMarketDisplay();
-    const inDivines = display === "divine" && !!rates.divine;
     const { columns, data } = useMemo(
         () => ({
-            columns: exchangeColumns(
-                game,
-                unit,
-                rates,
-                itemLink,
-                selected,
-                inDivines ? "divine" : unit,
-            ),
-            data: rows.map((row) => ({ ...row, trend: exchangeTrend(row, inDivines) })),
+            columns: exchangeColumns(game, display, rates, itemLink, selected),
+            data: rows.map((row) => ({ ...row, trend: exchangeTrend(row) })),
         }),
-        [game, unit, rates, itemLink, selected, rows, inDivines],
+        [game, display, rates, itemLink, selected, rows],
     );
     return (
         <>
             <fieldset className="flex flex-wrap items-center gap-2 border-b px-4 py-2 text-xs text-muted-foreground">
                 <legend className="sr-only">Price change period</legend>
-                Sort and filter change in {inDivines ? "Divine Orbs" : unit} over
+                Sort and filter change in Divine Orbs over
                 {MARKET_PRICE_WINDOWS.map((w) => (
                     <Button
                         key={w.label}

@@ -125,6 +125,7 @@ export async function loadBossRota(db: TDatabase, input: BossRotaInput): Promise
         league,
         itemIds: [...new Set([...ids.values(), divineId])],
         includeVolume: true,
+        quoteId: marketExchangeItemId("poe1", "Chaos Orb")!,
     });
     // A copy, so adding exchange quotes and the caller's prices never changes a shared result.
     const quotes = new Map(

@@ -6,6 +6,7 @@ import {
     POE2_EXCHANGE_CATEGORIES,
     type Poe2ExchangeCategory,
 } from "~/lib/market-categories";
+import { MARKET_EXCHANGE_UNIT } from "~/lib/market-exchange";
 import { MARKET_AXES, MARKET_AXIS_SCHEMAS, marketSettings } from "~/lib/market-kinds";
 
 export const marketCategorySchema = z.enum(
@@ -222,15 +223,17 @@ export const marketExchangeCategorySchema = z.enum([
 ] as [MarketExchangeCategory, ...MarketExchangeCategory[]]);
 
 export const marketExchangeUnitSchema = z
-    .enum(["chaos", "exalted"])
-    .describe("The currency exchange prices are in: chaos for PoE 1 realms, exalted for poe2");
+    .literal(MARKET_EXCHANGE_UNIT)
+    .describe("The currency exchange prices are in: Divine Orbs in every realm");
 
 export const marketExchangeRowSchema = z.object({
     sixHourly: marketPriceTrendSchema.shape.sixHourly,
-    currencyTrends: z.record(z.string(), marketPriceTrendSchema).optional(),
-    divineTrend: marketPriceTrendSchema.describe(
-        "Prices converted at the Divine Orb rate of each observation before bucketing",
-    ),
+    currencyTrends: z
+        .record(z.string(), marketPriceTrendSchema)
+        .optional()
+        .describe(
+            "On get_season_exchange_item's item only: the same prices and changes in each of the game's other price currencies, converted at each observation's rate before bucketing",
+        ),
     itemId: z.string(),
     name: z.string(),
     category: marketExchangeCategorySchema,

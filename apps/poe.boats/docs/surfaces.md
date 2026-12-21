@@ -140,18 +140,23 @@ merchant tabs were first recorded. Likely sales compare a removal only with othe
 in the same kind of tab. Crafting base cohorts count merchant tabs only; cohort hours delivered
 before the split mix both.
 Items on the currency exchange get their own table in each category, dearest first, and leave
-their stash listings out of the rows. The headline uses the cheapest qualifying core pair in
-the latest completed hour. PoE 1 uses Chaos and Divine. PoE 2 adds Exalted and Annulment.
+their stash listings out of the rows. Exchange prices are in Divine Orbs in both games. The
+headline uses the cheapest qualifying core pair in the latest completed hour: the item's own
+Divine pair, or its pair with another core currency at that currency's divine rate in the same
+hour. PoE 1's core currencies are Divine and Chaos. PoE 2 adds Exalted and Annulment. The second
+price currency (Chaos in PoE 1, Exalted in PoE 2) reads its own Divine pair rather than a cheaper
+route, and a core currency whose routes are all low volume keeps its own Divine pair, so the
+items priced through it keep a price.
 Without a qualifying price the row falls back to the newest priced day in the last seven UTC
 days, marked with its last trade time. Stash prices never convert at such an earlier divine rate. Rows also
-carry each of those days' chaos price and the change across them, the chaos value traded per hour
+carry each of those days' divine price and the change across them, the divine value traded per hour
 over them, and the pair with the most units of the item traded at its newest rate. Values follow
 the shared value display, which defaults to Divine Orbs. Exchange rows show items per Divine
 when one Divine buys at least two. The via label identifies the pair that set the value. Each row links to
 `/1/market/exchange/<item ID after Metadata/Items/>` (`get_season_exchange_item`), which shows the
-same row and the item's hourly chaos price and per-pair rates over the list's period, each with the
+same row and the item's hourly divine price and per-pair rates over the list's period, each with the
 hour's lowest to highest traded rate as a shaded range (a converted price scales its pair's range
-by the bridge item's chaos price), the lowest rate as a line, and `p25`/`p75`, an interquartile
+by the bridge item's divine price), the lowest rate as a line, and `p25`/`p75`, an interquartile
 range estimated from those rates and the volume-weighted rate as a triangular distribution (null
 at 8 units or fewer, since the exchange digest has no individual trades). The history reads the item's main pairs,
 up to eight additional markets and the conversion pairs. The chart selector converts each point
@@ -173,9 +178,13 @@ harmonic mean of the hourly rates that favours recent hours. An item without suc
 hours keeps the list's price from the newest traded day. Each price carries `latestPrice`, the
 list's latest-hour price (null when the item did not trade in that hour), and `units24h` sums the
 same hours' snapshots. The list and exchange item pages still price from the latest hour.
+Its prices are in Divine Orbs unless the caller passes `quoteId`, which divides each price by that
+item's: arbitrage recipes ask for Chaos (PoE 1) or Exalted (PoE 2), the currency their inputs are
+bought with, and boss rota, scarab, cluster recipe and Forbidden jewel pricing ask for Chaos,
+which their stash asks are stored in.
 List filters stay in
 the query for the way back. Exchange rows and history give amounts as `price` in the currency
-named by `unit` (`exchangeUnit` on `get_season_market`).
+named by `unit` (`exchangeUnit` on `get_season_market`), which is `divine`.
 The Currency market and Arbitrage exchange tab share an orb exchange table.
 `get_poe2_season_exchange` and `get_poe2_exchange_routes` return `orbRates` for the same
 league and completed hour. Each rate is units of `to` per one `from`, before rounding or
@@ -301,9 +310,10 @@ daily from `stash_*_currency_daily`. The exchange table keeps the volume charts 
 the same three price charts as the item page. They show 24 hourly prices, 12 six-hour blocks
 ending at the latest hour and 7 UTC days. Each block closes at its latest priced hour.
 Missing blocks stay empty. Change compares the first and last priced points and needs two.
-Exchange rows keep `hourly`, `sixHourly` and `history` in the game's exchange unit, with
-`divineTrend` converted using each hour or day's own Divine rate. When the league lacks a
-current Divine rate the charts use the exchange unit. Select 24h, 3d or 7d to sort and filter
+Exchange rows keep `hourly`, `sixHourly` and `history` in Divine Orbs, and the table charts,
+sorts and filters that trend whatever the value display. An item page's own item also has
+`currencyTrends`, the same trend in each of the game's other price currencies, converted using
+each hour or day's own rate, for its chart currency selector. Select 24h, 3d or 7d to sort and filter
 the change column by signed percentages. Exchange tables apply this to the full category
 in the browser. Stash lists apply `changeWindow`, `changeMin`, `changeMax` and the
 `change-asc` or `change-desc` order before pagination.
@@ -420,14 +430,14 @@ older rows lack mean and quantiles; `delistedPrices` is null for hours ingested 
 recorded) and adds `merged`/`mergedSales`/`mergedDelisted`: each listing currency
 converted to chaos at read time with that hour's same-league exchange rate (direct, or via divine),
 reusing the latest rate up to 24 hours old, then into `historyUnit` (the game's first price
-currency: chaos for PoE 1, exalted for PoE 2), whatever the display currency. The merged
+currency, divine), whatever the display currency. The merged
 distribution is the listing-count-weighted mixture of the per-currency quantile curves, so it is
 exact for one currency and an estimate otherwise; listings without a rate are counted as
-`unconverted`. Each hour's `priceRates` give the game's price currencies (PoE 1 chaos and divine;
-PoE 2 exalted, chaos, annul and divine) per `historyUnit` at that hour.
+`unconverted`. Each hour's `priceRates` give the game's price currencies (PoE 1 divine and chaos;
+PoE 2 divine, exalted, chaos and annul) per `historyUnit` at that hour.
 Every market page shares one value display (`ExchangeDisplayPicker` and `ExchangePrice` in
-`app/components/market-exchange.tsx`): Adaptive (divine from one divine up, otherwise the
-exchange unit, with the other as `≈`) or one of the game's price currencies, e.g.
+`app/components/market-exchange.tsx`): Adaptive (divine from one divine up, otherwise the game's
+second price currency, chaos in PoE 1 and exalted in PoE 2, with the other as `≈`) or one of the game's price currencies, e.g.
 `1,132.67 divine ≈ 384,214 chaos`. The choice is held by `MarketDisplayProvider` in each game's
 market layout, so it carries between that game's list, item and exchange pages and stays
 separate for `/1` and `/2`. Exchange rows, stash listing prices (the spike-protected lowest ask
@@ -435,7 +445,7 @@ converted through chaos, noting a single listing currency's listed amount when s
 currency, and each listing currency's own ask behind it), the item
 history charts (plotted in the chosen currency at each hour's rate) and hourly tables all use
 it. Prices below one Divine Orb use inverse ratios, e.g. `1/150 divine`. Adaptive exchange
-prices keep the items-per-currency notation for the exchange unit, e.g. `30 per chaos ≈ 1/4,500 divine`.
+prices keep the items-per-currency notation for the second currency, e.g. `30 per chaos ≈ 1/4,500 divine`.
 Charts, sorting and filters use the underlying numeric prices.
 Display rates are `priceRates` on `get_season_market` (stash rates at the season's latest hour,
 else the exchange's), `get_season_exchange_item` and

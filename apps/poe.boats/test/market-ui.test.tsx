@@ -37,7 +37,7 @@ function point(
     hour: number,
     merged: MergedMarketPrice | null,
     mergedSales: MergedMarketPrice | null = null,
-    priceRates: MarketPriceRates = { chaos: 1 },
+    priceRates: MarketPriceRates = { divine: 1 },
 ) {
     return { hour, merged, mergedSales, priceRates, listingCount: 1 };
 }
@@ -236,7 +236,7 @@ describe("market browsing", () => {
         expect(line.match(/M/g)).toHaveLength(2);
         expect(
             renderToStaticMarkup(<MarketPriceChart points={[point(3600, flat(10))]} game="poe1" />),
-        ).toContain("Hourly lowest and average asking and likely sale prices in chaos");
+        ).toContain("Hourly lowest and average asking and likely sale prices in divine");
     });
     it("shades the likely-sale interquartile range, ignoring outlying asks", () => {
         const outlier = { ...flat(4), p75: 300_000, p90: 300_000, max: 300_000 };
@@ -263,15 +263,15 @@ describe("market browsing", () => {
         expect(Math.max(...labels)).toBeLessThan(100);
     });
     it("shows one hour's prices and counts in one compact tooltip", () => {
-        const sale = many({ ...flat(10), p25: 5, p75: 15, mean: 11 });
+        // Chaos prices at 200 chaos per divine.
+        const chaos = (price: number) => price / 200;
+        const sale = many({ ...flat(chaos(10)), p25: chaos(5), p75: chaos(15), mean: chaos(11) });
+        const ask = { ...flat(chaos(20)), p25: chaos(18), p75: chaos(30), mean: chaos(24) };
         const option = marketPriceChartOption(
             [
                 {
-                    ...point(3600, many({ ...flat(20), p25: 18, p75: 30, mean: 24 }, 40), {
-                        ...sale,
-                        unconverted: 2,
-                    }),
-                    mergedDelisted: many(flat(50), 8),
+                    ...point(3600, many(ask, 40), { ...sale, unconverted: 2 }),
+                    mergedDelisted: many(flat(chaos(50)), 8),
                     listingCount: 40,
                     newCount: null,
                     likelySales: 9,
@@ -279,7 +279,7 @@ describe("market browsing", () => {
                     relistedCount: 1,
                     pendingCount: 1,
                     soldAgeSeconds: 345_600,
-                    priceRates: { chaos: 1, divine: 1 / 200 },
+                    priceRates: { divine: 1, chaos: 200 },
                 },
                 {
                     ...point(7200, null),
@@ -324,26 +324,33 @@ describe("market browsing", () => {
         expect(option.tooltip).toMatchObject({ trigger: "axis", confine: true });
     });
     it("reads an hour's tooltip prices in the value display", () => {
+        // 5 divine without a chaos rate, 500 and 50 chaos at 100 per divine, 5 chaos at 200.
         const points = [
-            point(3600, flat(5), null, { chaos: 1 }),
-            point(7200, flat(500), flat(50), { chaos: 1, divine: 0.01 }),
-            point(10800, flat(5), null, { chaos: 1, divine: 0.005 }),
+            point(3600, flat(5), null, { divine: 1 }),
+            point(7200, flat(500 / 100), flat(50 / 100), { divine: 1, chaos: 100 }),
+            point(10800, flat(5 / 200), null, { divine: 1, chaos: 200 }),
         ];
         const adaptive = marketPriceChartOption(points, "poe1")!;
         expect(hourTooltip(adaptive, 3600)).toContain(
-            "Ask | 5 | 5 | — | 5 | 1 | Prices in chaos |",
+            "Ask | 5 | 5 | — | 5 | 1 | Prices in divine |",
         );
         // One currency for the whole hour, chosen from its typical price.
         expect(hourTooltip(adaptive, 7200)).toContain(
             "Ask | 5 | 5 | — | 5 | 1 | Sold | 1/2 | 1/2 | — | 1/2 | 1 | Prices in divine · 1 divine ≈ 100 chaos |",
         );
-        expect(hourTooltip(adaptive, 10800)).toContain("Prices in chaos · 1 divine ≈ 200 chaos |");
+        expect(hourTooltip(adaptive, 10800)).toContain(
+            "Ask | 5 | 5 | — | 5 | 1 | Prices in chaos · 1 divine ≈ 200 chaos |",
+        );
         const divine = marketPriceChartOption(points, "poe1", "divine")!;
         expect(hourTooltip(divine, 10800)).toContain(
             "Ask | 1/40 | 1/40 | — | 1/40 | 1 | Prices in divine · 1 divine ≈ 200 chaos |",
         );
+        const chaos = marketPriceChartOption(points, "poe1", "chaos")!;
+        expect(hourTooltip(chaos, 7200)).toContain(
+            "Ask | 500 | 500 | — | 500 | 1 | Sold | 50 | 50 | — | 50 | 1 | Prices in chaos · 1 divine ≈ 100 chaos |",
+        );
         // Without a rate to the display, the hour stays in the exchange unit.
-        expect(hourTooltip(divine, 3600)).toContain("Prices in chaos |");
+        expect(hourTooltip(chaos, 3600)).toContain("Prices in divine |");
         // Large prices shorten, so the table still fits a phone.
         const large = marketPriceChartOption(
             [point(3600, many({ ...flat(276_069.85), p25: 335_227.68, p75: 473_262.6 }))],
@@ -407,11 +414,11 @@ describe("market browsing", () => {
             "poe1",
         )!;
         expect(series(option, 4)).toMatchObject({
-            name: "Avg sold (chaos)",
+            name: "Avg sold (divine)",
             data: [[3600_000, 12]],
         });
         expect(series(option, 5)).toMatchObject({
-            name: "Avg ask (chaos)",
+            name: "Avg ask (divine)",
             data: [
                 [3600_000, 30],
                 [7200_000, null],
@@ -420,7 +427,7 @@ describe("market browsing", () => {
         expect(hourTooltip(option, 3600)).toContain("Ask | 10 | 10 | — | 30 | 1");
         expect(hourTooltip(option, 7200)).toContain("Ask | 10 | 10 | — | — | 1");
         expect((option.legend as { selected: unknown }).selected).toEqual({
-            "Avg ask (chaos)": false,
+            "Avg ask (divine)": false,
         });
     });
     it("counts delisted listings as removals that are not sales, relists or undecided", () => {
@@ -506,11 +513,11 @@ describe("market browsing", () => {
         )!;
         const named = (name: string) =>
             (option.series as LineSeriesOption[]).find((entry) => entry.name === name)!;
-        expect(named("Min sold (chaos)").data).toEqual([
+        expect(named("Min sold (divine)").data).toEqual([
             [3600_000, 6],
             [10800_000, 7],
         ]);
-        expect(named("Min ask (chaos)").data).toEqual([
+        expect(named("Min ask (divine)").data).toEqual([
             [3600_000, 5],
             [7200_000, null],
             [10800_000, 5],
@@ -646,27 +653,31 @@ describe("market browsing", () => {
         ]);
     });
     it("plots each hour's prices in the value display at that hour's rates", () => {
+        // 5 divine without a chaos rate, 500 chaos at 100 per divine, 5 chaos at 200.
         const points = [
-            point(3600, flat(5), null, { chaos: 1 }),
-            point(7200, flat(500), null, { chaos: 1, divine: 0.01 }),
-            point(10800, flat(5), null, { chaos: 1, divine: 0.005 }),
+            point(3600, flat(5), null, { divine: 1 }),
+            point(7200, flat(500 / 100), null, { divine: 1, chaos: 100 }),
+            point(10800, flat(5 / 200), null, { divine: 1, chaos: 200 }),
         ];
         const adaptive = marketPriceChartOption(points, "poe1")!;
-        expect(series(adaptive, lowestAsk).data).toEqual([
-            [3600_000, 5],
-            [7200_000, 500],
-            [10800_000, 5],
-        ]);
-        // In divine, each hour converts at its own rate; an hour without one leaves a gap.
-        const markup = renderToStaticMarkup(<MarketPriceChart points={points} game="poe1" />);
-        expect(markup).toContain("likely sale prices in divine");
-        const divine = marketPriceChartOption(points, "poe1", "divine")!;
-        expect(series(divine, lowestAsk)).toMatchObject({
+        expect(series(adaptive, lowestAsk)).toMatchObject({
             name: "Min ask (divine)",
             data: [
-                [3600_000, null],
+                [3600_000, 5],
                 [7200_000, 5],
                 [10800_000, 0.025],
+            ],
+        });
+        const markup = renderToStaticMarkup(<MarketPriceChart points={points} game="poe1" />);
+        expect(markup).toContain("likely sale prices in divine");
+        // In chaos, each hour converts at its own rate; an hour without one leaves a gap.
+        const chaos = marketPriceChartOption(points, "poe1", "chaos")!;
+        expect(series(chaos, lowestAsk)).toMatchObject({
+            name: "Min ask (chaos)",
+            data: [
+                [3600_000, null],
+                [7200_000, 500],
+                [10800_000, 5],
             ],
         });
     });
@@ -724,12 +735,12 @@ describe("market browsing", () => {
         )!;
         expect(option.legend).toMatchObject({
             data: [
-                "Min ask (chaos)",
+                "Min ask (divine)",
                 expect.objectContaining({ name: "IQR ask" }),
-                "Avg ask (chaos)",
-                "Min sold (chaos)",
+                "Avg ask (divine)",
+                "Min sold (divine)",
                 expect.objectContaining({ name: "IQR sold" }),
-                "Avg sold (chaos)",
+                "Avg sold (divine)",
                 "Total listings",
                 "New listings",
                 "Likely sold listings",
@@ -797,26 +808,31 @@ describe("market browsing", () => {
         });
     });
     it("restates exchange-unit values in each game's price currencies", () => {
-        const poe2 = { exalted: 1, chaos: 4, annul: 0.05, divine: 0.0025 };
+        const poe2 = { divine: 1, exalted: 400, chaos: 1600, annul: 20 };
+        const exalted = (price: number) => price / poe2.exalted;
         expect(exchangeDisplays("poe1")).toEqual({
             adaptive: "Adaptive",
-            chaos: "Chaos Orb",
             divine: "Divine Orb",
+            chaos: "Chaos Orb",
         });
         expect(Object.values(exchangeDisplays("poe2"))).toEqual([
             "Adaptive",
+            "Divine Orb",
             "Exalted Orb",
             "Chaos Orb",
             "Orb of Annulment",
-            "Divine Orb",
         ]);
-        expect(exchangePriceText(40, poe2, "annul", "poe2")).toBe("2 annul");
-        expect(exchangePriceText(40, poe2, "chaos", "poe2")).toBe("160 chaos");
-        expect(exchangePriceText(800, poe2, "adaptive", "poe2")).toBe("2 divine ≈ 800 exalted");
-        expect(exchangePriceText(40, poe2, "adaptive", "poe2")).toBe("40 exalted ≈ 1/10 divine");
-        expect(exchangePriceText(40, poe2, "divine", "poe2")).toBe("1/10 divine");
+        expect(exchangePriceText(exalted(40), poe2, "annul", "poe2")).toBe("2 annul");
+        expect(exchangePriceText(exalted(40), poe2, "chaos", "poe2")).toBe("160 chaos");
+        expect(exchangePriceText(exalted(800), poe2, "adaptive", "poe2")).toBe(
+            "2 divine ≈ 800 exalted",
+        );
+        expect(exchangePriceText(exalted(40), poe2, "adaptive", "poe2")).toBe(
+            "40 exalted ≈ 1/10 divine",
+        );
+        expect(exchangePriceText(exalted(40), poe2, "divine", "poe2")).toBe("1/10 divine");
         // A currency without a rate falls back to the exchange unit.
-        expect(exchangePriceText(40, { exalted: 1 }, "annul", "poe2")).toBe("40 exalted");
+        expect(exchangePriceText(exalted(40), { divine: 1 }, "annul", "poe2")).toBe("1/10 divine");
     });
     it("plots historical process costs with gaps for unavailable estimates", () => {
         const point = (at: number, meanCost: number | null): CostPoint => ({

@@ -103,7 +103,6 @@ function ExchangeTable({
             label={label}
             rows={rows}
             game={game}
-            unit="chaos"
             rates={rates}
             itemLink={itemLink}
         />

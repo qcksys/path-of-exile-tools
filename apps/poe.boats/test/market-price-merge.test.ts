@@ -274,16 +274,16 @@ describe("price currencies", () => {
             ],
             ["divine", "exalted", "annul"],
         );
-        expect(marketPriceRates(rates, "poe1", hour)).toEqual({ chaos: 1, divine: 0.01 });
-        expect(marketPriceRates(rates, "poe1", hour + 3600)).toEqual({ chaos: 1, divine: 0.005 });
+        expect(marketPriceRates(rates, "poe1", hour)).toEqual({ divine: 1, chaos: 100 });
+        expect(marketPriceRates(rates, "poe1", hour + 3600)).toEqual({ divine: 1, chaos: 200 });
         expect(marketPriceRates(rates, "poe2", hour + 3600)).toEqual({
-            exalted: 1,
-            chaos: 5,
-            annul: 0.25,
-            divine: 0.025,
+            divine: 1,
+            exalted: 40,
+            chaos: 200,
+            annul: 10,
         });
-        // Without a divine rate in the past day, only chaos remains.
-        expect(marketPriceRates(rates, "poe1", hour - 3600)).toEqual({ chaos: 1 });
+        // Without a divine rate in the past day, only divine remains.
+        expect(marketPriceRates(rates, "poe1", hour - 3600)).toEqual({ divine: 1 });
     });
 
     it("converts listings at their own hour's rate before merging them", () => {
@@ -310,13 +310,13 @@ describe("price currencies", () => {
         expect(
             marketExchangePriceRates(
                 [
-                    { itemId: divine, price: 400 },
-                    { itemId: chaos, price: 0.25 },
+                    { itemId: exalted, price: 0.0025 },
+                    { itemId: chaos, price: 0.000625 },
                     { itemId: annulPoe2, price: null },
                 ],
                 "poe2",
             ),
-        ).toEqual({ exalted: 1, chaos: 4, divine: 1 / 400 });
-        expect(marketExchangePriceRates([], "pc")).toEqual({ chaos: 1 });
+        ).toEqual({ divine: 1, exalted: 400, chaos: 1600 });
+        expect(marketExchangePriceRates([], "pc")).toEqual({ divine: 1 });
     });
 });

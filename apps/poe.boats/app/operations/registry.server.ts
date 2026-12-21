@@ -152,11 +152,9 @@ const priceRates = (when: string) =>
     z
         .record(z.string(), z.number())
         .describe(
-            `Units of each of the game's price currencies (PoE 1 chaos and divine; PoE 2 exalted, chaos, annul and divine) per exchange unit ${when}, for the value display; currencies without an exchange rate are absent`,
+            `Units of each of the game's price currencies (PoE 1 divine and chaos; PoE 2 divine, exalted, chaos and annul) per exchange unit, a Divine Orb, ${when}, for the value display; currencies without an exchange rate are absent`,
         );
-const historyUnit = z
-    .string()
-    .describe("The currency `history` prices are in: chaos for PoE 1 realms, exalted for poe2");
+const historyUnit = z.string().describe("The currency `history` prices are in: divine");
 const season = z.object({
     league: z.string(),
     firstHour: z.union([z.string(), z.number()]).nullable(),
@@ -577,7 +575,7 @@ export const operations = [
         name: "get_season_exchange_item",
         ui: "/1/market/currency",
         description:
-            "Read one currency exchange item by item ID in either game. Includes its price in `unit`, trends in that unit and Divine Orbs over 24 hours, 12 six-hour blocks and 7 days, volume and most traded pair, plus hourly history through its chaos, divine and exalted pairs and eight other most traded pairs. An empty league prefers the active softcore challenge.",
+            "Read one currency exchange item by item ID in either game. Includes its price in Divine Orbs (`unit`), trends in Divine Orbs and the game's other price currencies over 24 hours, 12 six-hour blocks and 7 days, volume and most traded pair, plus hourly history through its chaos, divine and exalted pairs and eight other most traded pairs. An empty league prefers the active softcore challenge.",
         input: marketExchangeItemInputSchema,
         output: z.object({
             realm: z.string(),
@@ -589,10 +587,6 @@ export const operations = [
             item: marketExchangeRowSchema
                 .nullable()
                 .describe("Null for an item ID outside the game's exchange item catalogue"),
-            divine: z
-                .number()
-                .nullable()
-                .describe("Exchange units per Divine Orb, as the list prices it, for display"),
             priceRates: priceRates("as the list prices them"),
             history: z.object({
                 prices: z
@@ -600,11 +594,11 @@ export const operations = [
                         z.object({
                             hour: z.number(),
                             price: z.number().nullable(),
-                            currencyRates: z.record(z.string(), z.number()).optional(),
-                            divineRate: z
-                                .number()
-                                .nullable()
-                                .describe("Exchange units per Divine Orb at this hour"),
+                            currencyRates: z
+                                .record(z.string(), z.number())
+                                .describe(
+                                    "Divine Orbs per unit of each of the game's other price currencies at this hour; divide the price by one to state it in that currency",
+                                ),
                             low: z.number().nullable(),
                             high: z.number().nullable(),
                             p25: z.number().nullable(),
@@ -658,14 +652,13 @@ export const operations = [
         name: "get_poe2_season_exchange",
         ui: "/2/market/currency",
         description:
-            "Read the PoE 2 season market by category, including Conquerors, Forgemarks and lineage gems, priced in exalted, dearest first. Each row has trends in exalted and divine over 24 hours, 12 six-hour blocks and 7 days, volume and most traded pair. Read one with get_season_exchange_item and realm `poe2`. An empty league prefers the active softcore challenge.",
+            "Read the PoE 2 season market by category, including Conquerors, Forgemarks and lineage gems, priced in Divine Orbs, dearest first. Each row has its trend in divines over 24 hours, 12 six-hour blocks and 7 days, volume and most traded pair. Read one with get_season_exchange_item and realm `poe2`. An empty league prefers the active softcore challenge.",
         input: poe2MarketFiltersSchema,
         output: z.object({
             filters: poe2MarketFiltersSchema,
             seasons: z.array(season),
             season: season.optional(),
             unit: marketExchangeUnitSchema,
-            divine: z.number().nullable().describe("Exalted per Divine Orb, for display"),
             priceRates: priceRates("as the rows price them"),
             orbRates: orbRatesSchema,
             rows: z.array(marketExchangeListRowSchema),
@@ -685,7 +678,7 @@ export const operations = [
         method: "post",
         ui: "/1/market/lists",
         description:
-            "Price watched markets in one season: exchange items as get_season_market's `exchange` rows price them (realm `poe2` prices in exalted), exchange pairs at their newest hourly rate with 24-hour and 7-day changes, and PoE 1 stash markets as its `rows` do. Pass the entries of get_watch_lists, or any entries; PoE 2 has no stash markets, so they are left out. Markets with no data in the season are absent. An empty league reads the latest season.",
+            "Price watched markets in one season: exchange items as get_season_market's `exchange` rows price them (in Divine Orbs), exchange pairs at their newest hourly rate with 24-hour and 7-day changes, and PoE 1 stash markets as its `rows` do. Pass the entries of get_watch_lists, or any entries; PoE 2 has no stash markets, so they are left out. Markets with no data in the season are absent. An empty league reads the latest season.",
         input: watchListPricesInputSchema,
         output: z.object({
             league: z.string(),

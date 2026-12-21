@@ -20,7 +20,6 @@ const clearOil = marketExchangeItemId("poe1", "Clear Oil")!;
 function mockPrices(priced: (itemId: string) => boolean = () => true) {
     vi.mocked(getMarketExchangePrices).mockImplementation(async (_, { itemIds }) => ({
         latestHour,
-        unit: "chaos",
         prices: new Map(
             itemIds.filter(priced).map((itemId) => [
                 itemId,
@@ -57,13 +56,17 @@ describe("arbitrage market", () => {
             realm: "pc",
             league: "Current League",
             includeVolume: true,
+            quoteId: marketExchangeItemId("poe1", "Chaos Orb"),
         });
         expect(request.itemIds).toContain(clearOil);
 
         const poe2 = await loadArbitrageMarket(db, "2", "Standard");
         expect(poe2.league).toBe("Standard");
         expect(getMarketExchangeLeagues).toHaveBeenLastCalledWith(db, "poe2");
-        expect(vi.mocked(getMarketExchangePrices).mock.calls[1]![1].realm).toBe("poe2");
+        expect(vi.mocked(getMarketExchangePrices).mock.calls[1]![1]).toMatchObject({
+            realm: "poe2",
+            quoteId: marketExchangeItemId("poe2", "Exalted Orb"),
+        });
         expect(poe2.snapshot?.quotes["diluted-liquid-ire"]).toEqual({
             value: 2,
             latestValue: 3,

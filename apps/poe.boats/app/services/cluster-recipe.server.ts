@@ -63,9 +63,12 @@ async function readClusterRecipeMarket(
         findJewelListings(db, league, recipeMarkets),
         shared
             ? shared.divine
-            : getMarketExchangePrices(db, { realm: "pc", league, itemIds: [DIVINE] }).then(
-                  (result) => result.prices.get(DIVINE)?.price,
-              ),
+            : getMarketExchangePrices(db, {
+                  realm: "pc",
+                  league,
+                  itemIds: [DIVINE],
+                  quoteId: exchangeCurrencyId("chaos")!,
+              }).then((result) => result.prices.get(DIVINE)?.price),
     ]);
     const quotes: ClusterRecipeSnapshot["quotes"] = {};
     let latestHour = 0;

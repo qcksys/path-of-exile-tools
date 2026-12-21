@@ -9,7 +9,12 @@ import { getMarketExchangeLeagues, getMarketExchangePrices } from "~/db/queries/
 import { type ExchangeRouteOptions, findExchangeRoutes } from "~/lib/exchange-routes";
 import { marketExchangeItem, marketExchangeItemId } from "~/lib/market-exchange.server";
 import { orbMarketIds, poe2OrbRates } from "~/lib/poe2-orb-rates";
-import type { ArbitrageGame, MarketSnapshot, RecipeCategory } from "~/schemas/arbitrage";
+import {
+    type ArbitrageGame,
+    MARKET_CURRENCIES,
+    type MarketSnapshot,
+    type RecipeCategory,
+} from "~/schemas/arbitrage";
 import {
     marketExchangeLink,
     marketFiltersSchema,
@@ -95,6 +100,8 @@ async function readArbitrageMarket(
         league,
         itemIds: [...itemIds],
         includeVolume: true,
+        // Recipes are costed in the currency their inputs are bought with.
+        quoteId: exchangeCurrencyId(MARKET_CURRENCIES[game].id)!,
     });
     const quotes: MarketSnapshot["quotes"] = {};
     const markets: NonNullable<MarketSnapshot["markets"]> = {};
