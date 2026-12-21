@@ -334,7 +334,6 @@ function WatchListSection({
                             label={`${list.name} exchange items`}
                             rows={exchangeRows}
                             game={scope.game}
-                            unit={scope.game === "poe2" ? "exalted" : "chaos"}
                             rates={prices.priceRates}
                             itemLink={exchangeLink}
                         />

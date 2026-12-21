@@ -2047,12 +2047,14 @@ it("delivers inferred sales through HTTP and exposes season-isolated price histo
         prices: { divine: { count: 4, median: 10, mean: 10, p10: 10, p90: 10 } },
         salesPrices: { divine: { median: 10 } },
         delistedPrices: {},
-        // History merges into chaos, and this league has no divine exchange rate to convert at.
-        merged: null,
-        mergedSales: null,
+        // History merges into divines, which divine listings need no exchange rate for.
+        merged: { count: 4, unconverted: 0, median: 10, mean: 10, p10: 10, p90: 10 },
+        mergedSales: { unconverted: 0, median: 10 },
         mergedDelisted: null,
-        priceRates: { chaos: 1 },
+        priceRates: { divine: 1 },
     });
+    // This league has no divine exchange rate, so the history has no chaos rate.
+    expect(data.history[0]?.priceRates).not.toHaveProperty("chaos");
     expect((await getMarketData(database, { ...filters, league: "Other Season" })).rows).toEqual(
         [],
     );

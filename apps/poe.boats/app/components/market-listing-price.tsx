@@ -6,20 +6,19 @@ import {
     marketShownAsk,
 } from "~/lib/market-listing-prices";
 import { marketNumber as number, marketPriceNumber as price } from "~/lib/market-number";
-import { MARKET_PRICE_CURRENCIES, type MarketPriceRates } from "~/lib/market-price-currencies";
+import type { MarketPriceRates } from "~/lib/market-price-currencies";
 
 type Game = "poe1" | "poe2";
 
-/** A listing currency's ask in the game's exchange unit, when it has a chaos rate. */
-export function marketListingValue(price: ListingPrice, rates: MarketPriceRates, game: Game) {
-    const perUnit = rates.chaos ?? (MARKET_PRICE_CURRENCIES[game][0] === "chaos" ? 1 : undefined);
-    return price.chaos === undefined || !perUnit ? undefined : price.chaos / perUnit;
+/** A listing currency's ask in the exchange unit, when it has a chaos rate and chaos a rate to the unit. */
+export function marketListingValue(price: ListingPrice, rates: MarketPriceRates) {
+    return price.chaos === undefined || !rates.chaos ? undefined : price.chaos / rates.chaos;
 }
 
 /** Show the listed amount alone if it cannot be converted. */
 function useShownPrice(listing: ListingPrice, rates: MarketPriceRates, game: Game) {
     const [display] = useMarketDisplay();
-    const value = marketListingValue(listing, rates, game);
+    const value = marketListingValue(listing, rates);
     if (value === undefined)
         return { amount: listing.ask, currency: listing.currency, equivalent: undefined };
     return exchangePrice(value, rates, display, game);

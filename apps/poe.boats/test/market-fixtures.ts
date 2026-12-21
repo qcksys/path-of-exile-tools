@@ -78,8 +78,8 @@ export function marketFixture(
         season,
         hasMore: filters.page === 1,
         chaosRates: { chaos: 1, divine: 150 },
-        priceRates: { chaos: 1, divine: 1 / 150 },
-        exchangeUnit: "chaos",
+        priceRates: { divine: 1, chaos: 150 },
+        exchangeUnit: "divine",
         exchange:
             filters.page === 1 && !bases
                 ? [
@@ -87,22 +87,25 @@ export function marketFixture(
                           itemId: "Metadata/Items/Currency/CurrencyIdentification",
                           name: "Scroll of Wisdom",
                           category: filters.category === "all" ? "currency" : filters.category,
-                          price: 0.002,
+                          // 0.002 chaos at 150 chaos per divine.
+                          price: 0.002 / 150,
                           via: {
                               itemId: "Metadata/Items/Currency/CurrencyRerollRare",
                               name: "Chaos Orb",
                           },
                           hour: row.hour,
                           current: true,
-                          volume: 1_500,
-                          history: [0.0016, null, null, null, null, null, 0.002],
+                          volume: 1_500 / 150,
+                          history: [0.0016 / 150, null, null, null, null, null, 0.002 / 150],
                           change: 0.25,
-                          hourly: [...Array<null>(22).fill(null), 0.0021, 0.002],
-                          sixHourly: [...Array<null>(11).fill(null), 0.002],
-                          divineTrend: marketPriceTrend(
-                              [...Array<null>(22).fill(null), 0.0021 / 150, 0.002 / 150],
-                              [0.0016 / 150, null, null, null, null, null, 0.002 / 150],
-                          ),
+                          hourly: [...Array<null>(22).fill(null), 0.0021 / 150, 0.002 / 150],
+                          sixHourly: [...Array<null>(11).fill(null), 0.002 / 150],
+                          currencyTrends: {
+                              chaos: marketPriceTrend(
+                                  [...Array<null>(22).fill(null), 0.0021, 0.002],
+                                  [0.0016, null, null, null, null, null, 0.002],
+                              ),
+                          },
                           change24h: 0.002 / 0.0021 - 1,
                           change3d: null,
                           recentVolume: {
@@ -207,25 +210,26 @@ export function marketFixture(
             ? [
                   {
                       ...row,
+                      // Asks of 1 to 3 chaos at 150 chaos per divine.
                       merged: {
                           count: 9,
                           unconverted: 0,
                           mean: null,
-                          min: 1,
-                          p10: 1.1,
-                          p25: 1.4,
-                          median: 2,
-                          p75: 2.5,
-                          p90: 2.8,
-                          max: 3,
+                          min: 1 / 150,
+                          p10: 1.1 / 150,
+                          p25: 1.4 / 150,
+                          median: 2 / 150,
+                          p75: 2.5 / 150,
+                          p90: 2.8 / 150,
+                          max: 3 / 150,
                       },
                       mergedSales: null,
                       mergedDelisted: null,
-                      priceRates: { chaos: 1, divine: 1 / 150 },
+                      priceRates: { divine: 1, chaos: 150 },
                   },
               ]
             : [],
-        historyUnit: "chaos",
+        historyUnit: "divine",
         priceTrend: filters.item
             ? {
                   hourly: [...Array<null>(22).fill(null), 1.8, 2],
@@ -261,26 +265,25 @@ export function marketExchangeFixture(
         latestHour: hour,
         historyStart: hour - 7 * 86400 + 3600,
         item: input.itemId === wisdom ? exchange : null,
-        unit: "chaos" as const,
-        divine: 150,
-        priceRates: { chaos: 1, divine: 1 / 150 },
+        unit: "divine" as const,
+        priceRates: { divine: 1, chaos: 150 },
         history: {
             prices: [
                 {
                     hour: hour - 3600,
-                    price: 0.0016,
-                    divineRate: 150,
-                    low: 0.0015,
-                    high: 0.0018,
-                    p25: 0.0016,
-                    p75: 0.0017,
+                    price: 0.0016 / 150,
+                    currencyRates: { chaos: 1 / 150 },
+                    low: 0.0015 / 150,
+                    high: 0.0018 / 150,
+                    p25: 0.0016 / 150,
+                    p75: 0.0017 / 150,
                     via: chaos,
                     units: 2_000,
                 },
                 {
                     hour,
-                    price: 0.002,
-                    divineRate: 150,
+                    price: 0.002 / 150,
+                    currencyRates: { chaos: 1 / 150 },
                     low: null,
                     high: null,
                     p25: null,

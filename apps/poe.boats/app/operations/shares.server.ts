@@ -46,6 +46,7 @@ export async function getScarabPrices(
         realm: "pc",
         league,
         itemIds: scarabItems.map(({ itemId }) => itemId),
+        quoteId: marketExchangeItemId("poe1", "Chaos Orb")!,
     });
     const result: ScarabPricesData["prices"] = {};
     for (const { scarab, itemId } of scarabItems) {

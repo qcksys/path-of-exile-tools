@@ -36,11 +36,9 @@ export function ExchangePricingNote({ game }: { game: Game }) {
     );
 }
 
-export const EXCHANGE_UNIT_NAMES = { chaos: "Chaos Orb", exalted: "Exalted Orb" } as const;
-
 /**
- * Adaptive shows divine once a value is worth at least one divine, otherwise the exchange unit;
- * the others show one of the game's price currencies.
+ * Adaptive shows divine once a value is worth at least one divine, otherwise the game's second
+ * price currency; the others show one of the game's price currencies.
  */
 export function exchangeDisplays(game: Game) {
     return {
@@ -63,25 +61,25 @@ export function exchangePrice(
     display: ExchangeDisplay,
     game: Game,
 ): CurrencyAmount & { equivalent?: CurrencyAmount } {
-    const [unit] = MARKET_PRICE_CURRENCIES[game];
+    const [unit, small] = MARKET_PRICE_CURRENCIES[game];
     if (display !== "adaptive") {
         const rate = rates[display];
         return rate
             ? { amount: price * rate, currency: display }
             : { amount: price, currency: unit };
     }
-    const divine = rates.divine;
-    if (!divine) return { amount: price, currency: unit };
-    if (price * divine >= 1)
+    const rate = rates[small];
+    if (!rate) return { amount: price, currency: unit };
+    if (price >= 1)
         return {
-            amount: price * divine,
-            currency: "divine",
-            equivalent: { amount: price, currency: unit },
+            amount: price,
+            currency: unit,
+            equivalent: { amount: price * rate, currency: small },
         };
     return {
-        amount: price,
-        currency: unit,
-        equivalent: { amount: price * divine, currency: "divine" },
+        amount: price * rate,
+        currency: small,
+        equivalent: { amount: price, currency: unit },
     };
 }
 
@@ -233,17 +231,18 @@ export function changeTone(change: number) {
     return change > 0 ? "text-success" : "text-destructive";
 }
 
-/** An exchange row's prices and changes as a price trend. */
-export function exchangeTrend(row: MarketExchangeRow, inDivines: boolean): MarketPriceTrend {
-    if (inDivines) return row.divineTrend;
-    return {
-        hourly: row.hourly,
-        sixHourly: row.sixHourly,
-        daily: row.history,
-        change24h: row.change24h,
-        change3d: row.change3d,
-        change7d: row.change,
-    };
+/** An exchange row's prices and changes as a price trend, in `currency` when the row has it, else in divines. */
+export function exchangeTrend(row: MarketExchangeRow, currency: string): MarketPriceTrend {
+    return (
+        row.currencyTrends[currency] ?? {
+            hourly: row.hourly,
+            sixHourly: row.sixHourly,
+            daily: row.history,
+            change24h: row.change24h,
+            change3d: row.change3d,
+            change7d: row.change,
+        }
+    );
 }
 
 /** The latest 24 hours', 3 days' and 7 days' prices, each as a sparkline and its change. */

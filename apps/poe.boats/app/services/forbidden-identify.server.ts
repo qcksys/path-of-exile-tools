@@ -88,9 +88,12 @@ async function readForbiddenIdentifyMarket(
         ),
         shared
             ? shared.divine
-            : getMarketExchangePrices(db, { realm: "pc", league, itemIds: [DIVINE] }).then(
-                  (result) => result.prices.get(DIVINE)?.price,
-              ),
+            : getMarketExchangePrices(db, {
+                  realm: "pc",
+                  league,
+                  itemIds: [DIVINE],
+                  quoteId: exchangeCurrencyId("chaos")!,
+              }).then((result) => result.prices.get(DIVINE)?.price),
     ]);
     const jewels: ForbiddenIdentifySnapshot["jewels"] = {
         "Forbidden Flame": { unidentified: {}, identified: {} },

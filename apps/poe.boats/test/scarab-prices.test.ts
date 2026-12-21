@@ -18,7 +18,6 @@ describe("scarab prices", () => {
     it("prices scarabs in chaos from the league's PC exchange, keyed by scarab ID", async () => {
         vi.mocked(getMarketExchangePrices).mockResolvedValue({
             latestHour,
-            unit: "chaos",
             prices: new Map([
                 [breachId, { price: 12.5, latestPrice: null, hour: latestHour - 3600 }],
             ]),
@@ -30,7 +29,11 @@ describe("scarab prices", () => {
             updatedAt: "2026-10-29T04:00:00.000Z",
         });
         const [, request] = vi.mocked(getMarketExchangePrices).mock.calls[0]!;
-        expect(request).toMatchObject({ realm: "pc", league: "Allflame" });
+        expect(request).toMatchObject({
+            realm: "pc",
+            league: "Allflame",
+            quoteId: marketExchangeItemId("poe1", "Chaos Orb"),
+        });
         expect(request.itemIds).toContain(breachId);
         expect(request.itemIds.every((id) => id.startsWith("Metadata/Items/"))).toBe(true);
     });
@@ -38,7 +41,6 @@ describe("scarab prices", () => {
     it("refuses a league without any scarab price", async () => {
         vi.mocked(getMarketExchangePrices).mockResolvedValue({
             latestHour,
-            unit: "chaos",
             prices: new Map(),
         });
         await expect(getScarabPrices({ db }, { league: "Allflame" })).rejects.toMatchObject({

@@ -97,11 +97,11 @@ test("shows divination card rewards and lets users inspect the asking currency",
     const currency = page
         .getByRole("row")
         .filter({ has: doctor })
-        .locator('[data-currency="chaos"]')
+        .locator('[data-currency="divine"]')
         .first();
     await currency.focus();
     await expect(card).toHaveAttribute("data-rarity", "currency");
-    await expect(card).toContainText("Reforges a rare item");
+    await expect(card).toContainText("Randomises the values of the random modifiers on an item");
 });
 
 test("finds a PoE 2 unique through market search and shows its own roll ranges", async ({
@@ -465,7 +465,7 @@ test("opens nested history, preserves variants and browsing state, and supports 
     await expect(
         page.getByRole("heading", { name: "Abberath's Hooves", exact: true }),
     ).toBeVisible();
-    await expect(page.getByLabel("likely sale prices in chaos")).toBeVisible();
+    await expect(page.getByLabel("likely sale prices in divine")).toBeVisible();
     await selectValue(page.getByRole("combobox", { name: "Period", exact: true }), "30");
     await expect(page).toHaveURL(/days=30/);
     await page.reload();

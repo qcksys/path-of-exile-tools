@@ -28,7 +28,7 @@ const artAsset = z
 export const watchEntryRefSchema = z.discriminatedUnion("kind", [
     z
         .strictObject({ kind: z.literal("exchange"), itemId: exchangeItemId })
-        .describe("An exchange item's price in the exchange unit (chaos, or exalted in PoE 2)"),
+        .describe("An exchange item's price in the exchange unit (Divine Orbs)"),
     z
         .strictObject({ kind: z.literal("pair"), itemId: exchangeItemId, quoteId: exchangeItemId })
         .describe("One exchange pair's rate: units of `quoteId` per unit of `itemId`"),

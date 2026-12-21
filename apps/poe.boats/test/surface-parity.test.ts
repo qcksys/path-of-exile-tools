@@ -3207,9 +3207,8 @@ it("reads the PoE 2 exchange market alike over HTTP and MCP", async () => {
         filters: input,
         seasons: [season],
         season,
-        unit: "exalted" as const,
-        divine: 400,
-        priceRates: { exalted: 1, divine: 1 / 400 },
+        unit: "divine" as const,
+        priceRates: { divine: 1, exalted: 400 },
         orbRates: {
             hour: season.latestHour,
             rates: [{ from: "divine" as const, to: "exalted" as const, rate: 400 }],
@@ -3286,7 +3285,6 @@ it("prices solo boss runs alike over HTTP and MCP and rejects invalid runs", asy
         .spyOn(marketQueries, "getMarketExchangePrices")
         .mockImplementation(async (_, { itemIds }) => ({
             latestHour: 3600,
-            unit: "chaos",
             prices: new Map(itemIds.map((id) => [id, { hour: 3600, price: 5, latestPrice: 5 }])),
         }));
     const stash = vi
@@ -3318,6 +3316,9 @@ it("prices solo boss runs alike over HTTP and MCP and rejects invalid runs", asy
         });
         expect(exchange.mock.calls[0]?.[1].itemIds).toContain(
             "Metadata/Items/MapFragments/CurrencyShaperFragment4",
+        );
+        expect(exchange.mock.calls[0]?.[1].quoteId).toBe(
+            "Metadata/Items/Currency/CurrencyRerollRare",
         );
         expect(stash.mock.calls[0]?.[2].map(([name]) => name)).not.toContain(
             "Fragment of the Hydra",
@@ -3670,7 +3671,6 @@ it("reads and calculates the Cluster Jewel recipe alike over HTTP and MCP", asyn
         .spyOn(marketQueries, "getMarketExchangePrices")
         .mockImplementation(async (_, { itemIds }) => ({
             latestHour: 1_792_836_000,
-            unit: "chaos",
             prices: new Map(
                 itemIds.map((id) => [id, { hour: 1_792_836_000, price: 155, latestPrice: 155 }]),
             ),
@@ -3794,7 +3794,6 @@ it("reads and calculates the Forbidden jewel identify value alike over HTTP and 
         .spyOn(marketQueries, "getMarketExchangePrices")
         .mockImplementation(async (_, { itemIds }) => ({
             latestHour: 1_792_836_000,
-            unit: "chaos",
             prices: new Map(
                 itemIds.map((id) => [id, { hour: 1_792_836_000, price: 250, latestPrice: 250 }]),
             ),

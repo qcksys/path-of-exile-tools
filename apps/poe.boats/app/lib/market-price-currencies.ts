@@ -1,7 +1,10 @@
-/** The currencies each game's prices are shown in; the first is its exchange unit. */
+/**
+ * The currencies each game's prices are shown in. The first is the exchange unit, Divine Orb in
+ * both games; the second is the one the adaptive display uses below one Divine Orb.
+ */
 export const MARKET_PRICE_CURRENCIES = {
-    poe1: ["chaos", "divine"],
-    poe2: ["exalted", "chaos", "annul", "divine"],
+    poe1: ["divine", "chaos"],
+    poe2: ["divine", "exalted", "chaos", "annul"],
 } as const satisfies Record<"poe1" | "poe2", readonly string[]>;
 
 export type MarketPriceCurrency =

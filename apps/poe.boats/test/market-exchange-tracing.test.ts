@@ -13,7 +13,8 @@ it.each(["pc", "poe2"] as const)(
         const { getMarketExchangeItem } = await import("~/db/queries/market.queries");
         const hour = marketObservationRange().latestHour;
         const itemId = exchangeCurrencyId("divine")!;
-        const anchor = exchangeCurrencyId(realm === "poe2" ? "exalted" : "chaos")!;
+        const second = realm === "poe2" ? "exalted" : "chaos";
+        const anchor = exchangeCurrencyId(second)!;
         const marketId = [itemId, anchor].join("|");
         const league = "Current";
         const db = drizzle(async (query) => {
@@ -26,7 +27,9 @@ it.each(["pc", "poe2"] as const)(
         recorder.spans.length = 0;
         const result = await getMarketExchangeItem(db, { realm, league, itemId, days: "7" });
 
-        expect(result.history.prices).toMatchObject([{ hour, price: 12 }]);
+        expect(result.history.prices).toMatchObject([
+            { hour, price: 1, currencyRates: { [second]: 1 / 12 } },
+        ]);
         expect(
             recorder.spans.find((span) => span.name === "market.exchange_item")?.attributes,
         ).toEqual({

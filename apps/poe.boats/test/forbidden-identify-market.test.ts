@@ -62,7 +62,6 @@ beforeEach(() => {
     vi.mocked(getMarketExchangeLeagues).mockResolvedValue(["Covens", "Standard"]);
     vi.mocked(getMarketExchangePrices).mockResolvedValue({
         latestHour: hour,
-        unit: "chaos",
         prices: new Map([[divineId, { price: 250, latestPrice: 250, hour, units24h: 9 }]]),
     });
     mockListings(
@@ -94,6 +93,12 @@ describe("Forbidden jewel identify market", () => {
         // Only unidentified jewels are bought, so only they need an input price.
         expect(inputs).toHaveLength(4);
         expect(inputs?.every((market) => !market.signature?.identified)).toBe(true);
+        expect(getMarketExchangePrices).toHaveBeenCalledWith(db, {
+            realm: "pc",
+            league: "Covens",
+            itemIds: [divineId],
+            quoteId: exchangeCurrencyId("chaos"),
+        });
         expect(result.snapshot).toEqual({
             league: "Covens",
             fetchedAt: "2026-12-09T09:00:00.000Z",

@@ -122,7 +122,9 @@ function hourPrices(point: Point, game: Game, display: ExchangeDisplay) {
     const missing = prices.reduce((total, { price }) => total + price.unconverted, 0);
     const notes = [
         `Prices in ${currency}`,
-        ...(rates.divine ? [exchangePriceText(1 / rates.divine, rates, "adaptive", game)] : []),
+        ...(rates[MARKET_PRICE_CURRENCIES[game][1]]
+            ? [exchangePriceText(1, rates, "adaptive", game)]
+            : []),
         ...(missing ? [`${missing} without an exchange rate`] : []),
     ];
     return `${tooltipTable([
@@ -495,7 +497,7 @@ export function marketPriceChartOption(
 export function MarketPriceChart({ points, game }: { points: Point[]; game: Game }) {
     const [selected] = useMarketDisplay();
     const display =
-        selected === "divine" && !points.some((point) => point.priceRates.divine)
+        selected !== "adaptive" && !points.some((point) => point.priceRates[selected])
             ? MARKET_PRICE_CURRENCIES[game][0]
             : selected;
     const option = useMemo(

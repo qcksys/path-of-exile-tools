@@ -25,7 +25,6 @@ const divineId = exchangeCurrencyId("divine")!;
 function mockDivine(price: number | null) {
     vi.mocked(getMarketExchangePrices).mockResolvedValue({
         latestHour: hour,
-        unit: "chaos",
         prices: new Map(
             price === null ? [] : [[divineId, { price, latestPrice: price, hour, units24h: 9 }]],
         ),
@@ -80,6 +79,7 @@ describe("cluster jewel recipe market", () => {
             realm: "pc",
             league: "Current League",
             itemIds: [divineId],
+            quoteId: exchangeCurrencyId("chaos"),
         });
         expect(result.snapshot).toEqual({
             league: "Current League",
