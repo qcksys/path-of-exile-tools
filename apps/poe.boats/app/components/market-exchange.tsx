@@ -232,9 +232,9 @@ export function changeTone(change: number) {
 }
 
 /** An exchange row's prices and changes as a price trend, in `currency` when the row has it, else in divines. */
-export function exchangeTrend(row: MarketExchangeRow, currency: string): MarketPriceTrend {
+export function exchangeTrend(row: MarketExchangeRow, currency = "divine"): MarketPriceTrend {
     return (
-        row.currencyTrends[currency] ?? {
+        row.currencyTrends?.[currency] ?? {
             hourly: row.hourly,
             sixHourly: row.sixHourly,
             daily: row.history,

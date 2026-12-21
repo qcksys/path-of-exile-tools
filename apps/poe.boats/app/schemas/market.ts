@@ -230,8 +230,9 @@ export const marketExchangeRowSchema = z.object({
     sixHourly: marketPriceTrendSchema.shape.sixHourly,
     currencyTrends: z
         .record(z.string(), marketPriceTrendSchema)
+        .optional()
         .describe(
-            "The same prices and changes in the game's second price currency (chaos in PoE 1, exalted in PoE 2), converted at each observation's rate before bucketing. get_season_exchange_item's item also has the game's other price currencies",
+            "On get_season_exchange_item's item only: the same prices and changes in each of the game's other price currencies, converted at each observation's rate before bucketing",
         ),
     itemId: z.string(),
     name: z.string(),

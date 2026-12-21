@@ -300,9 +300,6 @@ it("lists exchange items that did not trade without a price", () => {
         change: null,
         hourly: Array(24).fill(null),
         sixHourly: Array(12).fill(null),
-        currencyTrends: {
-            chaos: expect.objectContaining({ sixHourly: Array(12).fill(null), change3d: null }),
-        },
         change24h: null,
         change3d: null,
         pair: null,
@@ -362,6 +359,10 @@ it("prices each of the latest 24 hours, for 24-hour and 3-day changes beside the
         hour,
         describe,
         [wisdom],
+        0,
+        "poe1",
+        "listed-and-traded",
+        divine,
     );
     const rowsById = Object.fromEntries(rows.map((row) => [row.itemId, row]));
     expect(rowsById[chaos]).toMatchObject({
@@ -378,7 +379,7 @@ it("prices each of the latest 24 hours, for 24-hour and 3-day changes beside the
         1 / 200,
     ]);
     expect(rowsById[chaos]!.change3d).toBe(-0.5);
-    expect(rowsById[chaos]!.currencyTrends.chaos!.change3d).toBe(0);
+    expect(rowsById[chaos]!.currencyTrends).toBeUndefined();
     expect(rowsById[chaos]!.change).toBeCloseTo(-0.25, 9);
     expect(rowsById[wisdom]).toMatchObject({
         price: null,
@@ -388,7 +389,8 @@ it("prices each of the latest 24 hours, for 24-hour and 3-day changes beside the
     // The exchange unit is worth 1 in every hour it traded.
     expect(rowsById[divine]?.hourly).toEqual([1, ...nulls(22), 1]);
     expect(rowsById[divine]?.change24h).toBe(0);
-    expect(rowsById[divine]?.currencyTrends.chaos?.sixHourly).toEqual([
+    // Only the item a detail page requests has its trend in the other price currencies.
+    expect(rowsById[divine]?.currencyTrends?.chaos?.sixHourly).toEqual([
         ...nulls(7),
         100,
         160,
@@ -396,7 +398,7 @@ it("prices each of the latest 24 hours, for 24-hour and 3-day changes beside the
         null,
         200,
     ]);
-    expect(rowsById[divine]?.currencyTrends.chaos?.change3d).toBe(1);
+    expect(rowsById[divine]?.currencyTrends?.chaos?.change3d).toBe(1);
 });
 
 it("prices over 24 hours, weighted by units and recency, so a one-hour spike cannot set a price", () => {
@@ -844,10 +846,10 @@ it("compares Divine costs and excludes a 13-unit Annulment market from the headl
     const row = rows.find((r) => r.itemId === teardrop)!;
     expect(row).toMatchObject({ price: expect.closeTo(1.6, 12), via: { itemId: chaos } });
     // The requested item has its trend in each of the game's other price currencies.
-    expect(row.currencyTrends.exalted!.hourly.at(-1)).toBeCloseTo(160, 9);
-    expect(row.currencyTrends.chaos!.hourly.at(-1)).toBeCloseTo(40, 9);
-    expect(row.currencyTrends.annul!.hourly.at(-1)).toBeCloseTo(3.2, 9);
-    expect(Object.keys(rows.find((r) => r.itemId === chaos)!.currencyTrends)).toEqual(["exalted"]);
+    expect(row.currencyTrends?.exalted?.hourly.at(-1)).toBeCloseTo(160, 9);
+    expect(row.currencyTrends?.chaos?.hourly.at(-1)).toBeCloseTo(40, 9);
+    expect(row.currencyTrends?.annul?.hourly.at(-1)).toBeCloseTo(3.2, 9);
+    expect(rows.find((r) => r.itemId === chaos)?.currencyTrends).toBeUndefined();
     const history = marketExchangeHistory(snapshots, teardrop, describe, "poe2");
     expect(history.prices[0]).toMatchObject({
         price: expect.closeTo(1.6, 12),

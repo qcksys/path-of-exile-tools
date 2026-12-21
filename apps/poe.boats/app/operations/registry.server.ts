@@ -652,7 +652,7 @@ export const operations = [
         name: "get_poe2_season_exchange",
         ui: "/2/market/currency",
         description:
-            "Read the PoE 2 season market by category, including Conquerors, Forgemarks and lineage gems, priced in Divine Orbs, dearest first. Each row has trends in divine and exalted over 24 hours, 12 six-hour blocks and 7 days, volume and most traded pair. Read one with get_season_exchange_item and realm `poe2`. An empty league prefers the active softcore challenge.",
+            "Read the PoE 2 season market by category, including Conquerors, Forgemarks and lineage gems, priced in Divine Orbs, dearest first. Each row has its trend in divines over 24 hours, 12 six-hour blocks and 7 days, volume and most traded pair. Read one with get_season_exchange_item and realm `poe2`. An empty league prefers the active softcore challenge.",
         input: poe2MarketFiltersSchema,
         output: z.object({
             filters: poe2MarketFiltersSchema,

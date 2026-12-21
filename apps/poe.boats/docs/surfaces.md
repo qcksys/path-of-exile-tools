@@ -310,10 +310,10 @@ daily from `stash_*_currency_daily`. The exchange table keeps the volume charts 
 the same three price charts as the item page. They show 24 hourly prices, 12 six-hour blocks
 ending at the latest hour and 7 UTC days. Each block closes at its latest priced hour.
 Missing blocks stay empty. Change compares the first and last priced points and needs two.
-Exchange rows keep `hourly`, `sixHourly` and `history` in Divine Orbs, with `currencyTrends`
-holding the same trend in the game's second price currency (and, for an item page's own item, its
-other price currencies), converted using each hour or day's own rate. The table charts the divine
-trend under the Divine display and the second currency's otherwise. Select 24h, 3d or 7d to sort and filter
+Exchange rows keep `hourly`, `sixHourly` and `history` in Divine Orbs, and the table charts,
+sorts and filters that trend whatever the value display. An item page's own item also has
+`currencyTrends`, the same trend in each of the game's other price currencies, converted using
+each hour or day's own rate, for its chart currency selector. Select 24h, 3d or 7d to sort and filter
 the change column by signed percentages. Exchange tables apply this to the full category
 in the browser. Stash lists apply `changeWindow`, `changeMin`, `changeMax` and the
 `change-asc` or `change-desc` order before pagination.

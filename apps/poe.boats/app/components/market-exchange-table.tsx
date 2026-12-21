@@ -23,7 +23,7 @@ import {
     type MarketPriceTrend,
     priceWindow,
 } from "~/lib/market-price-change";
-import { MARKET_PRICE_CURRENCIES, type MarketPriceRates } from "~/lib/market-price-currencies";
+import type { MarketPriceRates } from "~/lib/market-price-currencies";
 
 type Game = "poe1" | "poe2";
 
@@ -35,7 +35,6 @@ function exchangeColumns(
     rates: MarketPriceRates,
     itemLink: (itemId: string) => string,
     selected: ChangeWindow,
-    trendCurrency: string,
 ) {
     return column.columns([
         column.accessor("name", {
@@ -125,7 +124,7 @@ function exchangeColumns(
                     <MarketPriceTrends
                         trend={row.original.trend}
                         selected={selected}
-                        currency={trendCurrency}
+                        currency="divine"
                     />
                 ),
             },
@@ -185,21 +184,18 @@ export function MarketExchangeTable({
     const [selected, setSelected] = useState<ChangeWindow>("3d");
     const [expanded, setExpanded] = useState(false);
     const [display] = useMarketDisplay();
-    // Rows carry their trend in divines and in the game's second price currency.
-    const trendCurrency = display === "divine" ? display : MARKET_PRICE_CURRENCIES[game][1];
     const { columns, data } = useMemo(
         () => ({
-            columns: exchangeColumns(game, display, rates, itemLink, selected, trendCurrency),
-            data: rows.map((row) => ({ ...row, trend: exchangeTrend(row, trendCurrency) })),
+            columns: exchangeColumns(game, display, rates, itemLink, selected),
+            data: rows.map((row) => ({ ...row, trend: exchangeTrend(row) })),
         }),
-        [game, display, rates, itemLink, selected, rows, trendCurrency],
+        [game, display, rates, itemLink, selected, rows],
     );
     return (
         <>
             <fieldset className="flex flex-wrap items-center gap-2 border-b px-4 py-2 text-xs text-muted-foreground">
                 <legend className="sr-only">Price change period</legend>
-                Sort and filter change in{" "}
-                {trendCurrency === "divine" ? "Divine Orbs" : trendCurrency} over
+                Sort and filter change in Divine Orbs over
                 {MARKET_PRICE_WINDOWS.map((w) => (
                     <Button
                         key={w.label}

@@ -341,10 +341,10 @@ export type MarketExchangeRow = {
     hourly: (number | null)[];
     sixHourly: (number | null)[];
     /**
-     * The same prices and changes in the game's second price currency, converted at each hour's or
-     * day's rate. The item a detail page requests has all of the game's other price currencies.
+     * For the item a detail page requests: the same prices and changes in each of the game's
+     * other price currencies, converted at each hour's or day's rate.
      */
-    currencyTrends: Record<string, MarketPriceTrend>;
+    currencyTrends?: Record<string, MarketPriceTrend>;
     /** Change from the first to the last priced hour in `hourly`, as a fraction. */
     change24h: number | null;
     /** Change across the twelve six-hour closes. */
@@ -453,12 +453,10 @@ export function marketExchangeRows(
                 history.map((price, i) => convert(price, dayRates.get(window[i]!))),
             );
         };
-        const currencyTrends = Object.fromEntries(
-            (itemId === detailId ? currencies : currencies.slice(0, 1)).map((currency) => [
-                currency,
-                trendIn(currency),
-            ]),
-        );
+        const currencyTrends =
+            itemId === detailId
+                ? Object.fromEntries(currencies.map((currency) => [currency, trendIn(currency)]))
+                : undefined;
         const top = [...pairs.values()].sort((a, b) => b.units - a.units)[0];
         const topRate = top && pairRate(itemId, top.quoteId, current.quote, days, window);
         const quoteName = top && describe(top.quoteId)?.name;
@@ -480,7 +478,7 @@ export function marketExchangeRows(
                 change: trend.change7d,
                 hourly: trend.hourly,
                 sixHourly: trend.sixHourly,
-                currencyTrends,
+                ...(currencyTrends && { currencyTrends }),
                 change24h: trend.change24h,
                 change3d: trend.change3d,
                 pair:

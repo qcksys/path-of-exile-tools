@@ -100,12 +100,6 @@ export function marketFixture(
                           change: 0.25,
                           hourly: [...Array<null>(22).fill(null), 0.0021 / 150, 0.002 / 150],
                           sixHourly: [...Array<null>(11).fill(null), 0.002 / 150],
-                          currencyTrends: {
-                              chaos: marketPriceTrend(
-                                  [...Array<null>(22).fill(null), 0.0021, 0.002],
-                                  [0.0016, null, null, null, null, null, 0.002],
-                              ),
-                          },
                           change24h: 0.002 / 0.0021 - 1,
                           change3d: null,
                           recentVolume: {
@@ -264,7 +258,18 @@ export function marketExchangeFixture(
         ],
         latestHour: hour,
         historyStart: hour - 7 * 86400 + 3600,
-        item: input.itemId === wisdom ? exchange : null,
+        item:
+            input.itemId === wisdom
+                ? {
+                      ...exchange,
+                      currencyTrends: {
+                          chaos: marketPriceTrend(
+                              [...Array<null>(22).fill(null), 0.0021, 0.002],
+                              [0.0016, null, null, null, null, null, 0.002],
+                          ),
+                      },
+                  }
+                : null,
         unit: "divine" as const,
         priceRates: { divine: 1, chaos: 150 },
         history: {

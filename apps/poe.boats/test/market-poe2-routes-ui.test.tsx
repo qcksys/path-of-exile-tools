@@ -57,6 +57,12 @@ const runeRow: MarketExchangeListRow = {
     ...divineTrend(
         marketPriceTrend(Array<number>(72).fill(2), [1.5, null, null, null, null, null, 2]),
     ),
+    pair: { quoteId: divine, name: "Divine Orb", rate: 2 },
+    recentVolume: { hourly: Array<number>(24).fill(1), daily: Array<number>(7).fill(30) },
+};
+/** An item page's own item also has its trend in the other price currencies. */
+const runeItem = {
+    ...runeRow,
     currencyTrends: {
         exalted: {
             hourly: Array<number | null>(24).fill(800),
@@ -67,8 +73,6 @@ const runeRow: MarketExchangeListRow = {
             change7d: 1 / 3,
         },
     },
-    pair: { quoteId: divine, name: "Divine Orb", rate: 2 },
-    recentVolume: { hourly: Array<number>(24).fill(1), daily: Array<number>(7).fill(30) },
 };
 const priceRates = { divine: 1, exalted: 400, chaos: 1600, annul: 20 };
 
@@ -105,7 +109,7 @@ beforeEach(() => {
         latestHour: hour,
         historyStart: hour - Number(input.days) * 86400 + 3600,
         unit: "divine",
-        item: input.itemId === rune ? runeRow : null,
+        item: input.itemId === rune ? runeItem : null,
         priceRates,
         history: {
             prices: [
@@ -293,6 +297,11 @@ it("lists a category's exchange items valued in fractional Divines, in every PoE
     expect(row.cells[1]!.textContent).toContain("via Divine Orb");
     fireEvent.click(screen.getByRole("button", { name: "Exalted Orb" }));
     expect(value()).toBe("800 exalted");
+    // The change column stays in divines whatever the value display.
+    expect(screen.getByRole("group", { name: "Price change period" }).textContent).toContain(
+        "Sort and filter change in Divine Orbs over",
+    );
+    expect(row.cells[2]!.innerHTML).toContain("Low 1.5 ");
     fireEvent.click(screen.getByRole("button", { name: "Chaos Orb" }));
     expect(value()).toBe("3,200 chaos");
     fireEvent.click(screen.getByRole("button", { name: "Orb of Annulment" }));
