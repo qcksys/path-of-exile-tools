@@ -874,7 +874,7 @@
       "id": "FourBodyStr13__"
     },
     "requirements": {
-      "strength": 113,
+      "strength": 105,
       "dexterity": 0,
       "intelligence": 0,
       "level": 61
@@ -937,7 +937,7 @@
       "id": "FourBodyStr14"
     },
     "requirements": {
-      "strength": 121,
+      "strength": 116,
       "dexterity": 0,
       "intelligence": 0,
       "level": 67
@@ -1811,7 +1811,7 @@
     },
     "requirements": {
       "strength": 0,
-      "dexterity": 113,
+      "dexterity": 105,
       "intelligence": 0,
       "level": 61
     },
@@ -1874,7 +1874,7 @@
     },
     "requirements": {
       "strength": 0,
-      "dexterity": 121,
+      "dexterity": 116,
       "intelligence": 0,
       "level": 67
     },
@@ -2746,7 +2746,7 @@
     "requirements": {
       "strength": 0,
       "dexterity": 0,
-      "intelligence": 113,
+      "intelligence": 105,
       "level": 61
     },
     "grants_buff": null,
@@ -2809,7 +2809,7 @@
     "requirements": {
       "strength": 0,
       "dexterity": 0,
-      "intelligence": 121,
+      "intelligence": 116,
       "level": 67
     },
     "grants_buff": null,
@@ -3591,8 +3591,8 @@
       "id": "FourBodyStrDex11"
     },
     "requirements": {
-      "strength": 62,
-      "dexterity": 62,
+      "strength": 58,
+      "dexterity": 58,
       "intelligence": 0,
       "level": 61
     },
@@ -3657,8 +3657,8 @@
       "id": "FourBodyStrDex12a"
     },
     "requirements": {
-      "strength": 67,
-      "dexterity": 67,
+      "strength": 65,
+      "dexterity": 65,
       "intelligence": 0,
       "level": 67
     },
@@ -3723,8 +3723,8 @@
       "id": "FourBodyStrDex12b"
     },
     "requirements": {
-      "strength": 67,
-      "dexterity": 67,
+      "strength": 65,
+      "dexterity": 65,
       "intelligence": 0,
       "level": 67
     },
@@ -3789,8 +3789,8 @@
       "id": "FourBodyStrDex12c"
     },
     "requirements": {
-      "strength": 67,
-      "dexterity": 67,
+      "strength": 65,
+      "dexterity": 65,
       "intelligence": 0,
       "level": 67
     },
@@ -4572,9 +4572,9 @@
       "id": "FourBodyStrInt11"
     },
     "requirements": {
-      "strength": 62,
+      "strength": 58,
       "dexterity": 0,
-      "intelligence": 62,
+      "intelligence": 58,
       "level": 61
     },
     "grants_buff": null,
@@ -4638,9 +4638,9 @@
       "id": "FourBodyStrInt12"
     },
     "requirements": {
-      "strength": 67,
+      "strength": 65,
       "dexterity": 0,
-      "intelligence": 67,
+      "intelligence": 65,
       "level": 67
     },
     "grants_buff": null,
@@ -5548,8 +5548,8 @@
     },
     "requirements": {
       "strength": 0,
-      "dexterity": 62,
-      "intelligence": 62,
+      "dexterity": 58,
+      "intelligence": 58,
       "level": 61
     },
     "grants_buff": null,
@@ -5614,8 +5614,8 @@
     },
     "requirements": {
       "strength": 0,
-      "dexterity": 67,
-      "intelligence": 67,
+      "dexterity": 65,
+      "intelligence": 65,
       "level": 67
     },
     "grants_buff": null,
@@ -11475,7 +11475,7 @@
       "id": "FourBodyStr13__"
     },
     "requirements": {
-      "strength": 113,
+      "strength": 105,
       "dexterity": 0,
       "intelligence": 0,
       "level": 61
@@ -11539,7 +11539,7 @@
       "id": "FourBodyStr14"
     },
     "requirements": {
-      "strength": 121,
+      "strength": 116,
       "dexterity": 0,
       "intelligence": 0,
       "level": 67
@@ -12380,13 +12380,10 @@
     "name": "Runeforged Exquisite Vest",
     "properties": {
       "armour": null,
-      "energy_shield": {
-        "min": 58,
-        "max": 58
-      },
+      "energy_shield": null,
       "evasion": {
-        "min": 187,
-        "max": 187
+        "min": 340,
+        "max": 340
       },
       "ward": null,
       "movement_speed": -300,
@@ -12427,8 +12424,8 @@
     },
     "requirements": {
       "strength": 0,
-      "dexterity": 80,
-      "intelligence": 80,
+      "dexterity": 105,
+      "intelligence": 0,
       "level": 61
     },
     "grants_buff": null,
@@ -12491,7 +12488,7 @@
     },
     "requirements": {
       "strength": 0,
-      "dexterity": 121,
+      "dexterity": 116,
       "intelligence": 0,
       "level": 67
     },
@@ -13374,7 +13371,7 @@
     "requirements": {
       "strength": 0,
       "dexterity": 0,
-      "intelligence": 113,
+      "intelligence": 105,
       "level": 61
     },
     "grants_buff": null,
@@ -13438,7 +13435,7 @@
     "requirements": {
       "strength": 0,
       "dexterity": 0,
-      "intelligence": 121,
+      "intelligence": 116,
       "level": 67
     },
     "grants_buff": null,
@@ -14229,8 +14226,8 @@
       "id": "FourBodyStrDex11"
     },
     "requirements": {
-      "strength": 62,
-      "dexterity": 62,
+      "strength": 58,
+      "dexterity": 58,
       "intelligence": 0,
       "level": 61
     },
@@ -14296,8 +14293,8 @@
       "id": "FourBodyStrDex12a"
     },
     "requirements": {
-      "strength": 67,
-      "dexterity": 67,
+      "strength": 65,
+      "dexterity": 65,
       "intelligence": 0,
       "level": 67
     },
@@ -14363,8 +14360,8 @@
       "id": "FourBodyStrDex12b"
     },
     "requirements": {
-      "strength": 67,
-      "dexterity": 67,
+      "strength": 65,
+      "dexterity": 65,
       "intelligence": 0,
       "level": 67
     },
@@ -14430,8 +14427,8 @@
       "id": "FourBodyStrDex12c"
     },
     "requirements": {
-      "strength": 67,
-      "dexterity": 67,
+      "strength": 65,
+      "dexterity": 65,
       "intelligence": 0,
       "level": 67
     },
@@ -15222,9 +15219,9 @@
       "id": "FourBodyStrInt11"
     },
     "requirements": {
-      "strength": 62,
+      "strength": 58,
       "dexterity": 0,
-      "intelligence": 62,
+      "intelligence": 58,
       "level": 61
     },
     "grants_buff": null,
@@ -15289,9 +15286,9 @@
       "id": "FourBodyStrInt12"
     },
     "requirements": {
-      "strength": 67,
+      "strength": 65,
       "dexterity": 0,
-      "intelligence": 67,
+      "intelligence": 65,
       "level": 67
     },
     "grants_buff": null,
@@ -16080,8 +16077,8 @@
     },
     "requirements": {
       "strength": 0,
-      "dexterity": 62,
-      "intelligence": 62,
+      "dexterity": 58,
+      "intelligence": 58,
       "level": 61
     },
     "grants_buff": null,
@@ -16147,8 +16144,8 @@
     },
     "requirements": {
       "strength": 0,
-      "dexterity": 67,
-      "intelligence": 67,
+      "dexterity": 65,
+      "intelligence": 65,
       "level": 67
     },
     "grants_buff": null,
@@ -22137,6 +22134,71 @@
     "grants_buff": null,
     "skills_granted": null
   },
+  "Metadata/Items/Armours/BodyArmours/FourBodyStrDexVerisium1Unique1": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/BodyArmours/AbstractBodyArmour",
+    "item_class": "Body Armour",
+    "name": "Runemastered Maji Platemail",
+    "properties": {
+      "armour": {
+        "min": 232,
+        "max": 232
+      },
+      "energy_shield": null,
+      "evasion": {
+        "min": 211,
+        "max": 211
+      },
+      "ward": null,
+      "movement_speed": -400,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_dex_armour",
+      "runeforged",
+      "body_armour",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStrDex02.dds",
+      "id": "FourBodyStrDex2"
+    },
+    "requirements": {
+      "strength": 67,
+      "dexterity": 67,
+      "intelligence": 0,
+      "level": 65
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
   "Metadata/Items/Armours/BodyArmours/FourBodyStrInt1VerisiumUnique1": {
     "domain": "item",
     "drop_level": 38,
@@ -23470,7 +23532,7 @@
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/BodyArmours/AbstractBodyArmour",
     "item_class": "Body Armour",
-    "name": "Runemastered Torment Jacket",
+    "name": "Runemastered Reckoner Jacket",
     "properties": {
       "armour": null,
       "energy_shield": {
@@ -23852,6 +23914,333 @@
       "dexterity": 67,
       "intelligence": 67,
       "level": 80
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/BodyArmours/FourBodyStr10VerisiumUnique1": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [
+      "VerisiumBodyArmourImplicitSpirit1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/BodyArmours/AbstractBodyArmour",
+    "item_class": "Body Armour",
+    "name": "Runemastered Chieftain Cuirass",
+    "properties": {
+      "armour": {
+        "min": 297,
+        "max": 297
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -500,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "karui_basetype",
+      "runeforged",
+      "body_armour",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStr10.dds",
+      "id": "FourBodyStr10"
+    },
+    "requirements": {
+      "strength": 103,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 65
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/BodyArmours/FourBodyDex1VerisiumUnique2": {
+    "domain": "item",
+    "drop_level": 1,
+    "implicits": [],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/BodyArmours/AbstractBodyArmour",
+    "item_class": "Body Armour",
+    "name": "Runemastered Leather Vest",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "dex_armour",
+      "ezomyte_basetype",
+      "runeforged",
+      "body_armour",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDex01.dds",
+      "id": "FourBodyDex1"
+    },
+    "requirements": {
+      "strength": 0,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 1
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/BodyArmours/FourBodyStrDex9VerisiumUnique1": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [
+      "BodyArmourImplicitCooldownRecovery1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/BodyArmours/AbstractBodyArmour",
+    "item_class": "Body Armour",
+    "name": "Runemastered Lamellar Mail",
+    "properties": {
+      "armour": {
+        "min": 177,
+        "max": 177
+      },
+      "energy_shield": null,
+      "evasion": {
+        "min": 161,
+        "max": 161
+      },
+      "ward": null,
+      "movement_speed": -400,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_dex_armour",
+      "oriath_basetype",
+      "runeforged",
+      "body_armour",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStrDex09.dds",
+      "id": "FourBodyStrDex9"
+    },
+    "requirements": {
+      "strength": 57,
+      "dexterity": 57,
+      "intelligence": 0,
+      "level": 65
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/BodyArmours/FourBodyStrDex10VerisiumUnique1": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [
+      "BodyArmourImplicitGloryWhenHit1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/BodyArmours/AbstractBodyArmour",
+    "item_class": "Body Armour",
+    "name": "Runemastered Gladiator Armour",
+    "properties": {
+      "armour": {
+        "min": 245,
+        "max": 245
+      },
+      "energy_shield": null,
+      "evasion": {
+        "min": 223,
+        "max": 223
+      },
+      "ward": null,
+      "movement_speed": -400,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_dex_armour",
+      "oriath_basetype",
+      "runeforged",
+      "body_armour",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStrDex10.dds",
+      "id": "FourBodyStrDex10"
+    },
+    "requirements": {
+      "strength": 57,
+      "dexterity": 57,
+      "intelligence": 0,
+      "level": 65
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/BodyArmours/FourBodyDexInt8VerisiumUnique1": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/BodyArmours/AbstractBodyArmour",
+    "item_class": "Body Armour",
+    "name": "Runemastered Ascetic Garb",
+    "properties": {
+      "armour": null,
+      "energy_shield": {
+        "min": 64,
+        "max": 64
+      },
+      "evasion": {
+        "min": 211,
+        "max": 211
+      },
+      "ward": null,
+      "movement_speed": -300,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "dex_int_armour",
+      "karui_basetype",
+      "runeforged",
+      "body_armour",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDexInt08.dds",
+      "id": "FourBodyDexInt8"
+    },
+    "requirements": {
+      "strength": 0,
+      "dexterity": 57,
+      "intelligence": 57,
+      "level": 65
     },
     "grants_buff": null,
     "skills_granted": null
