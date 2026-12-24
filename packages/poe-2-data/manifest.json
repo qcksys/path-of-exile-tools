@@ -1,13 +1,13 @@
 {
   "format": 1,
   "game": "poe2",
-  "version": "1.0.0-build.5.2",
-  "client_build": "1.0.0.5.2",
-  "source_manifest_sha256": "7ee8b9d31113954218c7050834c4204f032ac7dc23f9f52e4343480ec2f68f58",
-  "dat_schema_sha256": "232de549d8cc2851cd1d96be8591c9316722b0f517d765c6a949d35465ec1623",
-  "extractor_sha256": "903bd9c0efd88f3b5469632f1c2c558f64e1c3a5efbb191f4bf87cbbc17ec4eb",
+  "version": "1.0.1-build.2.2",
+  "client_build": "1.0.1.2.2",
+  "source_manifest_sha256": "39204f404373c94671dbb7eadd3a689947fbb9951cdffa25b7420978a9880afc",
+  "dat_schema_sha256": "6f25e6da3117e96baa476754546331263607fbd37a42a84478ca1733282c32eb",
+  "extractor_sha256": "795de5047db7015b77784873007e20266dcff5c4928bdbef5dcd9c2b87e825d1",
   "zod_schema_sha256": "cde47ccdd4124d2af6eed075a5ccdf737a0e49d7a05c885c814c851938de4451",
-  "crafting_data_sha256": "d8521948e80f5cfd888319ad670170a315880fab5960e3e09ef81ced4e9b3349",
+  "crafting_data_sha256": "0a3f31ea6ecc918628f26e1a12cda7e4d24b6af79b6097f722fbad8b22dea11e",
   "weight_provenance": "client-extracted; PoE 2 values are not Craft of Exile empirical weights",
   "files": {
     "Metadata/Items/Amulets/AbstractAmulet.json": {
@@ -471,8 +471,8 @@
       "schema": "json-schema/item_metadata.schema.json"
     },
     "base_items.json": {
-      "sha256": "c0628b0649650b7177619b22fd92390e4e3f359c27e9303247bdf2c49b1e626d",
-      "bytes": 8985439,
+      "sha256": "bd86ca7f86f0d2e6f39c7addb2dda540d50f1c8baf2bb40af21a2210de748686",
+      "bytes": 9044481,
       "schema": "json-schema/base_items.schema.json"
     },
     "base_items/Active Skill Gem.json": {
@@ -481,8 +481,8 @@
       "schema": "json-schema/base_items.schema.json"
     },
     "base_items/Amulet.json": {
-      "sha256": "09a9e13f98811adbbfcf1c6198a5a8056e766ec383721f46e41ff36c4b3df775",
-      "bytes": 40044,
+      "sha256": "1fac13742adfcc4b5d68f667150bd6f454705f0df78a9cb57fda521e985655d9",
+      "bytes": 42941,
       "schema": "json-schema/base_items.schema.json"
     },
     "base_items/ArchnemesisMod.json": {
@@ -511,13 +511,13 @@
       "schema": "json-schema/base_items.schema.json"
     },
     "base_items/Body Armour.json": {
-      "sha256": "b120ff9381175bcfd2a78d932cde4aa5644ce0704cf06c8c50e180c6b133c07e",
-      "bytes": 621954,
+      "sha256": "b128099abafbe60ded57ffa1cc64ada58a5c43c931252050e95d6e15c9a39265",
+      "bytes": 632194,
       "schema": "json-schema/base_items.schema.json"
     },
     "base_items/Boots.json": {
-      "sha256": "651bad7e20bd841a2c24760ffe46560f5cc9bc18c72d51242efbae46405fd785",
-      "bytes": 313539,
+      "sha256": "d5352b15ff3523e6cb4b88f6e64da9116bfeeb780ad8096b9c96c7c8aa118e57",
+      "bytes": 321796,
       "schema": "json-schema/base_items.schema.json"
     },
     "base_items/Bow.json": {
@@ -536,8 +536,8 @@
       "schema": "json-schema/base_items.schema.json"
     },
     "base_items/Buckler.json": {
-      "sha256": "66af2ca6b083bd5b5acc740367f9e55cdc1c800a2236cf8a9205ef05e4b82b60",
-      "bytes": 85544,
+      "sha256": "72ab2147004fc48293b61a0fbbc4d0528183fd83db976d8436f489c7ae70e3cc",
+      "bytes": 87255,
       "schema": "json-schema/base_items.schema.json"
     },
     "base_items/Claw.json": {
@@ -551,23 +551,23 @@
       "schema": "json-schema/base_items.schema.json"
     },
     "base_items/CrestShield.json": {
-      "sha256": "ab497f2971c084598c685ad406f9a63256f6b3c5035ffc1485cd07e5b5d5894c",
-      "bytes": 78579,
+      "sha256": "c971f29c93e3d943cc3cef7eccef523bf433ece261c0f17780cad3e6d3023581",
+      "bytes": 80365,
       "schema": "json-schema/base_items.schema.json"
     },
     "base_items/Crossbow.json": {
-      "sha256": "5b94b59a6873513fa94c73bfd459d276ef80f06e17e3ebbf2d470bc9e3a44b60",
-      "bytes": 63769,
+      "sha256": "b5740aab607ef5a27d045a55ee582171a21e027b0254aaebacf9f0eac29dd484",
+      "bytes": 65489,
       "schema": "json-schema/base_items.schema.json"
     },
     "base_items/Currency.json": {
-      "sha256": "fd74c3d62ce086cae3246c9659aa033e35c2169bc054c8103e896afe9bfe4cc6",
-      "bytes": 2798,
+      "sha256": "33dbebe514957d0c73a765c7e881095944334d09ad14ee1b35c65b153a677470",
+      "bytes": 5665,
       "schema": "json-schema/base_items.schema.json"
     },
     "base_items/Dagger.json": {
-      "sha256": "1f8f456bf3992addefcfaa165f00bcd1e5454fe9637c0c08f243e94299c1f1d5",
-      "bytes": 39358,
+      "sha256": "e9ebf2215958292763d57dc355dd5fc3cc72b56ca864a260c1538aa22f361c80",
+      "bytes": 44427,
       "schema": "json-schema/base_items.schema.json"
     },
     "base_items/DelveSocketableCurrency.json": {
@@ -616,8 +616,8 @@
       "schema": "json-schema/base_items.schema.json"
     },
     "base_items/Gloves.json": {
-      "sha256": "7bbf18047e6ebd129e3bfc336c0540b78cce524cdf4946d3d4fe79e8215bb237",
-      "bytes": 332738,
+      "sha256": "f352dc58d90ce02b8007d9d2b3edf8706234a7f98548a82332f071728ba1aeee",
+      "bytes": 336068,
       "schema": "json-schema/base_items.schema.json"
     },
     "base_items/HeistBlueprint.json": {
@@ -656,8 +656,8 @@
       "schema": "json-schema/base_items.schema.json"
     },
     "base_items/Helmet.json": {
-      "sha256": "1f2995db7c23081d893422437f35609b084ff6dee86641d4eba10a80c9d87a43",
-      "bytes": 428656,
+      "sha256": "26db7819cfe2e577b309f93f6a22b0ad238159c71e0df9042a92c8d166b30ffd",
+      "bytes": 435396,
       "schema": "json-schema/base_items.schema.json"
     },
     "base_items/HiddenItem.json": {
@@ -761,8 +761,8 @@
       "schema": "json-schema/base_items.schema.json"
     },
     "base_items/One Hand Sword.json": {
-      "sha256": "79f151de74158f7b6b8fc3e0c5fd9302aa315e31e33b62ea29e7f366e616c3bb",
-      "bytes": 45965,
+      "sha256": "bc59094d75524e3961872306b7acd536ae8b8312c2e48ed249a72d929441bd68",
+      "bytes": 51151,
       "schema": "json-schema/base_items.schema.json"
     },
     "base_items/PantheonSoul.json": {
@@ -821,8 +821,8 @@
       "schema": "json-schema/base_items.schema.json"
     },
     "base_items/SoulCore.json": {
-      "sha256": "e175bf386050c42b611a3b546eb9525baf991345fa122e50a3027863858e4045",
-      "bytes": 488098,
+      "sha256": "fda38932a7958840591fff2403c7e342a5b5ed54892a15a7ca7b46f07f596633",
+      "bytes": 489502,
       "schema": "json-schema/base_items.schema.json"
     },
     "base_items/Spear.json": {
@@ -831,8 +831,8 @@
       "schema": "json-schema/base_items.schema.json"
     },
     "base_items/StackableCurrency.json": {
-      "sha256": "d6f0fdfab3840da28298936e92afb4b1cb3dac2e6b03475977baf5e74bbc4a5c",
-      "bytes": 1327428,
+      "sha256": "98e9a5ece823aa4bbb439fbf5f90f8fda77921ef96db984cbf0e413d6dbcac3a",
+      "bytes": 1330693,
       "schema": "json-schema/base_items.schema.json"
     },
     "base_items/Staff.json": {
@@ -841,8 +841,8 @@
       "schema": "json-schema/base_items.schema.json"
     },
     "base_items/Support Skill Gem.json": {
-      "sha256": "b6d4d313bb62647a98d5bd284ec6c44e88af1d0f1788b1601a5ff49b6b338ea6",
-      "bytes": 1058480,
+      "sha256": "b25bdbc7f4a1761689311b7508137723d037fa77ac13fbd4fbc9a90883d7a202",
+      "bytes": 1061367,
       "schema": "json-schema/base_items.schema.json"
     },
     "base_items/Talisman.json": {
@@ -881,8 +881,8 @@
       "schema": "json-schema/base_items.schema.json"
     },
     "base_items/Two Hand Sword.json": {
-      "sha256": "78b49707fa76a46074cbf33859b25733284c09a2a8a24cd7c8bcf84600a7bd5d",
-      "bytes": 62436,
+      "sha256": "0b0d3f5d87e74fe2151615319ec0329f3ea1cbdb4f8ca0eb760e131ec027edb0",
+      "bytes": 64119,
       "schema": "json-schema/base_items.schema.json"
     },
     "base_items/UltimatumKey.json": {
@@ -951,23 +951,23 @@
       "schema": "json-schema/item_classes.schema.json"
     },
     "mods.json": {
-      "sha256": "83bf8200c92c035055c45e184d64b406fc83088d58131d5c291d3d84b3b2b88e",
-      "bytes": 14814245,
+      "sha256": "b1208c79820a8d7a1d9673381898b1a6cc8a822fe5ac6c528cb189a3830c0e82",
+      "bytes": 14866502,
       "schema": "json-schema/mods.schema.json"
     },
     "stats.json": {
-      "sha256": "8a3d4f605db72a38fecdc870e32324e4a7d92983926acde34d45cb465ef0bd44",
-      "bytes": 5662722,
+      "sha256": "86359e58d33f0309f61db15c68a0d119af8261db1ac7920e9955b65159019014",
+      "bytes": 5672313,
       "schema": "json-schema/stats.schema.json"
     },
     "tag_details.json": {
-      "sha256": "21aaba316e0c350161759bda8061ff8960003ef5d1c08735c8a387b65c5840e1",
-      "bytes": 102112,
+      "sha256": "7b1186fe7b613987675e32c3743d9f24e6712267f97327a92b5bad7038ca7506",
+      "bytes": 102046,
       "schema": "json-schema/tag_details.schema.json"
     },
     "tags.json": {
-      "sha256": "a604f1362a4d5045d83910cc51c8b970031b49b5bdc00ebd12515e52aae4cb36",
-      "bytes": 29691,
+      "sha256": "c16f2641556e11bd80f9a9c11fcf64f5da93a079b20f28e693b4b82ad5902e52",
+      "bytes": 29678,
       "schema": "json-schema/tags.schema.json"
     }
   }

@@ -7502,6 +7502,110 @@
     "grants_buff": null,
     "skills_granted": null
   },
+  "Metadata/Items/Currency/CurrencyConquerorsSanguarEssence": {
+    "domain": "undefined",
+    "drop_level": 1,
+    "implicits": [],
+    "inventory_height": 1,
+    "inventory_width": 1,
+    "inherits_from": "Metadata/Items/Currency/StackableCurrency",
+    "item_class": "StackableCurrency",
+    "name": "Essence of the Sanguar",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": "Removes a random modifier and augments a [ItemRarity|Rare] Caster Weapon with a\nnew guaranteed modifier",
+      "directions": "Right click this item then left click a Rare item to apply it.",
+      "stack_size": 10,
+      "stack_size_currency_tab": 5000,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "essence",
+      "currency",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Currency/Essence/SanguarEssence.dds",
+      "id": "CurrencyConquerorsSanguarEssence_"
+    },
+    "requirements": null,
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Currency/CurrencyConquerorsBloodboundEssence": {
+    "domain": "undefined",
+    "drop_level": 1,
+    "implicits": [],
+    "inventory_height": 1,
+    "inventory_width": 1,
+    "inherits_from": "Metadata/Items/Currency/StackableCurrency",
+    "item_class": "StackableCurrency",
+    "name": "Bloodbound Essence",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": "Removes a random modifier and augments a [ItemRarity|Rare] [MartialWeapon|Martial Weapon] with a\nnew guaranteed modifier",
+      "directions": "Right click this item then left click a Rare item to apply it.",
+      "stack_size": 10,
+      "stack_size_currency_tab": 5000,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "essence",
+      "currency",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Currency/Essence/BloodboundEssence.dds",
+      "id": "CurrencyConquerorsBloodboundEssence"
+    },
+    "requirements": null,
+    "grants_buff": null,
+    "skills_granted": null
+  },
   "Metadata/Items/Currency/CurrencyLesserEssenceFireResist": {
     "domain": "undefined",
     "drop_level": 1,
@@ -37988,6 +38092,58 @@
     "visual_identity": {
       "dds_file": "Art/2DItems/Currency/TormentedSpiritSocketables/AzmeriSocketableStoat.dds",
       "id": "IdolStoat_"
+    },
+    "requirements": null,
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/SoulCores/IdolBat": {
+    "domain": "undefined",
+    "drop_level": 65,
+    "implicits": [],
+    "inventory_height": 1,
+    "inventory_width": 1,
+    "inherits_from": "Metadata/Items/SoulCores/AbstractSoulCore",
+    "item_class": "SoulCore",
+    "name": "Bat Idol",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "idol",
+      "vivid_idol",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Currency/TormentedSpiritSocketables/IdolofBat.dds",
+      "id": "IdolBat_"
     },
     "requirements": null,
     "grants_buff": null,
@@ -121810,7 +121966,7 @@
       "id": "FourBodyStr13__"
     },
     "requirements": {
-      "strength": 113,
+      "strength": 105,
       "dexterity": 0,
       "intelligence": 0,
       "level": 61
@@ -121873,7 +122029,7 @@
       "id": "FourBodyStr14"
     },
     "requirements": {
-      "strength": 121,
+      "strength": 116,
       "dexterity": 0,
       "intelligence": 0,
       "level": 67
@@ -122747,7 +122903,7 @@
     },
     "requirements": {
       "strength": 0,
-      "dexterity": 113,
+      "dexterity": 105,
       "intelligence": 0,
       "level": 61
     },
@@ -122810,7 +122966,7 @@
     },
     "requirements": {
       "strength": 0,
-      "dexterity": 121,
+      "dexterity": 116,
       "intelligence": 0,
       "level": 67
     },
@@ -123682,7 +123838,7 @@
     "requirements": {
       "strength": 0,
       "dexterity": 0,
-      "intelligence": 113,
+      "intelligence": 105,
       "level": 61
     },
     "grants_buff": null,
@@ -123745,7 +123901,7 @@
     "requirements": {
       "strength": 0,
       "dexterity": 0,
-      "intelligence": 121,
+      "intelligence": 116,
       "level": 67
     },
     "grants_buff": null,
@@ -124527,8 +124683,8 @@
       "id": "FourBodyStrDex11"
     },
     "requirements": {
-      "strength": 62,
-      "dexterity": 62,
+      "strength": 58,
+      "dexterity": 58,
       "intelligence": 0,
       "level": 61
     },
@@ -124593,8 +124749,8 @@
       "id": "FourBodyStrDex12a"
     },
     "requirements": {
-      "strength": 67,
-      "dexterity": 67,
+      "strength": 65,
+      "dexterity": 65,
       "intelligence": 0,
       "level": 67
     },
@@ -124659,8 +124815,8 @@
       "id": "FourBodyStrDex12b"
     },
     "requirements": {
-      "strength": 67,
-      "dexterity": 67,
+      "strength": 65,
+      "dexterity": 65,
       "intelligence": 0,
       "level": 67
     },
@@ -124725,8 +124881,8 @@
       "id": "FourBodyStrDex12c"
     },
     "requirements": {
-      "strength": 67,
-      "dexterity": 67,
+      "strength": 65,
+      "dexterity": 65,
       "intelligence": 0,
       "level": 67
     },
@@ -125508,9 +125664,9 @@
       "id": "FourBodyStrInt11"
     },
     "requirements": {
-      "strength": 62,
+      "strength": 58,
       "dexterity": 0,
-      "intelligence": 62,
+      "intelligence": 58,
       "level": 61
     },
     "grants_buff": null,
@@ -125574,9 +125730,9 @@
       "id": "FourBodyStrInt12"
     },
     "requirements": {
-      "strength": 67,
+      "strength": 65,
       "dexterity": 0,
-      "intelligence": 67,
+      "intelligence": 65,
       "level": 67
     },
     "grants_buff": null,
@@ -126484,8 +126640,8 @@
     },
     "requirements": {
       "strength": 0,
-      "dexterity": 62,
-      "intelligence": 62,
+      "dexterity": 58,
+      "intelligence": 58,
       "level": 61
     },
     "grants_buff": null,
@@ -126550,8 +126706,8 @@
     },
     "requirements": {
       "strength": 0,
-      "dexterity": 67,
-      "intelligence": 67,
+      "dexterity": 65,
+      "intelligence": 65,
       "level": 67
     },
     "grants_buff": null,
@@ -141588,6 +141744,112 @@
     "visual_identity": {
       "dds_file": "Art/2DItems/Amulets/Basetypes/CoronaAmulet.dds",
       "id": "FourAmuletB2"
+    },
+    "requirements": null,
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Amulets/FourAmuletVampire1": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [
+      "AmuletImplicitLifeRegenerationPercent1"
+    ],
+    "inventory_height": 1,
+    "inventory_width": 1,
+    "inherits_from": "Metadata/Items/Amulets/AbstractAmulet",
+    "item_class": "Amulet",
+    "name": "Enriched Crimson Amulet",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "amulet",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Amulets/RogueExileAmulet1.dds",
+      "id": "FourAmuletConquerors1__"
+    },
+    "requirements": null,
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Amulets/FourAmuletVampire2": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [
+      "AmuletImplicitIncreasedMaximumLifePercent1"
+    ],
+    "inventory_height": 1,
+    "inventory_width": 1,
+    "inherits_from": "Metadata/Items/Amulets/AbstractAmulet",
+    "item_class": "Amulet",
+    "name": "Enriched Bloodstone Amulet",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "amulet",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Amulets/RogueExileAmulet2.dds",
+      "id": "FourAmuletConquerors2"
     },
     "requirements": null,
     "grants_buff": null,
@@ -170202,7 +170464,7 @@
       "id": "FourBodyStr13__"
     },
     "requirements": {
-      "strength": 113,
+      "strength": 105,
       "dexterity": 0,
       "intelligence": 0,
       "level": 61
@@ -170266,7 +170528,7 @@
       "id": "FourBodyStr14"
     },
     "requirements": {
-      "strength": 121,
+      "strength": 116,
       "dexterity": 0,
       "intelligence": 0,
       "level": 67
@@ -171107,13 +171369,10 @@
     "name": "Runeforged Exquisite Vest",
     "properties": {
       "armour": null,
-      "energy_shield": {
-        "min": 58,
-        "max": 58
-      },
+      "energy_shield": null,
       "evasion": {
-        "min": 187,
-        "max": 187
+        "min": 340,
+        "max": 340
       },
       "ward": null,
       "movement_speed": -300,
@@ -171154,8 +171413,8 @@
     },
     "requirements": {
       "strength": 0,
-      "dexterity": 80,
-      "intelligence": 80,
+      "dexterity": 105,
+      "intelligence": 0,
       "level": 61
     },
     "grants_buff": null,
@@ -171218,7 +171477,7 @@
     },
     "requirements": {
       "strength": 0,
-      "dexterity": 121,
+      "dexterity": 116,
       "intelligence": 0,
       "level": 67
     },
@@ -172101,7 +172360,7 @@
     "requirements": {
       "strength": 0,
       "dexterity": 0,
-      "intelligence": 113,
+      "intelligence": 105,
       "level": 61
     },
     "grants_buff": null,
@@ -172165,7 +172424,7 @@
     "requirements": {
       "strength": 0,
       "dexterity": 0,
-      "intelligence": 121,
+      "intelligence": 116,
       "level": 67
     },
     "grants_buff": null,
@@ -172956,8 +173215,8 @@
       "id": "FourBodyStrDex11"
     },
     "requirements": {
-      "strength": 62,
-      "dexterity": 62,
+      "strength": 58,
+      "dexterity": 58,
       "intelligence": 0,
       "level": 61
     },
@@ -173023,8 +173282,8 @@
       "id": "FourBodyStrDex12a"
     },
     "requirements": {
-      "strength": 67,
-      "dexterity": 67,
+      "strength": 65,
+      "dexterity": 65,
       "intelligence": 0,
       "level": 67
     },
@@ -173090,8 +173349,8 @@
       "id": "FourBodyStrDex12b"
     },
     "requirements": {
-      "strength": 67,
-      "dexterity": 67,
+      "strength": 65,
+      "dexterity": 65,
       "intelligence": 0,
       "level": 67
     },
@@ -173157,8 +173416,8 @@
       "id": "FourBodyStrDex12c"
     },
     "requirements": {
-      "strength": 67,
-      "dexterity": 67,
+      "strength": 65,
+      "dexterity": 65,
       "intelligence": 0,
       "level": 67
     },
@@ -173949,9 +174208,9 @@
       "id": "FourBodyStrInt11"
     },
     "requirements": {
-      "strength": 62,
+      "strength": 58,
       "dexterity": 0,
-      "intelligence": 62,
+      "intelligence": 58,
       "level": 61
     },
     "grants_buff": null,
@@ -174016,9 +174275,9 @@
       "id": "FourBodyStrInt12"
     },
     "requirements": {
-      "strength": 67,
+      "strength": 65,
       "dexterity": 0,
-      "intelligence": 67,
+      "intelligence": 65,
       "level": 67
     },
     "grants_buff": null,
@@ -174807,8 +175066,8 @@
     },
     "requirements": {
       "strength": 0,
-      "dexterity": 62,
-      "intelligence": 62,
+      "dexterity": 58,
+      "intelligence": 58,
       "level": 61
     },
     "grants_buff": null,
@@ -174874,8 +175133,8 @@
     },
     "requirements": {
       "strength": 0,
-      "dexterity": 67,
-      "intelligence": 67,
+      "dexterity": 65,
+      "intelligence": 65,
       "level": 67
     },
     "grants_buff": null,
@@ -200937,6 +201196,67 @@
     "grants_buff": null,
     "skills_granted": null
   },
+  "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSwordVerisium6b": {
+    "domain": "item",
+    "drop_level": 48,
+    "implicits": [],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/AbstractTwoHandSword",
+    "item_class": "Two Hand Sword",
+    "name": "Runeforged Arced Blade",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": 714,
+      "reload_time": 0,
+      "critical_strike_chance": 1000,
+      "physical_damage_max": 85,
+      "physical_damage_min": 46,
+      "range": 16,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "maraketh_basetype",
+      "runeforged",
+      "sword",
+      "two_hand_weapon",
+      "twohand",
+      "weapon",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword06.dds",
+      "id": "FourTwoHandSword6"
+    },
+    "requirements": {
+      "strength": 55,
+      "dexterity": 40,
+      "intelligence": 0,
+      "level": 48
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
   "Metadata/Items/Weapons/OneHandWeapons/OneHandMaces/FourOneHandMaceVerisium1a": {
     "domain": "item",
     "drop_level": 38,
@@ -204199,6 +204519,70 @@
     "grants_buff": null,
     "skills_granted": null
   },
+  "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbowVerisium10": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [
+      "CrossbowImplicitAdditionalPierce1"
+    ],
+    "inventory_height": 4,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/AbstractCrossbow",
+    "item_class": "Crossbow",
+    "name": "Runeforged Piercing Crossbow",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": 645,
+      "reload_time": 850,
+      "critical_strike_chance": 1200,
+      "physical_damage_max": 129,
+      "physical_damage_min": 27,
+      "range": 120,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "karui_basetype",
+      "runeforged",
+      "crossbow",
+      "ranged",
+      "two_hand_weapon",
+      "twohand",
+      "weapon",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Weapons/TwoHandWeapons/Crossbows/2HCrossbow10.dds",
+      "id": "FourCrossbow10"
+    },
+    "requirements": {
+      "strength": 74,
+      "dexterity": 74,
+      "intelligence": 0,
+      "level": 65
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
   "Metadata/Items/Weapons/TwoHandWeapons/Talismans/TalismanVerisium1": {
     "domain": "item",
     "drop_level": 38,
@@ -206517,6 +206901,384 @@
       "dexterity": 127,
       "intelligence": 50,
       "level": 65
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSwordVerisium1a": {
+    "domain": "item",
+    "drop_level": 48,
+    "implicits": [
+      "SwordImplicitDisplayOffHandParry1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/AbstractOneHandSword",
+    "item_class": "One Hand Sword",
+    "name": "Runeforged Shortsword",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": 645,
+      "reload_time": 0,
+      "critical_strike_chance": 500,
+      "physical_damage_max": 110,
+      "physical_damage_min": 74,
+      "range": 13,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "ezomyte_basetype",
+      "runeforged",
+      "sword",
+      "one_hand_weapon",
+      "onehand",
+      "weapon",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Basetypes/1HSword01.dds",
+      "id": "FourOneHandSword1"
+    },
+    "requirements": {
+      "strength": 40,
+      "dexterity": 55,
+      "intelligence": 0,
+      "level": 48
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSwordVerisium1b": {
+    "domain": "item",
+    "drop_level": 48,
+    "implicits": [
+      "SwordImplicitDisplayOffHandParry1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/AbstractOneHandSword",
+    "item_class": "One Hand Sword",
+    "name": "Runeforged Shortsword",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": 645,
+      "reload_time": 0,
+      "critical_strike_chance": 800,
+      "physical_damage_max": 71,
+      "physical_damage_min": 47,
+      "range": 13,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "ezomyte_basetype",
+      "runeforged",
+      "sword",
+      "one_hand_weapon",
+      "onehand",
+      "weapon",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Basetypes/1HSword01.dds",
+      "id": "FourOneHandSword1"
+    },
+    "requirements": {
+      "strength": 40,
+      "dexterity": 55,
+      "intelligence": 0,
+      "level": 48
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSwordVerisium3": {
+    "domain": "item",
+    "drop_level": 50,
+    "implicits": [
+      "SwordImplicitDisplayOffHandParry1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/AbstractOneHandSword",
+    "item_class": "One Hand Sword",
+    "name": "Runeforged Sanctuary Sword",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": 690,
+      "reload_time": 0,
+      "critical_strike_chance": 500,
+      "physical_damage_max": 95,
+      "physical_damage_min": 57,
+      "range": 13,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "ezomyte_basetype",
+      "runeforged",
+      "sword",
+      "one_hand_weapon",
+      "onehand",
+      "weapon",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Basetypes/1HSword03.dds",
+      "id": "FourOneHandSword3"
+    },
+    "requirements": {
+      "strength": 41,
+      "dexterity": 58,
+      "intelligence": 0,
+      "level": 50
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Weapons/OneHandWeapons/Daggers/FourDaggerVerisium1": {
+    "domain": "item",
+    "drop_level": 50,
+    "implicits": [
+      "WintersBiteVerisiumImplicitColdDamageConvert1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 1,
+    "inherits_from": "Metadata/Items/Weapons/OneHandWeapons/Daggers/AbstractDagger",
+    "item_class": "Dagger",
+    "name": "Runeforged Glass Shank",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": 541,
+      "reload_time": 0,
+      "critical_strike_chance": 1500,
+      "physical_damage_max": 56,
+      "physical_damage_min": 30,
+      "range": 14,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "ezomyte_basetype",
+      "runeforged",
+      "dagger",
+      "one_hand_weapon",
+      "onehand",
+      "weapon",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Weapons/OneHandWeapons/Daggers/Basetypes/Dagger01.dds",
+      "id": "FourDagger1_"
+    },
+    "requirements": {
+      "strength": 0,
+      "dexterity": 58,
+      "intelligence": 41,
+      "level": 50
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Weapons/OneHandWeapons/Daggers/FourDaggerVerisium2": {
+    "domain": "item",
+    "drop_level": 48,
+    "implicits": [
+      "DaggerImplicitColdDamage1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 1,
+    "inherits_from": "Metadata/Items/Weapons/OneHandWeapons/Daggers/AbstractDagger",
+    "item_class": "Dagger",
+    "name": "Runeforged Crone Knife",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": 556,
+      "reload_time": 0,
+      "critical_strike_chance": 1700,
+      "physical_damage_max": 55,
+      "physical_damage_min": 27,
+      "range": 14,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "ezomyte_basetype",
+      "runeforged",
+      "dagger",
+      "one_hand_weapon",
+      "onehand",
+      "weapon",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Weapons/OneHandWeapons/Daggers/Basetypes/Dagger02.dds",
+      "id": "FourDagger2"
+    },
+    "requirements": {
+      "strength": 0,
+      "dexterity": 55,
+      "intelligence": 55,
+      "level": 48
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Weapons/OneHandWeapons/Daggers/FourDaggerVerisium8": {
+    "domain": "item",
+    "drop_level": 50,
+    "implicits": [
+      "DaggerImplicitCorruptedBloodFromStealth1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 1,
+    "inherits_from": "Metadata/Items/Weapons/OneHandWeapons/Daggers/AbstractDagger",
+    "item_class": "Dagger",
+    "name": "Runeforged Bloodletting Dagger",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": 588,
+      "reload_time": 0,
+      "critical_strike_chance": 1600,
+      "physical_damage_max": 53,
+      "physical_damage_min": 20,
+      "range": 14,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "vaal_basetype",
+      "runeforged",
+      "dagger",
+      "one_hand_weapon",
+      "onehand",
+      "weapon",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Weapons/OneHandWeapons/Daggers/Basetypes/Dagger08.dds",
+      "id": "FourDagger8"
+    },
+    "requirements": {
+      "strength": 0,
+      "dexterity": 58,
+      "intelligence": 41,
+      "level": 50
     },
     "grants_buff": null,
     "skills_granted": null
@@ -299598,6 +300360,71 @@
     "grants_buff": null,
     "skills_granted": null
   },
+  "Metadata/Items/Armours/BodyArmours/FourBodyStrDexVerisium1Unique1": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/BodyArmours/AbstractBodyArmour",
+    "item_class": "Body Armour",
+    "name": "Runemastered Maji Platemail",
+    "properties": {
+      "armour": {
+        "min": 232,
+        "max": 232
+      },
+      "energy_shield": null,
+      "evasion": {
+        "min": 211,
+        "max": 211
+      },
+      "ward": null,
+      "movement_speed": -400,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_dex_armour",
+      "runeforged",
+      "body_armour",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStrDex02.dds",
+      "id": "FourBodyStrDex2"
+    },
+    "requirements": {
+      "strength": 67,
+      "dexterity": 67,
+      "intelligence": 0,
+      "level": 65
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
   "Metadata/Items/Armours/BodyArmours/FourBodyStrInt1VerisiumUnique1": {
     "domain": "item",
     "drop_level": 38,
@@ -300931,7 +301758,7 @@
     "inventory_width": 2,
     "inherits_from": "Metadata/Items/Armours/BodyArmours/AbstractBodyArmour",
     "item_class": "Body Armour",
-    "name": "Runemastered Torment Jacket",
+    "name": "Runemastered Reckoner Jacket",
     "properties": {
       "armour": null,
       "energy_shield": {
@@ -311136,6 +311963,1179 @@
     "grants_buff": null,
     "skills_granted": null
   },
+  "Metadata/Items/Armours/BodyArmours/FourBodyStr10VerisiumUnique1": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [
+      "VerisiumBodyArmourImplicitSpirit1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/BodyArmours/AbstractBodyArmour",
+    "item_class": "Body Armour",
+    "name": "Runemastered Chieftain Cuirass",
+    "properties": {
+      "armour": {
+        "min": 297,
+        "max": 297
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -500,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "karui_basetype",
+      "runeforged",
+      "body_armour",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStr10.dds",
+      "id": "FourBodyStr10"
+    },
+    "requirements": {
+      "strength": 103,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 65
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/BodyArmours/FourBodyDex1VerisiumUnique2": {
+    "domain": "item",
+    "drop_level": 1,
+    "implicits": [],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/BodyArmours/AbstractBodyArmour",
+    "item_class": "Body Armour",
+    "name": "Runemastered Leather Vest",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -300,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "dex_armour",
+      "ezomyte_basetype",
+      "runeforged",
+      "body_armour",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDex01.dds",
+      "id": "FourBodyDex1"
+    },
+    "requirements": {
+      "strength": 0,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 1
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/BodyArmours/FourBodyStrDex9VerisiumUnique1": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [
+      "BodyArmourImplicitCooldownRecovery1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/BodyArmours/AbstractBodyArmour",
+    "item_class": "Body Armour",
+    "name": "Runemastered Lamellar Mail",
+    "properties": {
+      "armour": {
+        "min": 177,
+        "max": 177
+      },
+      "energy_shield": null,
+      "evasion": {
+        "min": 161,
+        "max": 161
+      },
+      "ward": null,
+      "movement_speed": -400,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_dex_armour",
+      "oriath_basetype",
+      "runeforged",
+      "body_armour",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStrDex09.dds",
+      "id": "FourBodyStrDex9"
+    },
+    "requirements": {
+      "strength": 57,
+      "dexterity": 57,
+      "intelligence": 0,
+      "level": 65
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/BodyArmours/FourBodyStrDex10VerisiumUnique1": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [
+      "BodyArmourImplicitGloryWhenHit1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/BodyArmours/AbstractBodyArmour",
+    "item_class": "Body Armour",
+    "name": "Runemastered Gladiator Armour",
+    "properties": {
+      "armour": {
+        "min": 245,
+        "max": 245
+      },
+      "energy_shield": null,
+      "evasion": {
+        "min": 223,
+        "max": 223
+      },
+      "ward": null,
+      "movement_speed": -400,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_dex_armour",
+      "oriath_basetype",
+      "runeforged",
+      "body_armour",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStrDex10.dds",
+      "id": "FourBodyStrDex10"
+    },
+    "requirements": {
+      "strength": 57,
+      "dexterity": 57,
+      "intelligence": 0,
+      "level": 65
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/BodyArmours/FourBodyDexInt8VerisiumUnique1": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/BodyArmours/AbstractBodyArmour",
+    "item_class": "Body Armour",
+    "name": "Runemastered Ascetic Garb",
+    "properties": {
+      "armour": null,
+      "energy_shield": {
+        "min": 64,
+        "max": 64
+      },
+      "evasion": {
+        "min": 211,
+        "max": 211
+      },
+      "ward": null,
+      "movement_speed": -300,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "dex_int_armour",
+      "karui_basetype",
+      "runeforged",
+      "body_armour",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDexInt08.dds",
+      "id": "FourBodyDexInt8"
+    },
+    "requirements": {
+      "strength": 0,
+      "dexterity": 57,
+      "intelligence": 57,
+      "level": 65
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Helmets/FourHelmetStr10VerisiumUnique1": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [],
+    "inventory_height": 2,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Helmets/AbstractHelmet",
+    "item_class": "Helmet",
+    "name": "Runemastered Goliath Greathelm",
+    "properties": {
+      "armour": {
+        "min": 260,
+        "max": 260
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "oriath_basetype",
+      "runeforged",
+      "helmet",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Armours/Helmets/Basetypes/HelmetStr10.dds",
+      "id": "FourHelmetStr10_"
+    },
+    "requirements": {
+      "strength": 91,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 65
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Helmets/FourHelmetStrDex6VerisiumUnique1": {
+    "domain": "item",
+    "drop_level": 55,
+    "implicits": [],
+    "inventory_height": 2,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Helmets/AbstractHelmet",
+    "item_class": "Helmet",
+    "name": "Runemastered Closed Helm",
+    "properties": {
+      "armour": {
+        "min": 115,
+        "max": 115
+      },
+      "energy_shield": null,
+      "evasion": {
+        "min": 104,
+        "max": 104
+      },
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_dex_armour",
+      "karui_basetype",
+      "runeforged",
+      "helmet",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Armours/Helmets/Basetypes/HelmetStrDex06.dds",
+      "id": "FourHelmetStrDex6_"
+    },
+    "requirements": {
+      "strength": 43,
+      "dexterity": 43,
+      "intelligence": 0,
+      "level": 55
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Helmets/FourHelmetStrInt7VerisiumUnique1": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [],
+    "inventory_height": 2,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Helmets/AbstractHelmet",
+    "item_class": "Helmet",
+    "name": "Runemastered Lavish Crown",
+    "properties": {
+      "armour": {
+        "min": 54,
+        "max": 54
+      },
+      "energy_shield": {
+        "min": 15,
+        "max": 15
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "oriath_basetype",
+      "runeforged",
+      "helmet",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Armours/Helmets/Basetypes/HelmetIntStr07.dds",
+      "id": "FourHelmetStrInt7__"
+    },
+    "requirements": {
+      "strength": 50,
+      "dexterity": 0,
+      "intelligence": 50,
+      "level": 65
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Helmets/FourHelmetDexInt7VerisiumUnique1": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [],
+    "inventory_height": 2,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Helmets/AbstractHelmet",
+    "item_class": "Helmet",
+    "name": "Runemastered Shaded Mask",
+    "properties": {
+      "armour": null,
+      "energy_shield": {
+        "min": 40,
+        "max": 40
+      },
+      "evasion": {
+        "min": 130,
+        "max": 130
+      },
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "dex_int_armour",
+      "oriath_basetype",
+      "runeforged",
+      "helmet",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Armours/Helmets/Basetypes/HelmetDexInt07.dds",
+      "id": "FourHelmetDexInt7"
+    },
+    "requirements": {
+      "strength": 0,
+      "dexterity": 50,
+      "intelligence": 50,
+      "level": 65
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Gloves/FourGlovesStr8VerisiumUnique1": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [],
+    "inventory_height": 2,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Gloves/AbstractGloves",
+    "item_class": "Gloves",
+    "name": "Runemastered Destroyer Mitts",
+    "properties": {
+      "armour": {
+        "min": 195,
+        "max": 195
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "thebeast_basetype",
+      "runeforged",
+      "gloves",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesStr08.dds",
+      "id": "FourGlovesStr8_"
+    },
+    "requirements": {
+      "strength": 80,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 65
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Gloves/FourGlovesDexInt3VerisiumUnique2": {
+    "domain": "item",
+    "drop_level": 48,
+    "implicits": [],
+    "inventory_height": 2,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Gloves/AbstractGloves",
+    "item_class": "Gloves",
+    "name": "Runemastered Spiral Wraps",
+    "properties": {
+      "armour": null,
+      "energy_shield": {
+        "min": 2,
+        "max": 2
+      },
+      "evasion": {
+        "min": 6,
+        "max": 6
+      },
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "dex_int_armour",
+      "vaal_basetype",
+      "runeforged",
+      "gloves",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Armours/Gloves/Basetypes/GlovesDexInt03.dds",
+      "id": "FourGlovesDexInt3"
+    },
+    "requirements": {
+      "strength": 0,
+      "dexterity": 34,
+      "intelligence": 34,
+      "level": 48
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Boots/FourBootsStr6VerisiumUnique1": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [],
+    "inventory_height": 2,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Boots/AbstractBoots",
+    "item_class": "Boots",
+    "name": "Runemastered Reefsteel Greaves",
+    "properties": {
+      "armour": {
+        "min": 146,
+        "max": 146
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "karui_basetype",
+      "runeforged",
+      "boots",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Armours/Boots/Basetypes/BootsStr06.dds",
+      "id": "FourBootsStr6"
+    },
+    "requirements": {
+      "strength": 86,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 65
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Boots/FourBootsStr7VerisiumUnique1": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [],
+    "inventory_height": 2,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Boots/AbstractBoots",
+    "item_class": "Boots",
+    "name": "Runemastered Monument Greaves",
+    "properties": {
+      "armour": {
+        "min": 49,
+        "max": 49
+      },
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_armour",
+      "oriath_basetype",
+      "runeforged",
+      "boots",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Armours/Boots/Basetypes/BootsStr07.dds",
+      "id": "FourBootsStr7"
+    },
+    "requirements": {
+      "strength": 86,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 65
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Boots/FourBootsDexUnique1VerisiumUnique1": {
+    "domain": "item",
+    "drop_level": 1,
+    "implicits": [],
+    "inventory_height": 2,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Boots/AbstractBoots",
+    "item_class": "Boots",
+    "name": "Runemastered Featherweight Boots",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "dex_armour",
+      "runeforged",
+      "boots",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Armours/Boots/Basetypes/BootsDex08.dds",
+      "id": "FourBootsDex8"
+    },
+    "requirements": {
+      "strength": 0,
+      "dexterity": 0,
+      "intelligence": 0,
+      "level": 1
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Boots/FourBootsStrDex6VerisiumUnique1": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [],
+    "inventory_height": 2,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Boots/AbstractBoots",
+    "item_class": "Boots",
+    "name": "Runemastered Bold Sabatons",
+    "properties": {
+      "armour": {
+        "min": 121,
+        "max": 121
+      },
+      "energy_shield": null,
+      "evasion": {
+        "min": 110,
+        "max": 110
+      },
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_dex_armour",
+      "thebeast_basetype",
+      "runeforged",
+      "boots",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Armours/Boots/Basetypes/BootsStrDex06.dds",
+      "id": "FourBootsStrDex6"
+    },
+    "requirements": {
+      "strength": 47,
+      "dexterity": 47,
+      "intelligence": 0,
+      "level": 65
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Boots/FourBootsDexInt1VerisiumUnique1": {
+    "domain": "item",
+    "drop_level": 48,
+    "implicits": [
+      "BootsImplicitMovementSpeedVerisium1"
+    ],
+    "inventory_height": 2,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Boots/AbstractBoots",
+    "item_class": "Boots",
+    "name": "Runemastered Frayed Shoes",
+    "properties": {
+      "armour": null,
+      "energy_shield": {
+        "min": 15,
+        "max": 15
+      },
+      "evasion": {
+        "min": 46,
+        "max": 46
+      },
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "dex_int_armour",
+      "ezomyte_basetype",
+      "runeforged",
+      "boots",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Armours/Boots/Basetypes/BootsDexInt01.dds",
+      "id": "FourBootsDexInt1"
+    },
+    "requirements": {
+      "strength": 0,
+      "dexterity": 36,
+      "intelligence": 36,
+      "level": 48
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldStrInt11VerisiumUnique1": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [
+      "ShieldImplicitDisplayRaiseShield1"
+    ],
+    "inventory_height": 3,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractCrestShield",
+    "item_class": "CrestShield",
+    "name": "Runemastered Deified Crest Shield",
+    "properties": {
+      "armour": {
+        "min": 56,
+        "max": 56
+      },
+      "energy_shield": {
+        "min": 16,
+        "max": 16
+      },
+      "evasion": null,
+      "ward": null,
+      "movement_speed": -150,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "str_int_armour",
+      "str_int_shield",
+      "thebeast_basetype",
+      "runeforged",
+      "crest",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Crest11.dds",
+      "id": "FourShieldStrInt11"
+    },
+    "requirements": {
+      "strength": 50,
+      "dexterity": 0,
+      "intelligence": 50,
+      "level": 65
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Armours/Shields/FourShieldDex9VerisiumUnique1": {
+    "domain": "item",
+    "drop_level": 65,
+    "implicits": [
+      "BucklerImplicitDisplayParry1"
+    ],
+    "inventory_height": 2,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Armours/Shields/AbstractBuckler",
+    "item_class": "Buckler",
+    "name": "Runemastered Laminate Buckler",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": {
+        "min": 30,
+        "max": 30
+      },
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "dex_armour",
+      "dex_shield",
+      "karui_basetype",
+      "runeforged",
+      "buckler",
+      "shield",
+      "armour",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Offhand/Shields/Buckler09.dds",
+      "id": "FourShieldDex9"
+    },
+    "requirements": {
+      "strength": 0,
+      "dexterity": 91,
+      "intelligence": 0,
+      "level": 65
+    },
+    "grants_buff": null,
+    "skills_granted": null
+  },
   "Metadata/Items/Gems/SkillGemRunicReprieve": {
     "domain": "undefined",
     "drop_level": 1,
@@ -321195,6 +323195,106 @@
     "grants_buff": null,
     "skills_granted": null
   },
+  "Metadata/Items/QuestItems/Gallows/Endgame/AbyssUnderworldBoatTokenLeftEye": {
+    "domain": "undefined",
+    "drop_level": 1,
+    "implicits": [],
+    "inventory_height": 2,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Currency/AbstractCurrency",
+    "item_class": "Currency",
+    "name": "Perfect Coalesced Essence",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/QuestItems/CoalescedEssence3.dds",
+      "id": "AbyssUnderworldBoatTokenPerfect"
+    },
+    "requirements": null,
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/QuestItems/Gallows/Endgame/AbyssUnderworldBoatTokenRightEye": {
+    "domain": "undefined",
+    "drop_level": 1,
+    "implicits": [],
+    "inventory_height": 2,
+    "inventory_width": 2,
+    "inherits_from": "Metadata/Items/Currency/AbstractCurrency",
+    "item_class": "Currency",
+    "name": "Depleted Coalesced Essence",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/QuestItems/CoalescedEssence4.dds",
+      "id": "AbyssUnderworldBoatTokenDepleted"
+    },
+    "requirements": null,
+    "grants_buff": null,
+    "skills_granted": null
+  },
   "Metadata/Items/QuestItems/Gallows/Endgame/ConquerorsEzomyteKeyQuest": {
     "domain": "undefined",
     "drop_level": 1,
@@ -326182,6 +328282,110 @@
     "visual_identity": {
       "dds_file": "Art/2DItems/Gems/New/NewSupport/DeatheaterSupportGem.dds",
       "id": "SupportGemDeathEater_"
+    },
+    "requirements": null,
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Gem/SupportGemToxicResidue": {
+    "domain": "undefined",
+    "drop_level": 1,
+    "implicits": [],
+    "inventory_height": 1,
+    "inventory_width": 1,
+    "inherits_from": "Metadata/Items/Gems/SupportSkillGem",
+    "item_class": "Support Skill Gem",
+    "name": "Toxic Residue",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "support_gem",
+      "gem",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Gems/New/NewSupport/ToxicResidueSupportGem.dds",
+      "id": "SupportGemToxicResidue"
+    },
+    "requirements": null,
+    "grants_buff": null,
+    "skills_granted": null
+  },
+  "Metadata/Items/Gems/SupportGemScatteredFragments": {
+    "domain": "undefined",
+    "drop_level": 1,
+    "implicits": [],
+    "inventory_height": 1,
+    "inventory_width": 1,
+    "inherits_from": "Metadata/Items/Gems/SupportSkillGem",
+    "item_class": "Support Skill Gem",
+    "name": "Scattered Fragments",
+    "properties": {
+      "armour": null,
+      "energy_shield": null,
+      "evasion": null,
+      "ward": null,
+      "movement_speed": null,
+      "block": null,
+      "description": null,
+      "directions": null,
+      "stack_size": null,
+      "stack_size_currency_tab": null,
+      "full_stack_turns_into": null,
+      "charges_max": null,
+      "charges_per_use": null,
+      "duration": null,
+      "life_per_use": null,
+      "mana_per_use": null,
+      "attack_time": null,
+      "reload_time": null,
+      "critical_strike_chance": null,
+      "physical_damage_max": null,
+      "physical_damage_min": null,
+      "range": null,
+      "mana_burn_ms": null,
+      "cooldown_ms": null,
+      "monster_id": null,
+      "monster_ability_text": null,
+      "monster_category": null
+    },
+    "release_state": "released",
+    "tags": [
+      "support_gem",
+      "gem",
+      "default"
+    ],
+    "visual_identity": {
+      "dds_file": "Art/2DItems/Gems/New/NewSupport/ScatteredFragmentsSupportGem.dds",
+      "id": "SupportGemScatteredFragments"
     },
     "requirements": null,
     "grants_buff": null,
