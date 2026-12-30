@@ -8143,6 +8143,14 @@
     "is_aliased": false,
     "is_local": false
   },
+  "wildwood_packs_are_vampires": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
   "map_packs_fire_projectiles": {
     "alias": {
       "when_in_main_hand": null,
@@ -155535,6 +155543,14 @@
     "is_aliased": false,
     "is_local": false
   },
+  "monster_bait_and_tackle_box": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
   "number_of_times_dodge_rolled_in_past_20_seconds": {
     "alias": {
       "when_in_main_hand": null,
@@ -168151,6 +168167,14 @@
     "is_aliased": false,
     "is_local": false
   },
+  "virtual_electrocute_art_variation": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
   "pushiness_for_knockback_override": {
     "alias": {
       "when_in_main_hand": null,
@@ -177760,22 +177784,6 @@
     "is_local": false
   },
   "ice_chunk_refire_random_radius": {
-    "alias": {
-      "when_in_main_hand": null,
-      "when_in_off_hand": null
-    },
-    "is_aliased": false,
-    "is_local": false
-  },
-  "virtual_gameplay_number_of_active_companions": {
-    "alias": {
-      "when_in_main_hand": null,
-      "when_in_off_hand": null
-    },
-    "is_aliased": false,
-    "is_local": false
-  },
-  "virtual_gameplay_max_companions_allowed": {
     "alias": {
       "when_in_main_hand": null,
       "when_in_off_hand": null
@@ -193887,6 +193895,22 @@
     "is_aliased": false,
     "is_local": false
   },
+  "skill_fragment_min_firing_distance_override": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "skill_fragment_max_firing_distance_override": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
   "skill_fragment_auto_aim_radius": {
     "alias": {
       "when_in_main_hand": null,
@@ -202528,6 +202552,14 @@
     "is_local": false
   },
   "monster_double_potency": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "map_monster_potency_+%_from_nuke": {
     "alias": {
       "when_in_main_hand": null,
       "when_in_off_hand": null
@@ -232095,6 +232127,14 @@
     "is_aliased": false,
     "is_local": false
   },
+  "virtual_inflict_%_of_damage_as_corrupted_blood_on_hit": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
   "inflict_%_of_damage_as_corrupted_blood_on_hit": {
     "alias": {
       "when_in_main_hand": null,
@@ -234207,14 +234247,6 @@
     "is_aliased": false,
     "is_local": false
   },
-  "can_have_unlimited_pack_companions": {
-    "alias": {
-      "when_in_main_hand": null,
-      "when_in_off_hand": null
-    },
-    "is_aliased": false,
-    "is_local": false
-  },
   "active_skill_minion_damage_taken_+%_final": {
     "alias": {
       "when_in_main_hand": null,
@@ -235631,6 +235663,14 @@
     "is_aliased": false,
     "is_local": false
   },
+  "triggered_by_shadow_illusion_when_hit_while_sprinting": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
   "contingency_plan_additional_traps_to_attempt_to_throw": {
     "alias": {
       "when_in_main_hand": null,
@@ -235880,6 +235920,14 @@
     "is_local": false
   },
   "map_conquerors_power_modifier_%": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "map_conquerors_army_power_chests_modifier_%": {
     "alias": {
       "when_in_main_hand": null,
       "when_in_off_hand": null
@@ -238127,7 +238175,7 @@
     "is_aliased": false,
     "is_local": false
   },
-  "enemies_in_presence_are_haunted": {
+  "enemies_in_presence_are_haunted_for_x_ms": {
     "alias": {
       "when_in_main_hand": null,
       "when_in_off_hand": null
@@ -238512,6 +238560,30 @@
     "is_local": false
   },
   "traps_have_legs": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "local_traps_have_legs": {
+    "alias": {
+      "when_in_main_hand": "main_hand_traps_have_legs",
+      "when_in_off_hand": "off_hand_traps_have_legs"
+    },
+    "is_aliased": true,
+    "is_local": true
+  },
+  "main_hand_traps_have_legs": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "off_hand_traps_have_legs": {
     "alias": {
       "when_in_main_hand": null,
       "when_in_off_hand": null
@@ -240055,7 +240127,7 @@
     "is_aliased": false,
     "is_local": false
   },
-  "map_azmeri_resource_type_spawned_override": {
+  "map_wildwood_is_vampiric": {
     "alias": {
       "when_in_main_hand": null,
       "when_in_off_hand": null
@@ -240623,30 +240695,6 @@
     "is_aliased": false,
     "is_local": false
   },
-  "local_repeatable_attacks_repeat_chance_%": {
-    "alias": {
-      "when_in_main_hand": "main_hand_repeatable_attacks_repeat_chance_%",
-      "when_in_off_hand": "off_hand_repeatable_attacks_repeat_chance_%"
-    },
-    "is_aliased": true,
-    "is_local": true
-  },
-  "main_hand_repeatable_attacks_repeat_chance_%": {
-    "alias": {
-      "when_in_main_hand": null,
-      "when_in_off_hand": null
-    },
-    "is_aliased": false,
-    "is_local": false
-  },
-  "off_hand_repeatable_attacks_repeat_chance_%": {
-    "alias": {
-      "when_in_main_hand": null,
-      "when_in_off_hand": null
-    },
-    "is_aliased": false,
-    "is_local": false
-  },
   "bow_rain_skills_number_of_arrows_+%": {
     "alias": {
       "when_in_main_hand": null,
@@ -241200,6 +241248,358 @@
     "is_local": false
   },
   "poison_on_ambushing_hit": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "husk_decay_rate_increase_+%_final": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "non_skill_base_all_damage_%_to_gain_as_fire_with_non_channelling_spells_per_100_current_mana": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "base_mana_cost_+_with_non_channelling_spells_%_maximum_mana": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "ascendancy_martial_artist_rage_effect_+%_final": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "gain_X_glory_on_reaching_maximum_rage": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "virtual_hundred_times_active_skill_generates_glory_on_reaching_maximum_rage": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "skill_spreads_each_poison_X_times_across_available_targets_when_spreading_poisons": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "spread_each_poison_X_times_when_spreading_poisons_from_target": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "herald_of_plague_spreads_each_poison_X_times_across_targets_when_spreading_poisons": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "support_poison_gas_clouds_applies_residue_to_projectile": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "support_toxic_residue_poison_effect_+%_final": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "poison_effect_+%_final_from_toxic_residue": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "mtx_rot_shaman_corpse_maggots": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "life_regeneration_per_minute_%_while_sprinting": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "life_leeched_from_hits_also_leeches_x%_to_parent": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "minion_life_leeched_from_hits_also_leeches_x%_to_parent": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "minion_base_life_leech_from_physical_attack_damage_permyriad": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "empowered_spells_inflict_%_of_damage_as_corrupted_blood_on_hit": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "bat_idol_drop_blood_ground_while_moving": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "bat_idol_blood_ground_physical_damage_to_deal_per_minute": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "bat_idol_blood_ground_duration_ms": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "local_num_freeze_consumptions_is_1": {
+    "alias": {
+      "when_in_main_hand": "main_hand_num_freeze_consumptions_is_1",
+      "when_in_off_hand": "off_hand_num_freeze_consumptions_is_1"
+    },
+    "is_aliased": true,
+    "is_local": true
+  },
+  "main_hand_num_freeze_consumptions_is_1": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "off_hand_num_freeze_consumptions_is_1": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "virtual_skill_has_cooldown": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "map_azmeri_spirit_trapped_non-special_natural_spirits": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "crossbow_ammo_is_temporary": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "map_incursion_reward_room_extra_for_each_biome_room": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "map_abyss_monsters_drop_desecrated_tier_5_rares_chance_%": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "drop_desecrated_tier_5_rares_chance_%": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "map_abyss_monsters_dropped_tier_5_rares_have_maximum_sockets": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "dropped_tier_5_rares_have_maximum_sockets": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "dummy_display_abyss_tier_5_rare_selector": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "virtual_projectile_speed_+%_variation_final": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "support_scattered_fragments_projectile_speed_+%_variation_final": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "support_scattered_fragments_projectile_speed_+%_final": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "skill_fragments_use_normal_distribution": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "gain_readied_stance_from_parent_skills": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "charges_gained_are_conferred_to_your_parent": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "consumes_parents_charges": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "has_hulking_form": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "local_tablet_cannot_be_applied_to_hunting_grounds": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": true
+  },
+  "monster_rare_azmeri_drops_bat_idol_chance_%": {
+    "alias": {
+      "when_in_main_hand": null,
+      "when_in_off_hand": null
+    },
+    "is_aliased": false,
+    "is_local": false
+  },
+  "monster_unique_azmeri_drops_bat_idol_chance_%": {
     "alias": {
       "when_in_main_hand": null,
       "when_in_off_hand": null

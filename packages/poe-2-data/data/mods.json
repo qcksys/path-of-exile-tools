@@ -68103,12 +68103,12 @@
     ],
     "stats": [
       {
-        "min": 9,
-        "max": 14,
+        "min": 14,
+        "max": 18,
         "id": "spell_damage_+%"
       }
     ],
-    "text": "(9-14)% increased [Spell] Damage",
+    "text": "(14-18)% increased [Spell] Damage",
     "type": "SpellDamage",
     "gold_value": 89
   },
@@ -68142,12 +68142,12 @@
     ],
     "stats": [
       {
-        "min": 15,
-        "max": 20,
+        "min": 19,
+        "max": 23,
         "id": "spell_damage_+%"
       }
     ],
-    "text": "(15-20)% increased [Spell] Damage",
+    "text": "(19-23)% increased [Spell] Damage",
     "type": "SpellDamage",
     "gold_value": 239
   },
@@ -68181,12 +68181,12 @@
     ],
     "stats": [
       {
-        "min": 21,
-        "max": 26,
+        "min": 24,
+        "max": 28,
         "id": "spell_damage_+%"
       }
     ],
-    "text": "(21-26)% increased [Spell] Damage",
+    "text": "(24-28)% increased [Spell] Damage",
     "type": "SpellDamage",
     "gold_value": 534
   },
@@ -68220,12 +68220,12 @@
     ],
     "stats": [
       {
-        "min": 27,
-        "max": 32,
+        "min": 29,
+        "max": 34,
         "id": "spell_damage_+%"
       }
     ],
-    "text": "(27-32)% increased [Spell] Damage",
+    "text": "(29-34)% increased [Spell] Damage",
     "type": "SpellDamage",
     "gold_value": 870
   },
@@ -68259,12 +68259,12 @@
     ],
     "stats": [
       {
-        "min": 33,
-        "max": 38,
+        "min": 35,
+        "max": 41,
         "id": "spell_damage_+%"
       }
     ],
-    "text": "(33-38)% increased [Spell] Damage",
+    "text": "(35-41)% increased [Spell] Damage",
     "type": "SpellDamage",
     "gold_value": 1384
   },
@@ -68298,12 +68298,12 @@
     ],
     "stats": [
       {
-        "min": 39,
-        "max": 45,
+        "min": 42,
+        "max": 48,
         "id": "spell_damage_+%"
       }
     ],
-    "text": "(39-45)% increased [Spell] Damage",
+    "text": "(42-48)% increased [Spell] Damage",
     "type": "SpellDamage",
     "gold_value": 2339
   },
@@ -68338,12 +68338,12 @@
     ],
     "stats": [
       {
-        "min": 8,
-        "max": 12,
+        "min": 12,
+        "max": 14,
         "id": "fire_damage_+%"
       }
     ],
-    "text": "(8-12)% increased [Fire] Damage",
+    "text": "(12-14)% increased [Fire] Damage",
     "type": "FireDamagePercentage",
     "gold_value": 119
   },
@@ -68378,12 +68378,12 @@
     ],
     "stats": [
       {
-        "min": 13,
-        "max": 17,
+        "min": 15,
+        "max": 18,
         "id": "fire_damage_+%"
       }
     ],
-    "text": "(13-17)% increased [Fire] Damage",
+    "text": "(15-18)% increased [Fire] Damage",
     "type": "FireDamagePercentage",
     "gold_value": 276
   },
@@ -68418,12 +68418,12 @@
     ],
     "stats": [
       {
-        "min": 18,
-        "max": 22,
+        "min": 19,
+        "max": 23,
         "id": "fire_damage_+%"
       }
     ],
-    "text": "(18-22)% increased [Fire] Damage",
+    "text": "(19-23)% increased [Fire] Damage",
     "type": "FireDamagePercentage",
     "gold_value": 516
   },
@@ -68458,12 +68458,12 @@
     ],
     "stats": [
       {
-        "min": 23,
+        "min": 24,
         "max": 28,
         "id": "fire_damage_+%"
       }
     ],
-    "text": "(23-28)% increased [Fire] Damage",
+    "text": "(24-28)% increased [Fire] Damage",
     "type": "FireDamagePercentage",
     "gold_value": 912
   },
@@ -68578,12 +68578,12 @@
     ],
     "stats": [
       {
-        "min": 8,
-        "max": 12,
+        "min": 12,
+        "max": 14,
         "id": "cold_damage_+%"
       }
     ],
-    "text": "(8-12)% increased [Cold] Damage",
+    "text": "(12-14)% increased [Cold] Damage",
     "type": "ColdDamagePercentage",
     "gold_value": 145
   },
@@ -68618,12 +68618,12 @@
     ],
     "stats": [
       {
-        "min": 13,
-        "max": 17,
+        "min": 15,
+        "max": 18,
         "id": "cold_damage_+%"
       }
     ],
-    "text": "(13-17)% increased [Cold] Damage",
+    "text": "(15-18)% increased [Cold] Damage",
     "type": "ColdDamagePercentage",
     "gold_value": 304
   },
@@ -68658,12 +68658,12 @@
     ],
     "stats": [
       {
-        "min": 18,
-        "max": 22,
+        "min": 19,
+        "max": 23,
         "id": "cold_damage_+%"
       }
     ],
-    "text": "(18-22)% increased [Cold] Damage",
+    "text": "(19-23)% increased [Cold] Damage",
     "type": "ColdDamagePercentage",
     "gold_value": 516
   },
@@ -68698,12 +68698,12 @@
     ],
     "stats": [
       {
-        "min": 23,
+        "min": 24,
         "max": 28,
         "id": "cold_damage_+%"
       }
     ],
-    "text": "(23-28)% increased [Cold] Damage",
+    "text": "(24-28)% increased [Cold] Damage",
     "type": "ColdDamagePercentage",
     "gold_value": 912
   },
@@ -68818,12 +68818,12 @@
     ],
     "stats": [
       {
-        "min": 8,
-        "max": 12,
+        "min": 12,
+        "max": 14,
         "id": "lightning_damage_+%"
       }
     ],
-    "text": "(8-12)% increased [Lightning] Damage",
+    "text": "(12-14)% increased [Lightning] Damage",
     "type": "LightningDamagePercentage",
     "gold_value": 131
   },
@@ -68858,12 +68858,12 @@
     ],
     "stats": [
       {
-        "min": 13,
-        "max": 17,
+        "min": 15,
+        "max": 18,
         "id": "lightning_damage_+%"
       }
     ],
-    "text": "(13-17)% increased [Lightning] Damage",
+    "text": "(15-18)% increased [Lightning] Damage",
     "type": "LightningDamagePercentage",
     "gold_value": 291
   },
@@ -68898,12 +68898,12 @@
     ],
     "stats": [
       {
-        "min": 18,
-        "max": 22,
+        "min": 19,
+        "max": 23,
         "id": "lightning_damage_+%"
       }
     ],
-    "text": "(18-22)% increased [Lightning] Damage",
+    "text": "(19-23)% increased [Lightning] Damage",
     "type": "LightningDamagePercentage",
     "gold_value": 516
   },
@@ -68938,12 +68938,12 @@
     ],
     "stats": [
       {
-        "min": 23,
+        "min": 24,
         "max": 28,
         "id": "lightning_damage_+%"
       }
     ],
-    "text": "(23-28)% increased [Lightning] Damage",
+    "text": "(24-28)% increased [Lightning] Damage",
     "type": "LightningDamagePercentage",
     "gold_value": 912
   },
@@ -69057,12 +69057,12 @@
     ],
     "stats": [
       {
-        "min": 8,
-        "max": 12,
+        "min": 12,
+        "max": 14,
         "id": "chaos_damage_+%"
       }
     ],
-    "text": "(8-12)% increased [Chaos] Damage",
+    "text": "(12-14)% increased [Chaos] Damage",
     "type": "IncreasedChaosDamage",
     "gold_value": 168
   },
@@ -69096,12 +69096,12 @@
     ],
     "stats": [
       {
-        "min": 13,
-        "max": 17,
+        "min": 15,
+        "max": 18,
         "id": "chaos_damage_+%"
       }
     ],
-    "text": "(13-17)% increased [Chaos] Damage",
+    "text": "(15-18)% increased [Chaos] Damage",
     "type": "IncreasedChaosDamage",
     "gold_value": 349
   },
@@ -69135,12 +69135,12 @@
     ],
     "stats": [
       {
-        "min": 18,
-        "max": 22,
+        "min": 19,
+        "max": 23,
         "id": "chaos_damage_+%"
       }
     ],
-    "text": "(18-22)% increased [Chaos] Damage",
+    "text": "(19-23)% increased [Chaos] Damage",
     "type": "IncreasedChaosDamage",
     "gold_value": 585
   },
@@ -69174,12 +69174,12 @@
     ],
     "stats": [
       {
-        "min": 23,
+        "min": 24,
         "max": 28,
         "id": "chaos_damage_+%"
       }
     ],
-    "text": "(23-28)% increased [Chaos] Damage",
+    "text": "(24-28)% increased [Chaos] Damage",
     "type": "IncreasedChaosDamage",
     "gold_value": 1032
   },
@@ -73816,7 +73816,7 @@
     "maximum_level": 100,
     "spawn_weights": [
       {
-        "tag": "scepter",
+        "tag": "sceptre",
         "weight": 1
       },
       {
@@ -73853,7 +73853,7 @@
     "maximum_level": 100,
     "spawn_weights": [
       {
-        "tag": "scepter",
+        "tag": "sceptre",
         "weight": 1
       },
       {
@@ -75454,7 +75454,7 @@
         "id": "unique_local_flask_uses_no_charges"
       }
     ],
-    "text": "Requires no charge to use",
+    "text": "Requires no charge to use\nCannot be used more than once per second",
     "type": "UniqueFlaskUsesNoCharges",
     "gold_value": null
   },
@@ -78833,6 +78833,64 @@
     "type": "LocalItemBenefitSocketableAsIfHelmet",
     "gold_value": null
   },
+  "AmuletImplicitLifeRegenerationPercent1": {
+    "adds_tags": [],
+    "domain": "item",
+    "generation_type": "unique",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "LifeRegenerationRatePercentage"
+    ],
+    "implicit_tags": [
+      "resource",
+      "life"
+    ],
+    "is_essence_only": false,
+    "name": "",
+    "required_level": 65,
+    "maximum_level": 100,
+    "spawn_weights": [],
+    "stats": [
+      {
+        "min": 90,
+        "max": 180,
+        "id": "life_regeneration_rate_per_minute_%"
+      }
+    ],
+    "text": "Regenerate (1.5-3)% of maximum Life per second",
+    "type": "LifeRegenerationRatePercentage",
+    "gold_value": null
+  },
+  "AmuletImplicitIncreasedMaximumLifePercent1": {
+    "adds_tags": [],
+    "domain": "item",
+    "generation_type": "unique",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "MaximumLifeIncreasePercent"
+    ],
+    "implicit_tags": [
+      "resource",
+      "life"
+    ],
+    "is_essence_only": false,
+    "name": "",
+    "required_level": 65,
+    "maximum_level": 100,
+    "spawn_weights": [],
+    "stats": [
+      {
+        "min": 5,
+        "max": 7,
+        "id": "maximum_life_+%"
+      }
+    ],
+    "text": "(5-7)% increased maximum Life",
+    "type": "MaximumLifeIncreasePercent",
+    "gold_value": null
+  },
   "RingImplicitPhysicalDamage1": {
     "adds_tags": [],
     "domain": "item",
@@ -81853,6 +81911,32 @@
     "type": "AccuracyEqualToIntelligence",
     "gold_value": null
   },
+  "VerisiumBodyArmourImplicitSpirit1": {
+    "adds_tags": [],
+    "domain": "item",
+    "generation_type": "unique",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "BaseSpirit"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [],
+    "stats": [
+      {
+        "min": 20,
+        "max": 20,
+        "id": "base_spirit_from_equipment"
+      }
+    ],
+    "text": "+20 to [Spirit|Spirit]",
+    "type": "BaseSpirit",
+    "gold_value": null
+  },
   "VerisiumHelmetImplicitIgniteMagnitudeUnique1": {
     "adds_tags": [],
     "domain": "item",
@@ -84863,7 +84947,7 @@
         "id": "trap_skill_added_cooldown_count"
       }
     ],
-    "text": "Skills which Throw [Trap|Traps] have +1 Cooldown Use",
+    "text": "Skills which Throw [Trap|Traps] have +1 Cooldown use",
     "type": "TrapAdditionalCooldown",
     "gold_value": null
   },
@@ -153829,7 +153913,7 @@
         "id": "local_always_freeze_on_opening_strike"
       }
     ],
-    "text": "[Freeze|Freezes] targets with [OpeningBlow|Opening Blows]",
+    "text": "[Freeze|Freezes] targets with [OpeningBlow|Opening Blows], no more than once per enemy",
     "type": "LocalFreezeOnOpeningStrike",
     "gold_value": null
   },
@@ -161407,7 +161491,7 @@
       {
         "min": 1,
         "max": 1,
-        "id": "can_have_unlimited_pack_companions"
+        "id": "dummy_stat_display_nothing"
       }
     ],
     "text": "[Packleader]",
@@ -186974,6 +187058,68 @@
     "type": "LocalMaximumQuality",
     "gold_value": 3266
   },
+  "EssenceVampireCorruptedBloodWithEmpoweredSpells1": {
+    "adds_tags": [],
+    "domain": "item",
+    "generation_type": "suffix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "CorruptedBloodFromAmbush"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": true,
+    "name": "of the Sanguar",
+    "required_level": 63,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [
+      {
+        "min": 20,
+        "max": 30,
+        "id": "empowered_spells_inflict_%_of_damage_as_corrupted_blood_on_hit"
+      }
+    ],
+    "text": "[Empowered] [Spell|Spells] inflict [CorruptedBlood|Corrupted Blood] on\n[Hit] equal to (20-30)% of Damage Dealt",
+    "type": "CorruptedBloodOnEmpoweredSpellHit",
+    "gold_value": 3266
+  },
+  "EssenceVampireCorruptedBloodWithCriticalHits1": {
+    "adds_tags": [],
+    "domain": "item",
+    "generation_type": "suffix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "CorruptedBloodFromAmbush"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": true,
+    "name": "of the Sanguar",
+    "required_level": 63,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [
+      {
+        "min": 21,
+        "max": 27,
+        "id": "local_apply_%_damage_as_corrupted_blood_on_crit"
+      }
+    ],
+    "text": "[Critical|Critical Hits] with this weapon inflicts [CorruptedBlood|Corrupted Blood] on\n[Hit] equal to (21-27)% of Damage Dealt",
+    "type": "LocalCorruptedBloodOnCrit",
+    "gold_value": 3266
+  },
   "EndgameRareMonsterVisuals": {
     "adds_tags": [],
     "domain": "monster",
@@ -195812,6 +195958,68 @@
     "type": "EssenceDaemon",
     "gold_value": null
   },
+  "MonsterConquerorsSanguarEssence": {
+    "adds_tags": [],
+    "domain": "monster",
+    "generation_type": "essence",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "DummyStatDisplayNothing"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "Essence of the Sanguar",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [
+      {
+        "min": 0,
+        "max": 0,
+        "id": "dummy_stat_display_nothing"
+      }
+    ],
+    "text": null,
+    "type": "DummyStatDisplayNothing",
+    "gold_value": null
+  },
+  "MonsterConquerorsBloodboundEssence": {
+    "adds_tags": [],
+    "domain": "monster",
+    "generation_type": "essence",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "DummyStatDisplayNothing"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "Bloodbound Essence",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [
+      {
+        "min": 0,
+        "max": 0,
+        "id": "dummy_stat_display_nothing"
+      }
+    ],
+    "text": null,
+    "type": "DummyStatDisplayNothing",
+    "gold_value": null
+  },
   "MonsterCorruptedEssenceTankiness1": {
     "adds_tags": [],
     "domain": "monster",
@@ -195841,6 +196049,42 @@
     ],
     "text": null,
     "type": "MonsterTankiness",
+    "gold_value": null
+  },
+  "MonsterSanguarEssenceTankiness1": {
+    "adds_tags": [],
+    "domain": "monster",
+    "generation_type": "essence",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "Nothing"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [
+      {
+        "min": 200,
+        "max": 200,
+        "id": "monster_difficulty_tankiness_+%"
+      },
+      {
+        "min": 200,
+        "max": 200,
+        "id": "from_league_item_rarity_+%_permyriad"
+      }
+    ],
+    "text": null,
+    "type": "MonsterTankinessAndRarity",
     "gold_value": null
   },
   "MonsterCorruptionModAdditionalMonsterModifier": {
@@ -235394,7 +235638,7 @@
         "id": "map_extra_content_weighting"
       }
     ],
-    "text": "10% increased Quantity of Items found in this Area\nSlaying Enemies close together can attract monsters from Beyond this realm",
+    "text": "10% increased Quantity of Items found in this Area\nBlood from slain Enemies in Map merge to summon the Sanguar",
     "type": "MapBeyondLeagueRolled",
     "gold_value": null
   },
@@ -240330,7 +240574,7 @@
         "id": "map_extra_content_weighting"
       }
     ],
-    "text": "Slaying Enemies close together can attract monsters from Beyond this realm",
+    "text": "Blood from slain Enemies in Map merge to summon the Sanguar",
     "type": "MapBeyondLeagueRolledMap2Tier",
     "gold_value": null
   },
@@ -243694,7 +243938,7 @@
         "id": "map_extra_content_weighting"
       }
     ],
-    "text": "12% increased Quantity of Items found in this Area\n6% increased [Rarity] of Items found in this Area\nSlaying Enemies close together can attract monsters from Beyond this realm",
+    "text": "12% increased Quantity of Items found in this Area\n6% increased [Rarity] of Items found in this Area\nBlood from slain Enemies in Map merge to summon the Sanguar",
     "type": "MapBeyondLeagueRolledMap2Tier",
     "gold_value": null
   },
@@ -243761,7 +244005,7 @@
         "id": "map_extra_content_weighting"
       }
     ],
-    "text": "10% increased Quantity of Items found in this Area\n6% increased [Rarity] of Items found in this Area\n4% increased Pack size\nSlaying Enemies close together can attract monsters from Beyond this realm",
+    "text": "10% increased Quantity of Items found in this Area\n6% increased [Rarity] of Items found in this Area\n4% increased Pack size\nBlood from slain Enemies in Map merge to summon the Sanguar",
     "type": "MapBeyondLeagueRolledMapWorlds",
     "gold_value": null
   },
@@ -243802,7 +244046,7 @@
         "id": "map_extra_content_weighting"
       }
     ],
-    "text": "12% increased Quantity of Items found in this Area\n6% increased [Rarity] of Items found in this Area\nSlaying Enemies close together can attract monsters from Beyond this realm",
+    "text": "12% increased Quantity of Items found in this Area\n6% increased [Rarity] of Items found in this Area\nBlood from slain Enemies in Map merge to summon the Sanguar",
     "type": "MapBeyondLeagueRolledMap2Tier",
     "gold_value": null
   },
@@ -326915,7 +327159,7 @@
         "id": "map_extra_content_weighting"
       }
     ],
-    "text": "Slaying Enemies close together can attract monsters from Beyond this realm",
+    "text": "Blood from slain Enemies in Map merge to summon the Sanguar",
     "type": "MapBeyond",
     "gold_value": null
   },
@@ -334909,7 +335153,7 @@
         "id": "map_extra_content_weighting"
       }
     ],
-    "text": "Slaying Enemies close together can attract monsters from Beyond this realm",
+    "text": "Blood from slain Enemies in Map merge to summon the Sanguar",
     "type": "MapBeyondLeagueCrafted",
     "gold_value": null
   },
@@ -334950,7 +335194,7 @@
         "id": "map_extra_content_weighting"
       }
     ],
-    "text": "Slaying Enemies close together can attract monsters from Beyond this realm",
+    "text": "Blood from slain Enemies in Map merge to summon the Sanguar",
     "type": "MapBeyondLeagueCrafted",
     "gold_value": null
   },
@@ -353653,7 +353897,7 @@
         "id": "trap_critical_strike_chance_+%"
       }
     ],
-    "text": "(12-16)% increased [Critical|Critical Hit Chance] with Traps",
+    "text": "(12-16)% increased [Critical|Critical Hit Chance] with [Trap|Traps]",
     "type": "TrapCritChanceForJewel",
     "gold_value": null
   },
@@ -353681,7 +353925,7 @@
         "id": "trap_critical_strike_chance_+%"
       }
     ],
-    "text": "(100-120)% increased [Critical|Critical Hit Chance] with Traps",
+    "text": "(100-120)% increased [Critical|Critical Hit Chance] with [Trap|Traps]",
     "type": "TrapCritChanceForJewel",
     "gold_value": null
   },
@@ -354174,7 +354418,7 @@
         "id": "trap_critical_strike_multiplier_+"
       }
     ],
-    "text": "+(8-10)% to [CriticalDamageBonus|Critical Damage Bonus] with Traps",
+    "text": "+(8-10)% to [CriticalDamageBonus|Critical Damage Bonus] with [Trap|Traps]",
     "type": "TrapCritMultiplierForJewel",
     "gold_value": null
   },
@@ -386569,6 +386813,30 @@
     "type": "MonsterImmuneInMoltenGoldText",
     "gold_value": null
   },
+  "MonsterBaitAndTackleBox": {
+    "adds_tags": [],
+    "domain": "monster",
+    "generation_type": "unique",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [],
+    "stats": [
+      {
+        "min": 1,
+        "max": 1,
+        "id": "monster_bait_and_tackle_box"
+      }
+    ],
+    "text": "Mageblood",
+    "type": "MonsterBaitAndTackleBox",
+    "gold_value": null
+  },
   "TotemCastsFlaskChargeNovaText": {
     "adds_tags": [],
     "domain": "monster",
@@ -406596,7 +406864,7 @@
         "id": "map_extra_content_weighting"
       }
     ],
-    "text": "Slaying Enemies close together can attract monsters from Beyond this realm",
+    "text": "Blood from slain Enemies in Map merge to summon the Sanguar",
     "type": "EverythingEverywhereBeyond",
     "gold_value": null
   },
@@ -406632,7 +406900,7 @@
         "id": "map_extra_content_weighting"
       }
     ],
-    "text": "Slaying Enemies close together can attract monsters from Beyond this realm",
+    "text": "Blood from slain Enemies in Map merge to summon the Sanguar",
     "type": "EverythingEverywhereBeyond",
     "gold_value": null
   },
@@ -406668,7 +406936,7 @@
         "id": "map_extra_content_weighting"
       }
     ],
-    "text": "Slaying Enemies close together can attract monsters from Beyond this realm",
+    "text": "Blood from slain Enemies in Map merge to summon the Sanguar",
     "type": "EverythingEverywhereBeyond",
     "gold_value": null
   },
@@ -406699,7 +406967,7 @@
         "id": "map_extra_content_weighting"
       }
     ],
-    "text": "Slaying Enemies close together can attract monsters from Beyond this realm",
+    "text": "Blood from slain Enemies in Map merge to summon the Sanguar",
     "type": "EverythingEverywhereBeyond",
     "gold_value": null
   },
@@ -407272,7 +407540,7 @@
         "id": "map_extra_content_weighting"
       }
     ],
-    "text": "Slaying Enemies close together can attract monsters from Beyond this realm\nSlaying Enemies has a 45% increased chance to spawn [CoalescedCorruption|Coalesced Corruption]",
+    "text": "Blood from slain Enemies in Map merge to summon the Sanguar\nSlaying Enemies has a 45% increased chance to spawn [CoalescedCorruption|Coalesced Corruption]",
     "type": "EverythingEverywhereScourge",
     "gold_value": null
   },
@@ -423277,7 +423545,7 @@
         "id": "map_extra_content_weighting"
       }
     ],
-    "text": "10% increased Quantity of Items found in this Area\n6% increased [Rarity] of Items found in this Area\n4% increased Pack size\nSlaying Enemies close together can attract monsters from Beyond this realm",
+    "text": "10% increased Quantity of Items found in this Area\n6% increased [Rarity] of Items found in this Area\n4% increased Pack size\nBlood from slain Enemies in Map merge to summon the Sanguar",
     "type": "MapBeyondLeagueRolledMapWorlds",
     "gold_value": null
   },
@@ -430851,7 +431119,7 @@
     ],
     "text": null,
     "type": "ReforgedPrefix1",
-    "gold_value": null
+    "gold_value": 134
   },
   "ReforgedSuffix1": {
     "adds_tags": [],
@@ -430887,7 +431155,7 @@
     ],
     "text": null,
     "type": "ReforgedSuffix1",
-    "gold_value": null
+    "gold_value": 134
   },
   "ReforgedPrefix2": {
     "adds_tags": [],
@@ -430923,7 +431191,7 @@
     ],
     "text": null,
     "type": "ReforgedPrefix2",
-    "gold_value": null
+    "gold_value": 134
   },
   "ReforgedSuffix2": {
     "adds_tags": [],
@@ -430959,7 +431227,7 @@
     ],
     "text": null,
     "type": "ReforgedSuffix2",
-    "gold_value": null
+    "gold_value": 134
   },
   "ReforgedPrefix3": {
     "adds_tags": [],
@@ -430995,7 +431263,7 @@
     ],
     "text": null,
     "type": "ReforgedPrefix3",
-    "gold_value": null
+    "gold_value": 134
   },
   "ReforgedSuffix3": {
     "adds_tags": [],
@@ -431031,7 +431299,7 @@
     ],
     "text": null,
     "type": "ReforgedSuffix3",
-    "gold_value": null
+    "gold_value": 134
   },
   "ReforgedPrefix4": {
     "adds_tags": [],
@@ -431067,7 +431335,7 @@
     ],
     "text": null,
     "type": "ReforgedPrefix4",
-    "gold_value": null
+    "gold_value": 134
   },
   "ReforgedSuffix4": {
     "adds_tags": [],
@@ -431103,7 +431371,7 @@
     ],
     "text": null,
     "type": "ReforgedSuffix4",
-    "gold_value": null
+    "gold_value": 134
   },
   "ReforgedPrefix5": {
     "adds_tags": [],
@@ -431139,7 +431407,7 @@
     ],
     "text": null,
     "type": "ReforgedPrefix5",
-    "gold_value": null
+    "gold_value": 134
   },
   "ReforgedSuffix5": {
     "adds_tags": [],
@@ -431175,7 +431443,7 @@
     ],
     "text": null,
     "type": "ReforgedSuffix5",
-    "gold_value": null
+    "gold_value": 134
   },
   "ReforgedPrefix6": {
     "adds_tags": [],
@@ -431211,7 +431479,7 @@
     ],
     "text": null,
     "type": "ReforgedPrefix6",
-    "gold_value": null
+    "gold_value": 134
   },
   "ReforgedSuffix6": {
     "adds_tags": [],
@@ -431247,7 +431515,7 @@
     ],
     "text": null,
     "type": "ReforgedSuffix6",
-    "gold_value": null
+    "gold_value": 134
   },
   "ReforgedPrefix7": {
     "adds_tags": [],
@@ -431283,7 +431551,7 @@
     ],
     "text": null,
     "type": "ReforgedPrefix7",
-    "gold_value": null
+    "gold_value": 134
   },
   "ReforgedSuffix7": {
     "adds_tags": [],
@@ -431319,7 +431587,7 @@
     ],
     "text": null,
     "type": "ReforgedSuffix7",
-    "gold_value": null
+    "gold_value": 134
   },
   "BlightCrabMovementVelocity": {
     "adds_tags": [],
@@ -440211,7 +440479,7 @@
         "id": "map_extra_content_weighting"
       }
     ],
-    "text": "Slaying Enemies close together can attract monsters from Beyond this realm",
+    "text": "Blood from slain Enemies in Map merge to summon the Sanguar",
     "type": "MapBeyondLeagueRolledMapWorlds",
     "gold_value": null
   },
@@ -440262,7 +440530,7 @@
         "id": "map_extra_content_weighting"
       }
     ],
-    "text": "Slaying Enemies close together can attract monsters from Beyond this realm",
+    "text": "Blood from slain Enemies in Map merge to summon the Sanguar",
     "type": "MapBeyondLeagueRolledMapWorlds",
     "gold_value": null
   },
@@ -440313,7 +440581,7 @@
         "id": "map_extra_content_weighting"
       }
     ],
-    "text": "Slaying Enemies close together can attract monsters from Beyond this realm",
+    "text": "Blood from slain Enemies in Map merge to summon the Sanguar",
     "type": "MapBeyondLeagueRolledMapWorlds",
     "gold_value": null
   },
@@ -449593,7 +449861,7 @@
         "id": "map_extra_content_weighting"
       }
     ],
-    "text": "3 uses remaining\nSlaying Enemies close together can attract monsters from Beyond this realm\n25% increased Beyond Demon Pack Size in your Maps",
+    "text": "3 uses remaining\nBlood from slain Enemies in Map merge to summon the Sanguar\n25% increased Beyond Demon Pack Size in your Maps",
     "type": "MapAtlasBeyondAndExtraBeyondDemon",
     "gold_value": null
   },
@@ -449643,7 +449911,7 @@
         "id": "map_extra_content_weighting"
       }
     ],
-    "text": "15 uses remaining\nSlaying Enemies close together can attract monsters from Beyond this realm\n35% increased Beyond Demon Pack Size in your Maps",
+    "text": "15 uses remaining\nBlood from slain Enemies in Map merge to summon the Sanguar\n35% increased Beyond Demon Pack Size in your Maps",
     "type": "MapAtlasBeyondAndExtraBeyondDemon",
     "gold_value": null
   },
@@ -524661,7 +524929,13 @@
     "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [],
-    "stats": [],
+    "stats": [
+      {
+        "min": 10000,
+        "max": 10000,
+        "id": "tormented_spirit_release_chance_%"
+      }
+    ],
     "text": null,
     "type": "SpiritOfTheVampirePosessed",
     "gold_value": null
@@ -532683,7 +532957,9 @@
     "groups": [
       "AuraEffect"
     ],
-    "implicit_tags": [],
+    "implicit_tags": [
+      "aura"
+    ],
     "is_essence_only": true,
     "name": "of the Essence",
     "required_level": 72,
@@ -554062,7 +554338,8 @@
     ],
     "implicit_tags": [
       "unveiled_mod",
-      "amanamu_mod"
+      "amanamu_mod",
+      "aura"
     ],
     "is_essence_only": false,
     "name": "of Amanamu",
@@ -558374,6 +558651,8 @@
       "AmbushDamage"
     ],
     "implicit_tags": [
+      "unveiled_mod",
+      "ulaman_mod",
       "damage"
     ],
     "is_essence_only": false,
@@ -558414,7 +558693,10 @@
     "groups": [
       "DaggerChanceToDoubleProjectiles"
     ],
-    "implicit_tags": [],
+    "implicit_tags": [
+      "unveiled_mod",
+      "ulaman_mod"
+    ],
     "is_essence_only": false,
     "name": "Ulaman's",
     "required_level": 65,
@@ -558454,6 +558736,8 @@
       "MeleeStrikeRange"
     ],
     "implicit_tags": [
+      "unveiled_mod",
+      "ulaman_mod",
       "attack"
     ],
     "is_essence_only": false,
@@ -558494,7 +558778,10 @@
     "groups": [
       "MaximumDarkness"
     ],
-    "implicit_tags": [],
+    "implicit_tags": [
+      "unveiled_mod",
+      "ulaman_mod"
+    ],
     "is_essence_only": false,
     "name": "of Ulaman",
     "required_level": 65,
@@ -558534,6 +558821,8 @@
       "ImpaleEffect"
     ],
     "implicit_tags": [
+      "unveiled_mod",
+      "amanamu_mod",
       "physical"
     ],
     "is_essence_only": false,
@@ -558574,7 +558863,10 @@
     "groups": [
       "RemnantEffect"
     ],
-    "implicit_tags": [],
+    "implicit_tags": [
+      "unveiled_mod",
+      "amanamu_mod"
+    ],
     "is_essence_only": false,
     "name": "Amanamu's",
     "required_level": 65,
@@ -558611,7 +558903,10 @@
     "generation_weights": [],
     "grants_effects": [],
     "groups": [],
-    "implicit_tags": [],
+    "implicit_tags": [
+      "unveiled_mod",
+      "amanamu_mod"
+    ],
     "is_essence_only": false,
     "name": "of Amanamu",
     "required_level": 65,
@@ -558650,7 +558945,10 @@
     "groups": [
       "ChanceForAdditionalRemnant"
     ],
-    "implicit_tags": [],
+    "implicit_tags": [
+      "unveiled_mod",
+      "amanamu_mod"
+    ],
     "is_essence_only": false,
     "name": "of Amanamu",
     "required_level": 65,
@@ -558690,6 +558988,8 @@
       "DamageWithShades"
     ],
     "implicit_tags": [
+      "unveiled_mod",
+      "kurgal_mod",
       "damage"
     ],
     "is_essence_only": false,
@@ -558732,6 +559032,8 @@
     ],
     "implicit_tags": [
       "resource",
+      "unveiled_mod",
+      "kurgal_mod",
       "life"
     ],
     "is_essence_only": false,
@@ -558772,7 +559074,10 @@
     "groups": [
       "ShadeDuration"
     ],
-    "implicit_tags": [],
+    "implicit_tags": [
+      "unveiled_mod",
+      "kurgal_mod"
+    ],
     "is_essence_only": false,
     "name": "of Kurgal",
     "required_level": 65,
@@ -558811,7 +559116,10 @@
     "groups": [
       "AdditionalShadeLimit"
     ],
-    "implicit_tags": [],
+    "implicit_tags": [
+      "unveiled_mod",
+      "kurgal_mod"
+    ],
     "is_essence_only": false,
     "name": "of Kurgal",
     "required_level": 65,
@@ -558850,7 +559158,10 @@
     "groups": [
       "TrapRearmChance"
     ],
-    "implicit_tags": [],
+    "implicit_tags": [
+      "unveiled_mod",
+      "ulaman_mod"
+    ],
     "is_essence_only": false,
     "name": "Ulaman's",
     "required_level": 65,
@@ -558890,6 +559201,8 @@
       "AilmentEffect"
     ],
     "implicit_tags": [
+      "unveiled_mod",
+      "ulaman_mod",
       "ailment"
     ],
     "is_essence_only": false,
@@ -558930,7 +559243,10 @@
     "groups": [
       "TrapGlobalLimit"
     ],
-    "implicit_tags": [],
+    "implicit_tags": [
+      "unveiled_mod",
+      "ulaman_mod"
+    ],
     "is_essence_only": false,
     "name": "of Ulaman",
     "required_level": 65,
@@ -558970,6 +559286,8 @@
       "IncreasedCriticalStrikeChanceForAmbushingHits"
     ],
     "implicit_tags": [
+      "unveiled_mod",
+      "ulaman_mod",
       "critical"
     ],
     "is_essence_only": false,
@@ -559011,6 +559329,8 @@
       "ImpaleEffect"
     ],
     "implicit_tags": [
+      "unveiled_mod",
+      "amanamu_mod",
       "physical"
     ],
     "is_essence_only": false,
@@ -559053,6 +559373,8 @@
     ],
     "implicit_tags": [
       "physical_damage",
+      "unveiled_mod",
+      "amanamu_mod",
       "damage",
       "physical"
     ],
@@ -559096,6 +559418,8 @@
     ],
     "implicit_tags": [
       "physical_damage",
+      "unveiled_mod",
+      "amanamu_mod",
       "damage",
       "physical"
     ],
@@ -559138,6 +559462,8 @@
       "AmbushImmobilisationBuildup"
     ],
     "implicit_tags": [
+      "unveiled_mod",
+      "amanamu_mod",
       "ailment"
     ],
     "is_essence_only": false,
@@ -559178,7 +559504,10 @@
     "groups": [
       "TrapAdditionalCooldown"
     ],
-    "implicit_tags": [],
+    "implicit_tags": [
+      "unveiled_mod",
+      "kurgal_mod"
+    ],
     "is_essence_only": false,
     "name": "Kurgal's",
     "required_level": 65,
@@ -559204,7 +559533,7 @@
         "id": "trap_skill_added_cooldown_count"
       }
     ],
-    "text": "Skills which Throw [Trap|Traps] have +1 Cooldown Use",
+    "text": "Skills which Throw [Trap|Traps] have +1 Cooldown use",
     "type": "TrapAdditionalCooldown",
     "gold_value": 3266
   },
@@ -559217,7 +559546,10 @@
     "groups": [
       "HazardAreaOfEffect"
     ],
-    "implicit_tags": [],
+    "implicit_tags": [
+      "unveiled_mod",
+      "kurgal_mod"
+    ],
     "is_essence_only": false,
     "name": "Kurgal's",
     "required_level": 65,
@@ -559257,6 +559589,8 @@
       "HazardImmobilisationBuildup"
     ],
     "implicit_tags": [
+      "unveiled_mod",
+      "kurgal_mod",
       "ailment"
     ],
     "is_essence_only": false,
@@ -559297,7 +559631,10 @@
     "groups": [
       "TrapCooldownRecovery"
     ],
-    "implicit_tags": [],
+    "implicit_tags": [
+      "unveiled_mod",
+      "kurgal_mod"
+    ],
     "is_essence_only": false,
     "name": "of Kurgal",
     "required_level": 65,
@@ -559342,6 +559679,8 @@
       "ReadyStanceDamage"
     ],
     "implicit_tags": [
+      "unveiled_mod",
+      "ulaman_mod",
       "damage",
       "attack"
     ],
@@ -559388,6 +559727,8 @@
       "AilmentEffect"
     ],
     "implicit_tags": [
+      "unveiled_mod",
+      "ulaman_mod",
       "ailment"
     ],
     "is_essence_only": false,
@@ -559433,6 +559774,8 @@
       "DamagingAilmentDuration"
     ],
     "implicit_tags": [
+      "unveiled_mod",
+      "ulaman_mod",
       "ailment"
     ],
     "is_essence_only": false,
@@ -559478,6 +559821,8 @@
       "ReadyStanceMovementPenalty"
     ],
     "implicit_tags": [
+      "unveiled_mod",
+      "ulaman_mod",
       "speed"
     ],
     "is_essence_only": false,
@@ -559523,6 +559868,8 @@
       "AttackDamageWhileSurrounded"
     ],
     "implicit_tags": [
+      "unveiled_mod",
+      "amanamu_mod",
       "damage",
       "attack"
     ],
@@ -559568,7 +559915,10 @@
     "groups": [
       "AreaOfEffect"
     ],
-    "implicit_tags": [],
+    "implicit_tags": [
+      "unveiled_mod",
+      "amanamu_mod"
+    ],
     "is_essence_only": false,
     "name": "Amanamu's",
     "required_level": 65,
@@ -559612,6 +559962,8 @@
       "ReadiedSkillEchoChance"
     ],
     "implicit_tags": [
+      "unveiled_mod",
+      "amanamu_mod",
       "attack"
     ],
     "is_essence_only": false,
@@ -559656,7 +560008,10 @@
     "groups": [
       "SurroundedAreaOfEffect"
     ],
-    "implicit_tags": [],
+    "implicit_tags": [
+      "unveiled_mod",
+      "amanamu_mod"
+    ],
     "is_essence_only": false,
     "name": "of Amanamu",
     "required_level": 65,
@@ -559700,6 +560055,8 @@
       "ChannelledSkillDamage"
     ],
     "implicit_tags": [
+      "unveiled_mod",
+      "kurgal_mod",
       "damage"
     ],
     "is_essence_only": false,
@@ -559745,6 +560102,8 @@
       "DamageWhileActiveBuriedBlades"
     ],
     "implicit_tags": [
+      "unveiled_mod",
+      "kurgal_mod",
       "damage"
     ],
     "is_essence_only": false,
@@ -559791,6 +560150,8 @@
     ],
     "implicit_tags": [
       "resource",
+      "unveiled_mod",
+      "kurgal_mod",
       "mana"
     ],
     "is_essence_only": false,
@@ -559835,7 +560196,10 @@
     "groups": [
       "BuriedBladeLimit"
     ],
-    "implicit_tags": [],
+    "implicit_tags": [
+      "unveiled_mod",
+      "kurgal_mod"
+    ],
     "is_essence_only": false,
     "name": "of Kurgal",
     "required_level": 65,
@@ -559879,6 +560243,8 @@
       "ReadyStanceDamage"
     ],
     "implicit_tags": [
+      "unveiled_mod",
+      "ulaman_mod",
       "damage",
       "attack"
     ],
@@ -559925,6 +560291,8 @@
       "AilmentEffect"
     ],
     "implicit_tags": [
+      "unveiled_mod",
+      "ulaman_mod",
       "ailment"
     ],
     "is_essence_only": false,
@@ -559970,6 +560338,8 @@
       "DamagingAilmentDuration"
     ],
     "implicit_tags": [
+      "unveiled_mod",
+      "ulaman_mod",
       "ailment"
     ],
     "is_essence_only": false,
@@ -560015,6 +560385,8 @@
       "ReadyStanceMovementPenalty"
     ],
     "implicit_tags": [
+      "unveiled_mod",
+      "ulaman_mod",
       "speed"
     ],
     "is_essence_only": false,
@@ -560060,6 +560432,8 @@
       "AttackDamageWhileSurrounded"
     ],
     "implicit_tags": [
+      "unveiled_mod",
+      "amanamu_mod",
       "damage",
       "attack"
     ],
@@ -560105,7 +560479,10 @@
     "groups": [
       "AreaOfEffect"
     ],
-    "implicit_tags": [],
+    "implicit_tags": [
+      "unveiled_mod",
+      "amanamu_mod"
+    ],
     "is_essence_only": false,
     "name": "Amanamu's",
     "required_level": 65,
@@ -560149,6 +560526,8 @@
       "ReadiedSkillEchoChance"
     ],
     "implicit_tags": [
+      "unveiled_mod",
+      "amanamu_mod",
       "attack"
     ],
     "is_essence_only": false,
@@ -560193,7 +560572,10 @@
     "groups": [
       "SurroundedAreaOfEffect"
     ],
-    "implicit_tags": [],
+    "implicit_tags": [
+      "unveiled_mod",
+      "amanamu_mod"
+    ],
     "is_essence_only": false,
     "name": "of Amanamu",
     "required_level": 65,
@@ -560237,6 +560619,8 @@
       "ChannelledSkillDamage"
     ],
     "implicit_tags": [
+      "unveiled_mod",
+      "kurgal_mod",
       "damage"
     ],
     "is_essence_only": false,
@@ -560282,6 +560666,8 @@
       "DamageWhileActiveBuriedBlades"
     ],
     "implicit_tags": [
+      "unveiled_mod",
+      "kurgal_mod",
       "damage"
     ],
     "is_essence_only": false,
@@ -560328,6 +560714,8 @@
     ],
     "implicit_tags": [
       "resource",
+      "unveiled_mod",
+      "kurgal_mod",
       "mana"
     ],
     "is_essence_only": false,
@@ -560372,7 +560760,10 @@
     "groups": [
       "BuriedBladeLimit"
     ],
-    "implicit_tags": [],
+    "implicit_tags": [
+      "unveiled_mod",
+      "kurgal_mod"
+    ],
     "is_essence_only": false,
     "name": "of Kurgal",
     "required_level": 65,
@@ -572817,6 +573208,155 @@
     ],
     "text": "[Gain] (1-100)% of Damage as [Gain|Extra] [Lightning] Damage against [Freeze|Frozen] targets",
     "type": "DamageAsExtraLightningAgainstFrozenEnemies",
+    "gold_value": null
+  },
+  "UniqueMutatedVaalGoldFoundIncrease2": {
+    "adds_tags": [],
+    "domain": "item",
+    "generation_type": "unique",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "ItemFoundRarityIncrease"
+    ],
+    "implicit_tags": [
+      "drop",
+      "mutatedunique_vaal"
+    ],
+    "is_essence_only": false,
+    "name": "",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [],
+    "stats": [
+      {
+        "min": 100,
+        "max": 100,
+        "id": "gold_+%_from_enemies"
+      }
+    ],
+    "text": "100% increased Quantity of Gold Dropped by Slain Enemies",
+    "type": "GoldFoundIncrease",
+    "gold_value": null
+  },
+  "UniqueMutatedVaalUnaffectedByPoison1": {
+    "adds_tags": [],
+    "domain": "item",
+    "generation_type": "unique",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "UnaffectedByPoison"
+    ],
+    "implicit_tags": [
+      "poison",
+      "mutatedunique_vaal",
+      "chaos",
+      "ailment"
+    ],
+    "is_essence_only": false,
+    "name": "",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [],
+    "stats": [
+      {
+        "min": 1,
+        "max": 1,
+        "id": "base_unaffected_by_poison"
+      }
+    ],
+    "text": "You are [Unaffected] by [Poison]",
+    "type": "UnaffectedByPoison",
+    "gold_value": null
+  },
+  "UniqueMutatedVaalChaosResistance2": {
+    "adds_tags": [],
+    "domain": "item",
+    "generation_type": "unique",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "ChaosResistance"
+    ],
+    "implicit_tags": [
+      "chaos_resistance",
+      "mutatedunique_vaal",
+      "chaos",
+      "resistance"
+    ],
+    "is_essence_only": false,
+    "name": "",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [],
+    "stats": [
+      {
+        "min": 30,
+        "max": 40,
+        "id": "base_chaos_damage_resistance_%"
+      }
+    ],
+    "text": "+(30-40)% to [Resistances|Chaos Resistance]",
+    "type": "ChaosResistance",
+    "gold_value": null
+  },
+  "UniqueMutatedVaalGainChaosWithAttacks1": {
+    "adds_tags": [],
+    "domain": "item",
+    "generation_type": "unique",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "AddedChaosDamage"
+    ],
+    "implicit_tags": [
+      "mutatedunique_vaal",
+      "chaos",
+      "attack"
+    ],
+    "is_essence_only": false,
+    "name": "",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [],
+    "stats": [
+      {
+        "min": 15,
+        "max": 25,
+        "id": "non_skill_base_all_damage_%_to_gain_as_chaos_with_attacks"
+      }
+    ],
+    "text": "[Attack|Attacks] [Gain] (15-25)% of Damage as extra [Chaos|Chaos] Damage",
+    "type": "AttackDamageGainedAsChaos",
+    "gold_value": null
+  },
+  "UniqueMutatedVaalArmourAppliesToChaos1": {
+    "adds_tags": [],
+    "domain": "item",
+    "generation_type": "unique",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "ArmourAppliesToChaosDamage"
+    ],
+    "implicit_tags": [
+      "mutatedunique_vaal"
+    ],
+    "is_essence_only": false,
+    "name": "",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [],
+    "stats": [
+      {
+        "min": 25,
+        "max": 35,
+        "id": "base_armour_%_applies_to_chaos_damage"
+      }
+    ],
+    "text": "+(25-35)% of [Armour] also applies to [Chaos|Chaos Damage]",
+    "type": "ArmourPercentAppliesToChaosDamage",
     "gold_value": null
   },
   "IncursionMapSpymasterIncreasedEffectOfRooms": {
@@ -586397,13 +586937,18 @@
     "spawn_weights": [],
     "stats": [
       {
-        "min": 0,
-        "max": 0,
-        "id": "cant_possess_this"
+        "min": 2,
+        "max": 2,
+        "id": "monster_rare_azmeri_drops_bat_idol_chance_%"
+      },
+      {
+        "min": 10,
+        "max": 10,
+        "id": "monster_unique_azmeri_drops_bat_idol_chance_%"
       }
     ],
     "text": null,
-    "type": "SpiritOfTheFoxTouched",
+    "type": "SpiritOfTheVampireTouched",
     "gold_value": null
   },
   "SpiritCannotEffectAbyssals": {
@@ -608413,6 +608958,171 @@
     "type": "HandOfChayulaEchoesPerCurseOnYou",
     "gold_value": null
   },
+  "HandWrapsUniqueLocalIncreasedPhysicalDamageReductionRatingPercent36": {
+    "adds_tags": [],
+    "domain": "item",
+    "generation_type": "unique",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "EvasionEnergyShield"
+    ],
+    "implicit_tags": [
+      "defences",
+      "evasion",
+      "energy_shield"
+    ],
+    "is_essence_only": false,
+    "name": "",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [],
+    "stats": [
+      {
+        "min": 15,
+        "max": 20,
+        "id": "hand_wraps_evasion_rating_and_energy_shield_+%_final"
+      }
+    ],
+    "text": "(15-20)% more Global [Evasion] Rating and [EnergyShield|Energy Shield]",
+    "type": "HandWrapsMoreGlobalEvasionEnergyShield",
+    "gold_value": null
+  },
+  "HandWrapsUniqueAddedPhysicalDamage12": {
+    "adds_tags": [],
+    "domain": "item",
+    "generation_type": "unique",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "AddedPhysicalDamage"
+    ],
+    "implicit_tags": [
+      "physical",
+      "attack"
+    ],
+    "is_essence_only": false,
+    "name": "",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [],
+    "stats": [
+      {
+        "min": 10,
+        "max": 20,
+        "id": "non_skill_base_all_damage_%_to_gain_as_physical_with_attacks"
+      }
+    ],
+    "text": "[Attack|Attacks] [Gain] (10-20)% of Damage as Extra [Physical] Damage",
+    "type": "AttackDamageGainedAsPhysical",
+    "gold_value": null
+  },
+  "HandWrapsUniqueAftershockChance2": {
+    "adds_tags": [],
+    "domain": "item",
+    "generation_type": "unique",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "RageOnHit"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [],
+    "stats": [
+      {
+        "min": 1,
+        "max": 1,
+        "id": "lose_all_rage_on_reaching_maximum_rage"
+      }
+    ],
+    "text": "Lose all [Rage|Rage] on reaching Maximum [Rage]",
+    "type": "LoseRageOnMaximumRage",
+    "gold_value": null
+  },
+  "HandWrapsUniqueJaggedGroundOnAftershockChance1": {
+    "adds_tags": [],
+    "domain": "item",
+    "generation_type": "unique",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "RageOnHit"
+    ],
+    "implicit_tags": [
+      "attack"
+    ],
+    "is_essence_only": false,
+    "name": "",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [],
+    "stats": [
+      {
+        "min": 3,
+        "max": 5,
+        "id": "gain_x_rage_on_melee_hit"
+      }
+    ],
+    "text": "Gain (3-5) [Rage|Rage] on [Melee] [Hit]",
+    "type": "RageOnHit",
+    "gold_value": null
+  },
+  "HandWrapsUniqueSkillDetonationTime1": {
+    "adds_tags": [],
+    "domain": "item",
+    "generation_type": "unique",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "GloryGeneration"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [],
+    "stats": [
+      {
+        "min": 15,
+        "max": 25,
+        "id": "gain_X_glory_on_reaching_maximum_rage"
+      }
+    ],
+    "text": "Gain a (15-25) [Glory] on reaching Maximum [Rage]",
+    "type": "GainGloryOnMaximumRage",
+    "gold_value": null
+  },
+  "HandWrapsUniqueGloryGeneration1": {
+    "adds_tags": [],
+    "domain": "item",
+    "generation_type": "unique",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "RageEffect"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [],
+    "stats": [
+      {
+        "min": -50,
+        "max": -50,
+        "id": "ascendancy_martial_artist_rage_effect_+%_final"
+      }
+    ],
+    "text": "50% less [Rage] effect",
+    "type": "UniqueStonefistRageEffect",
+    "gold_value": null
+  },
   "HandWrapsDecayInfluenceIgniteMagnitude1": {
     "adds_tags": [],
     "domain": "item",
@@ -627714,6 +628424,32 @@
     "type": "GlobalIncreaseProjectileSkillGemLevel",
     "gold_value": 3266
   },
+  "WintersBiteVerisiumImplicitColdDamageConvert1": {
+    "adds_tags": [],
+    "domain": "item",
+    "generation_type": "unique",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "WeaponImplicitDamageType"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [],
+    "stats": [
+      {
+        "min": 100,
+        "max": 100,
+        "id": "local_weapon_implicit_hidden_%_base_damage_is_cold"
+      }
+    ],
+    "text": null,
+    "type": "WeaponImplicitDamageIsCold",
+    "gold_value": null
+  },
   "BrynhandsMarkVerisiumImplicitAreaOfEffect": {
     "adds_tags": [],
     "domain": "item",
@@ -638426,7 +639162,7 @@
         "id": "unique_local_flask_consumes_all_charges_on_use_to_grant_bloodwell_for_x_seconds"
       }
     ],
-    "text": "Gains 1 Charges when you use a skill per 1% of maximum Life in that Skill's Upfront Cost\nRequires no charge to use\nNo Mana Recovery\nConsumes all charges when used to grant [Bloodwell] for 30 seconds",
+    "text": "Gains 1 Charges when you use a skill per 1% of maximum Life in that Skill's Upfront Cost\nRequires no charge to use\nCannot be used more than once per second\nNo Mana Recovery\nConsumes all charges when used to grant [Bloodwell] for 30 seconds",
     "type": "BloodwellFlask",
     "gold_value": null
   },
@@ -638768,7 +639504,9 @@
     "generation_type": "suffix",
     "generation_weights": [],
     "grants_effects": [],
-    "groups": [],
+    "groups": [
+      "GrantedSkill"
+    ],
     "implicit_tags": [
       "conquerors_maraketh_mod",
       "conquerors_vampire_mod"
@@ -638804,7 +639542,9 @@
     "generation_type": "suffix",
     "generation_weights": [],
     "grants_effects": [],
-    "groups": [],
+    "groups": [
+      "GrantedSkill"
+    ],
     "implicit_tags": [
       "conquerors_maraketh_mod",
       "conquerors_vampire_mod"
@@ -638840,7 +639580,9 @@
     "generation_type": "suffix",
     "generation_weights": [],
     "grants_effects": [],
-    "groups": [],
+    "groups": [
+      "GrantedSkill"
+    ],
     "implicit_tags": [
       "conquerors_maraketh_mod"
     ],
@@ -638875,7 +639617,9 @@
     "generation_type": "suffix",
     "generation_weights": [],
     "grants_effects": [],
-    "groups": [],
+    "groups": [
+      "GrantedSkill"
+    ],
     "implicit_tags": [
       "conquerors_maraketh_mod"
     ],
@@ -639240,6 +639984,169 @@
     "type": "GloryOnWarcry",
     "gold_value": 3266
   },
+  "ConquerorsShieldFociAdditionalTotem1": {
+    "adds_tags": [],
+    "domain": "undefined",
+    "generation_type": "suffix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "AdditionalTotems"
+    ],
+    "implicit_tags": [
+      "conquerors_ezomyte_mod"
+    ],
+    "is_essence_only": false,
+    "name": "of Blood",
+    "required_level": 65,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "shield",
+        "weight": 1
+      },
+      {
+        "tag": "focus",
+        "weight": 1
+      },
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [
+      {
+        "min": 1,
+        "max": 1,
+        "id": "number_of_additional_totems_allowed"
+      }
+    ],
+    "text": "+1 to maximum number of Summoned [Totem|Totems]",
+    "type": "AdditionalTotems",
+    "gold_value": 3266
+  },
+  "ConquerorsShieldFociCooldownRecovery1": {
+    "adds_tags": [],
+    "domain": "undefined",
+    "generation_type": "suffix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "CooldownRecovery"
+    ],
+    "implicit_tags": [
+      "conquerors_ezomyte_mod"
+    ],
+    "is_essence_only": false,
+    "name": "of Blood",
+    "required_level": 65,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "shield",
+        "weight": 1
+      },
+      {
+        "tag": "focus",
+        "weight": 1
+      },
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [
+      {
+        "min": 20,
+        "max": 30,
+        "id": "base_cooldown_speed_+%"
+      }
+    ],
+    "text": "(20-30)% increased [CooldownRecovery|Cooldown Recovery Rate]",
+    "type": "GlobalCooldownRecovery",
+    "gold_value": 3266
+  },
+  "ConquerorsShieldMaxBlock1": {
+    "adds_tags": [],
+    "domain": "undefined",
+    "generation_type": "suffix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "MaximumBlockChance"
+    ],
+    "implicit_tags": [
+      "block",
+      "conquerors_ezomyte_mod"
+    ],
+    "is_essence_only": false,
+    "name": "of Blood",
+    "required_level": 65,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "shield",
+        "weight": 1
+      },
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [
+      {
+        "min": 2,
+        "max": 4,
+        "id": "additional_maximum_block_%"
+      }
+    ],
+    "text": "+(2-4)% to maximum [Block] chance",
+    "type": "MaximumBlockChance",
+    "gold_value": 3266
+  },
+  "ConquerorsShieldFociReducedCritDamageTaken1": {
+    "adds_tags": [],
+    "domain": "undefined",
+    "generation_type": "suffix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "EnemyCriticalMultiplier"
+    ],
+    "implicit_tags": [
+      "conquerors_ezomyte_mod",
+      "damage",
+      "critical"
+    ],
+    "is_essence_only": false,
+    "name": "of Blood",
+    "required_level": 65,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "shield",
+        "weight": 1
+      },
+      {
+        "tag": "focus",
+        "weight": 1
+      },
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [
+      {
+        "min": 75,
+        "max": 100,
+        "id": "base_self_critical_strike_multiplier_-%"
+      }
+    ],
+    "text": "[Hit|Hits] against you have (75-100)% reduced [CriticalDamageBonus|Critical Damage Bonus]",
+    "type": "EnemyCriticalMultiplier",
+    "gold_value": 3266
+  },
   "ConquerorsDaggerEngulfInDarknessChaosSkills1": {
     "adds_tags": [],
     "domain": "undefined",
@@ -639599,7 +640506,7 @@
         "id": "local_slams_inflict_X_impales"
       }
     ],
-    "text": "[Impales] (1-2) times on [Hit] with [Slam|Slam] Skills",
+    "text": "[Impale|Impales] (1-2) times on [Hit] with [Slam|Slam] Skills",
     "type": "LocalSlamsInflictImpales",
     "gold_value": 3266
   },
@@ -639876,7 +640783,9 @@
     "generation_type": "suffix",
     "generation_weights": [],
     "grants_effects": [],
-    "groups": [],
+    "groups": [
+      "GrantedSkill"
+    ],
     "implicit_tags": [
       "conquerors_ezomyte_mod"
     ],
@@ -639911,7 +640820,9 @@
     "generation_type": "suffix",
     "generation_weights": [],
     "grants_effects": [],
-    "groups": [],
+    "groups": [
+      "GrantedSkill"
+    ],
     "implicit_tags": [
       "conquerors_ezomyte_mod"
     ],
@@ -640376,7 +641287,9 @@
     "generation_type": "suffix",
     "generation_weights": [],
     "grants_effects": [],
-    "groups": [],
+    "groups": [
+      "GrantedSkill"
+    ],
     "implicit_tags": [
       "conquerors_ezomyte_mod"
     ],
@@ -640399,6 +641312,11 @@
         "min": 1,
         "max": 1,
         "id": "dummy_display_conquerors_decompose"
+      },
+      {
+        "min": 0,
+        "max": 0,
+        "id": "local_display_triggers_corpse_cloud_on_12_units_travelled"
       }
     ],
     "text": "Grants Skill: Decompose",
@@ -640503,7 +641421,7 @@
     "maximum_level": 100,
     "spawn_weights": [
       {
-        "tag": "scepter",
+        "tag": "sceptre",
         "weight": 1
       },
       {
@@ -640540,7 +641458,7 @@
     "maximum_level": 100,
     "spawn_weights": [
       {
-        "tag": "scepter",
+        "tag": "sceptre",
         "weight": 1
       },
       {
@@ -640550,12 +641468,12 @@
     ],
     "stats": [
       {
-        "min": 0,
-        "max": 0,
+        "min": 180,
+        "max": 180,
         "id": "allies_in_presence_regenerate_X_rage_per_minute_if_you_gained_rage_recently"
       }
     ],
-    "text": null,
+    "text": "[Allies] in your [Presence] Regenerate 3 [Rage] per second if you have gained [Rage] [Recently]",
     "type": "AlliesGainRage",
     "gold_value": 3266
   },
@@ -640565,7 +641483,9 @@
     "generation_type": "suffix",
     "generation_weights": [],
     "grants_effects": [],
-    "groups": [],
+    "groups": [
+      "GrantedSkill"
+    ],
     "implicit_tags": [
       "conquerors_vampire_mod"
     ],
@@ -640600,7 +641520,9 @@
     "generation_type": "suffix",
     "generation_weights": [],
     "grants_effects": [],
-    "groups": [],
+    "groups": [
+      "GrantedSkill"
+    ],
     "implicit_tags": [
       "conquerors_vampire_mod"
     ],
@@ -640635,7 +641557,9 @@
     "generation_type": "suffix",
     "generation_weights": [],
     "grants_effects": [],
-    "groups": [],
+    "groups": [
+      "GrantedSkill"
+    ],
     "implicit_tags": [
       "conquerors_vampire_mod"
     ],
@@ -646302,7 +647226,7 @@
         "id": "map_is_vampire_inhabited"
       }
     ],
-    "text": "Slaying Enemies close together can attract monsters from Beyond this realm",
+    "text": "Blood from slain Enemies in Map merge to summon the Sanguar",
     "type": "MapContainsVampireBeyond",
     "gold_value": null
   },
@@ -651597,12 +652521,12 @@
     ],
     "stats": [
       {
-        "min": 35,
+        "min": 40,
         "max": 50,
         "id": "hits_ignore_enemy_monster_physical_damage_reduction_%_chance"
       }
     ],
-    "text": "[Hit|Hits] have (35-50)% chance to ignore Enemy Monster [Physical] Damage Reduction",
+    "text": "[Hit|Hits] have (40-50)% chance to ignore Enemy Monster [Physical] Damage Reduction",
     "type": "IgnoreArmourChance",
     "gold_value": null
   },
@@ -651664,12 +652588,12 @@
     ],
     "stats": [
       {
-        "min": 4,
-        "max": 5,
+        "min": 5,
+        "max": 7,
         "id": "maximum_darkness"
       }
     ],
-    "text": "+(4-5) to Maximum [Darkness]",
+    "text": "+(5-7) to Maximum [Darkness]",
     "type": "MaximumDarkness",
     "gold_value": null
   },
@@ -651753,12 +652677,12 @@
     ],
     "stats": [
       {
-        "min": 7,
+        "min": 9,
         "max": 10,
         "id": "deadeye_projectile_damage_+%_final_max_as_distance_travelled_increases"
       }
     ],
-    "text": "[Projectile|Projectiles] deal 0% more [Hit] damage to targets in the first 3.5 metres of their movement, scaling up with distance travelled to reach (7-10)% after 7 metres",
+    "text": "[Projectile|Projectiles] deal 0% more [Hit] damage to targets in the first 3.5 metres of their movement, scaling up with distance travelled to reach (9-10)% after 7 metres",
     "type": "AssassinDeadeyePointBlank",
     "gold_value": null
   },
@@ -652686,12 +653610,12 @@
     ],
     "stats": [
       {
-        "min": 15,
+        "min": 18,
         "max": 20,
         "id": "master_at_arms_ignite_duration_+%_final"
       }
     ],
-    "text": "(15-20)% more [Ignite] duration",
+    "text": "(18-20)% more [Ignite] duration",
     "type": "AssassinCoinMasterAtArmsIgniteDuration",
     "gold_value": null
   },
@@ -652841,12 +653765,12 @@
     ],
     "stats": [
       {
-        "min": 10,
-        "max": 15,
+        "min": 15,
+        "max": 20,
         "id": "repeatable_attacks_repeat_chance_%"
       }
     ],
-    "text": "[Repeat|Repeatable] [Attack|Attacks] have (10-15)% chance to [Repeat] an additional time",
+    "text": "[Repeat|Repeatable] [Attack|Attacks] have (15-20)% chance to [Repeat] an additional time",
     "type": "AttackRepeatChance",
     "gold_value": null
   },
@@ -652872,12 +653796,12 @@
     ],
     "stats": [
       {
-        "min": 30,
+        "min": 40,
         "max": 50,
         "id": "base_additional_chain_chance_%"
       }
     ],
-    "text": "[Projectile|Projectiles] have (30-50)% additional chance to [Chain]",
+    "text": "[Projectile|Projectiles] have (40-50)% additional chance to [Chain]",
     "type": "AdditionalChainChance",
     "gold_value": null
   },
@@ -652934,12 +653858,12 @@
     ],
     "stats": [
       {
-        "min": 15,
-        "max": 25,
+        "min": 20,
+        "max": 30,
         "id": "ambushing_strikes_inflict_corrupted_blood_%_damage_dealt"
       }
     ],
-    "text": "[Ambushing] [Hit|Hits] inflict [CorruptedBlood|Corrupted Blood] equal to (15-25)% of Damage",
+    "text": "[Ambushing] [Hit|Hits] inflict [CorruptedBlood|Corrupted Blood] equal to (20-30)% of Damage",
     "type": "CorruptedBloodFromAmbushGlobal",
     "gold_value": null
   },
@@ -652967,12 +653891,12 @@
     ],
     "stats": [
       {
-        "min": 8,
-        "max": 10,
+        "min": 13,
+        "max": 15,
         "id": "additional_block_%"
       }
     ],
-    "text": "+(8-10)% to [Block] chance",
+    "text": "+(13-15)% to [Block] chance",
     "type": "BlockPercent",
     "gold_value": null
   },
@@ -652999,11 +653923,11 @@
     "stats": [
       {
         "min": 8,
-        "max": 8,
+        "max": 12,
         "id": "spirit_+%"
       }
     ],
-    "text": "8% increased [Spirit]",
+    "text": "(8-12)% increased [Spirit]",
     "type": "MaximumSpiritPercentage",
     "gold_value": null
   },
@@ -653249,12 +654173,12 @@
     ],
     "stats": [
       {
-        "min": 7,
+        "min": 9,
         "max": 10,
         "id": "deadeye_projectile_damage_+%_final_max_as_distance_travelled_decreases"
       }
     ],
-    "text": "[Projectile|Projectiles] deal (7-10)% more [Hit] damage to targets in the first 3.5 metres of their movement, scaling down with distance travelled to reach 0% after 7 metres",
+    "text": "[Projectile|Projectiles] deal (9-10)% more [Hit] damage to targets in the first 3.5 metres of their movement, scaling down with distance travelled to reach 0% after 7 metres",
     "type": "AssassinCoinFarShot",
     "gold_value": null
   },
@@ -653280,12 +654204,12 @@
     ],
     "stats": [
       {
-        "min": 40,
+        "min": 50,
         "max": 50,
         "id": "chance_to_fire_1_additional_projectile_%_with_rollover"
       }
     ],
-    "text": "+(40-50)% [Surpassing] chance to fire an additional [Projectile]",
+    "text": "+50% [Surpassing] chance to fire an additional [Projectile]",
     "type": "AdditionalProjectileChance",
     "gold_value": null
   },
@@ -653342,12 +654266,12 @@
     ],
     "stats": [
       {
-        "min": 25,
-        "max": 30,
+        "min": 35,
+        "max": 40,
         "id": "mark_effect_+%"
       }
     ],
-    "text": "(25-30)% increased Effect of your [Mark] Skills",
+    "text": "(35-40)% increased Effect of your [Mark] Skills",
     "type": "MarkEffect",
     "gold_value": null
   },
@@ -653431,12 +654355,12 @@
     ],
     "stats": [
       {
-        "min": 15,
-        "max": 20,
+        "min": 20,
+        "max": 25,
         "id": "chance_%_to_double_effect_of_removing_frenzy_charges"
       }
     ],
-    "text": "Benefits from consuming [Charges|Frenzy Charges] for your Skills have (15-20)% chance to be doubled",
+    "text": "Benefits from consuming [Charges|Frenzy Charges] for your Skills have (20-25)% chance to be doubled",
     "type": "AssassinCoinThrillingChase",
     "gold_value": null
   },
@@ -653460,12 +654384,12 @@
     ],
     "stats": [
       {
-        "min": 15,
-        "max": 20,
+        "min": 25,
+        "max": 30,
         "id": "elemental_damage_reduction_%_from_evasion_rating"
       }
     ],
-    "text": "(15-20)% of [Evasion|Evasion Rating] also grants [ElementalDamage|Elemental Damage] reduction",
+    "text": "(25-30)% of [Evasion|Evasion Rating] also grants [ElementalDamage|Elemental Damage] reduction",
     "type": "AssassinCoinSustainablePractices",
     "gold_value": null
   },
@@ -653525,12 +654449,12 @@
     ],
     "stats": [
       {
-        "min": -40,
-        "max": -25,
+        "min": -50,
+        "max": -35,
         "id": "base_slow_potency_+%"
       }
     ],
-    "text": "(40-25)% reduced [Slow|Slowing] Potency of [Debuff|Debuffs] on You",
+    "text": "(50-35)% reduced [Slow|Slowing] Potency of [Debuff|Debuffs] on You",
     "type": "SlowPotency",
     "gold_value": null
   },
@@ -653558,12 +654482,12 @@
     ],
     "stats": [
       {
-        "min": -15,
-        "max": -10,
+        "min": -20,
+        "max": -15,
         "id": "movement_speed_penalty_+%_while_performing_action"
       }
     ],
-    "text": "(15-10)% reduced Movement Speed Penalty from using Skills while moving",
+    "text": "(20-15)% reduced Movement Speed Penalty from using Skills while moving",
     "type": "MovementVelocityPenaltyWhilePerformingAction",
     "gold_value": null
   },
@@ -653750,12 +654674,12 @@
     ],
     "stats": [
       {
-        "min": 6,
+        "min": 8,
         "max": 10,
         "id": "physical_damage_taken_%_as_fire"
       }
     ],
-    "text": "(6-10)% of [Physical] Damage from [Hit|Hits] taken as [Fire] Damage",
+    "text": "(8-10)% of [Physical] Damage from [Hit|Hits] taken as [Fire] Damage",
     "type": "PhysicalDamageTakenAsFirePercent",
     "gold_value": null
   },
@@ -653937,22 +654861,22 @@
     "spawn_weights": [
       {
         "tag": "default",
-        "weight": 0
+        "weight": 1
       }
     ],
     "stats": [
       {
         "min": 1,
         "max": 1,
-        "id": "pyromantic_pact_all_damage_%_to_gain_as_fire_to_grant_to_non_channelling_spells_per_100_current_mana"
+        "id": "non_skill_base_all_damage_%_to_gain_as_fire_with_non_channelling_spells_per_100_current_mana"
       },
       {
         "min": 2,
         "max": 2,
-        "id": "pyromantic_pact_max_mana_permyriad_to_add_to_non_channelled_spell_mana_cost"
+        "id": "base_mana_cost_+_with_non_channelling_spells_%_maximum_mana"
       }
     ],
-    "text": null,
+    "text": "Non-Channelling [Spell|Spells] [Gain] 1% of Damage as extra [Fire] damage for each 100 current Mana you have\nNon-Channelling [Spell|Spells] cost an additional 2% of your maximum Mana",
     "type": "AssassinCoinPyromanticPact",
     "gold_value": null
   },
@@ -653976,8 +654900,8 @@
     ],
     "stats": [
       {
-        "min": 150,
-        "max": 300,
+        "min": 250,
+        "max": 350,
         "id": "spell_additional_critical_strike_chance_permyriad"
       },
       {
@@ -653986,7 +654910,7 @@
         "id": "base_spell_critical_strike_chance_cap_is_15%"
       }
     ],
-    "text": "+(1.5-3)% to Spell [Critical|Critical Hit] Chance\nMaximum base [Critical|Critical Hit] Chance for [Spell|Spells] is 15%",
+    "text": "+(2.5-3.5)% to Spell [Critical|Critical Hit] Chance\nMaximum base [Critical|Critical Hit] Chance for [Spell|Spells] is 15%",
     "type": "AssassinCoinSunderTheFlesh",
     "gold_value": null
   },
@@ -654010,12 +654934,12 @@
     ],
     "stats": [
       {
-        "min": 500,
-        "max": 750,
+        "min": 700,
+        "max": 800,
         "id": "base_life_leech_from_all_spell_damage_permyriad"
       }
     ],
-    "text": "(5-7.5)% of [Spell] Damage [LifeLeech|Leeched as Life]",
+    "text": "(7-8)% of [Spell] Damage [LifeLeech|Leeched as Life]",
     "type": "AssassinCoinVitalitySiphon",
     "gold_value": null
   },
@@ -654044,12 +654968,12 @@
     ],
     "stats": [
       {
-        "min": 30,
+        "min": 50,
         "max": 50,
         "id": "base_skill_cost_life_instead_of_mana_%"
       }
     ],
-    "text": "(30-50)% of Skill Mana Costs [StatConversion|Converted] to Life Costs",
+    "text": "50% of Skill Mana Costs [StatConversion|Converted] to Life Costs",
     "type": "LifeCost",
     "gold_value": null
   },
@@ -654074,11 +654998,11 @@
     "stats": [
       {
         "min": -100,
-        "max": -50,
+        "max": -100,
         "id": "enemies_cursed_by_you_have_life_regeneration_rate_+%"
       }
     ],
-    "text": "Targets [Curse|Cursed] by you have (100-50)% reduced Life Regeneration Rate",
+    "text": "Targets [Curse|Cursed] by you have 100% reduced Life Regeneration Rate",
     "type": "AssassinCoinWhispersoftheFlesh",
     "gold_value": null
   },
@@ -654102,12 +655026,12 @@
     ],
     "stats": [
       {
-        "min": 6,
-        "max": 10,
+        "min": 10,
+        "max": 12,
         "id": "lose_%_of_life_loss_over_4_seconds_instead"
       }
     ],
-    "text": "(6-10)% of Life Loss from [Hit|Hits] is prevented, then that much Life is lost over 4 seconds instead",
+    "text": "(10-12)% of Life Loss from [Hit|Hits] is prevented, then that much Life is lost over 4 seconds instead",
     "type": "AssassinCoinGraspingWounds",
     "gold_value": null
   },
@@ -654131,12 +655055,12 @@
     ],
     "stats": [
       {
-        "min": 15,
-        "max": 30,
+        "min": 30,
+        "max": 40,
         "id": "gain_%_life_from_body_es"
       }
     ],
-    "text": "Gain additional maximum Life equal to (15-30)% of the [ItemEnergyShield|Item Energy Shield] on [Equipped] Body Armour",
+    "text": "Gain additional maximum Life equal to (30-40)% of the [ItemEnergyShield|Item Energy Shield] on [Equipped] Body Armour",
     "type": "AssassinCoinCrimsonPower",
     "gold_value": null
   },
@@ -654161,7 +655085,7 @@
     "stats": [
       {
         "min": 50,
-        "max": 50,
+        "max": 66,
         "id": "base_life_leech_amount_+%"
       },
       {
@@ -654170,7 +655094,7 @@
         "id": "base_life_leech_rate_+%"
       }
     ],
-    "text": "50% increased amount of Life [LifeLeech|Leeched]\n[LifeLeech|Leech] Life 30% slower",
+    "text": "(50-66)% increased amount of Life [LifeLeech|Leeched]\n[LifeLeech|Leech] Life 30% slower",
     "type": "AssassinCoinSanguineTides",
     "gold_value": null
   },
@@ -654254,17 +655178,17 @@
     ],
     "stats": [
       {
-        "min": 6,
-        "max": 6,
+        "min": 12,
+        "max": 12,
         "id": "explode_cursed_enemies_for_25%_life_as_chaos_on_kill_chance_%"
       },
       {
-        "min": 6,
-        "max": 6,
+        "min": 12,
+        "max": 12,
         "id": "allies_in_presence_have_explode_cursed_enemies_for_25%_life_as_chaos_on_kill_chance_%"
       }
     ],
-    "text": "[Curse|Cursed] Enemies killed by you, or by [Allies] in your [Presence], have a 6% chance to explode, dealing a quarter of their maximum Life as [Chaos] damage",
+    "text": "[Curse|Cursed] Enemies killed by you, or by [Allies] in your [Presence], have a 12% chance to explode, dealing a quarter of their maximum Life as [Chaos] damage",
     "type": "AssassinCoinRupturetheSoul",
     "gold_value": null
   },
@@ -654353,12 +655277,12 @@
     ],
     "stats": [
       {
-        "min": 10,
-        "max": 15,
+        "min": 15,
+        "max": 20,
         "id": "ascendancy_lich_spells_consume_power_charges_for_spell_damage_+%_final"
       }
     ],
-    "text": "[Spell|Spells] which do not already consume [Charges|Power Charges] consume a [Charges|Power Charge] if able to deal (10-15)% more Damage",
+    "text": "[Spell|Spells] which do not already consume [Charges|Power Charges] consume a [Charges|Power Charge] if able to deal (15-20)% more Damage",
     "type": "AssassinCoinPriceofPower",
     "gold_value": null
   },
@@ -654413,12 +655337,12 @@
     ],
     "stats": [
       {
-        "min": 20,
-        "max": 20,
+        "min": 30,
+        "max": 30,
         "id": "regenerate_mana_equal_to_x%_of_life_per_minute"
       }
     ],
-    "text": "Regenerate Mana equal to 0.3% of maximum Life per second",
+    "text": "Regenerate Mana equal to 0.5% of maximum Life per second",
     "type": "AssassinCoinSoullessFormManaRecoveryBasedOnLife",
     "gold_value": null
   },
@@ -654585,12 +655509,12 @@
     ],
     "stats": [
       {
-        "min": 15,
-        "max": 30,
+        "min": 30,
+        "max": 40,
         "id": "base_damage_removed_from_mana_before_life_%"
       }
     ],
-    "text": "(15-30)% of Damage is taken from Mana before Life",
+    "text": "(30-40)% of Damage is taken from Mana before Life",
     "type": "DamageRemovedFromManaBeforeLife",
     "gold_value": null
   },
@@ -654647,12 +655571,12 @@
     ],
     "stats": [
       {
-        "min": 50,
+        "min": 80,
         "max": 100,
         "id": "skills_used_by_totem_mana_cost_efficiency_+%"
       }
     ],
-    "text": "(50-100)% increased Mana Cost [Efficiency] of Skills used by [Totem|Totems]",
+    "text": "(80-100)% increased Mana Cost [Efficiency] of Skills used by [Totem|Totems]",
     "type": "TotemCostEfficiency",
     "gold_value": null
   },
@@ -654712,12 +655636,12 @@
     ],
     "stats": [
       {
-        "min": 12,
-        "max": 18,
+        "min": 15,
+        "max": 20,
         "id": "spirit_+_per_empty_charm_slot"
       }
     ],
-    "text": "+(12-18) to [Spirit] for each of your empty [Charm] slots",
+    "text": "+(15-20) to [Spirit] for each of your empty [Charm] slots",
     "type": "AssassinCoinSacredFlow",
     "gold_value": null
   },
@@ -654774,12 +655698,12 @@
     ],
     "stats": [
       {
-        "min": 6,
+        "min": 8,
         "max": 10,
         "id": "maximum_rage"
       }
     ],
-    "text": "+(6-10) to Maximum [Rage]",
+    "text": "+(8-10) to Maximum [Rage]",
     "type": "MaximumRage",
     "gold_value": null
   },
@@ -654879,12 +655803,12 @@
     ],
     "stats": [
       {
-        "min": 10,
-        "max": 15,
+        "min": 15,
+        "max": 18,
         "id": "non_skill_base_physical_damage_%_to_gain_as_random_element"
       }
     ],
-    "text": "[Gain] (10-15)% of [Physical] Damage as Extra Damage of a random [ElementalDamage|Element]",
+    "text": "[Gain] (15-18)% of [Physical] Damage as Extra Damage of a random [ElementalDamage|Element]",
     "type": "DamageAsExtraRandomElement",
     "gold_value": null
   },
@@ -654915,12 +655839,12 @@
         "id": "non_skill_base_physical_damage_%_to_gain_as_random_element"
       },
       {
-        "min": 10,
-        "max": 20,
+        "min": 15,
+        "max": 25,
         "id": "exposure_effect_+%"
       }
     ],
-    "text": "[Gain] 10% of [Physical] Damage as Extra Damage of a random [ElementalDamage|Element]\n(10-20)% increased [Exposure] Effect",
+    "text": "[Gain] 10% of [Physical] Damage as Extra Damage of a random [ElementalDamage|Element]\n(15-25)% increased [Exposure] Effect",
     "type": "DamageAsExtraRandomElementAndExposureEffect",
     "gold_value": null
   },
@@ -654944,12 +655868,12 @@
     ],
     "stats": [
       {
-        "min": 8,
-        "max": 10,
+        "min": 12,
+        "max": 15,
         "id": "arcane_surge_effect_on_self_+%_per_10%_missing_mana"
       }
     ],
-    "text": "(8-10)% increased [BuffEffect|Effect] of [ArcaneSurge|Arcane Surge] on you per ten percent missing Mana",
+    "text": "(12-15)% increased [BuffEffect|Effect] of [ArcaneSurge|Arcane Surge] on you per ten percent missing Mana",
     "type": "AssassinCoinForceofWill",
     "gold_value": null
   },
@@ -654973,12 +655897,12 @@
     ],
     "stats": [
       {
-        "min": 30,
+        "min": 50,
         "max": 50,
         "id": "chance_%_for_extra_infusion_on_infused_remnant_pickup"
       }
     ],
-    "text": "(30-50)% chance when collecting an [ElementalInfusion|Elemental Infusion] to gain another different [ElementalInfusion|Elemental Infusion]",
+    "text": "50% chance when collecting an [ElementalInfusion|Elemental Infusion] to gain another different [ElementalInfusion|Elemental Infusion]",
     "type": "AssassinCoinRefractedInfusion",
     "gold_value": null
   },
@@ -655008,12 +655932,12 @@
     ],
     "stats": [
       {
-        "min": 30,
-        "max": 40,
+        "min": 40,
+        "max": 50,
         "id": "shock_effect_+%"
       }
     ],
-    "text": "(30-40)% increased [BuffMagnitude|Magnitude] of [Shock|Shock] you inflict",
+    "text": "(40-50)% increased [BuffMagnitude|Magnitude] of [Shock|Shock] you inflict",
     "type": "ShockEffect",
     "gold_value": null
   },
@@ -655078,12 +656002,12 @@
     ],
     "stats": [
       {
-        "min": 30,
-        "max": 40,
+        "min": 40,
+        "max": 50,
         "id": "chill_effect_+%"
       }
     ],
-    "text": "(30-40)% increased [BuffMagnitude|Magnitude] of [Chill|Chill] you inflict",
+    "text": "(40-50)% increased [BuffMagnitude|Magnitude] of [Chill|Chill] you inflict",
     "type": "ChillEffect",
     "gold_value": null
   },
@@ -655551,12 +656475,12 @@
     ],
     "stats": [
       {
-        "min": 30,
-        "max": 50,
+        "min": 50,
+        "max": 60,
         "id": "blind_effect_+%"
       }
     ],
-    "text": "(30-50)% increased [Blind] Effect",
+    "text": "(50-60)% increased [Blind] Effect",
     "type": "BlindEffect",
     "gold_value": null
   },
@@ -655582,12 +656506,12 @@
     ],
     "stats": [
       {
-        "min": 50,
+        "min": 80,
         "max": 100,
         "id": "minion_hit_damage_stun_multiplier_+%"
       }
     ],
-    "text": "[Minion|Minions] cause (50-100)% increased [Stun] Buildup",
+    "text": "[Minion|Minions] cause (80-100)% increased [Stun] Buildup",
     "type": "MinionStunBuildup",
     "gold_value": null
   },
@@ -655738,12 +656662,12 @@
     ],
     "stats": [
       {
-        "min": 14,
+        "min": 18,
         "max": 20,
         "id": "djinn_ascendancy_energy_shield_recharge_rate_+%_final_on_low_energy_shield"
       }
     ],
-    "text": "(14-20)% more [ESRecharge|Energy Shield Recharge Rate] while on [LowEnergyShield|Low Energy Shield]",
+    "text": "(18-20)% more [ESRecharge|Energy Shield Recharge Rate] while on [LowEnergyShield|Low Energy Shield]",
     "type": "AssassinCoinTheFourthTeachingRechargeRate",
     "gold_value": null
   },
@@ -655796,12 +656720,12 @@
     ],
     "stats": [
       {
-        "min": 15,
-        "max": 20,
+        "min": 20,
+        "max": 25,
         "id": "current_energy_shield_%_as_physical_damage_reduction"
       }
     ],
-    "text": "(15-20)% of your current [EnergyShield|Energy Shield] is added to your [Armour] for\ndetermining your Physical Damage Reduction from [Armour]",
+    "text": "(20-25)% of your current [EnergyShield|Energy Shield] is added to your [Armour] for\ndetermining your Physical Damage Reduction from [Armour]",
     "type": "AssassinCoinSacredRituals",
     "gold_value": null
   },
@@ -655827,12 +656751,12 @@
     ],
     "stats": [
       {
-        "min": 30,
+        "min": 50,
         "max": 50,
         "id": "elemental_damage_removed_from_mana_before_life_%"
       }
     ],
-    "text": "(30-50)% of [ElementalDamage|Elemental Damage] is taken from Mana before Life",
+    "text": "50% of [ElementalDamage|Elemental Damage] is taken from Mana before Life",
     "type": "ElementalDamageRemovedFromManaBeforeLife",
     "gold_value": null
   },
@@ -656127,12 +657051,12 @@
     ],
     "stats": [
       {
-        "min": 8,
-        "max": 11,
+        "min": 10,
+        "max": 12,
         "id": "real_weapon_attack_added_physical_damage_%_of_weapon_item_accuracy"
       }
     ],
-    "text": "[Attack|Attacks] using your Weapons have Added [Physical] Damage equal\nto (8-11)% of the [Accuracy] Rating on the Weapon",
+    "text": "[Attack|Attacks] using your Weapons have Added [Physical] Damage equal\nto (10-12)% of the [Accuracy] Rating on the Weapon",
     "type": "AssassinCoinPenetrate",
     "gold_value": null
   },
@@ -656163,12 +657087,12 @@
     ],
     "stats": [
       {
-        "min": 10,
-        "max": 15,
+        "min": 15,
+        "max": 20,
         "id": "damage_+%_per_enemy_elemental_ailment"
       }
     ],
-    "text": "(10-15)% increased Damage for each type of [ElementalAilments|Elemental Ailment] on Enemy",
+    "text": "(15-20)% increased Damage for each type of [ElementalAilments|Elemental Ailment] on Enemy",
     "type": "DamagePerElementalAilmentOnEnemy",
     "gold_value": null
   },
@@ -656194,12 +657118,12 @@
     ],
     "stats": [
       {
-        "min": 15,
-        "max": 25,
+        "min": 20,
+        "max": 30,
         "id": "created_remnants_have_%_chance_to_duplicate_pick_up_results"
       }
     ],
-    "text": "(15-25)% chance for [Remnant|Remnants] you pick up to count as picking up an additional [Remnant]",
+    "text": "(20-30)% chance for [Remnant|Remnants] you pick up to count as picking up an additional [Remnant]",
     "type": "RemnantGrantEffectTwiceChance",
     "gold_value": null
   },
@@ -656256,12 +657180,12 @@
     ],
     "stats": [
       {
-        "min": 5,
+        "min": 8,
         "max": 10,
         "id": "physical_hit_and_dot_damage_%_taken_as_chaos"
       }
     ],
-    "text": "(5-10)% of [Physical|Physical Damage] taken as [Chaos|Chaos Damage]",
+    "text": "(8-10)% of [Physical|Physical Damage] taken as [Chaos|Chaos Damage]",
     "type": "PhysicalHitAndDoTDamageTakenAsPhyical",
     "gold_value": null
   },
@@ -656291,12 +657215,12 @@
     ],
     "stats": [
       {
-        "min": 3,
+        "min": 4,
         "max": 5,
         "id": "base_maximum_chaos_damage_resistance_%"
       }
     ],
-    "text": "+(3-5)% to [MaximumResistances|Maximum Chaos Resistance]",
+    "text": "+(4-5)% to [MaximumResistances|Maximum Chaos Resistance]",
     "type": "MaximumChaosResistance",
     "gold_value": null
   },
@@ -656423,12 +657347,12 @@
     ],
     "stats": [
       {
-        "min": 40,
-        "max": 60,
+        "min": 60,
+        "max": 70,
         "id": "damage_+%_with_herald_skills"
       }
     ],
-    "text": "[Herald] Skills deal (40-60)% increased Damage",
+    "text": "[Herald] Skills deal (60-70)% increased Damage",
     "type": "HeraldDamage",
     "gold_value": null
   },
@@ -656458,12 +657382,12 @@
     ],
     "stats": [
       {
-        "min": 40,
+        "min": 50,
         "max": 60,
         "id": "companion_damage_+%"
       }
     ],
-    "text": "[Companion|Companions] deal (40-60)% increased Damage",
+    "text": "[Companion|Companions] deal (50-60)% increased Damage",
     "type": "CompanionDamage",
     "gold_value": null
   },
@@ -656524,12 +657448,12 @@
     ],
     "stats": [
       {
-        "min": 40,
+        "min": 50,
         "max": 60,
         "id": "damage_with_shades_+%"
       }
     ],
-    "text": "(40-60)% increased damage with [Shade|Shades]",
+    "text": "(50-60)% increased damage with [Shade|Shades]",
     "type": "DamageWithShades",
     "gold_value": null
   },
@@ -656555,12 +657479,12 @@
     ],
     "stats": [
       {
-        "min": 20,
+        "min": 25,
         "max": 30,
         "id": "base_cooldown_speed_+%"
       }
     ],
-    "text": "(20-30)% increased [CooldownRecovery|Cooldown Recovery Rate]",
+    "text": "(25-30)% increased [CooldownRecovery|Cooldown Recovery Rate]",
     "type": "GlobalCooldownRecovery",
     "gold_value": null
   },
@@ -656589,12 +657513,12 @@
     ],
     "stats": [
       {
-        "min": 40,
-        "max": 60,
+        "min": 60,
+        "max": 70,
         "id": "unarmed_damage_+%"
       }
     ],
-    "text": "(40-60)% increased Damage with [UnarmedAttack|Unarmed Attacks]",
+    "text": "(60-70)% increased Damage with [UnarmedAttack|Unarmed Attacks]",
     "type": "UnarmedDamage",
     "gold_value": null
   },
@@ -656673,7 +657597,7 @@
     ],
     "implicit_tags": [],
     "is_essence_only": false,
-    "name": "- Martial Addept",
+    "name": "- Martial Adept",
     "required_level": 1,
     "maximum_level": 100,
     "spawn_weights": [
@@ -656849,12 +657773,12 @@
     ],
     "stats": [
       {
-        "min": 15,
+        "min": 20,
         "max": 25,
         "id": "chance_to_gain_1_more_power_charge_%"
       }
     ],
-    "text": "(15-25)% chance when you gain a [Charges|Power Charge] to gain an additional [Charges|Power Charge]",
+    "text": "(20-25)% chance when you gain a [Charges|Power Charge] to gain an additional [Charges|Power Charge]",
     "type": "ChanceToGainAdditionalPowerCharge",
     "gold_value": null
   },
@@ -656918,12 +657842,12 @@
     ],
     "stats": [
       {
-        "min": 5,
-        "max": 10,
+        "min": 12,
+        "max": 15,
         "id": "non_skill_base_all_damage_%_to_gain_as_lightning"
       }
     ],
-    "text": "[Gain] (5-10)% of Damage as Extra [Lightning] Damage",
+    "text": "[Gain] (12-15)% of Damage as Extra [Lightning] Damage",
     "type": "DamageGainedAsLightning",
     "gold_value": null
   },
@@ -656988,12 +657912,12 @@
     ],
     "stats": [
       {
-        "min": 5,
-        "max": 10,
+        "min": 12,
+        "max": 15,
         "id": "non_skill_base_all_damage_%_to_gain_as_cold"
       }
     ],
-    "text": "[Gain] (5-10)% of Damage as Extra [Cold] Damage",
+    "text": "[Gain] (12-15)% of Damage as Extra [Cold] Damage",
     "type": "DamageGainedAsCold",
     "gold_value": null
   },
@@ -657061,12 +657985,12 @@
     ],
     "stats": [
       {
-        "min": 20,
-        "max": 30,
+        "min": 40,
+        "max": 45,
         "id": "elemental_damage_+%"
       }
     ],
-    "text": "(20-30)% increased [ElementalDamage|Elemental Damage]",
+    "text": "(40-45)% increased [ElementalDamage|Elemental Damage]",
     "type": "ElementalDamagePercent",
     "gold_value": null
   },
@@ -657159,12 +658083,12 @@
     ],
     "stats": [
       {
-        "min": 10,
+        "min": 12,
         "max": 15,
         "id": "spirit_+%"
       }
     ],
-    "text": "(10-15)% increased [Spirit]",
+    "text": "(12-15)% increased [Spirit]",
     "type": "MaximumSpiritPercentage",
     "gold_value": null
   },
@@ -657194,12 +658118,12 @@
     ],
     "stats": [
       {
-        "min": 12,
-        "max": 18,
+        "min": 16,
+        "max": 20,
         "id": "evasion_rating_%_to_gain_as_armour"
       }
     ],
-    "text": "[Gain] (12-18)% of [Evasion] Rating as extra [Armour]",
+    "text": "[Gain] (16-20)% of [Evasion] Rating as extra [Armour]",
     "type": "PercentEvasionRatingAsExtraArmour",
     "gold_value": null
   },
@@ -657225,12 +658149,12 @@
     ],
     "stats": [
       {
-        "min": 20,
-        "max": 30,
+        "min": 30,
+        "max": 40,
         "id": "reservation_efficiency_+%_of_meta_skills"
       }
     ],
-    "text": "[Meta] Skills have (20-30)% increased [Reservation] [Efficiency]",
+    "text": "[Meta] Skills have (30-40)% increased [Reservation] [Efficiency]",
     "type": "MetaReservationEfficiency",
     "gold_value": null
   },
@@ -657320,12 +658244,12 @@
     ],
     "stats": [
       {
-        "min": 7,
-        "max": 10,
+        "min": 10,
+        "max": 12,
         "id": "strength_+%"
       }
     ],
-    "text": "(7-10)% increased [Strength]",
+    "text": "(10-12)% increased [Strength]",
     "type": "PercentageStrength",
     "gold_value": null
   },
@@ -657353,12 +658277,12 @@
     ],
     "stats": [
       {
-        "min": 7,
-        "max": 10,
+        "min": 10,
+        "max": 12,
         "id": "dexterity_+%"
       }
     ],
-    "text": "(7-10)% increased [Dexterity]",
+    "text": "(10-12)% increased [Dexterity]",
     "type": "PercentageDexterity",
     "gold_value": null
   },
@@ -657386,12 +658310,12 @@
     ],
     "stats": [
       {
-        "min": 7,
-        "max": 10,
+        "min": 10,
+        "max": 12,
         "id": "intelligence_+%"
       }
     ],
-    "text": "(7-10)% increased [Intelligence]",
+    "text": "(10-12)% increased [Intelligence]",
     "type": "PercentageIntelligence",
     "gold_value": null
   },
@@ -657450,12 +658374,12 @@
     ],
     "stats": [
       {
-        "min": 16,
+        "min": 20,
         "max": 24,
         "id": "ascendancy_titan_damage_reduction_rating_from_body_armour_+%_final"
       }
     ],
-    "text": "(16-24)% more [Armour|Armour] from Equipped Body Armour",
+    "text": "(20-24)% more [Armour|Armour] from Equipped Body Armour",
     "type": "AssassinTitanBodyArmourFinal",
     "gold_value": null
   },
@@ -657484,12 +658408,12 @@
     ],
     "stats": [
       {
-        "min": 4,
-        "max": 6,
+        "min": 10,
+        "max": 12,
         "id": "maximum_life_+%"
       }
     ],
-    "text": "(4-6)% increased maximum Life",
+    "text": "(10-12)% increased maximum Life",
     "type": "MaximumLifeIncreasePercent",
     "gold_value": null
   },
@@ -657544,12 +658468,12 @@
     ],
     "stats": [
       {
-        "min": 10,
-        "max": 14,
-        "id": "small_passives_effect_+%"
+        "min": 1,
+        "max": 1,
+        "id": "has_hulking_form"
       }
     ],
-    "text": "(10-14)% increased effect of [SmallPassive|Small Passive] Skills",
+    "text": "[HulkingForm|Hulking Form]",
     "type": "AssassinTitanSmallPassiveEffect",
     "gold_value": null
   },
@@ -657573,12 +658497,12 @@
     ],
     "stats": [
       {
-        "min": 7,
-        "max": 10,
+        "min": 10,
+        "max": 12,
         "id": "titan_damage_+%_final_against_heavy_stunned_enemies"
       }
     ],
-    "text": "(7-10)% more Damage against [HeavyStun|Heavy Stunned] Enemies",
+    "text": "(10-12)% more Damage against [HeavyStun|Heavy Stunned] Enemies",
     "type": "AssassinTitanCrushingImpacts",
     "gold_value": null
   },
@@ -657604,12 +658528,12 @@
     ],
     "stats": [
       {
-        "min": 15,
+        "min": 20,
         "max": 25,
         "id": "your_aftershock_area_of_effect_+%"
       }
     ],
-    "text": "[Slam] Skills you use yourself have (15-25)% increased [Aftershock] Area of Effect",
+    "text": "[Slam] Skills you use yourself have (20-25)% increased [Aftershock] Area of Effect",
     "type": "AftershockAreaOfEffect",
     "gold_value": null
   },
@@ -657635,12 +658559,12 @@
     ],
     "stats": [
       {
-        "min": 10,
-        "max": 15,
+        "min": 15,
+        "max": 18,
         "id": "your_slam_aftershock_chance_%"
       }
     ],
-    "text": "(10-15)% [Surpassing] chance for [Slam] Skills you use yourself to cause an [Aftershock]",
+    "text": "(15-18)% [Surpassing] chance for [Slam] Skills you use yourself to cause an [Aftershock]",
     "type": "AftershockChance",
     "gold_value": null
   },
@@ -657697,12 +658621,12 @@
     ],
     "stats": [
       {
-        "min": 30,
-        "max": 40,
+        "min": 50,
+        "max": 60,
         "id": "armour_break_amount_+%"
       }
     ],
-    "text": "[ArmourBreak|Break] (30-40)% increased [Armour|Armour]",
+    "text": "[ArmourBreak|Break] (50-60)% increased [Armour|Armour]",
     "type": "ArmourBreak",
     "gold_value": null
   },
@@ -657792,12 +658716,12 @@
     ],
     "stats": [
       {
-        "min": 8,
-        "max": 12,
+        "min": 10,
+        "max": 14,
         "id": "damage_removed_from_your_nearest_totem_before_life_or_es_%"
       }
     ],
-    "text": "(8-12)% of Damage from [Hit|Hits] is taken from your nearest [Totem|Totem's] Life before you",
+    "text": "(10-14)% of Damage from [Hit|Hits] is taken from your nearest [Totem|Totem's] Life before you",
     "type": "TotemTakeDamageBeforeYou",
     "gold_value": null
   },
@@ -657825,12 +658749,12 @@
     ],
     "stats": [
       {
-        "min": 2,
-        "max": 4,
+        "min": 5,
+        "max": 5,
         "id": "base_additional_physical_damage_reduction_%"
       }
     ],
-    "text": "(2-4)% additional [Physical] Damage Reduction",
+    "text": "5% additional [Physical] Damage Reduction",
     "type": "ReducedPhysicalDamageTaken",
     "gold_value": null
   },
@@ -657920,13 +658844,44 @@
     ],
     "stats": [
       {
-        "min": 5,
-        "max": 8,
+        "min": 10,
+        "max": 12,
         "id": "corpses_in_your_area_of_effect_explode_dealing_%_maximum_life_physical_damage_on_warcry"
       }
     ],
-    "text": "[Warcry|Warcries] Explode [Corpse|Corpses] dealing (5-8)% of their Life as [Physical] Damage",
+    "text": "[Warcry|Warcries] Explode [Corpse|Corpses] dealing (10-12)% of their Life as [Physical] Damage",
     "type": "WarcryCorpseExplosion",
+    "gold_value": null
+  },
+  "AssassinCoinWarcallersBellow2": {
+    "adds_tags": [],
+    "domain": "undefined",
+    "generation_type": "suffix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "WarcryCooldownSpeed"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "- Warcaller's Bellow",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 1
+      }
+    ],
+    "stats": [
+      {
+        "min": 60,
+        "max": 80,
+        "id": "warcry_cooldown_speed_+%"
+      }
+    ],
+    "text": "(60-80)% increased [Warcry|Warcry] Cooldown Recovery Rate",
+    "type": "WarcryCooldownSpeed",
     "gold_value": null
   },
   "AssassinCoinTemperWeapon1": {
@@ -658094,12 +659049,12 @@
     ],
     "stats": [
       {
-        "min": 30,
+        "min": 40,
         "max": 50,
         "id": "damage_+%_while_in_presence_of_companion"
       }
     ],
-    "text": "(30-50)% increased Damage while your [Companion] is in your [Presence]",
+    "text": "(40-50)% increased Damage while your [Companion] is in your [Presence]",
     "type": "DamageWhileInPresenceOfCompanion",
     "gold_value": null
   },
@@ -658203,6 +659158,130 @@
     ],
     "text": "(60-80)% increased [EnergyShield|Energy Shield] from Equipped Body Armour",
     "type": "MaximumEnergyShieldFromBodyArmour",
+    "gold_value": null
+  },
+  "AssassinCoinPerfectCrime1": {
+    "adds_tags": [],
+    "domain": "undefined",
+    "generation_type": "suffix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "- Perfect Crime",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 1
+      }
+    ],
+    "stats": [
+      {
+        "min": 10,
+        "max": 12,
+        "id": "shade_takes_%_damage_before_you"
+      }
+    ],
+    "text": "(10-12)% of Damage from [Hit|Hits] is taken from your nearest [Shade]'s Life before you",
+    "type": "ShadeTakeDamageBeforeYou",
+    "gold_value": null
+  },
+  "AssassinCoinMaligarosPerfection1": {
+    "adds_tags": [],
+    "domain": "undefined",
+    "generation_type": "suffix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "ImpaleSurpassingChanceExtraction"
+    ],
+    "implicit_tags": [
+      "physical_damage",
+      "damage",
+      "physical"
+    ],
+    "is_essence_only": false,
+    "name": "- Maligaro's Perfection",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 1
+      }
+    ],
+    "stats": [
+      {
+        "min": 40,
+        "max": 50,
+        "id": "surpassing_chance_%_to_extract_up_to_an_additional_impale_stack"
+      }
+    ],
+    "text": "(40-50)% [Surpassing] chance to extract an additional [Impale]",
+    "type": "ImpaleSurpassingChanceExtraction",
+    "gold_value": null
+  },
+  "AssassinCoinIzarosPrototype1": {
+    "adds_tags": [],
+    "domain": "undefined",
+    "generation_type": "suffix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "TrapRearmChance"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "- Izaro's Prototype",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 1
+      }
+    ],
+    "stats": [
+      {
+        "min": 30,
+        "max": 35,
+        "id": "trap_rearm_surpassing_%_chance"
+      }
+    ],
+    "text": "[Trap|Traps] have (30-35)% [Surpassing|Surpassing Chance] to [Rearm]",
+    "type": "TrapRearmChance",
+    "gold_value": null
+  },
+  "AssassinCoinLeaveNoTrace1": {
+    "adds_tags": [],
+    "domain": "undefined",
+    "generation_type": "suffix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "- Leave No Trace",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 1
+      }
+    ],
+    "stats": [
+      {
+        "min": 10,
+        "max": 10,
+        "id": "ascendancy_infiltrator_damage_+%_final_if_detonated_by_detonator"
+      }
+    ],
+    "text": "Skills detonated by [Detonator|Detonators] deal 10% more Damage",
+    "type": "AssassinInfiltratorLeaveNoTrace",
     "gold_value": null
   },
   "RareMonsterRepeatKillPenalty": {
@@ -658578,6 +659657,1179 @@
     ],
     "text": null,
     "type": "MonsterNoShatterOrSlicing",
+    "gold_value": null
+  },
+  "MonsterBloodPustules1": {
+    "adds_tags": [],
+    "domain": "monster",
+    "generation_type": "prefix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "MonsterBloodPustules"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "TBD",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [],
+    "text": null,
+    "type": "MonsterBloodPustules",
+    "gold_value": null
+  },
+  "PlayerMonsterBloodPustules1": {
+    "adds_tags": [],
+    "domain": "monster",
+    "generation_type": "prefix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "MonsterBloodPustules"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "TBD",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [],
+    "text": null,
+    "type": "MonsterBloodPustules",
+    "gold_value": null
+  },
+  "MonsterVampireBatSwarms1": {
+    "adds_tags": [],
+    "domain": "monster",
+    "generation_type": "prefix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "MonsterVampireBatSwarms"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "TBD",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [],
+    "text": null,
+    "type": "MonsterVampireBatSwarms",
+    "gold_value": null
+  },
+  "PlayerMonsterVampireBatSwarms1": {
+    "adds_tags": [],
+    "domain": "monster",
+    "generation_type": "prefix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "MonsterVampireBatSwarms"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "TBD",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [],
+    "text": null,
+    "type": "MonsterVampireBatSwarms",
+    "gold_value": null
+  },
+  "MonsterVampireBatWalker1": {
+    "adds_tags": [],
+    "domain": "monster",
+    "generation_type": "prefix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "MonsterVampireBatWalker"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "TBD",
+    "required_level": 0,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [],
+    "text": null,
+    "type": "MonsterVampireBatWalker",
+    "gold_value": null
+  },
+  "PlayerMonsterVampireBatWalker1": {
+    "adds_tags": [],
+    "domain": "monster",
+    "generation_type": "prefix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "MonsterVampireBatWalker"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "TBD",
+    "required_level": 0,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [],
+    "text": null,
+    "type": "MonsterVampireBatWalker",
+    "gold_value": null
+  },
+  "MonsterVampireBloodFusillade1": {
+    "adds_tags": [],
+    "domain": "monster",
+    "generation_type": "prefix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "MonsterVampireBloodFusillade"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "TBD",
+    "required_level": 0,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [],
+    "text": null,
+    "type": "MonsterVampireBloodFusillade",
+    "gold_value": null
+  },
+  "PlayerMonsterVampireBloodFusillade1": {
+    "adds_tags": [],
+    "domain": "monster",
+    "generation_type": "prefix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "MonsterVampireBloodFusillade"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "TBD",
+    "required_level": 0,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [],
+    "text": null,
+    "type": "MonsterVampireBloodFusillade",
+    "gold_value": null
+  },
+  "MonsterVampireBloodMoon1": {
+    "adds_tags": [],
+    "domain": "monster",
+    "generation_type": "prefix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "MonsterVampireBloodMoon"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "TBD",
+    "required_level": 0,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [],
+    "text": null,
+    "type": "MonsterVampireBloodMoon",
+    "gold_value": null
+  },
+  "PlayerMonsterVampireBloodMoon1": {
+    "adds_tags": [],
+    "domain": "monster",
+    "generation_type": "prefix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "MonsterVampireBloodMoon"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "TBD",
+    "required_level": 0,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [],
+    "text": null,
+    "type": "MonsterVampireBloodMoon",
+    "gold_value": null
+  },
+  "MonsterVampireCorpseRevenge1": {
+    "adds_tags": [],
+    "domain": "monster",
+    "generation_type": "prefix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "MonsterVampireCorpseRevenge"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "TBD",
+    "required_level": 0,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [],
+    "text": null,
+    "type": "MonsterVampireCorpseRevenge",
+    "gold_value": null
+  },
+  "PlayerMonsterVampireCorpseRevenge1": {
+    "adds_tags": [],
+    "domain": "monster",
+    "generation_type": "prefix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "MonsterVampireCorpseRevenge"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "TBD",
+    "required_level": 0,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [],
+    "text": null,
+    "type": "MonsterVampireCorpseRevenge",
+    "gold_value": null
+  },
+  "MonsterVampireCorruptedBloodAura1": {
+    "adds_tags": [],
+    "domain": "monster",
+    "generation_type": "prefix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "MonsterVampireCorruptedBloodAura"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "TBD",
+    "required_level": 0,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [],
+    "text": null,
+    "type": "MonsterVampireCorruptedBloodAura",
+    "gold_value": null
+  },
+  "PlayerMonsterVampireCorruptedBloodAura1": {
+    "adds_tags": [],
+    "domain": "monster",
+    "generation_type": "prefix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "MonsterVampireCorruptedBloodAura"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "TBD",
+    "required_level": 0,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [],
+    "text": null,
+    "type": "MonsterVampireCorruptedBloodAura",
+    "gold_value": null
+  },
+  "MonsterVampireEnragedLeech1": {
+    "adds_tags": [],
+    "domain": "monster",
+    "generation_type": "prefix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "MonsterVampireEnragedLeech"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "TBD",
+    "required_level": 0,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [],
+    "text": null,
+    "type": "MonsterVampireEnragedLeech",
+    "gold_value": null
+  },
+  "PlayerMonsterVampireEnragedLeech1": {
+    "adds_tags": [],
+    "domain": "monster",
+    "generation_type": "prefix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "MonsterVampireEnragedLeech"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "TBD",
+    "required_level": 0,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [],
+    "text": null,
+    "type": "MonsterVampireEnragedLeech",
+    "gold_value": null
+  },
+  "MonsterVampireHypnoticGaze1": {
+    "adds_tags": [],
+    "domain": "monster",
+    "generation_type": "prefix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "MonsterVampireHypnoticGaze"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "TBD",
+    "required_level": 0,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [],
+    "text": null,
+    "type": "MonsterVampireHypnoticGaze",
+    "gold_value": null
+  },
+  "PlayerMonsterVampireHypnoticGaze1": {
+    "adds_tags": [],
+    "domain": "monster",
+    "generation_type": "prefix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "MonsterVampireHypnoticGaze"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "TBD",
+    "required_level": 0,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [],
+    "text": null,
+    "type": "MonsterVampireHypnoticGaze",
+    "gold_value": null
+  },
+  "MonsterVampireSpinningScythes1": {
+    "adds_tags": [],
+    "domain": "monster",
+    "generation_type": "prefix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "MonsterVampireSpinningScythes"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "TBD",
+    "required_level": 0,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [],
+    "text": null,
+    "type": "MonsterVampireSpinningScythes",
+    "gold_value": null
+  },
+  "PlayerMonsterVampireSpinningScythes1": {
+    "adds_tags": [],
+    "domain": "monster",
+    "generation_type": "prefix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "MonsterVampireSpinningScythes"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "TBD",
+    "required_level": 0,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [],
+    "text": null,
+    "type": "MonsterVampireSpinningScythes",
+    "gold_value": null
+  },
+  "MonsterVampireRevengeance1": {
+    "adds_tags": [],
+    "domain": "monster",
+    "generation_type": "prefix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "MonsterVampireRevengeance"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "TBD",
+    "required_level": 0,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [],
+    "text": null,
+    "type": "MonsterVampireRevengeance",
+    "gold_value": null
+  },
+  "PlayerMonsterVampireRevengeance1": {
+    "adds_tags": [],
+    "domain": "monster",
+    "generation_type": "prefix",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "MonsterVampireRevengeance"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "TBD",
+    "required_level": 0,
+    "maximum_level": 100,
+    "spawn_weights": [
+      {
+        "tag": "default",
+        "weight": 0
+      }
+    ],
+    "stats": [],
+    "text": null,
+    "type": "MonsterVampireRevengeance",
+    "gold_value": null
+  },
+  "UniqueTabletConquerorsCannotBeUsedOnHuntingGroundsImplicit": {
+    "adds_tags": [],
+    "domain": "vault_key",
+    "generation_type": "unique",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "TowerAddContent"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [],
+    "stats": [
+      {
+        "min": 3,
+        "max": 3,
+        "id": "tower_add_irradiated_to_X_maps"
+      },
+      {
+        "min": 0,
+        "max": 0,
+        "id": "local_tablet_cannot_be_applied_to_hunting_grounds"
+      }
+    ],
+    "text": "Adds [ContainsIrradiated|Irradiated] to a Map \n3 uses remaining",
+    "type": "UniqueTowerAddIrradiatedHuntingGrounds",
+    "gold_value": null
+  },
+  "UniqueTabletConquerorsCannotBeUsedOnHuntingGroundsExplicit": {
+    "adds_tags": [],
+    "domain": "vault_key",
+    "generation_type": "unique",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "TowerAddContent"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [],
+    "stats": [
+      {
+        "min": 0,
+        "max": 0,
+        "id": "tower_add_irradiated_to_X_maps"
+      },
+      {
+        "min": 1,
+        "max": 1,
+        "id": "local_tablet_cannot_be_applied_to_hunting_grounds"
+      }
+    ],
+    "text": "Cannot be applied to Hunting Grounds",
+    "type": "UniqueTowerAddIrradiatedHuntingGrounds",
+    "gold_value": null
+  },
+  "UniqueTabletConquerorsSpecialVampireBeyond1": {
+    "adds_tags": [],
+    "domain": "item",
+    "generation_type": "unique",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "HuntingGroundsMod"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [],
+    "stats": [
+      {
+        "min": 1,
+        "max": 1,
+        "id": "map_beyond_rules"
+      },
+      {
+        "min": 4,
+        "max": 4,
+        "id": "map_beyond_faction_override"
+      }
+    ],
+    "text": "Blood from slain Enemies in Map merge to summon the Sanguar",
+    "type": "ConquerorsSpecialVampireBeyond",
+    "gold_value": null
+  },
+  "UniqueTabletConquerorsSpecialVampireRogueExiles1": {
+    "adds_tags": [],
+    "domain": "item",
+    "generation_type": "unique",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "HuntingGroundsMod"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [],
+    "stats": [
+      {
+        "min": 2,
+        "max": 2,
+        "id": "map_rogue_exile_spawn_x_vampiric_exiles"
+      }
+    ],
+    "text": "Map contains 2 additional Bloodbound [RogueExile|Rogue Exiles]",
+    "type": "ConquerorsSpecialVampireRogueExiles",
+    "gold_value": null
+  },
+  "UniqueTabletConquerorsSpecialVampireShrines1": {
+    "adds_tags": [],
+    "domain": "item",
+    "generation_type": "unique",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "HuntingGroundsMod"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [],
+    "stats": [
+      {
+        "min": 2,
+        "max": 2,
+        "id": "map_num_extra_vampire_shrines"
+      }
+    ],
+    "text": "Contains 2 additional [Shrine|Shrines] to Romira",
+    "type": "ConquerorsSpecialVampireShrines",
+    "gold_value": null
+  },
+  "UniqueTabletConquerorsSpecialVampireAzmeriSpirit1": {
+    "adds_tags": [],
+    "domain": "item",
+    "generation_type": "unique",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "HuntingGroundsMod"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [],
+    "stats": [
+      {
+        "min": 1,
+        "max": 1,
+        "id": "map_azmeri_spirit_spawn_x_vampiric_spirits"
+      },
+      {
+        "min": 1,
+        "max": 1,
+        "id": "map_torment_1_spirit_at_start_of_map_instead"
+      }
+    ],
+    "text": "Map contains a [VampiricAzmeriSpirit|Bloodbound Feeder]",
+    "type": "ConquerorsSpecialVampireAzmeriSpirit",
+    "gold_value": null
+  },
+  "UniqueTabletConquerorsSpecialVampireEssence1": {
+    "adds_tags": [],
+    "domain": "item",
+    "generation_type": "unique",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "HuntingGroundsMod"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [],
+    "stats": [
+      {
+        "min": 100,
+        "max": 100,
+        "id": "map_essence_monsters_are_vampiric_chance_%"
+      },
+      {
+        "min": 2,
+        "max": 2,
+        "id": "map_extra_monoliths"
+      }
+    ],
+    "text": "[Essence] Monsters in Map are Bloodbound\nArea contains 2 additional [Essence|Essences]",
+    "type": "ConquerorsSpecialVampireEssence",
+    "gold_value": null
+  },
+  "UniqueTabletConquerorsSpecialVampireStoneCircle1": {
+    "adds_tags": [],
+    "domain": "item",
+    "generation_type": "unique",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "HuntingGroundsMod"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [],
+    "stats": [
+      {
+        "min": 100,
+        "max": 100,
+        "id": "map_stone_circle_are_vampiric_chance_%"
+      },
+      {
+        "min": 1,
+        "max": 1,
+        "id": "map_num_extra_stone_circles"
+      }
+    ],
+    "text": "[StoneSummoningCircle|Summoning Circles] are bent to the will of Romira\nArea contains a [StoneSummoningCircle|Summoning Circle]",
+    "type": "ConquerorsSpecialVampireStoneCircle",
+    "gold_value": null
+  },
+  "UniqueTabletConquerorsSpecialVampireStrongbox1": {
+    "adds_tags": [],
+    "domain": "item",
+    "generation_type": "unique",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "HuntingGroundsMod"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [],
+    "stats": [
+      {
+        "min": 100,
+        "max": 100,
+        "id": "map_strongbox_are_vampiric_chance_%"
+      },
+      {
+        "min": 1,
+        "max": 1,
+        "id": "map_num_extra_strongboxes"
+      }
+    ],
+    "text": "[Strongbox|Strongboxes] in Map summon Bloodbound [Rarity|Rare] monsters\nArea contains an additional [Strongbox]",
+    "type": "ConquerorsSpecialVampireStrongbox",
+    "gold_value": null
+  },
+  "UniqueTabletConquerorsSpecialVampireAllChance1": {
+    "adds_tags": [],
+    "domain": "item",
+    "generation_type": "unique",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "HuntingGroundsMod"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [],
+    "stats": [
+      {
+        "min": 1,
+        "max": 1,
+        "id": "map_azmeri_spirit_vampiric_spirits_enabled"
+      },
+      {
+        "min": 33,
+        "max": 33,
+        "id": "map_strongbox_are_vampiric_chance_%"
+      },
+      {
+        "min": 33,
+        "max": 33,
+        "id": "map_stone_circle_are_vampiric_chance_%"
+      },
+      {
+        "min": 33,
+        "max": 33,
+        "id": "map_essence_monsters_are_vampiric_chance_%"
+      },
+      {
+        "min": 1,
+        "max": 1,
+        "id": "map_shrines_can_be_vampire"
+      },
+      {
+        "min": 33,
+        "max": 33,
+        "id": "map_rogue_exile_vampiric_chance_%"
+      }
+    ],
+    "text": "All [ExtraContent|Extra Content] in Map has a chance to be infuenced by the Sanguar",
+    "type": "ConquerorsSpecialVampireAllChance",
+    "gold_value": null
+  },
+  "UniqueTabletConquerorsSpecialVampireWildwood1": {
+    "adds_tags": [],
+    "domain": "item",
+    "generation_type": "unique",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "HuntingGroundsMod"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [],
+    "stats": [
+      {
+        "min": 1,
+        "max": 1,
+        "id": "map_contains_wildwood"
+      },
+      {
+        "min": 1,
+        "max": 1,
+        "id": "map_wildwood_is_vampiric"
+      }
+    ],
+    "text": "Map contains The Crimson Wildwood",
+    "type": "ConquerorsSpecialVampireWildwood",
+    "gold_value": null
+  },
+  "UniqueTabletConquerorsAdditionalPacksCrowbell1": {
+    "adds_tags": [],
+    "domain": "item",
+    "generation_type": "unique",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "HuntingGroundsMod"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [],
+    "stats": [
+      {
+        "min": 1,
+        "max": 1,
+        "id": "map_monster_additional_standalone_boss-crowbell"
+      },
+      {
+        "min": 15,
+        "max": 15,
+        "id": "map_monster_additional_packs_for_boss-crowbell"
+      }
+    ],
+    "text": "Map contains The Black Crow and many packs of bramble beasts",
+    "type": "ConquerorsAdditionalPacksCrowbell",
+    "gold_value": null
+  },
+  "UniqueTabletConquerorsAdditionalPacksMudburrowerhead1": {
+    "adds_tags": [],
+    "domain": "item",
+    "generation_type": "unique",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "HuntingGroundsMod"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [],
+    "stats": [
+      {
+        "min": 1,
+        "max": 1,
+        "id": "map_monster_additional_standalone_boss-mudburrowerhead"
+      },
+      {
+        "min": 15,
+        "max": 15,
+        "id": "map_monster_additional_packs_for_boss-mudburrowerhead"
+      }
+    ],
+    "text": "Map contains Gorian, the Moving Earth and many packs of their brood of vermin",
+    "type": "ConquerorsAdditionalPacksMudburrowerhead",
+    "gold_value": null
+  },
+  "UniqueTabletConquerorsAdditionalPacksChimerawetlands1": {
+    "adds_tags": [],
+    "domain": "item",
+    "generation_type": "unique",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "HuntingGroundsMod"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [],
+    "stats": [
+      {
+        "min": 1,
+        "max": 1,
+        "id": "map_monster_additional_standalone_boss-chimerawetlands"
+      },
+      {
+        "min": 15,
+        "max": 15,
+        "id": "map_monster_additional_packs_for_boss-chimerawetlands"
+      }
+    ],
+    "text": "Map contains Xilozoma, the Maw-Beast and many packs of beasts infused with the elements",
+    "type": "ConquerorsAdditionalPacksChimerawetlands",
+    "gold_value": null
+  },
+  "UniqueTabletConquerorsAdditionalPacksRathbreaker1": {
+    "adds_tags": [],
+    "domain": "item",
+    "generation_type": "unique",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "HuntingGroundsMod"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [],
+    "stats": [
+      {
+        "min": 1,
+        "max": 1,
+        "id": "map_monster_additional_standalone_boss-rathbreaker"
+      },
+      {
+        "min": 15,
+        "max": 15,
+        "id": "map_monster_additional_packs_for_boss-rathbreaker"
+      }
+    ],
+    "text": "Map contains Caedron, the Hyena Lord and many packs of lesser beasts",
+    "type": "ConquerorsAdditionalPacksRathbreaker",
+    "gold_value": null
+  },
+  "UniqueTabletConquerorsAdditionalPacksQuadrilla1": {
+    "adds_tags": [],
+    "domain": "item",
+    "generation_type": "unique",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "HuntingGroundsMod"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [],
+    "stats": [
+      {
+        "min": 1,
+        "max": 1,
+        "id": "map_monster_additional_standalone_boss-quadrilla"
+      },
+      {
+        "min": 15,
+        "max": 15,
+        "id": "map_monster_additional_packs_for_boss-quadrilla"
+      }
+    ],
+    "text": "Map contains Zekoa, the Headcrusher and many packs of brutish quadrapeds",
+    "type": "ConquerorsAdditionalPacksQuadrilla",
+    "gold_value": null
+  },
+  "UniqueTabletConquerorsAdditionalPacksMutantbird1": {
+    "adds_tags": [],
+    "domain": "item",
+    "generation_type": "unique",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "HuntingGroundsMod"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [],
+    "stats": [
+      {
+        "min": 1,
+        "max": 1,
+        "id": "map_monster_additional_standalone_boss-mutantbird2"
+      },
+      {
+        "min": 15,
+        "max": 15,
+        "id": "map_monster_additional_packs_for_boss-mutantbird2"
+      }
+    ],
+    "text": "Map contains Chetza, the Feathered Plague and many packs of mutated wildlife",
+    "type": "ConquerorsAdditionalPacksMutantbird2",
+    "gold_value": null
+  },
+  "UniqueTabletConquerorsAdditionalPacksShakari1": {
+    "adds_tags": [],
+    "domain": "item",
+    "generation_type": "unique",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "HuntingGroundsMod"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [],
+    "stats": [
+      {
+        "min": 1,
+        "max": 1,
+        "id": "map_monster_additional_standalone_boss-shakari"
+      },
+      {
+        "min": 15,
+        "max": 15,
+        "id": "map_monster_additional_packs_for_boss-shakari"
+      }
+    ],
+    "text": "Map contains Karash, The Dune Dweller and many packs of arachnoids",
+    "type": "ConquerorsAdditionalPacksShakari",
+    "gold_value": null
+  },
+  "UniqueTabletConquerorsAdditionalPacksGreatWhiteOne1": {
+    "adds_tags": [],
+    "domain": "item",
+    "generation_type": "unique",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [
+      "HuntingGroundsMod"
+    ],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [],
+    "stats": [
+      {
+        "min": 1,
+        "max": 1,
+        "id": "map_monster_additional_standalone_boss-greatwhiteone"
+      },
+      {
+        "min": 15,
+        "max": 15,
+        "id": "map_monster_additional_packs_for_boss-greatwhiteone"
+      }
+    ],
+    "text": "Map contains The Sandstrider and many packs aquatic mutations",
+    "type": "ConquerorsAdditionalPacksGreatWhiteOne",
+    "gold_value": null
+  },
+  "MapCorruptedByNuke": {
+    "adds_tags": [],
+    "domain": "area",
+    "generation_type": "unique",
+    "generation_weights": [],
+    "grants_effects": [],
+    "groups": [],
+    "implicit_tags": [],
+    "is_essence_only": false,
+    "name": "",
+    "required_level": 1,
+    "maximum_level": 100,
+    "spawn_weights": [],
+    "stats": [
+      {
+        "min": 100,
+        "max": 100,
+        "id": "map_monster_potency_+%_from_nuke"
+      }
+    ],
+    "text": null,
+    "type": "MapCorruptedByNuke",
     "gold_value": null
   }
 }
